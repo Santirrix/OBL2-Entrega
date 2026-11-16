@@ -9,7 +9,7 @@ salida/
 
 # LTspice: archivos generados por la simulación
 *.raw
-*.log
+ltspice/**/*.log
 *.op.raw
 *.net
 
