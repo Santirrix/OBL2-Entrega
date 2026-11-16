@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Salidas del banco (se versionan solo las que se entregan, copiándolas a resultados/)
+salida/
+
+# LTspice: archivos generados por la simulación
+*.raw
+*.log
+*.op.raw
+*.net
+
+# Arduino
+build/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp
+
+# LaTeX / Word temporales
+*.aux
+*.synctex.gz
+~$*
