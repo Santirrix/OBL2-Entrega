@@ -1,0 +1,12 @@
+{
+  "grupo": "GRUPO-A-C-O",
+  "regulador_aire_bar": 2.5,
+  "regulador_o2_bar": 2.5,
+  "oido_aire_mm": 1.7,
+  "oido_o2_mm": 1.7,
+  "volumen_reservorio_l": 1.0,
+  "alivio_reservorio_bar": 0.85,
+  "orificio_inspiratorio_mm": 2.75,
+  "presion_max_piloto_cmh2o": 75,
+  "alivio_circuito_cmh2o": 78
+}

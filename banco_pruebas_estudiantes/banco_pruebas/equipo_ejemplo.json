@@ -1,0 +1,12 @@
+{
+  "grupo": "GRUPO0",
+  "regulador_aire_bar": null,
+  "regulador_o2_bar": null,
+  "oido_aire_mm": null,
+  "oido_o2_mm": null,
+  "volumen_reservorio_l": null,
+  "alivio_reservorio_bar": null,
+  "orificio_inspiratorio_mm": null,
+  "presion_max_piloto_cmh2o": null,
+  "alivio_circuito_cmh2o": null
+}
