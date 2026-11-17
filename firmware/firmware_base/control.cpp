@@ -8,4 +8,3 @@ void controlar(unsigned long, const Sensores &, Actuadores &a) {
   a.piloto = 0;
   a.buzzer = 0;
 }
-
