@@ -27,3 +27,14 @@ desktop.ini
 *.aux
 *.synctex.gz
 ~$*
+
+
+# Compilación local de firmware y pruebas
+*.exe
+*.hex
+*.elf
+*.bin
+*.o
+*.d
+firmware/firmware_base/arduino_build_*/
+firmware/simulacion/*.vcd

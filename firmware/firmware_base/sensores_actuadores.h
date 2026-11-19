@@ -12,5 +12,4 @@ struct Actuadores {
   uint8_t vo2, vaire, vinsp, piloto, buzzer;
 };
 
-
 void aplicarActuadores(unsigned long tick, const Actuadores &actuadores);

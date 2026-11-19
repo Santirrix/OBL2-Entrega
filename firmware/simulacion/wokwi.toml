@@ -1,0 +1,5 @@
+[wokwi]
+version = 1
+firmware = "../firmware_base/firmware_base.ino.standard.hex"
+rfc2217ServerPort = 4000
+vcdFile = "uart-software.vcd"
