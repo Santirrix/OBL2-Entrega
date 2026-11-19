@@ -1,34 +1,52 @@
-# Firmware base — fase 2
+# Firmware 0.8 — compensaciones y calibración por juego
 
-Versión 0.4.1-uart-on, modo ingeniería, Arduino Uno. Abrir
-firmware_base/firmware_base.ino con todos los .h/.cpp junto al sketch.
+El paquete está configurado como 0.8-medicion con constantes lote01. El
+ensayo de mezclador queda desactivado y las válvulas permanecen cerradas.
+La carga UART por software y el watchdog siguen activos.
 
-Configuración: watchdog de 2 s, prueba de bloqueo desactivada y carga UART
-activada. D8 reservado RX, D9 TX, 38400 baudios 8N1. Los actuadores simulados
-permanecen cerrados. El enlace completo con procesamiento queda por desarrollar.
+Cambios:
+- Presión de vía aérea a partir de paw_mv y su cero calibrado.
+- O2 compensado por presión parcial.
+- Densidad de la mezcla calculada a partir del O2 medido para corregir flujo.
+- T incorpora presión, flujo y volumen. D conserva o2_x100.
+- D al iniciar sesión identifica juego=lote01 (o el encabezado instalado).
+
+Constantes activas: firmware_base/calibracion_sensores.h.
+calibracion_flujo.h conserva la inclusión compatible del encabezado.
+
+El procedimiento completo está en docs/fase3-compensaciones-y-recalibracion.md.
+Las calibraciones completas con 0.8 en Wokwi y con prueba02 están pendientes.
 
 ## Pruebas PC
 
-Desde firmware/ con MinGW-w64 en PATH:
+Desde firmware/, con g++ de escritorio disponible en PATH:
 
 ~~~powershell
-g++ -std=c++11 -Wall -Wextra -Werror -DPRUEBA_HOST -Itests tests/sesion.cpp firmware_base/*.cpp -o prueba_sesion.exe
-.\prueba_sesion.exe
-.\prueba_sesion.exe watchdog
-python .\simulacion\test_receptor_uart.py
+g++ -std=c++11 -Wall -Wextra -Werror tests/compensaciones.cpp firmware_base/medicion_o2.cpp firmware_base/medicion_flujo.cpp -o prueba_compensaciones.exe
+.\prueba_compensaciones.exe
+g++ -std=c++11 -Wall -Wextra -Werror -Itests tests/telemetria_o2.cpp firmware_base/*.cpp -o prueba_telemetria.exe
+.\prueba_telemetria.exe
 ~~~
 
-Repetir la compilación con -DENSAYO_UART_SOFTWARE=0 permite probar sin carga.
-La prueba de watchdog en PC sustituye la causa de reinicio. El ensayo real
-de bloqueo en Wokwi está documentado en docs/ensayo-watchdog-wokwi.md.
+Estas dos pruebas se ejecutaron correctamente durante la preparación.
+Los casos incluyen 0/30/60 cmH2O y 20,95/60/100 % O2, flujo positivo y negativo,
+integración y formato completo del sketch con identificación del juego.
 
-## Wokwi
+Regresión base con modos de medición desactivados:
 
-Exportar binarios para Uno desde Arduino IDE. simulacion/wokwi.toml apunta a
-firmware_base.ino.standard.hex exportado junto al .ino. Ajustar si cambia el
-nombre. Abrir firmware/simulacion en VS Code y reiniciar Wokwi antes de cada
-captura. El banco se ejecuta mediante simulacion/banco_wokwi.py en modo rápido.
+~~~powershell
+g++ -std=c++11 -Wall -Wextra -Werror -DPRUEBA_HOST -DENSAYO_CALIBRACION_FLUJO=0 -DENSAYO_CALIBRACION_O2=0 -DENSAYO_CALIBRACION_MEZCLADOR=0 -Itests tests/sesion.cpp firmware_base/*.cpp -o prueba_sesion.exe
+.\prueba_sesion.exe
+~~~
 
-ENSAYO_UART.md documenta la carga y el receptor VCD. Usar bufferSize=2000000.
-El estado de cierre y los límites están en docs/avances/cierre-fase2-2026-11-18.md.
-La validación temporal con la versión final en Uno físico sigue pendiente.
+La regresión base compiló, pero Windows bloqueó ejecutar ese binario en la
+sesión del agente. Compilación y ejecución en el entorno del usuario pendientes.
+
+Desde la raíz del repo, cinco pruebas Python del generador y el verificador:
+
+~~~powershell
+python .\calibracion\test_calibracion.py
+~~~
+
+No requieren paquetes adicionales. Las pruebas usan señales sintéticas
+con parámetros conocidos y detectan juego/equipo equivocados.

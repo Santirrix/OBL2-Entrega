@@ -1,0 +1,41 @@
+{
+  "origen": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\calibracion_o2_lote01\\muestras_2026-11-18_225338_calibracion_o2.csv",
+  "ganancia_pct_por_uv": 0.002271913859372929,
+  "offset_pct": -0.0005218116232477144,
+  "ventanas": [
+    {
+      "nombre": "aire_ajuste",
+      "inicio_s": 40,
+      "fin_s": 60,
+      "referencia_pct": 20.95,
+      "media_uv": 9221.53,
+      "desviacion_uv": 19.80470179292163,
+      "muestras": 2000,
+      "concentracion_pct": 20.95,
+      "error_pp": 0.0
+    },
+    {
+      "nombre": "oxigeno_ajuste",
+      "inicio_s": 130,
+      "fin_s": 150,
+      "referencia_pct": 100,
+      "media_uv": 44015.983,
+      "desviacion_uv": 19.94754780246599,
+      "muestras": 2000,
+      "concentracion_pct": 100.0,
+      "error_pp": 0.0
+    },
+    {
+      "nombre": "aire_verificacion",
+      "inicio_s": 190,
+      "fin_s": 210,
+      "referencia_pct": 20.95,
+      "media_uv": 9226.4455,
+      "desviacion_uv": 20.07145887773832,
+      "muestras": 2000,
+      "concentracion_pct": 20.961167592575748,
+      "error_pp": 0.011167592575748841
+    }
+  ],
+  "alcance": "Aire y oxigeno de referencia a presion atmosferica; lote01."
+}

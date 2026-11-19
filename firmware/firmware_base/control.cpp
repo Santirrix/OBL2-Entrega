@@ -1,19 +1,13 @@
 #include "control.h"
+#include "configuracion.h"
+#include "calibracion_mezclador.h"
 
-void controlar(unsigned long, const Sensores &, Actuadores &a) {
-
-  // >>> A COMPLETAR: conversión de los sensores, ciclo ventilatorio, mezclador,
-
-  //     PEEP, límite de presión y alarmas. Este ejemplo deja todo cerrado.
-
-  a.vo2 = 0;
-
-  a.vaire = 0;
-
-  a.vinsp = 0;
-
-  a.piloto = 0;
-
-  a.buzzer = 0;
-
+void controlar(unsigned long tick, const Sensores &s, Actuadores &a) {
+#if ENSAYO_CALIBRACION_MEZCLADOR
+  pasoCalibracionMezclador(tick, s.pres_mv, a);
+#else
+  (void)tick;
+  (void)s;
+  a = Actuadores{};
+#endif
 }

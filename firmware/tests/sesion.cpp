@@ -29,7 +29,7 @@ unsigned long millis() { return reloj; }
 
 unsigned long micros() { return 123; }
 
-// Produce tramas de prueba aunque falten campos, con checksum vÃ¡lido.
+// Produce tramas de prueba aunque falten campos, con checksum válido.
 
 std::string trama(const std::string &cuerpo) {
 
@@ -145,7 +145,7 @@ int main(int argc, char **) {
 
   assert(dt_ms == 20 && escala_dp == 42);
 
-  // CRLF y recepciÃ³n fragmentada funcionan tambiÃ©n al enlazar mÃ³dulos separados.
+  // CRLF y recepción fragmentada funcionan también al enlazar módulos separados.
 
   auto crlf = trama("S,8,0,100,200,300,1");
 

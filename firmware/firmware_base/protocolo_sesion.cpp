@@ -18,6 +18,11 @@
 
 #include "supervision.h"
 #include "ensayo_uart.h"
+#include "medicion_flujo.h"
+#include "medicion_o2.h"
+#include "calibracion_sensores.h"
+#include "calibracion_mezclador.h"
+#include <math.h>
 
 #include "protocolo_sesion.h"
 
@@ -38,6 +43,10 @@ static bool finCR = false;
 static bool descartar = false;
 
 static bool reinicioPendiente = true;
+#if ENSAYO_CALIBRACION_O2 || ENSAYO_CALIBRACION_FLUJO
+static float oxigenoMedidoPct = 20.95f;
+static float presionMedida = 0;
+#endif
 
 static uint16_t invalidasPendientes = 0;
 
@@ -115,7 +124,13 @@ static void enviarTelemetria(unsigned long tick) {
 
   char c[64];
 
+#if ENSAYO_CALIBRACION_FLUJO
+  snprintf(c, sizeof c, "T,%lu,%ld,%ld,%ld,%c", tick,
+           lroundf(presionMedida * 10), lroundf(flujoLmin() * 10), lroundf(volumenIntegradoMl()),
+           flujoLmin() >= 0 ? 'I' : 'E');
+#else
   snprintf(c, sizeof c, "T,%lu,%d,%d,%d,%c", tick, 0, 0, 0, 'E');
+#endif
 
   enviar(c);
 
@@ -205,13 +220,24 @@ static void procesarLinea(char *l) {
 
       valores[1] > 0 && valores[2] > 0) {
 
+    if (ENSAYO_CALIBRACION_MEZCLADOR && valores[1] != 10) {
+      registrarInvalida();
+      return;
+    }
     dt_ms = valores[1];
 
     escala_dp = valores[2];
 
     conectado = true;
+    reiniciarMedicionFlujo();
+    reiniciarCalibracionMezclador();
 
     enviarParametros(0);
+#if ENSAYO_CALIBRACION_O2 || ENSAYO_CALIBRACION_FLUJO
+    char identificacion[48];
+    snprintf(identificacion, sizeof identificacion, "D,0,juego=%s", JUEGO_SENSORES);
+    enviar(identificacion);
+#endif
 
   } else if (tipo == 'S' && conectado && valores[0] >= 0 &&
 
@@ -225,6 +251,13 @@ static void procesarLinea(char *l) {
 
     const unsigned long inicio = relojMicros();
 
+#if ENSAYO_CALIBRACION_O2 || ENSAYO_CALIBRACION_FLUJO
+    presionMedida = presionViaAereaCmH2O(sensores.paw_mv);
+    oxigenoMedidoPct = oxigenoCompensadoPct(sensores.o2_uv, presionMedida);
+#endif
+#if ENSAYO_CALIBRACION_FLUJO
+    actualizarMedicionFlujo(tick, sensores.dp, escala_dp, dt_ms, oxigenoMedidoPct);
+#endif
     controlar(tick, sensores, actuadores);
 
     const unsigned long controlUs = relojMicros() - inicio;
@@ -272,12 +305,21 @@ static void procesarLinea(char *l) {
 
     if (tick % 100 == 0) {
 
+#if ENSAYO_CALIBRACION_O2
+      snprintf(diagnostico, sizeof diagnostico, "D,%lu,ram=%d control_us=%lu o2_x100=%ld",
+               tick, ramLibre(), controlUs, lroundf(oxigenoMedidoPct * 100));
+#else
       snprintf(diagnostico, sizeof diagnostico, "D,%lu,ram=%d control_us=%lu",
 
                tick, ramLibre(), controlUs);
+#endif
 
       enviar(diagnostico);
-
+#if ENSAYO_CALIBRACION_MEZCLADOR
+      snprintf(diagnostico, sizeof diagnostico, "D,%lu,mix=%s pulsos=%u",
+               tick, estadoCalibracionMezclador(), pulsosCalibracionMezclador());
+      enviar(diagnostico);
+#endif
     }
 
 #if defined(__AVR__)

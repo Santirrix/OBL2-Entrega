@@ -5,7 +5,7 @@
   "parts": [
     {"type":"wokwi-arduino-uno","id":"uno","top":0,"left":0,"attrs":{}},
     {"type":"wokwi-logic-analyzer","id":"receptor","top":0,"left":300,
-     "attrs":{"channelNames":"SOFT_TX,D1,D2,D3,D4,D5,D6,D7","bufferSize":"2000000"}}
+     "attrs":{"channelNames":"SOFT_TX,D1,D2,D3,D4,D5,D6,D7","bufferSize":"1000000"}}
   ],
   "connections": [
     ["uno:9","receptor:D0","green",[]],

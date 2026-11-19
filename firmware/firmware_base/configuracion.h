@@ -14,10 +14,20 @@ const bool ENSAYO_BLOQUEO_WATCHDOG = false;
 const unsigned long BAUDIOS_UART_SOFTWARE = 38400;
 const unsigned char PIN_RX_PROCESAMIENTO = 8;
 const unsigned char PIN_TX_PROCESAMIENTO = 9;
-#if ENSAYO_UART_SOFTWARE
-const char FIRMWARE[] = "0.4.1-uart-on";
+// Habilitar la medicion calibrada de flujo y volumen.
+#ifndef ENSAYO_CALIBRACION_FLUJO
+#define ENSAYO_CALIBRACION_FLUJO 1
+#endif
+#ifndef ENSAYO_CALIBRACION_O2
+#define ENSAYO_CALIBRACION_O2 1
+#endif
+#ifndef ENSAYO_CALIBRACION_MEZCLADOR
+#define ENSAYO_CALIBRACION_MEZCLADOR 0
+#endif
+#if ENSAYO_CALIBRACION_MEZCLADOR
+const char FIRMWARE[] = "0.8-mezclador";
 #else
-const char FIRMWARE[] = "0.4.1-uart-off";
+const char FIRMWARE[] = "0.8-medicion";
 #endif
 
 // ----------------------------------------------------------- Modo ingeniería
