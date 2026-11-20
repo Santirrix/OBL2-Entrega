@@ -24,10 +24,18 @@ const unsigned char PIN_TX_PROCESAMIENTO = 9;
 #ifndef ENSAYO_CALIBRACION_MEZCLADOR
 #define ENSAYO_CALIBRACION_MEZCLADOR 0
 #endif
-#if ENSAYO_CALIBRACION_MEZCLADOR
-const char FIRMWARE[] = "0.8-mezclador";
+#ifndef MODO_CONTROL_VENTILACION
+#define MODO_CONTROL_VENTILACION 1
+#endif
+#if MODO_CONTROL_VENTILACION && ENSAYO_CALIBRACION_MEZCLADOR
+#error "Seleccionar ventilacion o calibracion del mezclador."
+#endif
+#if MODO_CONTROL_VENTILACION
+const char FIRMWARE[] = "0.9-control-aj4";
+#elif ENSAYO_CALIBRACION_MEZCLADOR
+const char FIRMWARE[] = "0.9-mezclador";
 #else
-const char FIRMWARE[] = "0.8-medicion";
+const char FIRMWARE[] = "0.9-medicion";
 #endif
 
 // ----------------------------------------------------------- Modo ingeniería
@@ -37,3 +45,7 @@ const char FIRMWARE[] = "0.8-medicion";
 const bool MODO_INGENIERIA = true;
 
 extern int vt_ml, fr_x10, ie_x10, peep_x10, plim_x10, fio2_pct;
+
+#include <stdint.h>
+bool configurarParametros(int vt, int fr, int ie, int peep, int plim, int fio2);
+uint32_t revisionParametros();

@@ -1,0 +1,29 @@
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.9-control-aj4
+Modo: prueba   Juego de sensores: prueba02   Fin: SIN_RESPUESTA
+Escenario: adicional1 – Adicional 1: R=7, C=35; hombre, 175 cm, peso ideal 70.6 kg
+Simulado: 20.6 s de 300 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 400 mL, f 16 rpm, I:E 1:2, PEEP 8 cmH2O, límite 35 cmH2O, FiO2 50 %
+
+VENTILACIÓN (se descartan los primeros 5 ciclos; detalle en ciclos_2026-11-20_110901_adicional1.csv)
+  Toda la prueba: sin ciclos completos.
+
+OXÍGENO Y CONSUMO DE GASES
+  Tiempo hasta FiO2 estable (±3 % durante 30 s): no se estabilizó
+  Consumo medio: aire 6.9 L/min, oxígeno 3.6 L/min
+
+ALARMAS
+  El firmware no informó ninguna alarma (trama L).
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 22 de 2063 ticks = 1.1 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 2   Reinicios del firmware: 0
+  Telemetría (T): 24.8 por segundo (mínimo 24)   Resúmenes (R): 5   Alarmas (L): 0   Eventos técnicos (E): 1
+    t = 0.0 s  REINICIO  inicio firmware
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.

@@ -27,6 +27,7 @@
 #include "protocolo_sesion.h"
 
 long dt_ms = 0, escala_dp = 0;
+static uint32_t revisionInformada = 0;
 
 // ----------------------------------------------------------- Comunicación
 
@@ -124,7 +125,11 @@ static void enviarTelemetria(unsigned long tick) {
 
   char c[64];
 
-#if ENSAYO_CALIBRACION_FLUJO
+#if MODO_CONTROL_VENTILACION
+  snprintf(c, sizeof c, "T,%lu,%ld,%ld,%ld,%c", tick,
+           lroundf(presionMedida * 10), lroundf(flujoLmin() * 10),
+           lroundf(volumenRespiratorioMl()), faseControl());
+#elif ENSAYO_CALIBRACION_FLUJO
   snprintf(c, sizeof c, "T,%lu,%ld,%ld,%ld,%c", tick,
            lroundf(presionMedida * 10), lroundf(flujoLmin() * 10), lroundf(volumenIntegradoMl()),
            flujoLmin() >= 0 ? 'I' : 'E');
@@ -135,6 +140,26 @@ static void enviarTelemetria(unsigned long tick) {
   enviar(c);
 
 }
+
+#if MODO_CONTROL_VENTILACION
+static void enviarResumen() {
+  ResumenRespiracion r;
+  if (!extraerResumen(r)) return;
+  char meseta[12] = "", vti[12] = "", vte[12] = "";
+  if (r.mesetaValida) snprintf(meseta, sizeof meseta, "%ld", lroundf(r.meseta*10));
+  if (r.vtiValido) snprintf(vti, sizeof vti, "%ld", lroundf(r.vti));
+  if (r.vteValido) snprintf(vte, sizeof vte, "%ld", lroundf(r.vte));
+  char cuerpo[60];
+  snprintf(cuerpo, sizeof cuerpo, "R,%lu,%ld,%s,%ld,%s,%s,%ld,%ld",
+           (unsigned long)r.tick, lroundf(r.pico*10), meseta, lroundf(r.peep*10),
+           vti, vte, lroundf(r.frecuencia*10), lroundf(r.oxigeno));
+  enviar(cuerpo);
+  snprintf(cuerpo, sizeof cuerpo, "D,%lu,lim=%u pulso=%u autopeep=%u",
+           (unsigned long)r.tick, (unsigned)r.cortePresion,
+           (unsigned)r.pulsado, (unsigned)r.autoPeep);
+  enviar(cuerpo);
+}
+#endif
 
 // ----------------------------------------------------------- Recepción de tramas
 
@@ -220,7 +245,7 @@ static void procesarLinea(char *l) {
 
       valores[1] > 0 && valores[2] > 0) {
 
-    if (ENSAYO_CALIBRACION_MEZCLADOR && valores[1] != 10) {
+    if ((ENSAYO_CALIBRACION_MEZCLADOR || MODO_CONTROL_VENTILACION) && valores[1] != 10) {
       registrarInvalida();
       return;
     }
@@ -230,7 +255,8 @@ static void procesarLinea(char *l) {
 
     conectado = true;
     reiniciarMedicionFlujo();
-    reiniciarCalibracionMezclador();
+    reiniciarControl(dt_ms);
+    revisionInformada = revisionParametros();
 
     enviarParametros(0);
 #if ENSAYO_CALIBRACION_O2 || ENSAYO_CALIBRACION_FLUJO
@@ -270,6 +296,13 @@ static void procesarLinea(char *l) {
     transmitirCargaUart(tick);
 
     if (tick % 4 == 0) enviarTelemetria(tick);
+#if MODO_CONTROL_VENTILACION
+    enviarResumen();
+#endif
+    if (revisionInformada != revisionParametros()) {
+      enviarParametros(tick);
+      revisionInformada = revisionParametros();
+    }
 
     // Agrupar errores limita el tráfico y conserva A como primera respuesta.
 

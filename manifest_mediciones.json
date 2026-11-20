@@ -1,0 +1,12 @@
+{
+  "firmware/simulacion/test_verificar_mediciones.py": "5bf867c4bc9e985f24142585148838a3eff23477a61684bc6e92194172b6d20d",
+  "firmware/simulacion/verificar_mediciones.py": "bae0ae03f89769f7e82ccd37036e95eb7f51708db3e3763ed0f4f8a922cc69dc",
+  "docs/avances/fase4-precision-por-ciclo.md": "f0e2da2e115e330ebe7835ece977653f9ed6d75a0afc69691fe282f0b209ae2c",
+  "docs/evidencias/precision09_ajuste4/banco_2026-11-20_102450_sano_precision.csv": "f432f22cdc96abd0d313b986674f18906f3e0976b7c4a83ce72f2658bbe9485f",
+  "docs/evidencias/precision09_ajuste4/banco_2026-11-20_103801_sdra_precision.csv": "0b1950dc840b6c48819ba6e4ade9bc848e5a7c084bed93db08d37d611c6b9fce",
+  "docs/evidencias/precision09_ajuste4/banco_2026-11-20_105331_epoc_precision.csv": "39656020728cfc06c29f729eaea0062705830604a2f92558bb6ed6346eb4db77",
+  "docs/evidencias/precision09_ajuste4/banco_2026-11-20_110951_adicional1_precision.csv": "efb5746f0d42e57a4a66c5a59f0671e541f7fdd98b85efd7c38f6d2e8e75fd11",
+  "docs/evidencias/precision09_ajuste4/banco_2026-11-20_112214_adicional2_precision.csv": "9870db36de978e9a5a724b35b7b93303016a8d5ed0e5008bd0eed5e184e312c0",
+  "docs/evidencias/precision09_ajuste4/banco_2026-11-20_113538_sdra_precision.csv": "b9d9c5977ad0eea29f13c241e528f0a6edce3c5825506555b97ca4fff8cd0f33",
+  "docs/evidencias/precision09_ajuste4/verificacion_mediciones.json": "bf06a7fc4e368e3672de528738f27ae40c1b9f28550f87d6ebe6da7a82a92d73"
+}

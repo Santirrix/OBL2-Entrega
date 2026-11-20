@@ -1,0 +1,18 @@
+[
+  {
+    "caso": "sano",
+    "semilla": 3,
+    "ciclos": 94,
+    "vt_min_ml": 399.2,
+    "vt_max_ml": 403.3,
+    "ciclos_fuera_vt_10ml": 0
+  },
+  {
+    "caso": "adicional2",
+    "semilla": 3,
+    "ciclos": 54,
+    "vt_min_ml": 393.5,
+    "vt_max_ml": 409.9,
+    "ciclos_fuera_vt_10ml": 0
+  }
+]

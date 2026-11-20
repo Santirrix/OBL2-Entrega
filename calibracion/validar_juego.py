@@ -13,8 +13,8 @@ def registros_validados(ruta, juego, modo):
     with ruta.open(encoding="utf-8-sig") as archivo:
         registros = [json.loads(l) for l in archivo]
     versiones = [r.get("fw") for r in registros if r.get("tipo") == "presentacion"]
-    if versiones != ["0.8-medicion"]:
-        raise ValueError(f"{ruta.name}: se esperaba 0.8-medicion, se recibió {versiones}.")
+    if versiones not in (["0.8-medicion"], ["0.9-medicion"]):
+        raise ValueError(f"{ruta.name}: se esperaba modo de medicion, se recibió {versiones}.")
     etiquetas = [r.get("campos", {}).get("texto") for r in registros if r.get("trama") == "D"]
     if "juego=" + juego not in etiquetas:
         raise ValueError(f"{ruta.name}: el firmware no identifica las constantes de {juego}.")

@@ -1,0 +1,365 @@
+{
+  "ok": true,
+  "criterios": {
+    "vte": "error <= 4 + 0.15*VT_real mL; VT_real > 50 mL; referencia del banco",
+    "pico": "error <= 2 + 0.04*abs(pico_real) cmH2O",
+    "meseta": "error <= 2 + 0.04*abs(paw_real_fin_pausa) cmH2O para todas las muestras compatibles",
+    "descarte": "primeros 5 ciclos; ultimo ciclo incompleto excluido"
+  },
+  "capturas": [
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\wokwi09_ajuste4_sano_300s\\banco_2026-11-20_102450_sano.jsonl",
+      "sha256_captura": "b92319b601d4146ab15871ffeb63bb5885243e5ce23bb45e0c2f9bbd9fdad794",
+      "firmware": "0.9-control-aj4",
+      "escenario": "sano",
+      "paciente": {
+        "descripcion": "Adulto sin patolog\u00eda pulmonar, sedado",
+        "sexo": "M",
+        "talla_cm": 175,
+        "r": 5,
+        "c": 50
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 400,
+        "fr_x10": 200,
+        "ie_x10": 20,
+        "peep_x10": 150,
+        "plim_x10": 350,
+        "fio2_pct": 100
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 99,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 94,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 7.5,
+          "ciclo_peor_error": 6,
+          "tolerancia_en_peor_error": 64.375
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.1789999999999985,
+          "ciclo_peor_error": 16,
+          "tolerancia_en_peor_error": 3.20716
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.18499999999999872,
+          "ciclo_peor_error": 78,
+          "tolerancia_en_peor_error": 2.9326
+        }
+      },
+      "plazos_vencidos": 0,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "banco_2026-11-20_102450_sano_precision.csv"
+    },
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\wokwi09_ajuste4_sdra_300s\\banco_2026-11-20_103801_sdra.jsonl",
+      "sha256_captura": "b4ff1d18ec1231007bc7c32d1356d34c3bb2a04f4012c8d90c2b027b8790c8f7",
+      "firmware": "0.9-control-aj4",
+      "escenario": "sdra",
+      "paciente": {
+        "descripcion": "SDRA moderado, complacencia baja",
+        "sexo": "F",
+        "talla_cm": 165,
+        "r": 10,
+        "c": 20
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 300,
+        "fr_x10": 200,
+        "ie_x10": 20,
+        "peep_x10": 100,
+        "plim_x10": 350,
+        "fio2_pct": 60
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 99,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 94,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 5.300000000000011,
+          "ciclo_peor_error": 6,
+          "tolerancia_en_peor_error": 48.205
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.18499999999999517,
+          "ciclo_peor_error": 12,
+          "tolerancia_en_peor_error": 3.2954
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.1999999999999993,
+          "ciclo_peor_error": 76,
+          "tolerancia_en_peor_error": 3.024
+        }
+      },
+      "plazos_vencidos": 1,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "banco_2026-11-20_103801_sdra_precision.csv"
+    },
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\wokwi09_ajuste4_epoc_300s\\banco_2026-11-20_105331_epoc.jsonl",
+      "sha256_captura": "5aeae28b6aa6cd0c405fbed30fac9afb31f264cc01caaebdd396a56316d04963",
+      "firmware": "0.9-control-aj4",
+      "escenario": "epoc",
+      "paciente": {
+        "descripcion": "EPOC exacerbado, resistencia alta",
+        "sexo": "M",
+        "talla_cm": 170,
+        "r": 25,
+        "c": 60
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 400,
+        "fr_x10": 120,
+        "ie_x10": 30,
+        "peep_x10": 50,
+        "plim_x10": 350,
+        "fio2_pct": 40
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 59,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 54,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 54
+          },
+          "error_abs_max": 2.0,
+          "ciclo_peor_error": 46,
+          "tolerancia_en_peor_error": 65.19999999999999
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 54
+          },
+          "error_abs_max": 0.15499999999999403,
+          "ciclo_peor_error": 25,
+          "tolerancia_en_peor_error": 3.2942
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 54
+          },
+          "error_abs_max": 0.5120000000000005,
+          "ciclo_peor_error": 16,
+          "tolerancia_en_peor_error": 2.54048
+        }
+      },
+      "plazos_vencidos": 0,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "banco_2026-11-20_105331_epoc_precision.csv"
+    },
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\wokwi09_ajuste4_adicional1_300s\\banco_2026-11-20_110951_adicional1.jsonl",
+      "sha256_captura": "d09351362c3d48ec3a700a03d64366defca5f93458a0581f057b5a6a3c2256da",
+      "firmware": "0.9-control-aj4",
+      "escenario": "adicional1",
+      "paciente": {
+        "descripcion": "Adicional 1: R=7, C=35",
+        "sexo": "M",
+        "talla_cm": 175.0,
+        "r": 7.0,
+        "c": 35.0
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 400,
+        "fr_x10": 160,
+        "ie_x10": 20,
+        "peep_x10": 80,
+        "plim_x10": 350,
+        "fio2_pct": 50
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 79,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 74,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 74
+          },
+          "error_abs_max": 6.5,
+          "ciclo_peor_error": 6,
+          "tolerancia_en_peor_error": 63.625
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 74
+          },
+          "error_abs_max": 0.17999999999999972,
+          "ciclo_peor_error": 66,
+          "tolerancia_en_peor_error": 3.1672000000000002
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 74
+          },
+          "error_abs_max": 0.17600000000000193,
+          "ciclo_peor_error": 40,
+          "tolerancia_en_peor_error": 2.77696
+        }
+      },
+      "plazos_vencidos": 0,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "banco_2026-11-20_110951_adicional1_precision.csv"
+    },
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\wokwi09_ajuste4_adicional2_300s\\banco_2026-11-20_112214_adicional2.jsonl",
+      "sha256_captura": "0579e6096b8be743f5fa5e9051f4a187440e58144b69c2d21132b58e52938e5f",
+      "firmware": "0.9-control-aj4",
+      "escenario": "adicional2",
+      "paciente": {
+        "descripcion": "Adicional 2: R=18, C=45",
+        "sexo": "M",
+        "talla_cm": 175.0,
+        "r": 18.0,
+        "c": 45.0
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 400,
+        "fr_x10": 120,
+        "ie_x10": 30,
+        "peep_x10": 50,
+        "plim_x10": 350,
+        "fio2_pct": 80
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 59,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 54,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 54
+          },
+          "error_abs_max": 3.1999999999999886,
+          "ciclo_peor_error": 46,
+          "tolerancia_en_peor_error": 65.32
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 54
+          },
+          "error_abs_max": 0.1319999999999979,
+          "ciclo_peor_error": 27,
+          "tolerancia_en_peor_error": 3.27728
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 54
+          },
+          "error_abs_max": 0.2859999999999996,
+          "ciclo_peor_error": 12,
+          "tolerancia_en_peor_error": 2.58344
+        }
+      },
+      "plazos_vencidos": 4,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "banco_2026-11-20_112214_adicional2_precision.csv"
+    },
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\wokwi09_limitadoporpresion_sdra_300s\\banco_2026-11-20_113538_sdra.jsonl",
+      "sha256_captura": "b9cac3f5af836c539a4c692e30a44720b602a23058176102716482152194c2a5",
+      "firmware": "0.9-control-aj4",
+      "escenario": "sdra",
+      "paciente": {
+        "descripcion": "SDRA moderado, complacencia baja",
+        "sexo": "F",
+        "talla_cm": 165,
+        "r": 10,
+        "c": 20
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 400,
+        "fr_x10": 200,
+        "ie_x10": 20,
+        "peep_x10": 150,
+        "plim_x10": 350,
+        "fio2_pct": 100
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 99,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 94,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 4.900000000000006,
+          "ciclo_peor_error": 6,
+          "tolerancia_en_peor_error": 40.614999999999995
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.1700000000000017,
+          "ciclo_peor_error": 94,
+          "tolerancia_en_peor_error": 3.3731999999999998
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.2129999999999974,
+          "ciclo_peor_error": 85,
+          "tolerancia_en_peor_error": 3.09252
+        }
+      },
+      "plazos_vencidos": 2,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "banco_2026-11-20_113538_sdra_precision.csv"
+    }
+  ]
+}

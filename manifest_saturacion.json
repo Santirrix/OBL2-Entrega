@@ -1,0 +1,9 @@
+{
+  "firmware/simulacion/banco_wokwi_saturacion.py": "0879e7268667a75e442da1c0f46c0892f2ad730a4b648fd19de18315d4de67d0",
+  "firmware/simulacion/saturacion_sensor.py": "9c117ebea091e36dc2bce890a75f2c55888e0aa6f6f84d47315cbb41a1f64b5a",
+  "firmware/simulacion/test_verificar_saturacion.py": "b6ef1bf18c516054052b0dfa186ac5e977dddd5f6261980ceecaebc89cc34340",
+  "firmware/simulacion/verificar_saturacion.py": "38926a17d96ba2052d88ad57cd34d0a045e01031605fdd54fc102b6990a9ccb8",
+  "docs/avances/fase4-ensayo-saturacion.md": "15ee5a91a8c867f24801f2b5787079fc4da9b619709b650968ff32904c0d354f",
+  "docs/evidencias/saturacion_inyectada_host/extracto_minimo_host.jsonl": "21ed5952a3fbf3f3d6196cb8ed9f44ee8818e9c90a2e0ce9be5e575ce4cb08e7",
+  "docs/evidencias/saturacion_inyectada_host/verificacion_saturacion.json": "662aa3e1ba20972b8a1b9ee3239f6a4841ede9edc5c23fc36496fbd352d4f111"
+}
