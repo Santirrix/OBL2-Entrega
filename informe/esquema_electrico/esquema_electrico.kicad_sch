@@ -1,0 +1,2506 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "2eb3f36d-6c59-538b-adc1-5c981850a2b7")
+	(paper "A3")
+	(title_block
+		(title "Respirador de emergencia — esquema eléctrico general")
+		(date "2026-11-20")
+		(rev "2")
+		(company "Obligatorio 2, Opción A — Fundamentos de Ingeniería Biomédica")
+		(comment 1 "Respirador de emergencia — esquema eléctrico general")
+	)
+	(lib_symbols)
+	(text "Bus +13V8, +9V, +5V, +3V3, +5V_RPI, GND y GNDPWR: símbolos de alimentación (globales)."
+		(exclude_from_sim no)
+		(at 20 140 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "393ed258-2098-501f-a3c1-04cac4739a1c")
+	)
+	(text "RESPIRADOR MECÁNICO DE EMERGENCIA — ESQUEMA ELÉCTRICO GENERAL"
+		(exclude_from_sim no)
+		(at 20 18 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "8ebc80ce-2602-5350-bd54-b7ba80a13b7a")
+	)
+	(text "1. Timer0 (D5/D6) sigue con su configuración de fábrica: lo usa millis().\n   D5 y D6 se usan solo como salidas digitales.\n2. Timer1 (D9/D10) queda para AltSoftSerial; D10 no se usa.\n3. Timer2 (D3/D11): solo el PWM del piloto, a 31,37 kHz. Por eso\n   el buzzer del control es activo y no se usa tone().\n4. La velocidad del puerto serie con la RPi la define el protocolo\n   (fase 6); no depende de este esquema.\n5. Corriente de cada GPIO < 20 mA (cuentas en\n   fase8_esquema_electrico.md, sección 6).\n6. Estado seguro con el Uno en reset (pines en alta impedancia):\n   válvulas cerradas, piloto en 0 (espiración libre) y buzzer\n   de falla sonando.\n7. Valores sin hoja de datos a mano: marcados como supuesto en\n   fase8_esquema_electrico.md."
+		(exclude_from_sim no)
+		(at 270 155 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "996675e8-25a7-5d8f-93f3-ad0ef819feb0")
+	)
+	(text "ASIGNACIÓN DE PINES DEL ARDUINO UNO (sin pines repetidos)"
+		(exclude_from_sim no)
+		(at 20 150 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "c647d107-5100-588e-b96e-d90a3ac5f315")
+	)
+	(text "Notas"
+		(exclude_from_sim no)
+		(at 270 150 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "e968a486-7238-5ef4-a86c-7dcf0c7ae109")
+	)
+	(wire
+		(pts
+			(xy 228.6 71.12) (xy 289.56 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0045c7fe-a54c-5f4b-a129-d6ca7464f062")
+	)
+	(wire
+		(pts
+			(xy 106.68 60.96) (xy 152.4 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f13555e-720e-50b8-b106-89976acee825")
+	)
+	(wire
+		(pts
+			(xy 228.6 55.88) (xy 289.56 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55cc863b-cbea-5f72-8edc-5f36c5b7f380")
+	)
+	(wire
+		(pts
+			(xy 228.6 66.04) (xy 289.56 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d42f449-b6ca-5cd1-a8a6-1196603b22a2")
+	)
+	(wire
+		(pts
+			(xy 228.6 76.2) (xy 289.56 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f4ea233-084a-51ab-a0c5-797c9240b340")
+	)
+	(wire
+		(pts
+			(xy 228.6 116.84) (xy 289.56 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8177811e-cd91-5c17-a2c1-abaa3ffc33e0")
+	)
+	(wire
+		(pts
+			(xy 228.6 111.76) (xy 289.56 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a12d14d2-26ab-54e7-8e28-422fa61ec1ec")
+	)
+	(wire
+		(pts
+			(xy 228.6 60.96) (xy 289.56 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a93d95d6-e2ae-5532-b74f-61d843f077c3")
+	)
+	(wire
+		(pts
+			(xy 106.68 55.88) (xy 152.4 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe6daa14-561a-597d-946b-dd6800f145fd")
+	)
+	(table
+		(column_count 5)
+		(border
+			(external yes)
+			(header yes)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+		)
+		(separators
+			(rows yes)
+			(cols yes)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+		)
+		(column_widths 14 92 34 68 32)
+		(row_heights 4.6 4.6 4.6 4.6 4.6 4.6 4.6 4.6 4.6 4.6 4.6 4.6 4.6 4.6 4.6
+			4.6 4.6 4.6 4.6 4.6 4.6 4.6 4.6
+		)
+		(cells
+			(table_cell "Pin"
+				(exclude_from_sim no)
+				(at 20 153 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "6b5da5fc-a902-52d5-99e2-f2e8c204ae81")
+			)
+			(table_cell "Uso"
+				(exclude_from_sim no)
+				(at 34 153 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "7ef54736-8e1c-5aba-8e06-1c8764d29221")
+			)
+			(table_cell "Tipo"
+				(exclude_from_sim no)
+				(at 126 153 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "81973677-8ed6-5e30-9808-dbd8ecfd087a")
+			)
+			(table_cell "Timer / periférico"
+				(exclude_from_sim no)
+				(at 160 153 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "dfa653d3-3aec-58e4-b413-3043f1677d61")
+			)
+			(table_cell "Hoja"
+				(exclude_from_sim no)
+				(at 228 153 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "c9b69439-3790-5898-a1b8-cb38f1a23c82")
+			)
+			(table_cell "D0"
+				(exclude_from_sim no)
+				(at 20 157.6 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "2ac25b08-4709-5d18-ae4b-98b7ea122159")
+			)
+			(table_cell "RX de la UART por hardware (USB, banco)"
+				(exclude_from_sim no)
+				(at 34 157.6 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "f613a295-e7dd-50ee-becd-0730678bbc35")
+			)
+			(table_cell "Entrada"
+				(exclude_from_sim no)
+				(at 126 157.6 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "13c7b479-841c-5757-a503-563efa3e736a")
+			)
+			(table_cell "USART0"
+				(exclude_from_sim no)
+				(at 160 157.6 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "1df41d65-b787-5ec3-bfec-cfde60499159")
+			)
+			(table_cell "interno de la placa"
+				(exclude_from_sim no)
+				(at 228 157.6 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "a51c8558-11ad-5a69-9d3c-b3bd631a58dc")
+			)
+			(table_cell "D1"
+				(exclude_from_sim no)
+				(at 20 162.2 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "eb0c35db-a36b-549c-97cc-88625e72d8bd")
+			)
+			(table_cell "TX de la UART por hardware (USB, banco)"
+				(exclude_from_sim no)
+				(at 34 162.2 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "1fc67c08-799a-5b26-9927-26ef0e4c2a8e")
+			)
+			(table_cell "Salida"
+				(exclude_from_sim no)
+				(at 126 162.2 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "28737fd1-821a-55ef-939e-cfd5e54d4172")
+			)
+			(table_cell "USART0"
+				(exclude_from_sim no)
+				(at 160 162.2 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "c9ef5799-bd87-5dcb-9d58-045f4054ca94")
+			)
+			(table_cell "interno de la placa"
+				(exclude_from_sim no)
+				(at 228 162.2 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "6435725e-429a-5049-9f47-421f3d752268")
+			)
+			(table_cell "D2"
+				(exclude_from_sim no)
+				(at 20 166.8 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "97105fa0-0ce5-5a11-982f-5632a6085baa")
+			)
+			(table_cell "Red presente (din bit 0, ALIM_FALLA)"
+				(exclude_from_sim no)
+				(at 34 166.8 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "78e921d4-950c-569a-8817-a79f1e831317")
+			)
+			(table_cell "Entrada digital"
+				(exclude_from_sim no)
+				(at 126 166.8 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "31e57950-c606-5b11-9924-c3e51b90462c")
+			)
+			(table_cell "INT0"
+				(exclude_from_sim no)
+				(at 160 166.8 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "6cf5ea18-fcfd-5fc8-80d1-072d81d3ad35")
+			)
+			(table_cell "control"
+				(exclude_from_sim no)
+				(at 228 166.8 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "e7537c06-a948-5d21-959e-6ba0184c7b04")
+			)
+			(table_cell "D3"
+				(exclude_from_sim no)
+				(at 20 171.4 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "4de4f37a-b3e9-5ffd-84f7-f391a0db8c44")
+			)
+			(table_cell "Válvula piloto (PWM 0-255)"
+				(exclude_from_sim no)
+				(at 34 171.4 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "efae5928-1f6d-5c4f-83c3-9bd998c43402")
+			)
+			(table_cell "Salida PWM"
+				(exclude_from_sim no)
+				(at 126 171.4 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "d37c7b6a-e154-5a9a-bc15-e704bde82faf")
+			)
+			(table_cell "Timer2, OC2B, 31,37 kHz"
+				(exclude_from_sim no)
+				(at 160 171.4 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "11e1bd4d-c661-5f38-8633-82930c1d34d6")
+			)
+			(table_cell "control"
+				(exclude_from_sim no)
+				(at 228 171.4 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "203b248e-eff7-5c3a-ac0f-69ef72773e76")
+			)
+			(table_cell "D4"
+				(exclude_from_sim no)
+				(at 20 176 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "0b776100-49c3-563a-ac4f-0938b219c080")
+			)
+			(table_cell "V_O2 (gate de Q201)"
+				(exclude_from_sim no)
+				(at 34 176 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "461a1db4-8933-534e-8c4c-5dd3bc12fcc0")
+			)
+			(table_cell "Salida digital"
+				(exclude_from_sim no)
+				(at 126 176 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "e8f75f86-0e7c-5bc4-8956-6feb50217dfb")
+			)
+			(table_cell "—"
+				(exclude_from_sim no)
+				(at 160 176 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "fc9ef977-64cb-5988-b53a-8e96150b9d42")
+			)
+			(table_cell "control"
+				(exclude_from_sim no)
+				(at 228 176 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "8e561c26-c069-5ead-9da0-0e4fede594bd")
+			)
+			(table_cell "D5"
+				(exclude_from_sim no)
+				(at 20 180.6 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "3929b094-a353-59ca-8b2e-0c5e228bb683")
+			)
+			(table_cell "V_AIRE (gate de Q202)"
+				(exclude_from_sim no)
+				(at 34 180.6 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "62a4e4a2-21ad-530e-8ce3-2112460b4770")
+			)
+			(table_cell "Salida digital"
+				(exclude_from_sim no)
+				(at 126 180.6 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "f8c4a439-c928-5e5a-bcad-48bc63222b98")
+			)
+			(table_cell "Timer0 OC0B: no se usa como PWM"
+				(exclude_from_sim no)
+				(at 160 180.6 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "ee984f28-8a5e-5adc-8c3d-97d15059e053")
+			)
+			(table_cell "control"
+				(exclude_from_sim no)
+				(at 228 180.6 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "1032f7db-2bb1-54e4-b299-6cebd1a502fd")
+			)
+			(table_cell "D6"
+				(exclude_from_sim no)
+				(at 20 185.2 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "85c54f97-8f1f-56c6-97a9-e4de29f3bdc9")
+			)
+			(table_cell "V_INSP (gate de Q203)"
+				(exclude_from_sim no)
+				(at 34 185.2 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "42da2ad8-9353-577f-b1af-497da875015a")
+			)
+			(table_cell "Salida digital"
+				(exclude_from_sim no)
+				(at 126 185.2 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "5c8bbc08-38c6-5ada-9a80-eb014141a9ef")
+			)
+			(table_cell "Timer0 OC0A: no se usa como PWM"
+				(exclude_from_sim no)
+				(at 160 185.2 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "dc5fab5e-00bd-5452-a2c7-f8cb85a681d9")
+			)
+			(table_cell "control"
+				(exclude_from_sim no)
+				(at 228 185.2 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "4ad5fd40-49cf-592e-9aa9-f38070e23208")
+			)
+			(table_cell "D7"
+				(exclude_from_sim no)
+				(at 20 189.8 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "85c2bf25-1106-5b58-b198-68e0e98f64bc")
+			)
+			(table_cell "Buzzer de falla del sistema (Q204)"
+				(exclude_from_sim no)
+				(at 34 189.8 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "3cc50864-57c0-55af-b10d-18b24a8aa633")
+			)
+			(table_cell "Salida digital"
+				(exclude_from_sim no)
+				(at 126 189.8 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "c5341473-4267-5aae-8a59-2f2dc3c3e26a")
+			)
+			(table_cell "—"
+				(exclude_from_sim no)
+				(at 160 189.8 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "0a0f2f64-450c-5f27-89b2-76b7e3562c12")
+			)
+			(table_cell "control"
+				(exclude_from_sim no)
+				(at 228 189.8 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "275ea5b2-14d9-5a18-afe2-de0dc2b12c64")
+			)
+			(table_cell "D8"
+				(exclude_from_sim no)
+				(at 20 194.4 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "c0f74672-4626-59d2-8056-3c63b5638e13")
+			)
+			(table_cell "RX del puerto serie por software (de la RPi)"
+				(exclude_from_sim no)
+				(at 34 194.4 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "0f74db93-62ee-5cd6-8555-ceb32c32178c")
+			)
+			(table_cell "Entrada"
+				(exclude_from_sim no)
+				(at 126 194.4 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "68a8692e-cd57-563a-a217-c31e6311d99c")
+			)
+			(table_cell "PCINT0 / ICP1 (AltSoftSerial)"
+				(exclude_from_sim no)
+				(at 160 194.4 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "74df823e-fe10-5755-b170-a9502f897f19")
+			)
+			(table_cell "enlace"
+				(exclude_from_sim no)
+				(at 228 194.4 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "a41ae245-4301-5496-8fe7-18de0a637986")
+			)
+			(table_cell "D9"
+				(exclude_from_sim no)
+				(at 20 199 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "f5271260-1953-5a3b-9ad2-c8328380db8c")
+			)
+			(table_cell "TX del puerto serie por software (a la RPi)"
+				(exclude_from_sim no)
+				(at 34 199 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "5475f4e4-8255-556e-8f77-8a23fab342c0")
+			)
+			(table_cell "Salida"
+				(exclude_from_sim no)
+				(at 126 199 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "d139b3a1-79bb-5442-81fc-a077003c744f")
+			)
+			(table_cell "Timer1 OC1A (AltSoftSerial)"
+				(exclude_from_sim no)
+				(at 160 199 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "11a2efce-dfc8-5c77-8d6e-574123630478")
+			)
+			(table_cell "enlace"
+				(exclude_from_sim no)
+				(at 228 199 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "d5d797c7-4906-5054-8541-a02eadb252a6")
+			)
+			(table_cell "D10"
+				(exclude_from_sim no)
+				(at 20 203.6 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "33b7ed1b-ba15-55df-b138-e7155c02705e")
+			)
+			(table_cell "Libre, reservado"
+				(exclude_from_sim no)
+				(at 34 203.6 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "a1235b4b-1db0-5cfa-885b-b50035c2c0fa")
+			)
+			(table_cell "—"
+				(exclude_from_sim no)
+				(at 126 203.6 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "c684b9c2-f56b-5348-a0c8-efbc6b83a3ee")
+			)
+			(table_cell "Timer1 OC1B (lo inhabilita AltSoftSerial)"
+				(exclude_from_sim no)
+				(at 160 203.6 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "986b2a82-2267-590a-bae0-a5032ced3c0f")
+			)
+			(table_cell "—"
+				(exclude_from_sim no)
+				(at 228 203.6 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "9b24075d-2503-5b9e-8077-ed1850aab486")
+			)
+			(table_cell "D11"
+				(exclude_from_sim no)
+				(at 20 208.2 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "9c903de7-3070-5c2c-8429-0c1f2f7fa087")
+			)
+			(table_cell "SW101 encendido (APAG_SENS, apagado suave)"
+				(exclude_from_sim no)
+				(at 34 208.2 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "3c3679ca-1b87-5510-ad1c-48b3cb923c01")
+			)
+			(table_cell "Entrada digital"
+				(exclude_from_sim no)
+				(at 126 208.2 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "901acfd7-e735-5c4e-89a1-6e6134072177")
+			)
+			(table_cell "Timer2 OC2A (misma frecuencia que D3)"
+				(exclude_from_sim no)
+				(at 160 208.2 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "341b2971-8cc0-578d-b0ee-1962c4418a3e")
+			)
+			(table_cell "control"
+				(exclude_from_sim no)
+				(at 228 208.2 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "99ede007-8f40-58a6-9aba-e282ef98984f")
+			)
+			(table_cell "D12"
+				(exclude_from_sim no)
+				(at 20 212.8 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "1fa204a9-3a58-5197-a122-f3e2a10def45")
+			)
+			(table_cell "+V_VALV presente (VALV_OK)"
+				(exclude_from_sim no)
+				(at 34 212.8 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "a62bf837-8891-51d4-805d-03a8b2bac1fe")
+			)
+			(table_cell "Entrada digital"
+				(exclude_from_sim no)
+				(at 126 212.8 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "30c7272d-b7fe-57e7-8222-a06474106af9")
+			)
+			(table_cell "—"
+				(exclude_from_sim no)
+				(at 160 212.8 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "75b5b26d-b970-59d2-9d0b-af139b5ad9c2")
+			)
+			(table_cell "control"
+				(exclude_from_sim no)
+				(at 228 212.8 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "7ce97743-7f10-5cbe-b0d0-67dccf4207d8")
+			)
+			(table_cell "D13"
+				(exclude_from_sim no)
+				(at 20 217.4 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "fb2acdcc-566a-58a7-9c14-663886e54165")
+			)
+			(table_cell "Retención de la alimentación (APAG_RET)"
+				(exclude_from_sim no)
+				(at 34 217.4 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "1c530a3e-b353-59bb-a72c-e208ce6e0dae")
+			)
+			(table_cell "Salida digital"
+				(exclude_from_sim no)
+				(at 126 217.4 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "a53fca3b-c94a-5db3-8f0c-7adaca5e5711")
+			)
+			(table_cell "LED de la placa"
+				(exclude_from_sim no)
+				(at 160 217.4 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "43e7a085-3658-5b59-bf24-06e80b637434")
+			)
+			(table_cell "control"
+				(exclude_from_sim no)
+				(at 228 217.4 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "98b7457e-5bb6-5c13-8c43-9699f38a8c70")
+			)
+			(table_cell "A0"
+				(exclude_from_sim no)
+				(at 20 222 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "0a1b9b04-30f8-5020-9102-59ac720b0ab7")
+			)
+			(table_cell "Celda de O2 amplificada (RC 10 kOhm / 4,7 uF)"
+				(exclude_from_sim no)
+				(at 34 222 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "aac02026-a9b2-5a26-bcc9-871d384ed86d")
+			)
+			(table_cell "Analógica"
+				(exclude_from_sim no)
+				(at 126 222 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "2c1ecc30-4a93-5670-8665-85f6af7d18a1")
+			)
+			(table_cell "ADC0"
+				(exclude_from_sim no)
+				(at 160 222 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "13ad4f03-dff2-5ae7-81b5-83450a76874a")
+			)
+			(table_cell "sensores"
+				(exclude_from_sim no)
+				(at 228 222 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "dfd6d7e9-2b47-5c6f-8177-d7af4cc05303")
+			)
+			(table_cell "A1"
+				(exclude_from_sim no)
+				(at 20 226.6 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "96dfc3bd-d8b1-59fe-b482-94dead12f3db")
+			)
+			(table_cell "Paw, MPX5010DP (RC 1 kOhm / 100 nF)"
+				(exclude_from_sim no)
+				(at 34 226.6 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "4ba9b237-523a-58f1-a8ce-4121cb886b84")
+			)
+			(table_cell "Analógica"
+				(exclude_from_sim no)
+				(at 126 226.6 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "4b4bc92d-4bd1-5463-b8ec-9e03eaa8bbf1")
+			)
+			(table_cell "ADC1"
+				(exclude_from_sim no)
+				(at 160 226.6 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "ee42acb5-0f0b-5770-bf8a-9306b88bb5f5")
+			)
+			(table_cell "sensores"
+				(exclude_from_sim no)
+				(at 228 226.6 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "768417f8-b7e4-569a-884e-1e79de71c05b")
+			)
+			(table_cell "A2"
+				(exclude_from_sim no)
+				(at 20 231.2 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "45f3d8b5-f0ee-5a92-8057-c929ab2da155")
+			)
+			(table_cell "Reservorio, MPX5100DP (RC 10 kOhm / 1 uF)"
+				(exclude_from_sim no)
+				(at 34 231.2 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "adf11b34-3a25-5963-ba07-241418abd6d4")
+			)
+			(table_cell "Analógica"
+				(exclude_from_sim no)
+				(at 126 231.2 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "d206b5be-47c3-5f6b-b899-daffa6ac1801")
+			)
+			(table_cell "ADC2"
+				(exclude_from_sim no)
+				(at 160 231.2 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "74fdc67b-8ab7-5ca5-b76b-d861918e3408")
+			)
+			(table_cell "sensores"
+				(exclude_from_sim no)
+				(at 228 231.2 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "3b584f2e-9423-5b5a-8bbd-032291fa1c4a")
+			)
+			(table_cell "A3"
+				(exclude_from_sim no)
+				(at 20 235.8 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "75a0bcf0-723d-5b85-8f39-3b5efcb27949")
+			)
+			(table_cell "Tensión de batería (divisor 100k/33k)"
+				(exclude_from_sim no)
+				(at 34 235.8 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "027387b7-b151-5525-86c6-6247d98b02cc")
+			)
+			(table_cell "Analógica"
+				(exclude_from_sim no)
+				(at 126 235.8 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "2eb7d176-f91c-5f3c-95aa-6aba36be782a")
+			)
+			(table_cell "ADC3"
+				(exclude_from_sim no)
+				(at 160 235.8 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "a83522f3-abda-5bb5-aabb-d01070362d0b")
+			)
+			(table_cell "control"
+				(exclude_from_sim no)
+				(at 228 235.8 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "87355af7-14c9-5cdc-8b30-19dd2bd6e3f5")
+			)
+			(table_cell "A4"
+				(exclude_from_sim no)
+				(at 20 240.4 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "63b55b63-9ca2-5b8e-8019-838d03b69a96")
+			)
+			(table_cell "SDA del SDP810"
+				(exclude_from_sim no)
+				(at 34 240.4 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "58b5f452-f6dd-5e33-a0d0-f335944f57df")
+			)
+			(table_cell "I2C"
+				(exclude_from_sim no)
+				(at 126 240.4 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "47bafff9-c298-5e36-ad12-126f6b056db7")
+			)
+			(table_cell "TWI"
+				(exclude_from_sim no)
+				(at 160 240.4 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "2d99bca4-2755-5710-ad3d-d929ca30a881")
+			)
+			(table_cell "sensores"
+				(exclude_from_sim no)
+				(at 228 240.4 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "90a178b9-18f9-5ae2-93b3-fb0f4fa522b9")
+			)
+			(table_cell "A5"
+				(exclude_from_sim no)
+				(at 20 245 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "1a3e7d12-1311-5885-8987-d0c08bcff505")
+			)
+			(table_cell "SCL del SDP810"
+				(exclude_from_sim no)
+				(at 34 245 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "5b4554be-5633-5e3a-9496-03f018c5152f")
+			)
+			(table_cell "I2C"
+				(exclude_from_sim no)
+				(at 126 245 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "8c6c7eda-12cc-5946-8aa4-eb6599d8abd3")
+			)
+			(table_cell "TWI"
+				(exclude_from_sim no)
+				(at 160 245 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "9baa47c6-2bc8-50a0-a1af-f614aa8ae685")
+			)
+			(table_cell "sensores"
+				(exclude_from_sim no)
+				(at 228 245 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "c98e93f2-f461-562b-941c-07dd798c3491")
+			)
+			(table_cell "VIN"
+				(exclude_from_sim no)
+				(at 20 249.6 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "1bc9e391-03f5-5731-877f-218f3e106078")
+			)
+			(table_cell "+9V del L7809 (> 6,6 V: desconecta el USB)"
+				(exclude_from_sim no)
+				(at 34 249.6 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "25a2342b-24e0-52e9-86f1-ca61eeee87f7")
+			)
+			(table_cell "Alimentación"
+				(exclude_from_sim no)
+				(at 126 249.6 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "91d42a6a-3648-51d1-9a48-a8b5fe1d66e7")
+			)
+			(table_cell "—"
+				(exclude_from_sim no)
+				(at 160 249.6 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "0668ba28-f26a-53e9-be75-6087f3468af7")
+			)
+			(table_cell "potencia"
+				(exclude_from_sim no)
+				(at 228 249.6 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "4c5bf905-ffd0-57e2-920e-9624b23ce81f")
+			)
+			(table_cell "5V"
+				(exclude_from_sim no)
+				(at 20 254.2 0)
+				(size 14 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "1594a5e9-48a7-5c91-91f1-de58401e7f79")
+			)
+			(table_cell "+5V: sensores, amplificador, pull-ups"
+				(exclude_from_sim no)
+				(at 34 254.2 0)
+				(size 92 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "111433da-2f1c-55db-93da-b85c4c9787e6")
+			)
+			(table_cell "Salida del SPX1117"
+				(exclude_from_sim no)
+				(at 126 254.2 0)
+				(size 34 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "ef37653f-5e65-5917-b3c9-2c9bd21f8345")
+			)
+			(table_cell "—"
+				(exclude_from_sim no)
+				(at 160 254.2 0)
+				(size 68 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "7f947ceb-30d8-516e-8de8-c0f7dceed64f")
+			)
+			(table_cell "todas"
+				(exclude_from_sim no)
+				(at 228 254.2 0)
+				(size 32 4.6)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+					(justify left top)
+				)
+				(uuid "77ffe459-d194-5451-b9eb-e5405307ec8a")
+			)
+		)
+	)
+	(sheet
+		(at 152.4 45.72)
+		(size 76.2 81.28)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "31f9f72a-2714-59ab-ae56-4ce31a97de3b")
+		(property "Sheetname" "Control (Arduino Uno) y actuadores"
+			(at 152.4 45.02 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "control.kicad_sch"
+			(at 152.4 127.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "ACOK" input
+			(at 152.4 55.88 180)
+			(uuid "19adcd7d-088e-5ca2-91c2-987e64120e4f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VBAT" input
+			(at 152.4 60.96 180)
+			(uuid "accc2654-61b6-5bce-bb5a-a6d567ea15d2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADC_O2" input
+			(at 228.6 55.88 0)
+			(uuid "d365cc87-8c51-543d-8630-3babfb6c5d53")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADC_PAW" input
+			(at 228.6 60.96 0)
+			(uuid "7dab91cc-9ec0-5820-abc0-3126cff39683")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADC_RES" input
+			(at 228.6 66.04 0)
+			(uuid "c2c73a91-6f38-5bfd-9626-b0ea3f284b68")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C_SDA" bidirectional
+			(at 228.6 71.12 0)
+			(uuid "d4a2b37a-c2d1-5476-b500-df2c843f58fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C_SCL" bidirectional
+			(at 228.6 76.2 0)
+			(uuid "032da090-4541-588f-b65e-e59c768674a1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TX_RPI" output
+			(at 228.6 111.76 0)
+			(uuid "07191cae-a5bc-533c-b4ec-c0b0fd005a0e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RX_RPI" input
+			(at 228.6 116.84 0)
+			(uuid "5540f3ec-33e5-5567-9e4d-3b56bb1a0d3c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "esquema_electrico"
+				(path "/2eb3f36d-6c59-538b-adc1-5c981850a2b7"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 289.56 101.6)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "808fe25c-a9ac-5548-b978-0a3245a2dcfe")
+		(property "Sheetname" "Enlace y Raspberry Pi"
+			(at 289.56 100.9 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "enlace.kicad_sch"
+			(at 289.56 127.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "TX_RPI" input
+			(at 289.56 111.76 180)
+			(uuid "3896568b-bd2d-569d-ba32-e1ef8e2dd1e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RX_RPI" output
+			(at 289.56 116.84 180)
+			(uuid "591307cf-be6e-5296-b1df-5e8dda139709")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "esquema_electrico"
+				(path "/2eb3f36d-6c59-538b-adc1-5c981850a2b7"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 289.56 45.72)
+		(size 76.2 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "9a4bc59f-6f7a-5345-838a-2ac0ac0bacd6")
+		(property "Sheetname" "Sensores y acondicionamiento"
+			(at 289.56 45.02 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sensores.kicad_sch"
+			(at 289.56 86.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "ADC_O2" output
+			(at 289.56 55.88 180)
+			(uuid "dc8c2afd-30ab-5239-b618-e7ccac3b294a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADC_PAW" output
+			(at 289.56 60.96 180)
+			(uuid "ea662d6e-6921-5e8f-8bc7-c66f9e09ff10")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADC_RES" output
+			(at 289.56 66.04 180)
+			(uuid "fc48d1e4-bdd9-5c8a-a1f9-0abffb825c7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_SDA" bidirectional
+			(at 289.56 71.12 180)
+			(uuid "e2dd1fe0-c849-56df-be05-4309cc9967dc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_SCL" bidirectional
+			(at 289.56 76.2 180)
+			(uuid "fd89848b-ff73-51c5-83f6-c78b37214c10")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "esquema_electrico"
+				(path "/2eb3f36d-6c59-538b-adc1-5c981850a2b7"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 45.72)
+		(size 76.2 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "f4cae089-ef50-509e-adfe-f03ce96adb21")
+		(property "Sheetname" "Potencia y respaldo"
+			(at 30.48 45.02 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "potencia.kicad_sch"
+			(at 30.48 79.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "ACOK" output
+			(at 106.68 55.88 0)
+			(uuid "3c4f4e29-b825-5645-8d1b-9f2c54611f43")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "VBAT" output
+			(at 106.68 60.96 0)
+			(uuid "de233779-964a-5fd9-8599-6df728460d7c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "esquema_electrico"
+				(path "/2eb3f36d-6c59-538b-adc1-5c981850a2b7"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

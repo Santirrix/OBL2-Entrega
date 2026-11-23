@@ -1,0 +1,45 @@
+* Bloque común del apagado suave (hoja 2: Q101, R101, R102, SW101, Q102, R103, R104, C104).
+* Parámetros: Vb (salida de la PSC-100A), Pc (carga del bus), Cgd (capacitor compuerta-drenador
+* agregado; 1p = circuito actual, sin capacitor), Vq2 (Vgs(th) del BSS138, 0,8 a 1,5 V según la hoja).
+*
+* IRF4905: VDMOS ajustado a la hoja de Infineon (rev. 2.1): transferencia de la fig. 3 (10/20/50/100 A con
+* -4,6/-5/-5,8/-7 V), Rds(on) 20 mohm con -10 V, carga de compuerta de la fig. 6 (meseta de ~17 a 73 nC,
+* -15 V con 170 nC; la hoja da ~20, ~70 y ~155 nC).
+.model IRF4905 VDMOS(pchan Vto=-3.5 Kp=16 Lambda=0.01 Rd=8m Rs=2.5m Rg=1 Cgs=3.6n Cgdmax=6n Cgdmin=0.5n a=0.4 Cjo=2.7n m=0.5 Vj=0.7 Is=1e-7 N=1.7 Rb=3m)
+* BSS138: el mismo VDMOS armado con la hoja de onsemi que usa conversor_nivel.cir, con Vto como parámetro.
+.model BSS138 VDMOS(Vto={Vq2} Kp=0.16 Rd=0.3 Rs=0.2 Cgs=21p Cgdmax=6p Cgdmin=1p Cjo=13p Is=1p Rb=0.1)
+.model LLAVE SW(Ron=0.05 Roff=1G Vt=0.5 Vh=-0.1)
+*
+* Salida de la PSC-100A: fuente ideal con 20 mohm de salida y cable (supuesto). Sin capacitor de salida:
+* así la corriente por Q101 no queda limitada por la fuente (peor caso para el pico).
+Vpsc src 0 {Vb}
+Rsrc src psc 20m
+* Q101 del lado alto: fuente en PSC_+V, drenador en +13V8
+MQ101 bus g psc psc IRF4905
+R101 g psc 100k
+R102 g nret 4.7k
+Cgd g bus {Cgd}
+* SW101, polo A: lleva APAG_RET_N a GND (control por Vsw: 1 = cerrado)
+S101 nret 0 csw 0 LLAVE
+* Q102 y retención por D13
+MQ102 nret q2g 0 0 BSS138
+R103 d13 q2g 1k
+R104 q2g 0 1Meg
+C104 q2g 0 1u
+* Pin D13: 25 ohm de salida; S13 abierta = alta impedancia (Uno en reset)
+Rpin d13drv d13s 25
+S13 d13s d13 c13 0 LLAVE
+*
+* Bus +13V8: C101 2200 uF con 30 mohm de ESR (supuesto). Entradas de PS102 y PS103 detrás de F104 y F103:
+* 220 uF con 0,1 ohm cada una (supuesto: la hoja SD-25 no da la capacidad de entrada).
+C101 bus c101e 2200u
+Resr101 c101e 0 30m
+Rf103 bus n103 30m
+Cin103 n103 e103 220u
+Resr103 e103 0 0.1
+Rf104 bus n104 30m
+Cin102 n104 e104 220u
+Resr102 e104 0 0.1
+* Carga: potencia constante Pc (convertidores CC/CC), que se apaga por debajo de 8,5 V (supuesto de UVLO).
+Bcarga bus 0 I=Pc/max(V(bus),8.5)*0.5*(1+tanh((V(bus)-8.5)/0.3))
+Rfuga bus 0 1k
