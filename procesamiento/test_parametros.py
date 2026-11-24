@@ -3,6 +3,7 @@ import pytest
 from parametros import (
     AVISO_PLIM,
     PARAMETROS,
+    FaltaConfirmacion,
     a_pantalla,
     a_trama,
     aviso_plim,
@@ -71,7 +72,7 @@ def test_cambio_con_valor_invalido_se_rechaza() -> None:
 
 
 def test_plim_mayor_a_35_sin_confirmar_se_rechaza() -> None:
-    with pytest.raises(ValueError, match="confirmación"):
+    with pytest.raises(FaltaConfirmacion, match="confirmación"):
         validar_cambio(VIGENTES, {"plim_x10": 400})
 
 

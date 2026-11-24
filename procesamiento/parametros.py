@@ -38,6 +38,10 @@ def pide_confirmacion(plim_x10: int) -> bool:
     return plim_x10 > PLIM_CONFIRMAR_X10
 
 
+class FaltaConfirmacion(ValueError):
+    """El cambio es válido pero necesita la confirmación extra del Plím > 35 cmH2O."""
+
+
 def validar_cambio(
     vigentes: dict[str, int], nuevos: dict[str, int], plim_confirmado: bool = False
 ) -> dict[str, object]:
@@ -46,7 +50,8 @@ def validar_cambio(
     El detalle tiene {campo: [anterior, nuevo]} de lo que cambió, y plim_confirmado=True si hizo falta confirmar.
 
     Raises:
-        ValueError: un valor fuera de rango o de paso, o un Plím nuevo > 35 cmH2O sin confirmar.
+        ValueError: un valor fuera de rango o de paso.
+        FaltaConfirmacion: un Plím nuevo > 35 cmH2O sin confirmar.
     """
     invalidos = [c for c, v in nuevos.items() if not es_valido(c, v)]
     if invalidos:
@@ -54,7 +59,7 @@ def validar_cambio(
     plim = nuevos.get("plim_x10", vigentes["plim_x10"])
     confirmar = plim != vigentes["plim_x10"] and pide_confirmacion(plim)
     if confirmar and not plim_confirmado:
-        raise ValueError(f"Plím de {a_pantalla('plim_x10', plim)} requiere confirmación")
+        raise FaltaConfirmacion(f"Plím de {a_pantalla('plim_x10', plim)} requiere confirmación")
     detalle: dict[str, object] = {c: [vigentes[c], v] for c, v in nuevos.items() if v != vigentes[c]}
     if confirmar:
         detalle["plim_confirmado"] = True
