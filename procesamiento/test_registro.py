@@ -1,0 +1,86 @@
+import json
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+import protocolo  # noqa: F401  (agrega la carpeta del banco al path)
+from registro import Registro
+
+
+def comparar(banco: Path, log: Path) -> int:
+    """Corre la prueba de integración oficial del banco (comparar_logs.py)."""
+    import comparar_logs  # está en la carpeta del banco, que agrega protocolo
+
+    return comparar_logs.main(["--banco", str(banco), "--procesamiento", str(log)])
+
+
+L_ACTIVA = {"tick": 1200, "codigo": "PAW_BAJA", "prioridad": "A", "estado": 1, "valor": 20, "limite": 120}
+L_RESUELTA = L_ACTIVA | {"tick": 1500, "estado": 0}
+P = {"tick": 0, "vt_ml": 400, "fr_x10": 200, "ie_x10": 20, "peep_x10": 150, "plim_x10": 350, "fio2_pct": 100}
+
+
+def filas(ruta: Path) -> list[dict[str, object]]:
+    return [json.loads(x) for x in ruta.read_text(encoding="utf-8").splitlines()]
+
+
+def banco_con(tmp_path: Path, rx: list[tuple[datetime, str, dict[str, object]]]) -> Path:
+    """Registro del banco con las tramas que mandó el control (solo lo que lee comparar_logs)."""
+    ruta = tmp_path / "banco.jsonl"
+    lineas = [
+        json.dumps({"tipo": "rx", "fecha": f.isoformat(timespec="milliseconds"), "trama": t, "campos": c})
+        for f, t, c in rx
+    ]
+    ruta.write_text("\n".join(lineas), encoding="utf-8")
+    return ruta
+
+
+def sesion(tmp_path: Path, tick_alarma: int = 1200) -> tuple[Path, datetime]:
+    """Una sesión: alarma que se activa y se resuelve, y un cambio de Vt. Devuelve el log y la fecha del cambio."""
+    reg = Registro(tmp_path / "registros", usuario="mateo")
+    reg.alarma(L_ACTIVA | {"tick": tick_alarma})
+    reg.cambio_parametro(1300, {"vt_ml": [400, 450]})
+    reg.alarma(L_RESUELTA)
+    reg.cerrar()
+    cambio = next(f for f in filas(reg.ruta) if f["codigo"] == "CAMBIO_PARAMETRO")
+    return reg.ruta, datetime.fromisoformat(str(cambio["fecha"]))
+
+
+def test_formato_de_cada_fila(tmp_path: Path) -> None:
+    ruta, _ = sesion(tmp_path)
+    log = filas(ruta)
+    import comparar_logs
+
+    assert all(set(f) == comparar_logs.CAMPOS_OBLIGATORIOS for f in log)
+    assert [f["codigo"] for f in log] == ["INICIO_SESION", "PAW_BAJA", "CAMBIO_PARAMETRO", "PAW_BAJA", "FIN_SESION"]
+    assert [f["estado"] for f in log if f["tipo"] == "alarma"] == ["activa", "resuelta"]
+    assert log[1]["tick"] == 1200 and log[1]["usuario"] == "mateo"
+
+
+def test_pasa_la_prueba_de_integracion_del_banco(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    ruta, cuando = sesion(tmp_path)
+    banco = banco_con(
+        tmp_path,
+        [
+            (cuando - timedelta(seconds=10), "P", P),
+            (cuando - timedelta(seconds=1), "L", L_ACTIVA),
+            (cuando + timedelta(seconds=0.5), "P", P | {"tick": 1310, "vt_ml": 450}),  # el control aplicó el cambio
+            (cuando + timedelta(seconds=1), "L", L_RESUELTA),
+        ],
+    )
+    assert comparar(banco, ruta) == 0
+    assert "Registradas correctamente: 2" in capsys.readouterr().out
+
+
+def test_la_prueba_detecta_una_alarma_con_otro_tick(tmp_path: Path) -> None:
+    ruta, cuando = sesion(tmp_path, tick_alarma=1210)
+    banco = banco_con(tmp_path, [(cuando, "L", L_ACTIVA), (cuando, "L", L_RESUELTA)])
+    assert comparar(banco, ruta) == 1
+
+
+def test_evento_del_control(tmp_path: Path) -> None:
+    reg = Registro(tmp_path, usuario="mateo")
+    reg.evento({"tick": 0, "codigo": "REINICIO", "texto": "inicio firmware"})
+    reg.cerrar()
+    evento = filas(reg.ruta)[1]
+    assert (evento["tipo"], evento["codigo"], evento["detalle"]) == ("evento", "REINICIO", "inicio firmware")
