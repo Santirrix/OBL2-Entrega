@@ -1,0 +1,506 @@
+"""Interfaz de la RPi: curvas, valores medidos, parámetros y alarmas (PDF de procesamiento).
+
+Lo único que se configura es el puerto:
+    python interfaz.py --puerto /dev/serial0                 # Uno real, en la RPi
+    python interfaz.py --puerto socket://127.0.0.1:7000      # Arduino falso (antes: python arduino_falso.py)
+"""
+
+import argparse
+import math
+import sys
+import threading
+import time
+from collections import deque
+from pathlib import Path
+
+import pyqtgraph as pg
+import serial
+from PySide6.QtCore import QObject, Qt, QTimer, Signal
+from PySide6.QtWidgets import (
+    QApplication,
+    QComboBox,
+    QDialog,
+    QGridLayout,
+    QHBoxLayout,
+    QLabel,
+    QMainWindow,
+    QMessageBox,
+    QPushButton,
+    QSpinBox,
+    QVBoxLayout,
+    QWidget,
+)
+
+import enlace
+from alarmas import SILENCIADA, Alarmas
+from calculos import (
+    CONSUMO_RESALTAR_LMIN,
+    DP_RESALTAR_CMH2O,
+    consumo_o2_lmin,
+    detalle_vt,
+    driving_pressure_cmh2o,
+    peso_predicho_kg,
+    vt_sugerido_ml,
+)
+from parametros import PARAMETROS, FaltaConfirmacion, a_pantalla, aviso_plim, validar_cambio
+from registro import Registro
+from sonido import PwmSysfs, Sonido, prioridad_sonora
+
+VENTANA_S = 10  # un ciclo dura hasta 10 s (f = 6 rpm): las curvas muestran 10 s
+SIN_DATOS_S = 1.0  # sin tramas por más de 1 s: la pantalla deja de mostrar valores
+
+# Paleta por roles. Fondo oscuro: encandila menos en una sala de internación.
+FONDO, SUPERFICIE, TEXTO, TENUE, BORDE, RESALTE = "#101418", "#1b2128", "#e8eef3", "#9aa7b2", "#2c3540", "#ffb300"
+CURVAS = {"paw": ("Paw (cmH2O)", "#f2c94c"), "flujo": ("Flujo (L/min)", "#56ccf2"), "vol": ("Vol (mL)", "#6fcf97")}
+# Alarmas con color + forma + texto. IEC 60601-1-8 (confirmar con la norma): alta roja titilando a 1,4–2,8 Hz,
+# media amarilla a 0,4–0,8 Hz, baja cian fija.
+ALARMA = {"A": ("#d32f2f", "#ffffff", "!!!", "ALTA"), "M": ("#f9a825", "#000000", "!!", "MEDIA"), "B": ("#00acc1", "#000000", "!", "BAJA")}  # fmt: skip
+HZ_TITILEO = {"A": 2.0, "M": 0.5}
+NOMBRE_ALARMA = {
+    "PAW_ALTA": "Presión alta",
+    "PAW_BAJA": "Presión baja / desconexión",
+    "PEEP_BAJA": "PEEP baja",
+    "APNEA": "Apnea",
+    "VT_ALTO": "Volumen alto",
+    "VT_BAJO": "Volumen bajo",
+    "FIO2_ALTA": "FiO2 alta",
+    "FIO2_BAJA": "FiO2 baja",
+    "GAS_FALLA": "Falla de gas",
+    "ALIM_FALLA": "Falla de red eléctrica",
+    "COM_FALLA": "Falla de comunicación",
+}
+NOMBRE_PARAMETRO = {"vt_ml": "Vt", "fr_x10": "FR", "ie_x10": "I:E", "peep_x10": "PEEP", "plim_x10": "Plím", "fio2_pct": "FiO2"}  # fmt: skip
+
+ESTILO = f"""
+QWidget {{ background: {FONDO}; color: {TEXTO}; font-size: 16px; }}
+QPushButton, QSpinBox, QComboBox {{ background: {SUPERFICIE}; border: 1px solid {BORDE}; border-radius: 6px;
+    min-height: 48px; padding: 2px 10px; }}
+QPushButton:focus, QSpinBox:focus, QComboBox:focus {{ border: 2px solid {CURVAS["flujo"][1]}; }}
+QPushButton:disabled {{ color: {TENUE}; }}
+QLabel#nombre {{ color: {TENUE}; }}
+QLabel#unidad {{ color: {TENUE}; font-size: 14px; }}
+QLabel#valor {{ font-size: 28px; font-weight: 500; }}
+"""
+
+
+def fmt(valor: float | None, decimales: int = 0) -> str:
+    """Número con coma decimal; «—» si no está disponible (nunca 0)."""
+    return "—" if valor is None else f"{valor:.{decimales}f}".replace(".", ",")
+
+
+def x10(valor: int | None) -> float | None:
+    return None if valor is None else valor / 10
+
+
+class Lector(QObject):
+    """Lee el enlace en un hilo aparte; las señales llevan cada trama al hilo de la pantalla."""
+
+    trama = Signal(str, object)
+    descartada = Signal(str, str)
+
+    def __init__(self, puerto: str) -> None:
+        super().__init__()
+        self.puerto = puerto
+
+    def iniciar(self) -> None:
+        threading.Thread(target=self._correr, daemon=True).start()
+
+    def _correr(self) -> None:
+        while True:  # si el puerto no abre o el enlace se corta, reintenta cada 1 s
+            try:
+                for tipo, campos in enlace.tramas(self.puerto, al_descartar=self.descartada.emit):
+                    self.trama.emit(tipo, campos)
+            except serial.SerialException:
+                pass
+            except RuntimeError:  # la ventana ya se cerró
+                return
+            time.sleep(1)
+
+
+class DialogoParametro(QDialog):
+    """Cambia un parámetro con − y +: solo deja elegir valores en rango y en paso (PDF, sección 1)."""
+
+    def __init__(self, campo: str, valor: int, padre: QWidget | None = None) -> None:
+        super().__init__(padre)
+        self.campo, self.valor = campo, valor
+        self.extra: dict[str, object] = {}  # datos del Vt sugerido para el log, si se usó
+        self.setWindowTitle(f"Cambiar {NOMBRE_PARAMETRO[campo]}")
+        self.etiqueta = QLabel(alignment=Qt.AlignmentFlag.AlignCenter)
+        self.etiqueta.setObjectName("valor")
+        self.menos, self.mas = QPushButton("−"), QPushButton("+")
+        for boton, pasos in ((self.menos, -1), (self.mas, 1)):
+            boton.setMinimumSize(72, 72)
+            boton.setAutoRepeat(True)
+            boton.clicked.connect(lambda _=False, p=pasos: self._mover(p))
+        fila = QHBoxLayout()
+        fila.addWidget(self.menos)
+        fila.addWidget(self.etiqueta, 1)
+        fila.addWidget(self.mas)
+        cancelar, enviar = QPushButton("Cancelar"), QPushButton("Enviar al control")
+        cancelar.clicked.connect(self.reject)
+        enviar.clicked.connect(self.accept)
+        acciones = QHBoxLayout()
+        acciones.addWidget(cancelar)
+        acciones.addWidget(enviar)
+        layout = QVBoxLayout(self)
+        layout.addLayout(fila)
+        if campo == "vt_ml":
+            layout.addLayout(self._vt_sugerido())
+        layout.addLayout(acciones)
+        self._mover(0)
+
+    def _vt_sugerido(self) -> QVBoxLayout:
+        """PDF, sección 3: talla y sexo -> peso predicho -> Vt sugerido. El operador lo usa o no."""
+        self.talla = QSpinBox(suffix=" cm", minimum=100, maximum=250, value=170)
+        self.sexo = QComboBox()
+        self.sexo.addItems(["hombre", "mujer"])
+        self.sugerencia = QLabel()
+        self.sugerencia.setObjectName("nombre")
+        usar = QPushButton("Usar el Vt sugerido")
+        usar.clicked.connect(self._usar_sugerido)
+        self.talla.valueChanged.connect(self._sugerir)
+        self.sexo.currentTextChanged.connect(self._sugerir)
+        datos = QHBoxLayout()
+        datos.addWidget(QLabel("Talla"))
+        datos.addWidget(self.talla)
+        datos.addWidget(QLabel("Sexo"))
+        datos.addWidget(self.sexo)
+        caja = QVBoxLayout()
+        caja.addLayout(datos)
+        caja.addWidget(self.sugerencia)
+        caja.addWidget(usar)
+        self._sugerir()
+        return caja
+
+    def _sugerir(self) -> None:
+        talla, sexo = self.talla.value(), self.sexo.currentText()
+        peso = fmt(peso_predicho_kg(talla, sexo), 1)
+        self.sugerencia.setText(f"Peso predicho {peso} kg → Vt sugerido {vt_sugerido_ml(talla, sexo)} mL (6 mL/kg)")
+
+    def _usar_sugerido(self) -> None:
+        self.valor = vt_sugerido_ml(self.talla.value(), self.sexo.currentText())
+        self.extra = {"usado": True}
+        self._mover(0)
+
+    def _mover(self, pasos: int) -> None:
+        minimo, maximo, paso, _, _ = PARAMETROS[self.campo]
+        self.valor = min(max(self.valor + pasos * paso, minimo), maximo)
+        self.etiqueta.setText(a_pantalla(self.campo, self.valor))
+        self.menos.setEnabled(self.valor > minimo)
+        self.mas.setEnabled(self.valor < maximo)
+
+    def accept(self) -> None:
+        if self.extra:
+            self.extra = detalle_vt(self.talla.value(), self.sexo.currentText(), self.valor)
+        super().accept()
+
+
+class Ventana(QMainWindow):
+    def __init__(self, registro: Registro, sonido: Sonido, puerto: str, hay_sonido: bool = True) -> None:
+        super().__init__()
+        self.registro, self.sonido, self.puerto, self.hay_sonido = registro, sonido, puerto, hay_sonido
+        self.alarmas = Alarmas()
+        self.parametros: dict[str, int] = {}  # los que informó el control en la última trama P
+        self.ultimo_tick: int | None = None
+        self.ultima_trama = 0.0
+        self.con_datos: bool | None = None
+        self.firmware = "—"
+        self.evento = ""
+        self.x: deque[float] = deque(maxlen=VENTANA_S * 25)
+        self.y = {clave: deque(maxlen=VENTANA_S * 25) for clave in CURVAS}
+        self.setWindowTitle("Respirador · procesamiento")
+        self.setMinimumSize(800, 480)
+
+        # Fila de arriba: la alarma más importante y el estado del enlace, siempre visibles.
+        self.banner = QPushButton()
+        self.banner.clicked.connect(self._lista_alarmas)
+        self.estado_enlace = QLabel(alignment=Qt.AlignmentFlag.AlignCenter)
+        self.estado_enlace.setMinimumWidth(230)
+        arriba = QHBoxLayout()
+        arriba.addWidget(self.banner, 1)
+        arriba.addWidget(self.estado_enlace)
+        self.aviso = QLabel()
+        self.aviso.setStyleSheet(f"color: {RESALTE};")
+
+        # Centro: curvas a la izquierda, valores medidos a la derecha.
+        pg.setConfigOptions(background=FONDO, foreground=TENUE, antialias=False)
+        lienzo = pg.GraphicsLayoutWidget()
+        self.graficos, self.curvas = {}, {}
+        for fila, (clave, (titulo, color)) in enumerate(CURVAS.items()):
+            g = lienzo.addPlot(row=fila, col=0)
+            g.setLabel("left", titulo)
+            g.showGrid(x=True, y=True, alpha=0.15)
+            g.setMouseEnabled(x=False, y=False)  # pantalla táctil: que un toque no mueva las curvas
+            g.setMenuEnabled(False)
+            g.hideButtons()
+            if self.graficos:
+                g.setXLink(self.graficos["paw"])
+            self.graficos[clave] = g
+            self.curvas[clave] = g.plot(pen=pg.mkPen(color, width=2))
+        self.linea_plim = pg.InfiniteLine(angle=0, pen=pg.mkPen(RESALTE, style=Qt.PenStyle.DashLine))
+        self.graficos["paw"].addItem(self.linea_plim)
+        self.linea_plim.hide()
+
+        # 3 × 3: entra en 800×480 aunque aparezcan avisos (con 2 columnas faltaba alto y se cortaban los números).
+        self.valores: dict[str, QLabel] = {}
+        grilla = QGridLayout()
+        grilla.setVerticalSpacing(2)
+        medidas = {
+            "Ppico": "Ppico (cmH2O)",
+            "Meseta": "Meseta (cmH2O)",
+            "PEEP": "PEEP (cmH2O)",
+            "VTi": "VTi (mL)",
+            "VTe": "VTe (mL)",
+            "FR": "FR (rpm)",
+            "FiO2": "FiO2 (%)",
+            "ΔP": "ΔP (cmH2O)",
+            "Consumo O2": "Cons. O2 (L/min)",
+        }
+        for i, (clave, texto) in enumerate(medidas.items()):
+            etiqueta, valor = QLabel(texto), QLabel("—")
+            etiqueta.setObjectName("unidad")
+            valor.setObjectName("valor")
+            grilla.addWidget(etiqueta, 2 * (i // 3), i % 3)
+            grilla.addWidget(valor, 2 * (i // 3) + 1, i % 3, alignment=Qt.AlignmentFlag.AlignTop)
+            self.valores[clave] = valor
+        for fila_de_valores in (1, 3, 5):  # el espacio que sobra va debajo de cada valor: nombre y número juntos
+            grilla.setRowStretch(fila_de_valores, 1)
+        centro = QHBoxLayout()
+        centro.addWidget(lienzo, 3)
+        centro.addLayout(grilla, 2)
+
+        # Abajo: los parámetros vigentes (tocar para cambiar) y la línea de estado.
+        self.botones: dict[str, QPushButton] = {}
+        fila_parametros = QHBoxLayout()
+        for campo in PARAMETROS:
+            boton = QPushButton()
+            boton.setMinimumHeight(64)
+            boton.clicked.connect(lambda _=False, c=campo: self._cambiar(c))
+            fila_parametros.addWidget(boton)
+            self.botones[campo] = boton
+        self.estado = QLabel()
+        self.estado.setObjectName("nombre")
+
+        layout = QVBoxLayout()
+        layout.addLayout(arriba)
+        layout.addWidget(self.aviso)
+        layout.addLayout(centro, 1)
+        layout.addLayout(fila_parametros)
+        layout.addWidget(self.estado)
+        cuerpo = QWidget()
+        cuerpo.setLayout(layout)
+        self.setCentralWidget(cuerpo)
+
+        self.reloj = QTimer(self, interval=250)  # vigila el enlace y hace titilar las alarmas
+        self.reloj.timeout.connect(self._vigilar)
+        self.reloj.start()
+        self._pintar_parametros()
+        self._vigilar()
+
+    # ---------------------------------------------------------------- tramas del control
+    def recibir(self, tipo: str, c: dict[str, object]) -> None:
+        self.ultima_trama = time.monotonic()
+        if isinstance(c.get("tick"), int):
+            self.ultimo_tick = c["tick"]
+        if tipo == "T":
+            self._curvas(c)
+        elif tipo == "R":
+            self._medidos(c)
+        elif tipo == "P":
+            self.parametros = {campo: c[campo] for campo in PARAMETROS}
+            self._pintar_parametros()
+        elif tipo == "L":
+            self.alarmas.procesar(c)
+            self.registro.alarma(c)
+            self.sonido.actualizar(prioridad_sonora(self.alarmas))
+            self._pintar_alarmas()
+        elif tipo == "E":
+            self.registro.evento(c)
+            self.evento = f"{c['codigo']}: {c['texto']} (tick {c['tick']})"
+        elif tipo == "H":
+            self.firmware = str(c["fw"])
+
+    def descartada(self, linea: str, motivo: str) -> None:
+        self.registro.escribir(self.ultimo_tick, "control", "error", "TRAMA_INVALIDA", detalle={"linea": linea, "motivo": motivo})  # fmt: skip
+
+    def _curvas(self, c: dict[str, object]) -> None:
+        x = c["tick"] / 100
+        if self.x and x < self.x[-1]:  # el control se reinició (el tick volvió a 0)
+            self._vaciar_curvas()
+        self.x.append(x)
+        for clave, campo, escala in (("paw", "paw_x10", 10), ("flujo", "flujo_x10", 10), ("vol", "vol_ml", 1)):
+            self.y[clave].append(math.nan if c[campo] is None else c[campo] / escala)
+            self.curvas[clave].setData(list(self.x), list(self.y[clave]), connect="finite")
+        self.graficos["paw"].setXRange(x - VENTANA_S, x, padding=0)
+
+    def _medidos(self, r: dict[str, object]) -> None:
+        dp, consumo = driving_pressure_cmh2o(r), consumo_o2_lmin(r)
+        textos = {
+            "Ppico": fmt(x10(r["ppico_x10"]), 1),
+            "Meseta": fmt(x10(r["pmeseta_x10"]), 1),
+            "PEEP": fmt(x10(r["peep_x10"]), 1),
+            "VTi": fmt(r["vti_ml"]),
+            "VTe": fmt(r["vte_ml"]),
+            "FR": fmt(x10(r["fr_x10"]), 1),
+            "FiO2": fmt(r["fio2_pct"]),
+            "ΔP": fmt(dp, 1),
+            "Consumo O2": fmt(consumo, 1),
+        }
+        for nombre, texto in textos.items():
+            self.valores[nombre].setText(texto)
+        # Se resaltan, pero no son alarmas (PDF, sección 4): color + marca ▲.
+        for nombre, valor, limite in (("ΔP", dp, DP_RESALTAR_CMH2O), ("Consumo O2", consumo, CONSUMO_RESALTAR_LMIN)):
+            alto = valor is not None and valor > limite
+            self.valores[nombre].setStyleSheet(f"color: {RESALTE};" if alto else "")
+            if alto:
+                self.valores[nombre].setText(f"{textos[nombre]} ▲")
+
+    # ---------------------------------------------------------------- pintar
+    def _pintar_parametros(self) -> None:
+        habilitar = bool(self.parametros) and bool(self.con_datos)
+        for campo, boton in self.botones.items():
+            valor = self.parametros.get(campo)
+            boton.setText(f"{NOMBRE_PARAMETRO[campo]}\n{'—' if valor is None else a_pantalla(campo, valor)}")
+            boton.setEnabled(habilitar)
+        if "plim_x10" in self.parametros:
+            plim = self.parametros["plim_x10"] / 10
+            self.linea_plim.setPos(plim)
+            self.linea_plim.show()
+            self.graficos["paw"].setYRange(-5, max(40, plim + 10), padding=0)
+        if "vt_ml" in self.parametros:
+            self.graficos["vol"].setYRange(0, max(600, self.parametros["vt_ml"] * 1.5), padding=0)
+
+    def _pintar_alarmas(self) -> None:
+        lista = self.alarmas.por_prioridad()
+        avisos = [aviso_plim(self.alarmas.activas())]
+        if not self.hay_sonido:  # que nunca pase desapercibido: las alarmas no van a sonar
+            avisos.append("⚠ Sin sonido de alarma: no hay PWM (¿fuera de la RPi o falta el overlay?)")
+        self.aviso.setText("\n".join(a for a in avisos if a))
+        self.aviso.setVisible(bool(self.aviso.text()))
+        if not lista:
+            self.banner.setText("Sin alarmas")
+            self.banner.setStyleSheet(f"color: {TENUE};")
+            return
+        a = lista[0]
+        fondo, letra, simbolo, prioridad = ALARMA[str(a["prioridad"])]
+        texto = f"{simbolo}  {NOMBRE_ALARMA[str(a['codigo'])]} · prioridad {prioridad}"
+        if a["estado"] == SILENCIADA:
+            texto += " · silenciada"
+        if len(lista) > 1:
+            texto += f"   (+{len(lista) - 1} más)"
+        self.banner.setText(texto)
+        hz = HZ_TITILEO.get(str(a["prioridad"]))
+        encendido = hz is None or int(time.monotonic() * hz * 2) % 2 == 0
+        if encendido:
+            self.banner.setStyleSheet(f"background: {fondo}; color: {letra}; font-size: 20px; font-weight: 500;")
+        else:  # titila solo el fondo: el texto se sigue leyendo
+            self.banner.setStyleSheet(f"color: {fondo}; font-size: 20px; font-weight: 500;")
+
+    def _pintar_enlace(self) -> None:
+        if self.con_datos:
+            self.estado_enlace.setText("● Recibiendo datos")
+            self.estado_enlace.setStyleSheet(f"color: {CURVAS['vol'][1]};")
+        else:
+            self.estado_enlace.setText("✕ SIN DATOS DEL CONTROL")
+            self.estado_enlace.setStyleSheet(f"background: {ALARMA['A'][0]}; color: #ffffff; font-weight: 500;")
+        tick = "—" if self.ultimo_tick is None else self.ultimo_tick
+        evento = f"  ·  {self.evento}" if self.evento else ""
+        self.estado.setText(f"{self.puerto}  ·  fw {self.firmware}  ·  tick {tick}{evento}")
+
+    def _vigilar(self) -> None:
+        """Cada 250 ms. Sin tramas por más de 1 s: no se muestran datos viejos (pantalla segura)."""
+        con_datos = time.monotonic() - self.ultima_trama < SIN_DATOS_S
+        if con_datos != self.con_datos:
+            self.con_datos = con_datos
+            self.registro.escribir(self.ultimo_tick, "procesamiento", "sistema", "DATOS_OK" if con_datos else "SIN_DATOS")  # fmt: skip
+            if not con_datos:
+                self._vaciar_curvas()
+                for valor in self.valores.values():
+                    valor.setText("—")
+                    valor.setStyleSheet("")
+            self._pintar_parametros()
+        self._pintar_enlace()
+        self._pintar_alarmas()
+
+    def _vaciar_curvas(self) -> None:
+        self.x.clear()
+        for clave, datos in self.y.items():
+            datos.clear()
+            self.curvas[clave].setData([], [])
+
+    # ---------------------------------------------------------------- acciones del operador
+    def _lista_alarmas(self) -> None:
+        lineas = [
+            f"{ALARMA[str(a['prioridad'])][2]} {NOMBRE_ALARMA[str(a['codigo'])]} ({a['codigo']}) · tick {a['tick']}"
+            + (" · silenciada" if a["estado"] == SILENCIADA else "")
+            for a in self.alarmas.por_prioridad()
+        ]
+        QMessageBox.information(self, "Alarmas vigentes", "\n".join(lineas) or "Sin alarmas")
+
+    def _cambiar(self, campo: str) -> None:
+        dialogo = DialogoParametro(campo, self.parametros[campo], self)
+        if dialogo.exec() and dialogo.valor != self.parametros[campo]:
+            self.solicitar_cambio({campo: dialogo.valor}, dialogo.extra)
+
+    def solicitar_cambio(self, nuevos: dict[str, int], extra: dict[str, object]) -> dict[str, object] | None:
+        """Valida, pide la confirmación del Plím > 35 si hace falta y devuelve el detalle para el log."""
+        try:
+            detalle = validar_cambio(self.parametros, nuevos)
+        except FaltaConfirmacion as e:
+            pregunta = f"{e}: supera 35 cmH2O. ¿Confirmás el cambio?"
+            if QMessageBox.question(self, "Confirmar Plím", pregunta) != QMessageBox.StandardButton.Yes:
+                return None
+            detalle = validar_cambio(self.parametros, nuevos, plim_confirmado=True)
+        except ValueError as e:
+            QMessageBox.warning(self, "Valor no válido", str(e))
+            return None
+        detalle |= extra
+        # shortcut: falta el protocolo RPi -> control (fase 6, a acordar con firmware). Cuando exista: mandar el
+        # cambio, esperar la trama P que lo confirma y recién ahí llamar a registro.cambio_parametro(tick, detalle).
+        QMessageBox.information(
+            self,
+            "Cambio no enviado",
+            "El cambio es válido, pero todavía no se puede mandar al control: falta acordar el protocolo "
+            "con firmware (fase 6). Siguen los parámetros vigentes.",
+        )
+        return detalle
+
+    def closeEvent(self, evento: object) -> None:
+        self.sonido.cerrar()
+        self.registro.cerrar()
+        super().closeEvent(evento)
+
+
+def silencio(_encendido: bool) -> None:
+    """Salida de sonido fuera de la RPi (o sin el overlay de PWM)."""
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Interfaz del respirador (módulo de procesamiento).")
+    ap.add_argument("--puerto", default="/dev/serial0", help="/dev/serial0, COM3 o socket://127.0.0.1:7000")
+    ap.add_argument("--usuario", default="operador", help="quién opera, para el log")
+    ap.add_argument("--registros", type=Path, default=Path(__file__).parent / "registros")
+    ap.add_argument("--pantalla-completa", action="store_true")
+    args = ap.parse_args()
+
+    app = QApplication(sys.argv)
+    app.setStyle("Fusion")
+    app.setStyleSheet(ESTILO)
+    try:
+        salida, hay_sonido = PwmSysfs(), True
+    except OSError:
+        salida, hay_sonido = silencio, False
+    ventana = Ventana(Registro(args.registros, args.usuario), Sonido(salida), args.puerto, hay_sonido)
+    lector = Lector(args.puerto)
+    lector.trama.connect(ventana.recibir)
+    lector.descartada.connect(ventana.descartada)
+    lector.iniciar()  # recién ahora, para no perder la P inicial antes de conectar las señales
+    if args.pantalla_completa:
+        ventana.showFullScreen()
+    else:
+        ventana.show()
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()

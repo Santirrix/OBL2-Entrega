@@ -1,0 +1,178 @@
+import json
+import socket
+import subprocess
+import threading
+from collections.abc import Iterator
+from pathlib import Path
+
+import pytest
+from PySide6.QtCore import QTimer
+from PySide6.QtWidgets import QApplication, QMessageBox
+
+from arduino_falso import CORRIDA, leer_corrida, servir, tramas_de_corrida
+from interfaz import ESTILO, DialogoParametro, Lector, Ventana
+from protocolo import armar, parsear
+from registro import Registro
+
+
+class SonidoFalso:
+    def __init__(self) -> None:
+        self.prioridades: list[str | None] = []
+
+    def actualizar(self, prioridad: str | None) -> None:
+        self.prioridades.append(prioridad)
+
+    def cerrar(self) -> None:
+        pass
+
+
+def trama(tipo: str, *campos: object) -> tuple[str, dict[str, object]]:
+    return parsear(armar(tipo, *campos).decode())
+
+
+P = trama("P", 0, 400, 200, 20, 150, 350, 100)
+R = trama("R", 364, 148, 79, 78, 397, 390, 200, 24)
+
+
+@pytest.fixture(scope="module")
+def app() -> QApplication:
+    a = QApplication.instance() or QApplication([])
+    a.setStyle("Fusion")
+    a.setStyleSheet(ESTILO)  # el mismo estilo que la interfaz real, para medir bien los tamaños
+    return a
+
+
+@pytest.fixture
+def ventana(app: QApplication, tmp_path: Path) -> Iterator[Ventana]:
+    v = Ventana(Registro(tmp_path, "test"), SonidoFalso(), "socket://prueba")
+    yield v
+    v.close()
+
+
+def log(v: Ventana) -> list[dict[str, object]]:
+    return [json.loads(x) for x in v.registro.ruta.read_text(encoding="utf-8").splitlines()]
+
+
+def test_arranca_sin_datos_y_sin_poder_cambiar_parametros(ventana: Ventana) -> None:
+    assert "SIN DATOS" in ventana.estado_enlace.text()
+    assert ventana.botones["vt_ml"].text() == "Vt\n—"
+    assert not ventana.botones["vt_ml"].isEnabled()
+
+
+def test_muestra_los_parametros_que_informa_el_control(ventana: Ventana) -> None:
+    ventana.recibir(*P)
+    ventana._vigilar()
+    assert "Recibiendo" in ventana.estado_enlace.text()
+    assert ventana.botones["vt_ml"].text() == "Vt\n400 mL"
+    assert ventana.botones["ie_x10"].text() == "I:E\n1:2"
+    assert ventana.botones["plim_x10"].isEnabled()
+
+
+def test_valores_no_disponibles_se_muestran_con_guion(ventana: Ventana) -> None:
+    ventana.recibir(*trama("R", 364, 148, None, 78, 397, None, 200, 24))
+    assert ventana.valores["Ppico"].text() == "14,8"
+    assert ventana.valores["Meseta"].text() == "—"
+    assert ventana.valores["VTe"].text() == "—"
+    assert ventana.valores["ΔP"].text() == "—"  # sin meseta no se calcula
+
+
+def test_driving_pressure_alta_se_resalta(ventana: Ventana) -> None:
+    ventana.recibir(*trama("R", 400, 300, 250, 50, 400, 395, 200, 100))
+    assert ventana.valores["ΔP"].text() == "20,0 ▲"
+    ventana.recibir(*R)
+    assert ventana.valores["ΔP"].text() == "0,1"
+
+
+def test_alarma_del_control(ventana: Ventana) -> None:
+    ventana.recibir(*trama("L", 1200, "PAW_ALTA", "A", 1, 360, 350))
+    assert "!!!" in ventana.banner.text() and "Presión alta" in ventana.banner.text()
+    assert "Plím" in ventana.aviso.text() and not ventana.aviso.isHidden()
+    assert ventana.sonido.prioridades[-1] == "A"
+    alarma = next(f for f in log(ventana) if f["tipo"] == "alarma")
+    assert (alarma["codigo"], alarma["estado"], alarma["tick"]) == ("PAW_ALTA", "activa", 1200)
+    ventana.recibir(*trama("L", 1500, "PAW_ALTA", "A", 0, 340, 350))
+    assert ventana.banner.text() == "Sin alarmas" and ventana.aviso.isHidden()
+    assert ventana.sonido.prioridades[-1] is None
+
+
+def test_sin_datos_no_muestra_valores_viejos(ventana: Ventana) -> None:
+    ventana.recibir(*P)
+    ventana.recibir(*R)
+    ventana._vigilar()
+    ventana.ultima_trama -= 5  # 5 s sin tramas
+    ventana._vigilar()
+    assert "SIN DATOS" in ventana.estado_enlace.text()
+    assert all(v.text() == "—" for v in ventana.valores.values())
+    assert not ventana.botones["vt_ml"].isEnabled()
+    assert [f["codigo"] for f in log(ventana) if f["tipo"] == "sistema"][-2:] == ["DATOS_OK", "SIN_DATOS"]
+
+
+def test_trama_descartada_queda_en_el_log(ventana: Ventana) -> None:
+    ventana.descartada("$T,0,-1*00", "checksum incorrecto")
+    error = log(ventana)[-1]
+    assert (error["tipo"], error["codigo"], error["detalle"]["motivo"]) == (
+        "error",
+        "TRAMA_INVALIDA",
+        "checksum incorrecto",
+    )
+
+
+def test_dialogo_no_deja_pasar_el_maximo(app: QApplication) -> None:
+    d = DialogoParametro("plim_x10", 690)
+    d.mas.click()
+    assert d.valor == 700 and not d.mas.isEnabled()
+    d.menos.click()
+    assert d.valor == 690 and d.etiqueta.text() == "69 cmH2O"
+
+
+def test_dialogo_vt_sugerido(app: QApplication) -> None:
+    d = DialogoParametro("vt_ml", 400)
+    d.talla.setValue(160)
+    d.sexo.setCurrentText("mujer")
+    d._usar_sugerido()
+    assert d.valor == 310
+    d.accept()
+    assert d.extra["vt_sugerido_ml"] == 310 and d.extra["peso_predicho_kg"] == 52.4
+
+
+def test_plim_mayor_a_35_pide_confirmacion(ventana: Ventana, monkeypatch: pytest.MonkeyPatch) -> None:
+    preguntas: list[str] = []
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: preguntas.append(a[2]) or QMessageBox.StandardButton.Yes)
+    monkeypatch.setattr(QMessageBox, "information", lambda *a: None)
+    ventana.recibir(*P)
+    assert ventana.solicitar_cambio({"plim_x10": 400}, {}) == {"plim_x10": [350, 400], "plim_confirmado": True}
+    assert len(preguntas) == 1 and "40 cmH2O" in preguntas[0]
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.StandardButton.No)
+    assert ventana.solicitar_cambio({"plim_x10": 400}, {}) is None  # si no confirma, no hay cambio
+
+
+def test_de_punta_a_punta_con_el_arduino_falso(ventana: Ventana, app: QApplication) -> None:
+    """Corrida real de Agustina -> Arduino falso -> socket -> Lector -> Ventana, 1,5 s a tiempo real."""
+    try:
+        corrida = tramas_de_corrida(leer_corrida(CORRIDA))
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        pytest.skip("sin acceso a la rama firmware/fase4-control (hacer git fetch)")
+    with socket.create_server(("127.0.0.1", 0)) as servidor:
+        threading.Thread(target=servir, args=(corrida, servidor), daemon=True).start()
+        lector = Lector(f"socket://127.0.0.1:{servidor.getsockname()[1]}")
+        lector.trama.connect(ventana.recibir)
+        lector.iniciar()
+        QTimer.singleShot(1500, app.quit)
+        app.exec()
+    ventana._vigilar()
+    assert "Recibiendo" in ventana.estado_enlace.text()
+    assert ventana.botones["vt_ml"].text() == "Vt\n400 mL"  # llegó la P inicial
+    assert len(ventana.x) > 25  # más de 1 s de curvas a 25 tramas por segundo
+
+
+def test_entra_en_800x480_sin_cortar_textos(app: QApplication, tmp_path: Path) -> None:
+    """El peor caso: los dos avisos, una alarma y la ΔP resaltada. Si no entra, Qt corta los números."""
+    v = Ventana(Registro(tmp_path, "test"), SonidoFalso(), "socket://prueba", hay_sonido=False)
+    v.recibir(*P)
+    v.recibir(*trama("R", 400, 300, 250, 50, 400, 395, 200, 100))
+    v.recibir(*trama("L", 1, "PAW_ALTA", "A", 1, 360, 350))
+    v._vigilar()
+    v.show()
+    minimo = v.centralWidget().minimumSizeHint()
+    v.close()
+    assert minimo.width() <= 800 and minimo.height() <= 480, minimo
