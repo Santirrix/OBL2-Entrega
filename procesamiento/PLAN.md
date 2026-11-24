@@ -3,9 +3,24 @@
 Responsable: Mateo · 24/11/2026
 
 Fuentes:
-- `Fase1_para_carril_procesamiento.pdf` (Santi, 23/11).
+- `Fase1_para_carril_procesamiento.pdf` (Santiago, 23/11).
 - Banco: `banco_lib/protocolo.py` y `comparar_logs.py`.
 - Firmware de Agustina en `origin/firmware/fase4-control`.
+
+## Estado (24/11/2026)
+
+| Fase | Estado | Archivos |
+|---|---|---|
+| F1 Protocolo | ✅ | `protocolo.py` |
+| F2 Datos simulados (Arduino falso A) | ✅ | `enlace.py`, `arduino_falso.py` |
+| F3 Log | ✅ Pasa `comparar_logs.py` | `registro.py` |
+| F4 Lógica de pantalla (PDF, secciones 1–5) | ✅ | `parametros.py`, `calculos.py`, `alarmas.py` |
+| F5 Interfaz | ✅ Pantalla de 800×480 mínimo | `interfaz.py` |
+| F6 Enlace real y envío de cambios | ⛔ Falta acordar el protocolo | Propuesta en `PROTOCOLO_RPI.md` |
+| F7 Sonido | ✅ Patrones IEC (confirmar con la norma) | `sonido.py` |
+| F7 Apagado suave | ⛔ Necesita el aviso del control | `PROTOCOLO_RPI.md` |
+| Arduino falso B (firmware real) | ⛔ Cuando Agustina tenga las fases 5 y 6 | — |
+| Puesta en marcha en la RPi | 📝 Escrita, sin probar en la placa | `RASPBERRY.md` |
 
 ## 0. ¿Qué depende de Agustina y qué no?
 
