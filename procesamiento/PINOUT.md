@@ -4,7 +4,7 @@
 
 Armado el 24/11/2026 cruzando:
 
-- el esquema eléctrico de Santi (`informe/esquema_electrico/`: netlist `conexiones_previstas.json`, ERC sin errores);
+- el esquema eléctrico de Santiago (`informe/esquema_electrico/`: netlist `conexiones_previstas.json`, ERC sin errores);
 - sus PDF `Fase1_para_carril_firmware.pdf` (sección 9) y `Fase1_para_carril_procesamiento.pdf` (secciones 7 y 8), y sus simulaciones de `ltspice/esquema/`;
 - el firmware de Agustina, `0.9-control-aj4` (rama `firmware/fase4-control`).
 
