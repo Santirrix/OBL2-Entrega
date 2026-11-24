@@ -1,14 +1,14 @@
 # Pinout del respirador
 
-**Arduino Uno (control) + Raspberry Pi 4 (procesamiento)** · OBL2, Opción A · GRUPO-A-C-O
+**Arduino Uno + Raspberry Pi 4**
+Fundamentos de Ingeniería Biomédica · Obligatorio 2, Opción A · Universidad ORT Uruguay
 
-Armado el 24/11/2026 cruzando:
+<p align="center">
+  <a href="../informe/esquema_electrico/esquema_electrico.pdf"><b>Esquema eléctrico</b></a> ·
+  <a href="../informe/esquema_neumatico/esquema_neumatico.pdf"><b>Esquema neumático</b></a>
+</p>
 
-- el esquema eléctrico de Santiago (`informe/esquema_electrico/`: netlist `conexiones_previstas.json`, ERC sin errores);
-- sus PDF `Fase1_para_carril_firmware.pdf` (sección 9) y `Fase1_para_carril_procesamiento.pdf` (secciones 7 y 8), y sus simulaciones de `ltspice/esquema/`;
-- el firmware de Agustina, `0.9-control-aj4` (rama `firmware/fase4-control`).
-
-Si cambia el esquema o el firmware, este documento hay que actualizarlo.
+El Arduino Uno controla la ventilación: lee los sensores, maneja las válvulas y la presión piloto, y vigila la alimentación. La Raspberry Pi 4 muestra los datos, guarda el registro y hace sonar las alarmas. Acá están los pines de las dos placas y cómo se conectan, tal como quedaron en el esquema eléctrico. Si el esquema cambia, hay que actualizar esta página.
 
 ---
 
@@ -20,8 +20,6 @@ Si cambia el esquema o el firmware, este documento hay que actualizarlo.
 - [Arduino Uno](#arduino-uno)
 - [Raspberry Pi 4](#raspberry-pi-4)
 - [Enlace Uno ↔ RPi](#enlace-uno--rpi)
-- [Qué usa hoy el firmware](#qué-usa-hoy-el-firmware)
-- [Diferencias encontradas](#diferencias-encontradas)
 
 ---
 
@@ -191,27 +189,3 @@ Uno D8 (RX, 5 V) ── Q402 BSS138 ── J401.2 ── RPi pin 8  GPIO14 (TXD,
 | Velocidad | A definir entre firmware y procesamiento en la fase 6. Hoy, 38400 baudios 8N1 |
 | Carga | Las tramas T solas son ~800 B/s (25/s × ~32 B), más R, L, E, el heartbeat y el protocolo |
 | En la RPi | `enlace.tramas("/dev/serial0")` en `procesamiento/enlace.py` |
-
----
-
-## Qué usa hoy el firmware
-
-El firmware `0.9-control-aj4` funciona en **modo ingeniería**: los sensores llegan del banco en la trama S y los actuadores salen en la trama A, todo por el USB. **Todavía no usa pines físicos** fuera de estos:
-
-| Pin | Uso en el firmware | Coincide con el esquema |
-|---|---|---|
-| D0 / D1 | `Serial` a 250000 baudios con el banco | ✅ |
-| D8 / D9 | `SoftwareSerial` a 38400 baudios (`PIN_RX_PROCESAMIENTO`, `PIN_TX_PROCESAMIENTO`). Ensayo de carga: solo transmite 4 bytes por tick, sin recibir | ⚠️ Pines correctos, otra biblioteca |
-| — | Watchdog de 2 s, causa del reset guardada desde MCUSR en `.noinit` | ✅ Es la alternativa que propone el PDF |
-
-El resto de los pines (A0–A5, D2–D7, D11–D13) está en el esquema pero sin código: se va a usar en el modo real.
-
----
-
-## Diferencias encontradas
-
-Para avisarles a Santi y a Agustina; no se tocó nada de ellos.
-
-1. **SoftwareSerial en lugar de AltSoftSerial.** El firmware usa `SoftwareSerial` en D8/D9. El PDF y el esquema piden AltSoftSerial, porque SoftwareSerial bloquea las interrupciones en cada byte y puede perder tramas S del banco. Los pines coinciden, así que el cambio es solo de biblioteca.
-2. **Velocidad del enlace sin acordar.** El firmware usa 38400 baudios de forma provisoria, y `procesamiento/enlace.py` también. Se cierra en la fase 6.
-3. **Sin mapeo de pines físicos en el firmware.** Es lo esperable en modo ingeniería, pero el modo real tiene que respetar las restricciones de arriba: timer2 en D3, D13 en alto en el `setup()` y D7 en bajo apenas arranca.
