@@ -65,7 +65,12 @@ def test_solo_manda_lo_del_control_y_no_las_a() -> None:
     assert [k for k, _ in tramas_de_corrida(LINEAS)] == [0, 1, 5]
 
 
-def por_el_puerto(falsas: list[tuple[int, bytes]], n: int, velocidad: float = 100) -> list[tuple[float, object]]:
+def por_el_puerto(
+    falsas: list[tuple[int, bytes]],
+    n: int,
+    velocidad: float = 100,
+    descartadas: list[tuple[str, str]] | None = None,
+) -> list[tuple[float, object]]:
     """Arduino falso -> socket -> enlace.tramas, como lo usará la interfaz. (instante, trama) de las n primeras.
 
     Falla en 5 s en vez de colgarse si no llegan las n tramas.
@@ -74,7 +79,8 @@ def por_el_puerto(falsas: list[tuple[int, bytes]], n: int, velocidad: float = 10
     with socket.create_server(("localhost", 0)) as servidor:
         falso = threading.Thread(target=servir, args=(falsas, servidor, velocidad), daemon=True)
         falso.start()
-        enlace = tramas(f"socket://localhost:{servidor.getsockname()[1]}")
+        al_descartar = (lambda linea, motivo: descartadas.append((linea, motivo))) if descartadas is not None else None
+        enlace = tramas(f"socket://localhost:{servidor.getsockname()[1]}", al_descartar=al_descartar)
         lector = threading.Thread(
             target=lambda: recibidas.extend((time.monotonic(), t) for t in itertools.islice(enlace, n)), daemon=True
         )
@@ -94,7 +100,10 @@ def test_interfaz_recibe_lo_mismo_por_el_puerto() -> None:
 def test_trama_danada_se_descarta_y_el_enlace_sigue() -> None:
     buenas = tramas_de_corrida(LINEAS)
     falsas = [buenas[0], (1, b"$T,0,-1,3,0,E*00\n"), *buenas[1:]]  # la del medio con checksum mal
-    assert [t for _, t in por_el_puerto(falsas, len(ESPERADAS))] == ESPERADAS
+    descartadas: list[tuple[str, str]] = []
+    assert [t for _, t in por_el_puerto(falsas, len(ESPERADAS), descartadas=descartadas)] == ESPERADAS
+    assert [linea for linea, _ in descartadas] == ["$T,0,-1,3,0,E*00"]
+    assert "checksum" in descartadas[0][1]
 
 
 def test_respeta_el_ritmo_de_los_ticks() -> None:
