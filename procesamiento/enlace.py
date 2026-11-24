@@ -2,9 +2,9 @@
 
 El origen se elige solo con el puerto, el resto del código es igual:
     Uno real en la RPi:     /dev/serial0      (en la PC: COM3, etc.)
-    Arduino falso (A o B):  socket://localhost:7000
+    Arduino falso (A o B):  socket://127.0.0.1:7000   (no 'localhost': en Windows tarda ~2 s en conectar)
 
-    python enlace.py socket://localhost:7000      # imprime las tramas que llegan
+    python enlace.py socket://127.0.0.1:7000      # imprime las tramas que llegan
 """
 
 import sys

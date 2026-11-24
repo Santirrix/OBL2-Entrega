@@ -70,17 +70,18 @@ def por_el_puerto(
     n: int,
     velocidad: float = 100,
     descartadas: list[tuple[str, str]] | None = None,
+    repetir: bool = False,
 ) -> list[tuple[float, object]]:
     """Arduino falso -> socket -> enlace.tramas, como lo usará la interfaz. (instante, trama) de las n primeras.
 
     Falla en 5 s en vez de colgarse si no llegan las n tramas.
     """
     recibidas: list[tuple[float, object]] = []
-    with socket.create_server(("localhost", 0)) as servidor:
-        falso = threading.Thread(target=servir, args=(falsas, servidor, velocidad), daemon=True)
+    with socket.create_server(("127.0.0.1", 0)) as servidor:
+        falso = threading.Thread(target=servir, args=(falsas, servidor, velocidad, repetir), daemon=True)
         falso.start()
         al_descartar = (lambda linea, motivo: descartadas.append((linea, motivo))) if descartadas is not None else None
-        enlace = tramas(f"socket://localhost:{servidor.getsockname()[1]}", al_descartar=al_descartar)
+        enlace = tramas(f"socket://127.0.0.1:{servidor.getsockname()[1]}", al_descartar=al_descartar)
         lector = threading.Thread(
             target=lambda: recibidas.extend((time.monotonic(), t) for t in itertools.islice(enlace, n)), daemon=True
         )
@@ -95,6 +96,11 @@ def por_el_puerto(
 
 def test_interfaz_recibe_lo_mismo_por_el_puerto() -> None:
     assert [t for _, t in por_el_puerto(tramas_de_corrida(LINEAS), len(ESPERADAS))] == ESPERADAS
+
+
+def test_en_bucle_vuelve_a_empezar_la_corrida() -> None:
+    recibidas = por_el_puerto(tramas_de_corrida(LINEAS), 2 * len(ESPERADAS), repetir=True)
+    assert [t for _, t in recibidas] == ESPERADAS * 2
 
 
 def test_trama_danada_se_descarta_y_el_enlace_sigue() -> None:
