@@ -48,6 +48,7 @@ from sonido import PwmSysfs, Sonido, prioridad_sonora
 
 VENTANA_S = 10  # un ciclo dura hasta 10 s (f = 6 rpm): las curvas muestran 10 s
 SIN_DATOS_S = 1.0  # sin tramas por más de 1 s: la pantalla deja de mostrar valores
+VERSION_CLINICA = "CLINICO_10MS "  # el firmware clínico avisa su versión al arrancar: E OTRO "CLINICO_10MS 0.12.1-twi"
 
 # Paleta por roles. Fondo oscuro: encandila menos en una sala de internación.
 FONDO, SUPERFICIE, TEXTO, TENUE, BORDE, RESALTE = "#101418", "#1b2128", "#e8eef3", "#9aa7b2", "#2c3540", "#ffb300"
@@ -210,7 +211,7 @@ class Ventana(QMainWindow):
         super().__init__()
         self.registro, self.sonido, self.puerto, self.hay_sonido = registro, sonido, puerto, hay_sonido
         self.alarmas = Alarmas()
-        self.parametros: dict[str, int] = {}  # los que informó el control en la última trama P
+        self.parametros: dict[str, int] = {}  # los aplicados, según el último S, K, N o P del control
         self.ultimo_tick: int | None = None
         self.ultima_trama = 0.0
         self.con_datos: bool | None = None
@@ -316,7 +317,7 @@ class Ventana(QMainWindow):
             self._curvas(c)
         elif tipo == "R":
             self._medidos(c)
-        elif tipo == "P":
+        elif tipo in ("P", "S", "K", "N"):  # los parámetros que el control tiene aplicados
             self.parametros = {campo: c[campo] for campo in PARAMETROS}
             self._pintar_parametros()
         elif tipo == "L":
@@ -327,8 +328,8 @@ class Ventana(QMainWindow):
         elif tipo == "E":
             self.registro.evento(c)
             self.evento = f"{c['codigo']}: {c['texto']} (tick {c['tick']})"
-        elif tipo == "H":
-            self.firmware = str(c["fw"])
+            if c["codigo"] == "OTRO" and str(c["texto"]).startswith(VERSION_CLINICA):
+                self.firmware = str(c["texto"]).removeprefix(VERSION_CLINICA)
 
     def descartada(self, linea: str, motivo: str) -> None:
         self.registro.escribir(self.ultimo_tick, "control", "error", "TRAMA_INVALIDA", detalle={"linea": linea, "motivo": motivo})  # fmt: skip

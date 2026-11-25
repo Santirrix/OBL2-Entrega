@@ -15,6 +15,7 @@ from arduino_falso import CORRIDA, leer_corrida, servir, tramas_de_corrida
 from interfaz import ESTILO, DialogoParametro, Lector, Ventana
 from protocolo import armar, parsear
 from registro import Registro
+from uart3 import Decodificador, armar_estado
 
 
 class SonidoFalso:
@@ -33,6 +34,15 @@ def trama(tipo: str, *campos: object) -> tuple[str, dict[str, object]]:
 
 
 P = trama("P", 0, 400, 200, 20, 150, 350, 100)
+APLICADOS = {campo: valor for campo, valor in P[1].items() if campo != "tick"}
+
+
+def snapshot(tipo: str = "S", id_: int = 1, **parametros: int) -> tuple[str, dict[str, object]]:
+    """Un S (o K/N) tal como lo entrega el enlace, con los parámetros por defecto salvo los que se pasen."""
+    ((t, campos),) = Decodificador().alimentar(armar_estado(tipo, id_, 0, {**APLICADOS, **parametros}, 0, 0))
+    return t, campos
+
+
 R = trama("R", 364, 148, 79, 78, 397, 390, 200, 24)
 
 
@@ -77,6 +87,15 @@ def test_muestra_los_parametros_que_informa_el_control(ventana: Ventana) -> None
     assert ventana.botones["vt_ml"].text() == "Vt\n400 mL"
     assert ventana.botones["ie_x10"].text() == "I:E\n1:2"
     assert ventana.botones["plim_x10"].isEnabled()
+
+
+def test_al_conectarse_toma_los_parametros_aplicados_del_snapshot(ventana: Ventana) -> None:
+    """Si la RPi arranca con el control ya ventilando, la P inicial ya pasó: los parámetros llegan en el S."""
+    ventana.recibir(*snapshot(vt_ml=450, plim_x10=300))
+    ventana._vigilar()
+    assert ventana.botones["vt_ml"].text() == "Vt\n450 mL"
+    assert ventana.botones["plim_x10"].text() == "Plím\n30 cmH2O"
+    assert ventana.botones["vt_ml"].isEnabled()
 
 
 def test_valores_no_disponibles_se_muestran_con_guion(ventana: Ventana) -> None:
@@ -246,9 +265,13 @@ def test_varias_alarmas_muestra_la_mas_grave_y_cuantas_mas_hay(ventana: Ventana)
 
 
 def test_muestra_la_version_del_firmware(ventana: Ventana) -> None:
-    ventana.recibir(*trama("H", 1, "GRUPO-A-C-O", "0.9-control-aj4"))
+    """En modo clínico la versión llega en un evento al arrancar (la H va solo por USB)."""
+    ventana.recibir(*trama("E", 0, "OTRO", "CLINICO_10MS 0.12.1-twi"))
     ventana._vigilar()
-    assert "fw 0.9-control-aj4" in ventana.estado.text()
+    assert "fw 0.12.1-twi" in ventana.estado.text()
+    ventana.recibir(*trama("E", 5, "OTRO", "TWI_ERR 1 0"))  # otros eventos OTRO no son la versión
+    ventana._vigilar()
+    assert "fw 0.12.1-twi" in ventana.estado.text()
 
 
 def test_un_valor_no_disponible_corta_la_curva(ventana: Ventana) -> None:
