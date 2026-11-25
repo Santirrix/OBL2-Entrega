@@ -1,10 +1,11 @@
 import time
+from pathlib import Path
 
 import pytest
 
 from alarmas import Alarmas
 from protocolo import armar, parsear
-from sonido import F0_HZ, PATRONES, Sonido, prioridad_sonora
+from sonido import F0_HZ, PATRONES, PwmSysfs, Sonido, prioridad_sonora
 
 
 def l_(codigo: str, prioridad: str, estado: int) -> dict[str, object]:
@@ -67,3 +68,41 @@ def test_reproductor_prende_y_corta_al_resolverse() -> None:
     time.sleep(0.05)
     assert eventos[-1][1] is False  # se apaga apenas se resuelve
     s.cerrar()
+
+
+def test_entre_pulsos_hay_silencio() -> None:
+    """El patrón alterna tono y silencio con los tiempos del patrón: un tono continuo no es una alarma IEC."""
+    eventos: list[tuple[float, bool]] = []
+    s = Sonido(lambda encendido: eventos.append((time.monotonic(), encendido)))
+    s.actualizar("A")
+    time.sleep(0.6)
+    s.cerrar()
+    i = [e for _, e in eventos].index(True)
+    assert [e for _, e in eventos[i : i + 5]] == [True, False, True, False, True]
+    td, ts = PATRONES["A"][0]
+    assert eventos[i + 1][0] - eventos[i][0] == pytest.approx(td, abs=0.05)
+    assert eventos[i + 2][0] - eventos[i + 1][0] == pytest.approx(ts, abs=0.05)
+
+
+def test_al_cerrar_queda_apagado_y_no_vuelve_a_sonar() -> None:
+    eventos: list[bool] = []
+    s = Sonido(eventos.append)
+    s.actualizar("A")
+    time.sleep(0.05)  # en medio del primer pulso
+    s.cerrar()
+    despues_de_cerrar = len(eventos)
+    time.sleep(0.4)  # más que un pulso y un silencio
+    assert eventos[-1] is False and len(eventos) == despues_de_cerrar
+
+
+def test_pwm_por_sysfs_onda_cuadrada_de_400_hz(tmp_path: Path) -> None:
+    """Contra una carpeta que imita /sys/class/pwm/pwmchip0 (en la RPi el kernel crea pwm0 al exportarlo)."""
+    pwm0 = tmp_path / "pwm0"
+    pwm0.mkdir()
+    salida = PwmSysfs(tmp_path)
+    assert (pwm0 / "period").read_text() == "2500000"  # 1 / 400 Hz, en ns
+    assert (pwm0 / "duty_cycle").read_text() == "1250000"  # la mitad: onda cuadrada
+    salida(True)
+    assert (pwm0 / "enable").read_text() == "1"
+    salida(False)
+    assert (pwm0 / "enable").read_text() == "0"
