@@ -6,7 +6,7 @@ from types import ModuleType
 import pytest
 
 from protocolo import CODIGOS_ALARMA
-from uart3 import Decodificador, armar_cambio, armar_d, armar_estado, armar_latido, crc16
+from uart3 import DE_LA_RPI, Decodificador, armar_cambio, armar_d, armar_estado, armar_latido, crc16
 
 PARAM = {"vt_ml": 400, "fr_x10": 200, "ie_x10": 20, "peep_x10": 150, "plim_x10": 350, "fio2_pct": 100}
 # La biblioteca de referencia de Agustina (protocolo-procesamiento-v3.txt): se lee de su rama, no se copia.
@@ -84,6 +84,15 @@ def test_el_control_no_manda_tramas_de_la_rpi() -> None:
     tramas, descartes = decodificar(armar_latido("B", s) + armar_d("H,1,G,0.9") + armar_d("T,4,-1,3,0,E"))
     assert [t for t, _ in tramas] == ["T"]
     assert len(descartes) == 2
+
+
+def test_lee_tambien_lo_que_manda_la_rpi() -> None:
+    """Lo usa el Arduino falso para ver los latidos y los cambios que le llegan."""
+    ((_, s),), _ = decodificar(armar_estado("S", 7, 0, PARAM, 0, 0))
+    d = Decodificador(largos=DE_LA_RPI)
+    b, c = d.alimentar(armar_latido("B", s) + armar_cambio(s, {**PARAM, "vt_ml": 410}))
+    assert b == ("B", {"id": 7, "crc_s": s["crc"]})
+    assert c == ("C", {"id": 7, "crc_s": s["crc"], **PARAM, "vt_ml": 410})
 
 
 @pytest.fixture(scope="module")

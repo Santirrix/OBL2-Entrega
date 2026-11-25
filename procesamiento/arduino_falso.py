@@ -1,7 +1,9 @@
-"""Arduino falso, opción A: repite una corrida grabada del firmware de Agustina por un socket.
+"""Arduino falso: repite una corrida grabada del firmware de Agustina por un socket, hablando UART3 como el Uno.
 
 La interfaz se conecta con enlace.tramas("socket://127.0.0.1:7000"), igual que a un Uno real.
 La corrida se lee de la rama de firmware con git: no se copia ni se modifica nada de ella.
+Como el firmware (protocolo-procesamiento-v3.txt), manda las T, R, L, E y P dentro de tramas D y un S cada
+500 ms con los parámetros y las alarmas vigentes, y lee lo que le contesta la RPi.
 
     python arduino_falso.py                      # corrida "sano" de la fase 4, puerto 7000
     python arduino_falso.py --corrida RUTA       # otro JSONL: archivo local o rama:ruta de git
@@ -10,19 +12,25 @@ La corrida se lee de la rama de firmware con git: no se copia ni se modifica nad
 
 import argparse
 import json
+import select
 import socket
 import subprocess
 import time
 from collections.abc import Iterable
 from pathlib import Path
 
+from parametros import PARAMETROS
 from protocolo import armar
+from uart3 import ALARMAS, DE_LA_RPI, Decodificador, armar_d, armar_estado
 
 CORRIDA = "origin/firmware/fase4-control:resultados/wokwi09_ajuste4_sano_300s/banco_2026-11-20_102450_sano.jsonl"
 PUERTO = 7000
 TICK_S = 0.010
-# A son las órdenes a los actuadores (respuesta a las S del banco): no es telemetría para la RPi.
-NO_VAN_A_LA_RPI = {"A"}
+TICKS_ENTRE_S = 50  # un S cada 500 ms
+# Lo que el firmware reenvía a la RPi (transmitirDatosProcesamiento): ni las A del banco ni la H.
+VAN_A_LA_RPI = {"T", "R", "L", "E", "P"}
+
+Corrida = list[tuple[int, str, dict[str, object]]]  # (tick del banco, tipo, campos), en orden
 
 
 def leer_corrida(corrida: str) -> list[str]:
@@ -33,44 +41,91 @@ def leer_corrida(corrida: str) -> list[str]:
     return git.stdout.splitlines()
 
 
-def tramas_de_corrida(lineas: Iterable[str]) -> list[tuple[int, bytes]]:
-    """(tick del banco, bytes) de cada trama que mandó el control, en orden."""
+def tramas_de_corrida(lineas: Iterable[str]) -> Corrida:
+    """Cada trama que el control le mandó a la RPi, con el tick del banco en que salió."""
     salida = []
     for linea in lineas:
         r = json.loads(linea)
-        if r.get("tipo") == "rx" and r["trama"] not in NO_VAN_A_LA_RPI:
-            salida.append((r["k"], armar(r["trama"], *r["campos"].values())))
+        if r.get("tipo") == "rx" and r["trama"] in VAN_A_LA_RPI:
+            salida.append((r["k"], r["trama"], r["campos"]))
     return salida
 
 
-def servir(
-    tramas: list[tuple[int, bytes]], servidor: socket.socket, velocidad: float = 1.0, repetir: bool = False
-) -> None:
-    """Espera una conexión y manda las tramas respetando los ticks. A ignora lo que mande la RPi.
+def cuerpo(tipo: str, campos: dict[str, object]) -> str:
+    """La trama del banco sin $, checksum ni salto de línea: lo que viaja dentro de una D."""
+    return armar(tipo, *campos.values()).decode()[1:-4]
 
-    Con repetir, al terminar la corrida vuelve a empezar (como si el control se reiniciara: tick 0, P y REINICIO).
+
+class Control:
+    """Lo que cuenta el S: los parámetros aplicados y las alarmas activas, según las P y L que va mandando."""
+
+    def __init__(self) -> None:
+        self.id = 0
+        self.revision = 0
+        self.parametros: dict[str, int] | None = None
+        self.alarmas = 0
+
+    def ver(self, tipo: str, campos: dict[str, object]) -> None:
+        if tipo == "P":
+            self.parametros = {c: int(campos[c]) for c in PARAMETROS}
+        elif tipo == "L":
+            bit = 1 << ALARMAS.index(str(campos["codigo"]))
+            self.alarmas = self.alarmas | bit if campos["estado"] == 1 else self.alarmas & ~bit
+
+    def snapshot(self) -> bytes:
+        self.id += 1
+        return armar_estado("S", self.id, self.revision, self.parametros, self.alarmas, equipo=0)
+
+
+def servir(
+    corrida: Corrida,
+    servidor: socket.socket,
+    velocidad: float = 1.0,
+    repetir: bool = False,
+    de_la_rpi: list[tuple[str, dict[str, object]]] | None = None,
+) -> None:
+    """Espera una conexión y manda la corrida respetando los ticks, con un S cada 500 ms.
+
+    Lo que contesta la RPi se agrega a de_la_rpi, si se pasa. Con repetir, al terminar la corrida vuelve a
+    empezar (como si el control se reiniciara: tick 0, P y REINICIO).
     """
     cliente, _ = servidor.accept()
-    with cliente:
-        time.sleep(0.2)  # pyserial vacía el buffer al abrir socket://: sin esta espera se pierde la P inicial
+    control, lector = Control(), Decodificador(largos=DE_LA_RPI)
+
+    def esperar(hasta: float) -> None:
+        """Espera hasta ese instante leyendo lo que mande la RPi. ConnectionError si se desconectó."""
         while True:
-            t0, k0 = time.monotonic(), tramas[0][0]
-            for k, datos in tramas:
-                espera = t0 + (k - k0) * TICK_S / velocidad - time.monotonic()
-                if espera > 0:
-                    time.sleep(espera)
-                try:
-                    cliente.sendall(datos)
-                except OSError:  # la interfaz se desconectó
-                    return
-            if not repetir:
-                break
-        # Como un Uno real, no corta el enlace al terminar: espera a que la interfaz se desconecte.
+            falta = hasta - time.monotonic()
+            if select.select([cliente], [], [], max(falta, 0))[0]:
+                datos = cliente.recv(1024)
+                if not datos:
+                    raise ConnectionError("la interfaz se desconectó")
+                for trama in lector.alimentar(datos):
+                    if de_la_rpi is not None:
+                        de_la_rpi.append(trama)
+            if falta <= 0:
+                return
+
+    with cliente:
         try:
-            while cliente.recv(1024):
-                pass
-        except OSError:
-            pass
+            time.sleep(0.2)  # pyserial vacía el buffer al abrir socket://: sin esta espera se pierde la P inicial
+            while True:
+                t0, k0 = time.monotonic(), corrida[0][0]
+                proximo_s = k0
+                for k, tipo, campos in corrida:
+                    while control.parametros and proximo_s <= k:
+                        esperar(t0 + (proximo_s - k0) * TICK_S / velocidad)
+                        cliente.sendall(control.snapshot())
+                        proximo_s += TICKS_ENTRE_S
+                    esperar(t0 + (k - k0) * TICK_S / velocidad)
+                    cliente.sendall(armar_d(cuerpo(tipo, campos)))
+                    control.ver(tipo, campos)
+                if not repetir:
+                    break
+            while True:  # como un Uno real, no corta el enlace al terminar: espera a que la interfaz se desconecte
+                esperar(time.monotonic() + 1)
+        except OSError:  # la interfaz se desconectó
+            return
 
 
 if __name__ == "__main__":
