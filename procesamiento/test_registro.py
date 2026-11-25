@@ -84,3 +84,10 @@ def test_evento_del_control(tmp_path: Path) -> None:
     reg.cerrar()
     evento = filas(reg.ruta)[1]
     assert (evento["tipo"], evento["codigo"], evento["detalle"]) == ("evento", "REINICIO", "inicio firmware")
+
+
+def test_cerrar_dos_veces_deja_un_solo_fin_de_sesion(tmp_path: Path) -> None:
+    reg = Registro(tmp_path, "mateo")
+    reg.cerrar()
+    reg.cerrar()  # la ventana puede cerrarse más de una vez: no tiene que fallar
+    assert [f["codigo"] for f in filas(reg.ruta)].count("FIN_SESION") == 1

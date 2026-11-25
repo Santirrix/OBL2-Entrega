@@ -51,5 +51,8 @@ class Registro:
         self.escribir(tick, "pantalla", "usuario", "CAMBIO_PARAMETRO", detalle=detalle)
 
     def cerrar(self) -> None:
+        """Escribe FIN_SESION y cierra. Llamarlo de nuevo no hace nada (la ventana puede cerrarse dos veces)."""
+        if self._archivo.closed:
+            return
         self.escribir(None, "procesamiento", "sistema", "FIN_SESION")
         self._archivo.close()
