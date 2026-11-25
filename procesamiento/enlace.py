@@ -24,12 +24,16 @@ from uart3 import Decodificador, armar_cambio, armar_latido
 
 BAUDIOS = 38400  # UART3: D8/D9 del Uno, 8N1
 PLAZO_CAMBIO_S = 3.0  # el plazo del contrato para que el control conteste un cambio
+# El control solo acepta una C después de 3 latidos válidos seguidos; si pasan más de 750 ms entre dos, vuelve a
+# contar desde cero (enlace_procesamiento.cpp). Antes de eso contesta N, así que la C espera.
+LATIDOS_PARA_ORDENAR = 3
+MAX_ENTRE_LATIDOS_S = 0.75
 
 # Cómo termina una orden de cambio de parámetros:
 ACEPTADO = "aceptado"  # K con los valores pedidos
 RECHAZADO = "rechazado"  # N: no se aplicó y siguen los parámetros anteriores
 DESCONOCIDO = "desconocido"  # ni K ni N en 3 s, o una K con otros valores: no es un rechazo, hay que mirar lo aplicado
-NO_ENVIADO = "no enviado"  # no llegó ningún S en 3 s: la orden no salió y no se aplicó
+NO_ENVIADO = "no enviado"  # en 3 s no hubo un S con 3 latidos seguidos: la orden no salió y no se aplicó
 
 
 @dataclass(frozen=True)
@@ -61,17 +65,29 @@ class Cambios:
         self.reloj = reloj
         self._entrada: queue.SimpleQueue[tuple[dict[str, int], float]] = queue.SimpleQueue()
         self._orden: _Orden | None = None
+        self._latidos = 0  # S seguidos contestados con su B
+        self._ultimo_s: float | None = None
 
     def pedir(self, parametros: dict[str, int]) -> None:
         """Los seis parámetros a aplicar juntos. El plazo de 3 s corre desde acá."""
         self._entrada.put(({c: parametros[c] for c in PARAMETROS}, self.reloj()))
 
     def al_recibir_s(self, snapshot: dict[str, object]) -> bytes | None:
-        """La C que hay que mandar después del latido de este S, si hay una orden en curso."""
+        """La C que hay que mandar después del latido de este S, si hay una orden en curso.
+
+        Cuenta este S como un latido más (su B sale antes que la C). Una C nueva espera a juntar 3 seguidos;
+        una que ya salió se reenvía igual, porque el control contesta las repetidas sin mirar los latidos.
+        """
+        ahora = self.reloj()
+        if self._ultimo_s is not None and ahora - self._ultimo_s > MAX_ENTRE_LATIDOS_S:
+            self._latidos = 0
+        self._latidos, self._ultimo_s = min(self._latidos + 1, LATIDOS_PARA_ORDENAR), ahora
         self.vencer()
         if self._orden is None:
             return None
         if self._orden.trama is None:
+            if self._latidos < LATIDOS_PARA_ORDENAR:
+                return None
             self._orden.trama, self._orden.id_s = armar_cambio(snapshot, self._orden.pedidos), int(snapshot["id"])
         return self._orden.trama
 

@@ -59,8 +59,8 @@ def cuerpo(tipo: str, campos: dict[str, object]) -> str:
 class Control:
     """Lo que cuenta el S: los parámetros aplicados y las alarmas activas, según las P y L que va mandando.
 
-    Contesta las C como enlace_procesamiento.cpp: solo contra el último S, de a una orden, y una C repetida
-    recibe la misma respuesta sin volver a aplicarse. No cuenta latidos (el firmware además pide 3 seguidos).
+    Contesta las C como enlace_procesamiento.cpp: pide 3 latidos seguidos (a menos de 750 ms uno de otro), solo
+    acepta contra el último S, y una C repetida recibe la misma respuesta sin volver a aplicarse. No da COM_FALLA.
     """
 
     def __init__(self) -> None:
@@ -71,6 +71,16 @@ class Control:
         self.tick = 0
         self.ultima_orden: tuple[int, dict[str, int]] | None = None  # id del S y valores de la última C vigente
         self.aceptada = False
+        self.latidos = 0
+        self._ultimo_latido: tuple[int, float] | None = None  # id del S que contestó y cuándo
+
+    def latido(self, b: dict[str, object], ahora: float) -> None:
+        """Un B: cuenta si contesta al último S y es el primero para ese S."""
+        if b["id"] != self.id or (self._ultimo_latido and self._ultimo_latido[0] == self.id):
+            return
+        if self._ultimo_latido and ahora - self._ultimo_latido[1] > 0.75:
+            self.latidos = 0
+        self.latidos, self._ultimo_latido = min(self.latidos + 1, 3), (self.id, ahora)
 
     def ver(self, tipo: str, campos: dict[str, object]) -> None:
         self.tick = int(campos["tick"])
@@ -91,7 +101,7 @@ class Control:
             acepta, aplicar = self.aceptada and pedidos == self.ultima_orden[1], False
         else:
             vigente = id_ == self.id  # contra el último S: una C vieja se rechaza
-            acepta = vigente and all(es_valido(p, v) for p, v in pedidos.items())
+            acepta = vigente and self.latidos >= 3 and all(es_valido(p, v) for p, v in pedidos.items())
             aplicar = acepta and pedidos != self.parametros
             if vigente:
                 self.ultima_orden, self.aceptada = (id_, pedidos), acepta
@@ -130,7 +140,9 @@ def servir(
                 for tipo, campos in lector.alimentar(datos):
                     if de_la_rpi is not None:
                         de_la_rpi.append((tipo, campos))
-                    if tipo == "C":
+                    if tipo == "B":
+                        control.latido(campos, time.monotonic())
+                    elif tipo == "C":
                         cliente.sendall(control.ordenar(campos))
             if falta <= 0:
                 return

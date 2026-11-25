@@ -9,7 +9,7 @@ import pytest
 from arduino_falso import CORRIDA, Control, Corrida, cuerpo, leer_corrida, servir, tramas_de_corrida
 from enlace import ACEPTADO, DESCONOCIDO, NO_ENVIADO, RECHAZADO, Cambios, Resultado, tramas
 from parametros import PARAMETROS
-from uart3 import DE_LA_RPI, Decodificador, armar_cambio, armar_d, armar_estado
+from uart3 import DE_LA_RPI, Decodificador, armar_cambio, armar_d, armar_estado, armar_latido
 
 # Registros con la forma de los JSONL del banco.
 REGISTROS = [
@@ -212,52 +212,84 @@ def con_reloj() -> tuple[Cambios, list[Resultado], Reloj]:
     return Cambios(resultados.append, reloj), resultados, reloj
 
 
+def con_latidos() -> tuple[Cambios, list[Resultado], Reloj]:
+    """Ya contestó 3 S seguidos (ids 1 a 3, cada 500 ms): el control acepta una C con el próximo."""
+    cambios, resultados, reloj = con_reloj()
+    for id_ in (1, 2, 3):
+        reloj.ahora = (id_ - 1) * 0.5
+        assert cambios.al_recibir_s(estado("S", id_)) is None
+    return cambios, resultados, reloj
+
+
 def test_el_cambio_sale_contra_el_s_que_acaba_de_llegar_y_la_k_lo_confirma() -> None:
-    cambios, resultados, _ = con_reloj()
-    assert cambios.al_recibir_s(estado("S", 1)) is None  # sin pedido no se manda nada
+    cambios, resultados, _ = con_latidos()
     cambios.pedir(PEDIDOS)
-    s = estado("S", 2)
+    s = estado("S", 4)
     assert cambios.al_recibir_s(s) == armar_cambio(s, PEDIDOS)
-    cambios.al_recibir_respuesta("K", estado("K", 2, vt_ml=410))
+    cambios.al_recibir_respuesta("K", estado("K", 4, vt_ml=410))
     assert resultados == [Resultado(ACEPTADO, PEDIDOS, PEDIDOS)]
-    assert cambios.al_recibir_s(estado("S", 3)) is None  # terminada: no se reenvía
+    assert cambios.al_recibir_s(estado("S", 5)) is None  # terminada: no se reenvía
+
+
+def test_no_manda_la_c_hasta_haber_contestado_tres_s_seguidos() -> None:
+    """El control rechaza (N) una C si antes no recibió 3 latidos válidos, cada uno a menos de 750 ms del anterior."""
+    cambios, _, reloj = con_reloj()
+    cambios.pedir(PEDIDOS)
+    assert cambios.al_recibir_s(estado("S", 1)) is None
+    reloj.ahora = 0.5
+    assert cambios.al_recibir_s(estado("S", 2)) is None
+    reloj.ahora = 1.0
+    s = estado("S", 3)
+    assert cambios.al_recibir_s(s) == armar_cambio(s, PEDIDOS)  # su B sale antes que la C: es el tercero
+
+
+def test_si_los_s_se_cortan_vuelve_a_contar_los_latidos() -> None:
+    cambios, _, reloj = con_latidos()
+    reloj.ahora = 1.8  # 800 ms sin S: el control vuelve a contar desde cero
+    cambios.pedir(PEDIDOS)
+    assert cambios.al_recibir_s(estado("S", 4)) is None
+    reloj.ahora = 2.3
+    assert cambios.al_recibir_s(estado("S", 5)) is None
+    reloj.ahora = 2.8
+    s = estado("S", 6)
+    assert cambios.al_recibir_s(s) == armar_cambio(s, PEDIDOS)
 
 
 def test_n_es_rechazo_y_trae_los_parametros_que_siguen_aplicados() -> None:
-    cambios, resultados, _ = con_reloj()
+    cambios, resultados, _ = con_latidos()
     cambios.pedir(PEDIDOS)
-    cambios.al_recibir_s(estado("S", 2))
-    cambios.al_recibir_respuesta("N", estado("N", 2))
+    cambios.al_recibir_s(estado("S", 4))
+    cambios.al_recibir_respuesta("N", estado("N", 4))
     assert resultados == [Resultado(RECHAZADO, PEDIDOS, {**PEDIDOS, "vt_ml": 400})]
 
 
 def test_una_k_con_otros_valores_no_cuenta_como_aceptado() -> None:
-    cambios, resultados, _ = con_reloj()
+    cambios, resultados, _ = con_latidos()
     cambios.pedir(PEDIDOS)
-    cambios.al_recibir_s(estado("S", 2))
-    cambios.al_recibir_respuesta("K", estado("K", 2, vt_ml=420))
+    cambios.al_recibir_s(estado("S", 4))
+    cambios.al_recibir_respuesta("K", estado("K", 4, vt_ml=420))
     assert [r.estado for r in resultados] == [DESCONOCIDO]
 
 
 def test_una_respuesta_a_otra_orden_no_la_resuelve() -> None:
-    cambios, resultados, _ = con_reloj()
+    cambios, resultados, _ = con_latidos()
     cambios.pedir(PEDIDOS)
-    cambios.al_recibir_s(estado("S", 2))
-    cambios.al_recibir_respuesta("K", estado("K", 1, vt_ml=410))
+    cambios.al_recibir_s(estado("S", 4))
+    cambios.al_recibir_respuesta("K", estado("K", 3, vt_ml=410))
     assert resultados == []
 
 
 def test_sin_respuesta_reenvia_la_misma_c_y_a_los_3_s_es_desconocido() -> None:
     """La misma C (mismo id y CRC del S original): el control no la vuelve a aplicar, solo contesta."""
-    cambios, resultados, reloj = con_reloj()
-    cambios.pedir(PEDIDOS)
-    primera = cambios.al_recibir_s(estado("S", 2))
-    reloj.ahora = 0.5
-    assert cambios.al_recibir_s(estado("S", 3)) == primera
-    reloj.ahora = 2.99
+    cambios, resultados, reloj = con_latidos()
+    cambios.pedir(PEDIDOS)  # en t = 1,0 s
+    primera = cambios.al_recibir_s(estado("S", 4))
+    reloj.ahora = 1.5
+    assert cambios.al_recibir_s(estado("S", 5)) == primera
+    reloj.ahora = 3.99
     cambios.vencer()
     assert resultados == []
-    reloj.ahora = 3.0
+    reloj.ahora = 4.0
     cambios.vencer()
     assert resultados == [Resultado(DESCONOCIDO, PEDIDOS, None)]
     assert cambios.al_recibir_s(estado("S", 9)) is None
@@ -271,14 +303,23 @@ def test_si_no_llega_ningun_s_en_3_s_el_cambio_no_se_mando() -> None:
     assert resultados == [Resultado(NO_ENVIADO, PEDIDOS, None)]
 
 
+def test_si_no_se_juntan_tres_latidos_en_3_s_el_cambio_no_se_mando() -> None:
+    cambios, resultados, reloj = con_reloj()
+    cambios.pedir(PEDIDOS)
+    for i in range(4):  # S cada 1 s: el control nunca junta 3 latidos seguidos
+        reloj.ahora = float(i)
+        assert cambios.al_recibir_s(estado("S", i + 1)) is None
+    assert resultados == [Resultado(NO_ENVIADO, PEDIDOS, None)]
+
+
 def test_de_a_una_orden_y_cada_una_contra_su_propio_s() -> None:
-    cambios, resultados, _ = con_reloj()
+    cambios, resultados, _ = con_latidos()
     cambios.pedir(PEDIDOS)
     cambios.pedir({**PEDIDOS, "vt_ml": 420})
-    cambios.al_recibir_s(estado("S", 2))
-    cambios.al_recibir_respuesta("K", estado("K", 2, vt_ml=410))
+    cambios.al_recibir_s(estado("S", 4))
+    cambios.al_recibir_respuesta("K", estado("K", 4, vt_ml=410))
     assert [r.estado for r in resultados] == [ACEPTADO]
-    s = estado("S", 3)
+    s = estado("S", 5)
     assert cambios.al_recibir_s(s) == armar_cambio(s, {**PEDIDOS, "vt_ml": 420})
 
 
@@ -311,8 +352,8 @@ def corrida_larga(segundos: float) -> Corrida:
 def test_con_el_arduino_falso_el_cambio_se_aplica_y_vuelve_en_el_s_y_en_la_p() -> None:
     resultados: list[Resultado] = []
     cambios = Cambios(resultados.append)
-    cambios.pedir(PEDIDOS)
-    recibidas = por_el_puerto(corrida_larga(1.2), 30, velocidad=1, cambios=cambios)
+    cambios.pedir(PEDIDOS)  # apenas conecta: sale con el tercer S, después de 3 latidos
+    recibidas = por_el_puerto(corrida_larga(1.8), 45, velocidad=1, cambios=cambios)
     assert resultados == [Resultado(ACEPTADO, PEDIDOS, PEDIDOS)]
     ultimo_s = [c for _, (tipo, c) in recibidas if tipo == "S"][-1]
     assert ultimo_s["vt_ml"] == 410 and ultimo_s["revision"] == 1
@@ -323,25 +364,33 @@ def test_con_el_arduino_falso_un_valor_invalido_vuelve_rechazado() -> None:
     resultados: list[Resultado] = []
     cambios = Cambios(resultados.append)
     cambios.pedir({**PEDIDOS, "fr_x10": 65})  # fuera de paso: la pantalla no lo deja elegir, pero el control decide
-    por_el_puerto(corrida_larga(0.6), 10, velocidad=1, cambios=cambios)
+    por_el_puerto(corrida_larga(1.3), 30, velocidad=1, cambios=cambios)
     assert [(r.estado, r.aplicados["fr_x10"]) for r in resultados] == [(RECHAZADO, 200)]
 
 
 def test_el_arduino_falso_contesta_las_c_como_el_firmware() -> None:
-    """enlace_procesamiento.cpp: solo contra el último S; una C repetida (mismo id y valores) no se reaplica."""
+    """enlace_procesamiento.cpp: pide 3 latidos seguidos, solo acepta contra el último S y no reaplica una C repetida."""
     control = Control()
     control.ver(*ESPERADAS[0])
-    viejo = Decodificador().alimentar(control.snapshot())[0][1]
-    ultimo = Decodificador().alimentar(control.snapshot())[0][1]
 
-    def c(s: dict[str, object], **cambios: int) -> dict[str, object]:
-        return Decodificador(largos=DE_LA_RPI).alimentar(armar_cambio(s, {**PEDIDOS, **cambios}))[0][1]
+    def s(latido_en: float) -> dict[str, object]:
+        snapshot = Decodificador().alimentar(control.snapshot())[0][1]
+        control.latido(Decodificador(largos=DE_LA_RPI).alimentar(armar_latido("B", snapshot))[0][1], latido_en)
+        return snapshot
 
-    assert control.ordenar(c(viejo))[2:3] == b"N" and control.revision == 0  # contra un S que ya no es el último
-    assert control.ordenar(c(ultimo))[2:3] == b"K" and control.revision == 1
-    assert control.ordenar(c(ultimo))[2:3] == b"K" and control.revision == 1  # repetida: contesta igual
-    assert control.ordenar(c(ultimo, vt_ml=420))[2:3] == b"N"  # mismo S, otros valores: no es la misma orden
-    assert control.parametros["vt_ml"] == 410
+    def ordenar(snapshot: dict[str, object], **cambios: int) -> bytes:
+        c = Decodificador(largos=DE_LA_RPI).alimentar(armar_cambio(snapshot, {**PEDIDOS, **cambios}))[0][1]
+        return control.ordenar(c)[2:3]
+
+    s1, s2 = s(0.0), s(0.5)
+    assert ordenar(s2) == b"N"  # 2 latidos: todavía no
+    s3 = s(1.0)
+    assert ordenar(s1) == b"N" and control.revision == 0  # contra un S que ya no es el último
+    assert ordenar(s3) == b"K" and control.revision == 1
+    assert ordenar(s3) == b"K" and control.revision == 1  # repetida: contesta igual, no reaplica
+    assert ordenar(s3, vt_ml=420) == b"N"  # mismo S, otros valores: no es la misma orden
+    s4 = s(2.0)  # 1 s sin latidos: el control vuelve a contar desde cero
+    assert ordenar(s4, vt_ml=430) == b"N" and control.parametros["vt_ml"] == 410
 
 
 def test_corrida_real_de_agustina_completa_es_valida() -> None:
