@@ -135,7 +135,7 @@ class Cliente:
         if self.pendiente:raise ValueError('Hay una orden pendiente')
         if not self.snapshot or self.reloj()-self.recibido>=.4:raise ValueError('Esperar snapshot reciente')
         if self.ultimo_id_orden==self.snapshot.campos['id']:raise ValueError('Esperar siguiente snapshot antes de otra orden')
-        if self.snapshot.campos['equipo']&0xb9:raise ValueError('Equipo inhibido o historia incompleta')
+        if self.snapshot.campos['equipo']&0xf9:raise ValueError('Equipo inhibido o historia incompleta')
         if len(valores)!=6:raise ValueError('Se requieren seis parametros')
         for k,x,(lo,hi,paso) in zip(PARAMETROS,valores,((100,600,10),(60,300,10),(10,30,5),(50,200,10),(150,700,10),(21,100,1))):
             if not isinstance(x,int) or not lo<=x<=hi or x%paso:raise ValueError('Valor o paso invalido: '+k)

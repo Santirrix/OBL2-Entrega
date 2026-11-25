@@ -125,3 +125,18 @@ VALIDACION
 
 Memoria verificada con Uno compacto:32198flash/1299SRAM; quedan58bytes de flash.
 El HEX incluido corresponde a las fuentes y constantes identificadas por SHA256.
+
+ADENDA CLINICA 0.12.1-TWI (25/11/2026)
+El encuadre UART3 y el contrato de transacciones anteriores se conservan.
+En clinico la base de tiempo es autonoma de10ms. No espera K/S por USB.
+La version llega en E OTRO CLINICO_10MS 0.12.1-twi. En ingenieria se conserva
+H por USB y el identificador0.11-proto de las pruebas anteriores.
+En clinico, bit6 del estado de equipo es FALLO TEMPORAL ENCLAVADO, no un
+ensayo COM. Rechaza C nuevas y mantiene valvulas/piloto cerrados y buzzer.
+El cliente de referencia incorpora ese bit a las inhibiciones.
+TWI_ERR indica estado esperado/observado de I2C; no es una alarma clinica nueva.
+El modo autonomo paso la captura Wokwi de21,5122s (516T/43S/6R, errores[]).
+Memoria Uno compacto:31366flash y1091SRAM globales. Plazo oficial fisico pendiente.
+La app real de procesamiento/base(cf2ca7f) requiere adaptacion: su propuesta
+ASCII/V/Q/C/Z/F no equivale al contrato UART3 ya validado. No se declaran
+integradas las dos aplicaciones ni completado el apagado del OS de la RPi.

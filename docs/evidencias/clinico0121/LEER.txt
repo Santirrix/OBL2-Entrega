@@ -1,0 +1,13 @@
+
+Evidencias del cierre 0.12.1-twi.
+escritorio.json y regresion-ingenieria.json: ejecutados por Codex en su workspace
+con las fuentes del parche0.12.1 y las constantes prueba02 correspondientes.
+Wokwi fue ejecutado por el usuario. Su aceptacion final esta en:
+resultados/clinico0121_21s_20261125_121603/verificacion_wokwi.json
+El diagnostico corto aceptado es resultados/i2c0121_20261125_120610.json.
+Las otras carpetas clinico012 e i2c012 conservan intentos/diagnosticos previos:
+no reemplazan la evidencia final y no acreditan la version final.
+No se incluyen ejecutables de escritorio, builds Arduino ni capturas temporales
+de firmware/simulacion. La captura VCD final queda junto a su verificacion.
+Los bytes del HEX local se identifican por SHA256 en compilacion-reportada.json;
+el binario se genera desde fuentes y no se versiona.

@@ -7,7 +7,7 @@ def main():
     repo=a.repo.resolve();fw=Path(__file__).resolve().parents[1];out=a.salida.resolve();out.mkdir(parents=True,exist_ok=True)
     diario=out/'continuacion_procesamiento.json';resumen=out/'verificacion_procesamiento.json'
     def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
-    fuentes=[*(fw/'firmware_base').glob('*.cpp'),*(fw/'firmware_base').glob('*.h'),fw/'firmware_base/firmware_base.ino',
+    fuentes=[*(fw/'firmware_base').glob('*.cpp'),*(fw/'firmware_base').glob('*.h'),*(fw/'firmware_base').glob('*.inc'),fw/'firmware_base/firmware_base.ino',
              *(fw/'tests').glob('*.cpp'),*(fw/'tests').glob('*.h'),*(fw/'tests').glob('*.py'),fw/'tests/test_peer_procesamiento.mjs',
              fw/'simulacion/protocolo_procesamiento.py',fw/'simulacion/procesamiento_chip/procesamiento.chip.wasm',fw/'simulacion/procesamiento_chip/procesamiento_ensayo.chip.wasm']
     identidad={str(f):sha(f) for f in fuentes}
@@ -32,7 +32,7 @@ def main():
             finally:print((d/'log.txt').read_text(encoding='utf-8',errors='replace'),end='',flush=True)
     def compilar(d,kernel=False):
         exe=d/'prueba.exe';src=[fw/'tests/procesamiento.cpp',fw/'firmware_base/enlace_procesamiento.cpp',fw/'firmware_base/configuracion.cpp'] if kernel else [fw/'tests/firmware_host.cpp',*(fw/'firmware_base').glob('*.cpp')]
-        run(['g++','-std=c++11','-Wall','-Wextra','-Werror','-DGASES_DIAGNOSTICO=0','-I'+str(fw/'tests'),*src,'-o',exe],d);return str(exe)
+        run(['g++','-std=c++11','-Wall','-Wextra','-Werror','-DGASES_DIAGNOSTICO=0','-DMODO_INGENIERIA=1','-I'+str(fw/'tests'),*src,'-o',exe],d);return str(exe)
     try:
         unit=paso('compilar_kernel',lambda d:compilar(d,True));paso('kernel',lambda d:run([unit],d))
         paso('codec',lambda d:run([sys.executable,fw/'tests/test_codec_procesamiento.py'],d))

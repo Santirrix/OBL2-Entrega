@@ -77,7 +77,7 @@ void __attribute__((noinline)) EnlaceProcesamiento::recibir(uint8_t b,uint32_t a
     bool ok;
     if(ultimoComando && id==ultimoComando)ok=aceptado && crc==crcComando;
     else {
-      ok=vigente && buenos>=3 && !alarma && !(actual.watchdog&0xb9);
+      ok=vigente && buenos>=3 && !alarma && !(actual.watchdog&(MODO_INGENIERIA ? 0xb9:0xf9));
       // La conversion signed16 rechaza tambien0x8000..FFFF mediante los limites
       // centrales. Evita duplicar los seis rangos y el arreglo temporal.
       if(ok)ok=configurarParametros((int16_t)leer16(rx+9),(int16_t)leer16(rx+11),

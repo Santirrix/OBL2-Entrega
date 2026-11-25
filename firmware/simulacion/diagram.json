@@ -11,36 +11,32 @@
       "attrs": {}
     },
     {
+      "type": "chip-procesamiento",
+      "id": "procesamiento",
+      "top": 200,
+      "left": 350,
+      "attrs": {}
+    },
+    {
+      "type": "chip-sensores_clinicos",
+      "id": "sensores",
+      "top": -100,
+      "left": 350,
+      "attrs": {}
+    },
+    {
       "type": "wokwi-logic-analyzer",
       "id": "receptor",
       "top": 0,
-      "left": 300,
+      "left": 650,
       "attrs": {
-        "channelNames": "SOFT_TX,D1,D2,D3,D4,D5,D6,D7",
+        "channelNames": "SOFT_TX,O2,AIRE,INSP,BUZZER,HOLD,FALLO_SDP,RELOJ_FIXTURE",
+        "filename": "clinico012",
         "bufferSize": "1000000"
       }
-    },
-    {
-      "type": "chip-procesamiento",
-      "id": "procesamiento",
-      "top": 160,
-      "left": 350,
-      "attrs": {}
     }
   ],
   "connections": [
-    [
-      "uno:9",
-      "receptor:D0",
-      "green",
-      []
-    ],
-    [
-      "uno:GND.1",
-      "receptor:GND",
-      "black",
-      []
-    ],
     [
       "uno:9",
       "procesamiento:RX",
@@ -48,45 +44,129 @@
       []
     ],
     [
-      "uno:8",
       "procesamiento:TX",
+      "uno:8",
+      "green",
+      []
+    ],
+    [
+      "uno:A0",
+      "sensores:O2",
+      "green",
+      []
+    ],
+    [
+      "uno:A1",
+      "sensores:PAW",
+      "green",
+      []
+    ],
+    [
+      "uno:A2",
+      "sensores:RES",
+      "green",
+      []
+    ],
+    [
+      "uno:A3",
+      "sensores:BAT",
+      "green",
+      []
+    ],
+    [
+      "uno:2",
+      "sensores:MAINS",
+      "green",
+      []
+    ],
+    [
+      "uno:11",
+      "sensores:SW",
+      "green",
+      []
+    ],
+    [
+      "uno:12",
+      "sensores:RAIL",
+      "green",
+      []
+    ],
+    [
+      "uno:A4",
+      "sensores:SDA",
+      "green",
+      []
+    ],
+    [
+      "uno:A5",
+      "sensores:SCL",
+      "green",
+      []
+    ],
+    [
+      "uno:9",
+      "receptor:D0",
       "green",
       []
     ],
     [
       "uno:4",
-      "procesamiento:FAULT",
+      "receptor:D1",
       "green",
       []
     ],
     [
       "uno:5",
-      "procesamiento:CRC",
+      "receptor:D2",
       "green",
       []
     ],
     [
       "uno:6",
-      "procesamiento:OLD",
+      "receptor:D3",
       "green",
       []
     ],
     [
       "uno:7",
-      "procesamiento:ACK",
+      "receptor:D4",
+      "green",
+      []
+    ],
+    [
+      "uno:13",
+      "receptor:D5",
+      "green",
+      []
+    ],
+    [
+      "sensores:FAULT",
+      "receptor:D6",
+      "green",
+      []
+    ],
+    [
+      "sensores:CLOCK",
+      "receptor:D7",
       "green",
       []
     ],
     [
       "uno:GND.1",
       "procesamiento:GND",
-      "green",
+      "black",
       []
     ],
     [
-      "uno:1",
-      "procesamiento:USB",
-      "blue",
+      "uno:GND.1",
+      "sensores:GND",
+      "black",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "receptor:GND",
+      "black",
       []
     ]
   ]

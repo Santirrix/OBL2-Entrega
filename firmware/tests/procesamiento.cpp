@@ -38,5 +38,18 @@ int main(){
  b[2]='Q';cerrarCRC(b,11);recibir(e,b,11,4103);assert(e.extraerComandos()==1);
  estado.watchdog=24;assert(e.iniciarEnvio(4600,estado));for(uint8_t i=0;i<28;i++)assert(e.siguienteByte(s[i]));e.finalizarEnvio(4600);codificarHeartbeat(b,s);b[2]='F';cerrarCRC(b,11);recibir(e,b,11,4601);assert(e.extraerComandos()==2);
  const uint8_t texto[]={'1','2','3','4','5','6','7','8','9'};assert(crcProcesamiento(texto,9)==0x29b1);
+#if !MODO_INGENIERIA
+ // Un fallo del planificador debe rechazar una orden NUEVA aun con HB valido.
+ estado.watchdog=64;capturarEstadoProcesamiento(estado);assert(e.iniciarEnvio(5100,estado));
+ for(uint8_t i=0;i<28;i++)assert(e.siguienteByte(s[i]));
+ e.finalizarEnvio(5100);codificarHeartbeat(b,s);recibir(e,b,11,5101);
+ memcpy(c+3,s+3,4);memcpy(c+7,s+26,2);memcpy(c+9,s+13,12);c[9]=420&255;c[10]=420>>8;cerrarCRC(c,23);
+ recibir(e,c,23,5102);assert(ack[2]=='N' && vt_ml==410 && revisionParametros()==1);
+ estado.watchdog=0;capturarEstadoProcesamiento(estado);assert(e.iniciarEnvio(5600,estado));
+ for(uint8_t i=0;i<28;i++)assert(e.siguienteByte(s[i]));
+ e.finalizarEnvio(5600);codificarHeartbeat(b,s);recibir(e,b,11,5601);
+ memcpy(c+3,s+3,4);memcpy(c+7,s+26,2);cerrarCRC(c,23);recibir(e,c,23,5602);
+ assert(ack[2]=='K' && vt_ml==420 && revisionParametros()==2);
+#endif
  std::puts("OK: heartbeat, duplicados, parametros atomicos, COM1500ms/3B y Q/F explicitos");
 }

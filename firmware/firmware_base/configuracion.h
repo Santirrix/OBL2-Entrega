@@ -1,4 +1,8 @@
 #pragma once
+#ifndef MODO_INGENIERIA
+#define MODO_INGENIERIA 0
+#endif
+#define VERSION_CLINICA "0.12.1-twi"
 
 const int  VERSION_PROTOCOLO = 1;
 
@@ -78,7 +82,11 @@ const unsigned char PIN_TX_PROCESAMIENTO = 9;
 #if ENSAYO_TIEMPOS_MCU
 const char FIRMWARE[] = "0.10.5-time";
 #else
+#if MODO_INGENIERIA
 const char FIRMWARE[] = "0.11-proto";
+#else
+const char FIRMWARE[] = VERSION_CLINICA;
+#endif
 #endif
 #elif ENSAYO_CALIBRACION_MEZCLADOR
 const char FIRMWARE[] = "0.10.2-mix";
@@ -96,7 +104,7 @@ const char FIRMWARE[] = "0.10-adc-cal";
 
 // En modo ingenierÃ­a los parÃ¡metros se cargan acÃ¡ y la base de tiempo es el tick del banco.
 
-const bool MODO_INGENIERIA = true;
+// MODO_INGENIERIA es una seleccion de compilacion, no una orden remota.
 
 extern int vt_ml, fr_x10, ie_x10, peep_x10, plim_x10, fio2_pct;
 
@@ -117,4 +125,8 @@ uint32_t revisionParametros();
 
 #if ENSAYO_FALLO_SECUENCIADOR && ENSAYO_APNEA_HASTA <= ENSAYO_APNEA_DESDE
 #error "La ventana de fallo del secuenciador debe tener fin posterior al inicio."
+#endif
+
+#if !MODO_INGENIERIA && (!MODO_CONTROL_VENTILACION || ENSAYO_EQUIPO || ENSAYO_COM_PROCESAMIENTO || ENSAYO_TIEMPOS_MCU || ENSAYO_DIAGNOSTICO_USB)
+#error "Perfil clinico: control normal, sin inyecciones del banco ni instrumentacion USB."
 #endif

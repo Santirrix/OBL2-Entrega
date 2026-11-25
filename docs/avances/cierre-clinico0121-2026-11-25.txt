@@ -1,0 +1,22 @@
+CIERRE DEL MODO CLINICO AUTONOMO EN SIMULACION — 25/11/2026
+
+Firmware0.12.1-twi. Implementacion y validacion en escritorio/Wokwi aprobadas.
+Compilacion Uno(OBL2 compacto):flash31366/32256; globales1091/2048.
+Margen890bytes flash y957bytes para pila/locales.
+
+Escritorio:5/5 casos de modo clinico, driver TWI, planificador y enlace.
+Regresion: codec9/9, parametros8/8 y14/14 alarmas/R2/R6.
+Wokwi I2C:407lecturas CRC validas de407; sin errores TWI;94T en4,0979s.
+Wokwi completo:21,5122s;516T,43snapshots,6R; errores[].
+Intervalos T:38,825/40,001/40,405ms (min/mediana/max).
+Comprobadas adquisicion/salidas, perdida/recuperacion de red y falla/recuperacion
+CRC del SDP. El fixture no modela un pulmon para validar precision de volumen.
+
+Evidencia del usuario:
+resultados/clinico0121_21s_20261125_121603/verificacion_wokwi.json
+La verificacion declara ok=true y validacion_temporal_oficial=false.
+
+Pendientes separados: hardware Uno/RPi/sensores/actuadores reales, calibracion
+fisica, frecuencia/puntos del piloto y plazo temporal oficial del banco.
+Siguiente carril: integrar la app de procesamiento/base(cf2ca7f) con UART3.
+Firmware remoto revisado:0.11(223b334); preservar/guardar0.12.1local al integrar.

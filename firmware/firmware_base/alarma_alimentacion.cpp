@@ -1,4 +1,5 @@
 #include "alarma_alimentacion.h"
+#include "configuracion.h"
 
 void AlarmaAlimentacion::reiniciar() {
   iniciada=encendida=pendiente=false;
@@ -24,7 +25,7 @@ bool AlarmaAlimentacion::actualizar(uint32_t tick,int din,long dt,CambioAlimenta
     entradaAnterior=presente;
     pendiente=true;
   }
-  const uint32_t ms=encendida ? 1000u : 100u;
+  const uint32_t ms=MODO_INGENIERIA ? (encendida ? 1000u : 100u) : 1000u;
   const uint32_t necesarios=(ms+(uint32_t)dt-1)/(uint32_t)dt;
   if(tick-desde<necesarios)return false;
   encendida=!presente;

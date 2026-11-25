@@ -243,7 +243,9 @@ void reiniciarControl(long dt_ms) {
 
 void controlar(unsigned long tick, const Sensores &s, Actuadores &a) {
   a = Actuadores{};
+#if MODO_INGENIERIA
   capaSensores.desdeBanco(tick,s);
+#endif
   const MedidasSensores &m=capaSensores.medidas();
   if(!protecciones.permiteVentilar())return;
   if(!m.ceroListo || !m.valida)return;

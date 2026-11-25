@@ -1,0 +1,19 @@
+{
+  "name": "Fixture ADC y SDP810 clinico",
+  "author": "OBL2",
+  "pins": [
+    "O2",
+    "PAW",
+    "RES",
+    "BAT",
+    "MAINS",
+    "SW",
+    "RAIL",
+    "FAULT",
+    "CLOCK",
+    "SCL",
+    "SDA",
+    "GND"
+  ],
+  "controls": []
+}

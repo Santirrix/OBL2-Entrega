@@ -10,6 +10,9 @@
 #include <string.h>
 
 #include "configuracion.h"
+#if !MODO_INGENIERIA
+#include "modo_clinico.h"
+#endif
 #include "puerto_banco.h"
 #if ENSAYO_DIAGNOSTICO_USB
 #include "diagnostico_usb.h"
@@ -60,7 +63,7 @@ static AlarmaAlimentacion alarmaAlimentacion;
 static bool huboActuadoresSesion=false,comPorInformar=false;
 static unsigned long ultimoTickUSB=0;
 static bool sensorFallaInformada=false;
-#if !defined(__AVR__) || ENSAYO_DIAGNOSTICO_RECURSOS || !MODO_CONTROL_VENTILACION
+#if (MODO_INGENIERIA && !defined(__AVR__)) || ENSAYO_DIAGNOSTICO_RECURSOS || !MODO_CONTROL_VENTILACION
 static bool ceroInformado=false;
 #endif
 #if !ENSAYO_TIEMPOS_MCU && (!defined(__AVR__) || ENSAYO_EQUIPO)
@@ -74,6 +77,9 @@ static uint16_t nAireAdc=0;
 void capturarEstadoProcesamiento(EstadoProcesamiento &e) {
   e.revision=revisionParametros();e.watchdog=protecciones.estado() | (ENSAYO_COM_PROCESAMIENTO ? 64u:0u);e.alarmas=0;
   if(colaProcesamientoFallida())e.watchdog|=128;
+#if !MODO_INGENIERIA
+  if(fallaPlanificadorClinico())e.watchdog|=64;
+#endif
   e.parametros[0]=vt_ml;e.parametros[1]=fr_x10;e.parametros[2]=ie_x10;
   e.parametros[3]=peep_x10;e.parametros[4]=plim_x10;e.parametros[5]=fio2_pct;
 #if MODO_CONTROL_VENTILACION
@@ -95,34 +101,51 @@ void capturarEstadoProcesamiento(EstadoProcesamiento &e) {
 
 bool conectado = false;
 
+#if MODO_INGENIERIA
 static unsigned long ultimaPresentacion = 0;
+#endif
 
+#if MODO_INGENIERIA
 static char linea[65];
+#endif
 // Uso exclusivo del hilo principal. enviar() copia al puerto antes de reutilizar.
 // El checksum usa su propio cc[3], sin modificar este cuerpo.
 static char salidaSerie[64];
 
+#if MODO_INGENIERIA
 static uint8_t largo = 0;
+#endif
 
+#if MODO_INGENIERIA
 static bool finCR = false;
+#endif
 
+#if MODO_INGENIERIA
 static bool descartar = false;
+#endif
 
 static bool reinicioPendiente = true;
 // Antes de la primera K, bytes binarios fuera de una trama son ruido de
 // arranque. Se registran aparte; nunca se descartan bytes dentro de $...LF.
+#if MODO_INGENIERIA
 static bool primeraKRecibida=false;
+#endif
+#if MODO_INGENIERIA
 static uint16_t ruidoInicioPendiente=0;
+#endif
 static float oxigenoMedidoPct = 20.95f;
 static float presionMedida = 0;
 
+#if MODO_INGENIERIA
 static uint16_t invalidasPendientes = 0;
+#endif
 #if ENSAYO_DIAGNOSTICO_USB
 static DiagnosticoUsb diagUsb;
 static uint32_t ultimoByteUsb=0;
 static bool silencioUsbInformado=false;
 #endif
 
+#if MODO_INGENIERIA
 static void registrarInvalida() {
 #if ENSAYO_DIAGNOSTICO_USB
   diagUsb.rechazar();
@@ -142,10 +165,13 @@ static uint8_t calcularChecksum(const char *cuerpo, const char *fin) {
 
 }
 
+#endif
+
 // EnvÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­a "$<cuerpo>*CC\n".
 
 static void enviar(const char *cuerpo) {
 
+#if MODO_INGENIERIA
   const uint8_t x=calcularChecksum(cuerpo,cuerpo+strlen(cuerpo));
   const uint8_t alto=x>>4,bajo=x&15;
   char cc[3]={(char)(alto<10 ? '0'+alto : 'A'+alto-10),
@@ -160,6 +186,7 @@ static void enviar(const char *cuerpo) {
   puertoBanco.print(cc);
 
   puertoBanco.write('\n');
+#endif
   if(cuerpo[0]=='T' || cuerpo[0]=='R' || cuerpo[0]=='L' || cuerpo[0]=='E' || cuerpo[0]=='P')
     transmitirDatosProcesamiento(cuerpo);
 
@@ -193,6 +220,7 @@ static void avisarEquipo(unsigned long tick) {
 #endif
 }
 
+#if MODO_INGENIERIA
 static void enviarPresentacion() {
 
   char *const c=salidaSerie;
@@ -203,6 +231,7 @@ static void enviarPresentacion() {
 
 }
 
+#endif
 #if ENSAYO_DIAGNOSTICO_USB
 static void enviarDiagnosticoUsb(unsigned long tick) {
   // U es hexadecimal de32bits; N,V,E,X de16bits. P contiene la longitud
@@ -269,7 +298,7 @@ static bool enviarResumen() {
     r.vtiValido ? lroundf(r.vti):(long)INT32_MIN,r.vteValido ? lroundf(r.vte):(long)INT32_MIN,
     lroundf(r.frecuencia*10),lroundf(r.oxigeno));
   enviar(cuerpo);
-#if !defined(__AVR__) || ENSAYO_DIAGNOSTICO_CONTROL
+#if (MODO_INGENIERIA && !defined(__AVR__)) || ENSAYO_DIAGNOSTICO_CONTROL
   FORMATEAR_SERIE(cuerpo, 60, "D,%lu,prev=%u corte=%u fin=%u pulso=%u autopeep=%u cont=%u",
            (unsigned long)r.tick, (unsigned)r.bloqueoPreventivo, (unsigned)r.cortePresion,
            (unsigned)r.motivoFinEntrega, (unsigned)r.pulsado, (unsigned)r.autoPeep,
@@ -307,6 +336,7 @@ static bool enviarResumen() {
 
 // ----------------------------------------------------------- RecepciÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³n de tramas
 
+#if MODO_INGENIERIA
 static int hex(char c) {
 
   if (c >= '0' && c <= '9') return c - '0';
@@ -401,38 +431,8 @@ static void procesarLinea(char *l) {
 
     escala_dp = valores[2];
 
-    conectado = true;
-#if ENSAYO_TIEMPOS_MCU
-    tiemposMcu.reiniciar();
-#endif
-    primeraKRecibida=true;
-    huboActuadoresSesion=false;comPorInformar=comFallaActiva();
-    reiniciarMedicionFlujo();
-    protecciones.nuevaSesion();
-#if !ENSAYO_TIEMPOS_MCU && (!defined(__AVR__) || ENSAYO_EQUIPO)
-    equipoInformado=255;
-#endif
-    reiniciarControl(dt_ms);
-    sensorFallaInformada=false;
-#if !defined(__AVR__) || ENSAYO_DIAGNOSTICO_RECURSOS || !MODO_CONTROL_VENTILACION
-    ceroInformado=false;
-#endif
-#if ENSAYO_O2_ADC_AIRE
-    sumaAireAdc=0;nAireAdc=0;
-#endif
-#if MODO_CONTROL_VENTILACION
-    alarmaPawAlta.reiniciar();
-    alarmaPeepBaja.reiniciar();
-    alarmaVtAlto.reiniciar();
-    alarmaVtBajo.reiniciar();
-    alarmasFio2.reiniciar();
-    alarmaApnea.reiniciar();
-    alarmaAlimentacion.reiniciar();
-#endif
-    revisionInformada = revisionParametros();
-
-    enviarParametros(0);
-#if !defined(__AVR__) || ENSAYO_DIAGNOSTICO_RECURSOS || !MODO_CONTROL_VENTILACION
+#include "inicio_control.h"
+#if (MODO_INGENIERIA && !defined(__AVR__)) || ENSAYO_DIAGNOSTICO_RECURSOS || !MODO_CONTROL_VENTILACION
     FORMATEAR_SERIE(salidaSerie,64,"D,0,sens=adc1 cal=%u",capaSensores.calibrada() ? 1u : 0u);
     enviar(salidaSerie);
 
@@ -473,235 +473,7 @@ static void procesarLinea(char *l) {
   } else if (tipo == 'S' && conectado && valores[0] >= 0 &&
 
              valores[5] >= 0 && valores[5] <= 255) {
-#if ENSAYO_DIAGNOSTICO_USB
-    diagUsb.aceptar();
-#endif
-
-    unsigned long tick = (unsigned long)valores[0];
-
-    Sensores sensores = {valores[1], valores[2], valores[3], valores[4], (int)valores[5]};
-#if ENSAYO_COM_PROCESAMIENTO
-    for(uint8_t i=0;i<4;i++)digitalWrite(4+i,(sensores.din & (2<<i)) ? HIGH : LOW);
-#endif
-
-    Actuadores actuadores;
-
-#if ENSAYO_DIAGNOSTICO_RECURSOS || !MODO_CONTROL_VENTILACION
-    const unsigned long inicio = relojMicros();
-#endif
-    prepararEntradaEquipo(sensores.din);atenderProteccionesEquipo();
-
-    capaSensores.desdeBanco(tick,sensores);
-    const MedidasSensores &medida=capaSensores.medidas();
-    presionMedida=medida.paw;
-    oxigenoMedidoPct=medida.o2Pct;
-#if ENSAYO_O2_ADC_AIRE
-    if(tick>=4000 && tick<6000 && medida.valida){sumaAireAdc+=medida.adc.o2;++nAireAdc;}
-    if(tick==5999)capaSensores.comprobarAire(nAireAdc==2000 ? sumaAireAdc/2000.0f : -1);
-#endif
-#if ENSAYO_CALIBRACION_FLUJO
-#if ENSAYO_CALIBRACION_JERINGA
-    // La jeringa del banco usa aire conocido. DP es digital y no depende del
-    // cero ADC de presion: no perder el comienzo de la primera embolada.
-    actualizarMedicionFlujo(tick,sensores.dp,escala_dp,dt_ms,20.95f);
-#else
-    if(medida.valida)actualizarMedicionFlujo(tick, medida.adc.dp, escala_dp, dt_ms, oxigenoMedidoPct);
-#endif
-#endif
-    controlar(tick, sensores, actuadores);
-
-#if MODO_CONTROL_VENTILACION
-    ResultadoFio2 resultadoFio2;
-    alarmasFio2.actualizar(tick,medida.o2Pct,medida.valida && capaSensores.calibrada(),fio2_pct,
-      gasFallaActiva(),dt_ms,resultadoFio2);
-    CambioAlimentacion cambioAlimentacion;
-    const bool cambioAlim=alarmaAlimentacion.actualizar(tick,sensores.din,dt_ms,cambioAlimentacion);
-    // Combinar causas: resolver ALIM no debe apagar un watchdog persistente.
-    if(alarmaAlimentacion.activa())actuadores.buzzer=1;
-#endif
-#if ENSAYO_DIAGNOSTICO_RECURSOS || !MODO_CONTROL_VENTILACION
-    const unsigned long controlUs = relojMicros() - inicio;
-#endif
-
-    if (reinicioPorWatchdog() || comFallaActiva() || colaProcesamientoFallida()) actuadores.buzzer = 1;
-    if(capaSensores.falla() || (medida.ceroListo && !medida.valida))actuadores.buzzer=1;
-#if MODO_CONTROL_VENTILACION
-    if(!capaSensores.calibrada())actuadores.buzzer=1;
-#endif
-
-    buzzerBaseEquipo(actuadores.buzzer);
-    protecciones.muestra(tick,millis(),medida.paw,medida.valida && medida.ceroListo,plim_x10,
-                         rielValvulasPresente(),actuadores);
-#if ENSAYO_TIEMPOS_MCU
-    const uint32_t calculoMcu=deltaMcu(inicioMcu,micros());
-#endif
-    aplicarActuadores(tick, actuadores);
-#if ENSAYO_TIEMPOS_MCU
-    puertoBanco.flush();
-    const uint32_t aMcu=deltaMcu(inicioMcu,micros());
-#endif
-    aplicarHardwareEquipo();
-#if MODO_CONTROL_VENTILACION
-    CambioPawAlta equipoPaw;
-    if(alarmaPawAlta.equipo(tick,(protecciones.estado()&EQ_VINSP)!=0,medida.paw,plim_x10,equipoPaw)) {
-      enviarAlarma(tick,0,true,equipoPaw.pico_x10,equipoPaw.limite_x10);
-    }
-#endif
-    avisarEquipo(tick);
-    huboActuadoresSesion=true;ultimoTickUSB=tick;
-    // Terminar de enviar A antes de ocupar CPU con UART de procesamiento.
-    if (ENSAYO_UART_SOFTWARE) puertoBanco.flush();
-    transmitirCargaUart(tick);
-#if !defined(__AVR__) || ENSAYO_DIAGNOSTICO_RECURSOS || !MODO_CONTROL_VENTILACION
-    if(medida.ceroListo && !ceroInformado) {
-      FORMATEAR_SERIE(salidaSerie,64,"D,%lu,adc0=%ld/%ld",tick,
-        lroundf(capaSensores.ceroPaw()*100),lroundf(capaSensores.ceroReservorio()*100));
-      enviar(salidaSerie);ceroInformado=true;
-    }
-#endif
-    const bool sensorFalla=capaSensores.falla() || (medida.ceroListo && !medida.valida)
-#if MODO_CONTROL_VENTILACION
-      || !capaSensores.calibrada()
-#endif
-      ;
-    if(sensorFalla && !sensorFallaInformada) {
-      FORMATEAR_SERIE(salidaSerie,64,"E,%lu,SENSOR_FALLA,ADC/O2",tick);
-      enviar(salidaSerie);
-    }
-    sensorFallaInformada=sensorFalla;
-
-    if (tick % 4 == 0) enviarTelemetria(tick);
-#if MODO_CONTROL_VENTILACION
-    CambioPawBaja baja;
-    if (extraerCambioPawBaja(baja)) {
-      enviarAlarma(baja.tick,1,baja.activa,baja.valor,baja.limite);
-    }
-    if (pawBajaActiva() || alarmaApnea.activa()) alarmaPeepBaja.inhibirActivacion();
-    if (pawBajaActiva() || alarmaPawAlta.activa() || alarmaApnea.activa()) alarmaVtBajo.inhibirActivacion();
-    if(pawBajaActiva())alarmaVtAlto.inhibirActivacion();
-    if(extraerFalloSecuenciador()) {
-      FORMATEAR_SERIE(salidaSerie,60,"E,%lu,SECUENCIADOR,sin inicio",tick);
-      enviar(salidaSerie);
-    }
-    CambioGas gas;
-    if(extraerCambioGas(gas)) {
-      enviarAlarma(gas.tick,8,gas.activa,gas.linea,0);
-    }
-    if(cambioAlim) {
-      enviarAlarma(cambioAlimentacion.tick,9,cambioAlimentacion.activa,cambioAlimentacion.valor,1);
-    }
-    for(uint8_t i=0;i<resultadoFio2.cantidad;i++) {
-      const CambioFio2 &c=resultadoFio2.cambios[i];
-      enviarAlarma(c.tick,c.alta ? 6:7,c.activa,c.valor,c.limite,c.valorValido);
-
-    }
-#if !defined(__AVR__) || ENSAYO_DIAGNOSTICO_RECURSOS
-    const bool resumenEnviado=enviarResumen();
-    DiagnosticoGas dg;
-    if(!resumenEnviado && extraerDiagnosticoGas(dg)) {
-      char *const aviso=salidaSerie;
-      FORMATEAR_SERIE(aviso,60,"D,%lu,gas=%u/%u r=%d/%d p=%u w=%u",
-        (unsigned long)dg.tick,(unsigned)dg.aire,(unsigned)dg.o2,dg.ratioAire,dg.ratioO2,
-        (unsigned)dg.sondeo,(unsigned)dg.demora);
-      enviar(aviso);
-    }
-#else
-    enviarResumen();
-#endif
-#endif
-    if (revisionInformada != revisionParametros()) {
-#if MODO_CONTROL_VENTILACION
-      alarmaPawAlta.reiniciarPersistencias();
-      alarmaPeepBaja.reiniciarPersistencias();
-      alarmaVtAlto.reiniciarPersistencias();
-      alarmaVtBajo.reiniciarPersistencias();
-#endif
-      enviarParametros(tick);
-      revisionInformada = revisionParametros();
-    }
-
-    // Agrupar errores limita el trÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡fico y conserva A como primera respuesta.
-
-    char *const diagnostico=salidaSerie;
-
-    if (reinicioPendiente) {
-
-      if (reinicioPorWatchdog()) {
-
-        FORMATEAR_SERIE(diagnostico, 60, "E,%lu,WATCHDOG,wdt", tick);
-
-      } else {
-
-        FORMATEAR_SERIE(diagnostico, 60, "E,%lu,REINICIO,boot", tick);
-
-      }
-
-      enviar(diagnostico);
-
-      reinicioPendiente = false;
-
-    } else if (invalidasPendientes) {
-
-      FORMATEAR_SERIE(diagnostico, 60, "E,%lu,TRAMA_INVALIDA,cantidad=%u",
-
-               tick, (unsigned)invalidasPendientes);
-
-      enviar(diagnostico);
-
-      invalidasPendientes = 0;
-
-    }
-
-    if(ruidoInicioPendiente) {
-      FORMATEAR_SERIE(diagnostico,60,"E,%lu,OTRO,RUIDO_INICIO cantidad=%u",tick,(unsigned)ruidoInicioPendiente);
-      enviar(diagnostico);ruidoInicioPendiente=0;
-    }
-
-#if ENSAYO_DIAGNOSTICO_RECURSOS || !MODO_CONTROL_VENTILACION
-    if (tick % 100 == 0) {
-
-#if ENSAYO_CALIBRACION_O2
-      FORMATEAR_SERIE(diagnostico, 60, "D,%lu,adc_o2=%u o2_x100=%ld pf_x100=%ld",
-               tick,(unsigned)medida.adc.o2,lroundf(oxigenoMedidoPct*100),lroundf(medida.pawFiltradaHpa*100));
-#else
-      FORMATEAR_SERIE(diagnostico, 60, "D,%lu,ram=%d control_us=%lu",
-
-               tick, ramLibre(), controlUs);
-#endif
-
-      enviar(diagnostico);
-#if ENSAYO_CALIBRACION_MEZCLADOR
-      FORMATEAR_SERIE(diagnostico, 60, "D,%lu,mix=%s pulsos=%u",
-               tick, estadoCalibracionMezclador(), pulsosCalibracionMezclador());
-      enviar(diagnostico);
-#endif
-    }
-
-    // Separar memoria/tiempo del tick de O2 para limitar la rafaga de salida.
-    if(tick%100==2) {
-      FORMATEAR_SERIE(diagnostico,60,"D,%lu,ram=%d control_us=%lu",tick,ramLibre(),controlUs);
-      enviar(diagnostico);
-    }
-
-#endif
-#if defined(__AVR__)
-    if (ENSAYO_BLOQUEO_WATCHDOG && tick == 50) {
-      // A ya se enviÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³. Vaciar UART permite observar el ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âºltimo tick antes del bloqueo.
-      puertoBanco.flush();
-      while (true) {}
-    }
-#endif
-#if ENSAYO_TIEMPOS_MCU
-    // Drenaje conservador de T/R/L/E. El coste del D de medicion va despues.
-    puertoBanco.flush();
-    const uint32_t relojMcu=micros();
-    if(tiemposMcu.agregar(calculoMcu,aMcu,deltaMcu(inicioMcu,relojMcu))) {
-      FORMATEAR_SERIE(salidaSerie,64,"D,%lu,m=%08lX/%08lX/%08lX/%08lX/64",tick,
-        (unsigned long)tiemposMcu.maximos[0],(unsigned long)tiemposMcu.maximos[1],
-        (unsigned long)tiemposMcu.maximos[2],(unsigned long)relojMcu);
-      enviar(salidaSerie);tiemposMcu.reiniciar();
-    }
-#endif
+#include "muestra_control.h"
   } else if (tipo == 'X' && conectado && valores[0] >= 0) {
 
     conectado = false;
@@ -714,9 +486,28 @@ static void procesarLinea(char *l) {
 
 }
 
+#else
+
+void iniciarSesionClinica() {
+  dt_ms=10;escala_dp=60;
+#include "inicio_control.h"
+  FORMATEAR_SERIE(salidaSerie,64,"E,0,OTRO,CLINICO_10MS %s",FIRMWARE);enviar(salidaSerie);
+}
+void muestraClinica(uint32_t tick,const EntradasAdc &adc,long escala) {
+  escala_dp=escala;capaSensores.desdeAdc(tick,adc);
+  Sensores sensores={adc.dp,0,0,0,adc.din};
+#include "muestra_control.h"
+}
+void eventoClinico(uint32_t tick,const char *texto,long valor) {
+  FORMATEAR_SERIE(salidaSerie,64,"E,%lu,OTRO,%s=%ld",(unsigned long)tick,texto,valor);enviar(salidaSerie);
+}
+#endif
+
 void iniciarSesion() {
 
+#if MODO_INGENIERIA
   puertoBanco.begin(250000);
+#endif
   iniciarEnsayoUart();
 
 }
@@ -725,6 +516,7 @@ void atenderSesion() {
 
   atenderProcesamiento(false);
 
+#if MODO_INGENIERIA
   if (MODO_INGENIERIA && !conectado && millis() - ultimaPresentacion >= 500) {
 
     ultimaPresentacion = millis();
@@ -777,6 +569,7 @@ void atenderSesion() {
 
   }
 
+#endif
   atenderProcesamiento();
   if(extraerFalloCola()) {
     FORMATEAR_SERIE(salidaSerie,64,"E,%lu,OTRO,UART_TX_SAT",ultimoTickUSB);enviar(salidaSerie);
@@ -812,4 +605,3 @@ void atenderSesion() {
   }
 
 }
-

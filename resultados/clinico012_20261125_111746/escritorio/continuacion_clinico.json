@@ -1,0 +1,545 @@
+{
+  "fuentes": {
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\adquisicion_sensores.h": "b3185e563ac50bab4e996a2ee3b70da6973a9592431fc7f410c856986e07f793",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarmas_fio2.cpp": "de5c2d0cf7067997ef32e8f3b6bd2b4c1b6f8d825dcaf791d9e39690f8c159cd",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarmas_fio2.h": "ea85acecb1fe805a5459f2b5d70bb4084ae7df3b42b2223f9017ca6c2e6c05b6",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_alimentacion.cpp": "def603a2374a1702e98cf2d5874750ba7b085ea33a7b9d0cde9a32c476e75902",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_alimentacion.h": "154fc6c2251e5a1b6279c2015cd8206d1d1b174e68fcb7cb8a437db92f79f917",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_apnea.cpp": "a5c1321e2e26f730890a8a99a198131042ea9c1d366f7b7a3194098b4811e423",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_apnea.h": "417a1b742f5b128f6d70456b39be5aa8a6af36e8e3fc16c3d8f9d9bb6b2eda31",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_limite.h": "b2d506ddfe8f52a975d1bdf22e6d6744d7fcad81905dc31cde354d807ac339ef",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_paw_alta.cpp": "e6b34294c87e5aca13d3f749175a8367e45e5b97bbf607ca38a782592937eef6",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_paw_alta.h": "1a3c1bcd5772136980bf68ec9f42cd2ba603b9df037181c9e5b6f5f5092e8700",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_paw_baja.cpp": "c712244b5a7121e91887f3fe8dbde4b2d7beefc2d3f7a31ff478686fa106ef1d",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_paw_baja.h": "388cd3f31c1c7a77d10fbdee8a1a7795800acb559218473465459526da2e041e",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_peep_baja.cpp": "09f62d441b31cb740d453a1c3775754b1d344ed7a81cff4a2bc52743f9fd946c",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_peep_baja.h": "3200256c26384a4508ad6a8f2f3448796d0edbc0157b222ffb623ec2a4f59a43",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_vt_alto.cpp": "5a45a72928548da891c0406b1272bd3c96c461d35922a6a0119c45b579f995ae",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_vt_alto.h": "6e09c0adc2fcdc8bf76cef0cfa27f484245e238350bc40eb900647d84952c0e6",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_vt_bajo.cpp": "3ab818e804eb3a30630125dccd73b69debaf6c9525019c202ea367c78fe21eb3",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\alarma_vt_bajo.h": "048ba54e5c3c9ce1538620982cf6934fa84a94e3fe2ca79574cb6b431e5351fb",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\bus_sdp810.h": "bcff935e540b625e0a309880d84c9603724e0222c8f6cd81c0812c4c9d88208f",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\calibracion_flujo.h": "b427730d78252f64f83f51ba9aa93e49dde8bde7eaf624f87241ae23b9ae1c27",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\calibracion_mezclador.cpp": "7b9709448190ff1e87ea95d5450325e5e1de193d9670fe4fa17c75b8b5767112",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\calibracion_mezclador.h": "fe1cf5750f64f028100adc108c0f0d8b45aa6d14fdf0ad0a463527d246e806df",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\calibracion_o2_adc.h": "c304ea9829fb2ce138696a66594acae656cdc0be8b0c49f14cdab04d2430e434",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\calibracion_piloto.h": "26e4c11617a6057849a61e2fe8f780f56b6723266a4afc8b3f730194aaf6daf5",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\calibracion_sensores.h": "16f8529f7d85d3ea008f27eabcc95d83fffa1430b7930ebc1e8a26eb140176ef",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\capa_sensores.cpp": "47256437c7b5846d6cb90394fe5b474aba6785bf539c418a608f76b57ffe324e",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\capa_sensores.h": "b8d44a7203afd3f9bd872594eacddb0aeac4db95d144ac77fe3ab4b4e03ff7f7",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\compensacion_peep.cpp": "223137ee0654520756cf0fff058d501cafb13ce0d07fee2b55b098da9774d10d",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\compensacion_peep.h": "138572a7a85768d51451461131080d87e7e83b061b2c5f6d3dcf7e4958609563",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\configuracion.cpp": "5c3cb9f6780642b76e94c005a70cdf56ff87967dec866d67372d4bbeff9a8b6a",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\configuracion.h": "fe152dd75933d84a1287f7a084306fdd565aa8b7610d905e60fa0986a27fbfb7",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\control.cpp": "aa86f46a4b7c0b1e6aa8c44b36addcb8d29f8fc0e9034ba316fa66f353ca2226",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\control.h": "12255e931a52af4611327e1f7690295b0cf1741e399e7ae4081cd7e361245b90",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\diagnostico.cpp": "802a9ef63d78c2d7bec23eca17f49c98e1131091c22600b0f72ed61fc7ca5314",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\diagnostico.h": "579f466e280a6274a134ded557b97c45c615bc4aed70ebb1132edb95c2d47b2b",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\diagnostico_usb.h": "0291ad9af92c091c673f6e1ba8086c84d8c0b1ab1d01ee454528c486610acf2e",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\enlace_procesamiento.cpp": "cf173de3af8f0104c93c971f2ef31a99008883f39470670ee226d51a5f516077",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\enlace_procesamiento.h": "b730285185adf6e2db1f2ac2bd5a3e219e4f8f4da2bc4d4a1edf3132f7dd2604",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\ensayo_uart.cpp": "5042198de576ca5e5483435c0110933c19753ef3caef46758dfbcb01cc7695d7",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\ensayo_uart.h": "fd8e052d070a89382cf337414fe911d17727492841bf872390a1919cccba8281",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\equipo_hardware.cpp": "341a2e9afc516be922a2009bd3a41550620f5b1465c40d63def4b25629d9fe69",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\firmware_base.ino": "eb87ecddcde0e571b2899333b4f4f9b2fcf91021c658f9201a2d1d7923e64476",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\firmware_base.ino.arduino_standard.hex": "dd22d2acde6874a9e39af0e8aa166460c4b246b74ee701552f22e20d72b20d1f",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\firmware_base.ino.standard.hex": "0b7c2c888311e5dc22cf60214759bee2d115177a447d1023171489024f8ed6e2",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\firmware_base.ino.with_bootloader.standard.hex": "9b71a4b8d243549f00567874397d4e36a4467cf1325d47cf2daacb53e4431d33",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\formato_serie.cpp": "e4323b362afcc85da0e24fd803d560ad17a580ea81b765d64a0f84d973c81ebe",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\formato_serie.h": "cf922ad3fc7701f23ef040d43b086a198093a10436170b1630458b0ecb8b47c5",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\gestion_gases.cpp": "f470aa88142e60a8d15361931e21a73c40e68499a0de58bbe84c771204ae0139",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\gestion_gases.h": "5f4d5b5d95f1c6a4e9b81b879bb5eed36acab4a866cf541a41d9f8bfba6a1038",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\inicio_control.h": "33b0a26db4b14713b376901fe9a83595cee9a6b852177d2d9313750ac07402e5",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\inicio_control.inc": "33b0a26db4b14713b376901fe9a83595cee9a6b852177d2d9313750ac07402e5",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\medicion_flujo.cpp": "850aa04d6ba27f4b4ee6bfb8e679294fcec8f3e306f34dc1a209fc3bbc5e2551",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\medicion_flujo.h": "3060ac45f3b3364504cd98244cb1b9f37159462efd0656080c7611aaf6136d19",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\medicion_o2.cpp": "74cc1705bcd1610e5d1522f21efbcb1503a296465fa41a6f56136582040ee5c9",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\medicion_o2.h": "1724fc753b29df692608d5029744c2398bd1147d29acbcba984555748bd58e96",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\modo_clinico.cpp": "d3be79eb7fcbfa5463e6f9481cd963ab2a9be44024d5291dccdb304d8569c036",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\modo_clinico.h": "87cc055ab159e7c60a6792b1d1d3f85acc540d6c3dfff0d4da118b3d9e7bf2b5",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\muestra_control.h": "9366c58ef626abe956647866dc375959ff0a2fbfe5897c40cb9f790a64b497e1",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\muestra_control.inc": "9366c58ef626abe956647866dc375959ff0a2fbfe5897c40cb9f790a64b497e1",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\planificador_clinico.h": "4fafa3dd4299bf292f121a885280994c084c501a19ae53b8d455a83a8c3d2002",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\protecciones_equipo.cpp": "8c22576fc6c9a6ebfa917b3cfc0dfea7af27596c1c7470e55f9ce489100a1152",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\protecciones_equipo.h": "a9b8601ae1a8caef930ffd9165bf2ad7c722bc2dd78dda22fdecf73f0d21c5c7",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\protocolo_sesion.cpp": "e72b8e5016e6e7e83b585001b8188478725ed531c1470da2a1efd3806baddfe1",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\protocolo_sesion.h": "535635f2f79a7aa95be49cce2d1e2f5cf20dfe3b1680dc59f11d79c48bb6d450",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\puerto_banco.h": "fc94891f9d630efb680c30a92bfaac9cedce52f4effb0162035e1062eb0d42a6",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\sensores_actuadores.cpp": "4a4c5033ed949eaf19fbff14cddc262d38d448b421a15f7e7f54511a7b7e2e15",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\sensores_actuadores.h": "257d25660199a8b1146e5780906f98d5c8da55c2257e81ba523147967f9c6abe",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\sensores_uno.h": "793149f674426407dcb476096b63f6aba697da2eddade288d25165682ea8a243",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\supervision.cpp": "a98e4ba15f3dd8038445c12572ca4454fa84818d659c9573eb5418c09a615bda",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\supervision.h": "c640c61f3333da06fba981720f27ec2b870ed673817a4a55d578e3601a006d2c",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\tiempos_mcu.h": "1129ce368105cd417c09ad568331249821c8aeea075ee66ccef3ceb75f27f307",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\uart_bits.h": "dc84ffd21492c553838f429e30a427d4a8d80ce39a988bcb8e2c8dcc988dad2a",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\uart_procesamiento.cpp": "b807697aa4ebe6dcb3c1445cb84c155b4b94305c30978031d2d1a4c5ca829c9c",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\uart_temporizada.cpp": "087825bba4024a23940c20aac25a9d3e362c54f0f5d709ee5627adf583b47fa8",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\uart_temporizada.h": "849ef416cf33da15c61ae2142f62d3821cfa8ca66bfb3ea717c916af1a0068a5",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\tests\\bus_sdp810.cpp": "babdca115977ed475ca2eb796ed1de27178e6305413217b1ea757839c1d5a2a1",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\tests\\procesamiento.cpp": "bfe347fa0ec96528503d0cef161b62ad2029ee2d2982c9c8a80f07c1eaf0c841",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\tests\\test_sensores_clinicos.mjs": "02ab44dd6ad81f20db2407151e7108f8e72de26b74650187dbc3d8d130576496",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\tests\\test_verificar_clinico.py": "f6cdbf8c053004cba0fbf20e885fc2394249c211e2407a5c20e26b69224bdc98",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\simulacion\\procesamiento_chip\\sensores_clinicos.chip.wasm": "79dadd4308b5a0963b3168a9fb0300d69e4a8c0b086643ddb06685a17424ce79",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\simulacion\\verificar_clinico_vcd.py": "0460f83df77979af09825f6820f5ae8f9a7d2172fa989f6f6d1687d4ef99b72f",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\simulacion\\verificar_uart_vcd.py": "e72fa1dffb265da943a911040eeafe4d5fcaaf7bb4fea810fd3fc7e9ce3fdf05",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\simulacion\\protocolo_procesamiento.py": "c5180a3f242dfd1154a46bc9c4f1c360662e18811123be22fb5edc76b4cd5b34",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\tests\\clinico_hal\\Arduino.h": "be4fdbf7bf82d2c7cdb6ce33787b17c0ac3817e0c28a267a7fb510aed6ef0456",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\tests\\clinico_hal\\Wire.h": "6ecbc1d5265ab12fe4495761241fafd2f77823039e4b3178e05490590ee3ad61",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\tests\\probar_clinico.py": "280abccd498afefc5fdfcb401bcb9f4362d5167f3086c9ac9726edee0e224762",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\tests\\clinico_host.cpp": "674633734a3ed9799b96e6d3150f879bf6f563cc9961cb6f09e989311a1c36fc",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\tests\\planificador_clinico.cpp": "856b7520223100c480279670ed2afa8690817e4443dac2f1c582903d7f9bf213",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\tests\\SoftwareSerial.h": "bb5571e0f30b6eb3a0241dc784847f197071a8cd9a9b43f2e466c81c2de7a6ac"
+  },
+  "pasos": {
+    "compilar_planificador": {
+      "resultado": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_planificador\\prueba.exe",
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_planificador\\prueba.exe": "f9d27cc44da16bf930bdd75549bb5cb3514b73193b578ea10f705c5d0c416d1b",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_planificador\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_planificador\\stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "planificador": {
+      "resultado": "OK: 10ms, sin rafagas, omisiones y rollover de micros; piloto nominal\r\n",
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\planificador\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\planificador\\stdout.txt": "2d691dff49a4d73f84d9a0c7bc03d5647bfcb75292d97fae8d1d75c2d1a6a5fd"
+      }
+    },
+    "compilar_twi": {
+      "resultado": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_twi\\prueba.exe",
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_twi\\prueba.exe": "2dc2fb1a64d7494c84d4bdec1f5ee72e850f2aebc2675a32da2d320d92957129",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_twi\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_twi\\stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "twi": {
+      "resultado": "OK: TWI0x25, 0x3615,9bytes/ACK/NACK, timeout total1500us, STOP/reset y rollover\r\n",
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\twi\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\twi\\stdout.txt": "5bf56be1ec64936dd4857a2762249a55479a3cb6943d8c9a4895b1d52ccc255a"
+      }
+    },
+    "compilar_enlace_clinico": {
+      "resultado": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_enlace_clinico\\prueba.exe",
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_enlace_clinico\\prueba.exe": "82373f715afa61654c20822ad305546ee1030ce9a332d69fce3e8fccb9a3f0b3",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_enlace_clinico\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_enlace_clinico\\stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "enlace_clinico": {
+      "resultado": "OK: heartbeat, duplicados, parametros atomicos, COM1500ms/3B y Q/F explicitos\r\n",
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\enlace_clinico\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\enlace_clinico\\stdout.txt": "12de503ee7170ca309037bc890a51a5bc6fe1b1d73d4404834c626e61434ea88"
+      }
+    },
+    "compilar_clinico": {
+      "resultado": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_clinico\\prueba.exe",
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_clinico\\prueba.exe": "3a18a9c772d555818538f1685044b3a2d263b0a7d81a7e52303f5b261858ec4e",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_clinico\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\compilar_clinico\\stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "fixture_wasm": {
+      "resultado": "OK: fixture WASM real, ABI I2C/DAC, comando SDP, espera20ms, 1999 lecturas, CRC y fallas programadas\n",
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\fixture_wasm\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\fixture_wasm\\stdout.txt": "17b108b5d0c03952a5275957c185cf0f62b1b396fa432e83e1fa43f8d37368b7"
+      }
+    },
+    "verificador_vcd": {
+      "resultado": "",
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\verificador_vcd\\stderr.txt": "a80285ad84a57e55a37cb37608c68cf20865051c30b0f0ae162b98778092931e",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\verificador_vcd\\stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "normal": {
+      "resultado": {
+        "ok": true,
+        "caso": "normal",
+        "muestras": 1200,
+        "telemetria": 285,
+        "alarmas": [
+          {
+            "tick": 33,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 250,
+            "codigo": "ALIM_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 0,
+            "limite": 1
+          },
+          {
+            "tick": 450,
+            "codigo": "ALIM_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 1,
+            "limite": 1
+          }
+        ],
+        "eventos": [
+          {
+            "tick": 0,
+            "codigo": "OTRO",
+            "texto": "CLINICO_10MS"
+          },
+          {
+            "tick": 0,
+            "codigo": "REINICIO",
+            "texto": "boot"
+          },
+          {
+            "tick": 0,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 100,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 200,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 300,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 400,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 500,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 600,
+            "codigo": "SENSOR_FALLA",
+            "texto": "ADC/O2"
+          },
+          {
+            "tick": 600,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 700,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 800,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 900,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 1000,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 1100,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          }
+        ]
+      },
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\normal\\entrada.txt": "ffbe3063a65f87355ada1c6520d50e4b05daf7a4f541f623cdb9210c0574b8b2",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\normal\\resultado.json": "ef81525304ce08daa61a9866af11612a7f9079f1da02b43a15a2cb31ac08dadd",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\normal\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\normal\\stdout.txt": "46f871d9b9ce4d5b7ad1d3b5f9eadc739410fcbd896c54f320df8f5dc03903b5"
+      }
+    },
+    "sin_sdp": {
+      "resultado": {
+        "ok": true,
+        "caso": "sin_sdp",
+        "muestras": 250,
+        "telemetria": 48,
+        "alarmas": [
+          {
+            "tick": 33,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "eventos": [
+          {
+            "tick": 0,
+            "codigo": "OTRO",
+            "texto": "CLINICO_10MS"
+          },
+          {
+            "tick": 0,
+            "codigo": "REINICIO",
+            "texto": "boot"
+          },
+          {
+            "tick": 0,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 100,
+            "codigo": "SENSOR_FALLA",
+            "texto": "ADC/O2"
+          },
+          {
+            "tick": 100,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 200,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          }
+        ]
+      },
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\sin_sdp\\entrada.txt": "c9f48b4835ff03cf86f9f4c9b9b5ec14374c02da04e004b84e2e2cff610ccf8b",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\sin_sdp\\resultado.json": "0ff860bd35b72bc6aed679d7b85ddee89c44193dbfe483807f596f46ca886e7e",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\sin_sdp\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\sin_sdp\\stdout.txt": "bb1e587cb20280a4295afdfa55dc1742465e0e803e70d96fdbe79bc2a18cfd29"
+      }
+    },
+    "hueco": {
+      "resultado": {
+        "ok": true,
+        "caso": "hueco",
+        "muestras": 250,
+        "telemetria": 17,
+        "alarmas": [
+          {
+            "tick": 33,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "eventos": [
+          {
+            "tick": 0,
+            "codigo": "OTRO",
+            "texto": "CLINICO_10MS"
+          },
+          {
+            "tick": 0,
+            "codigo": "REINICIO",
+            "texto": "boot"
+          },
+          {
+            "tick": 0,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 102,
+            "codigo": "OTRO",
+            "texto": "TICK_10MS=1"
+          }
+        ]
+      },
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\hueco\\entrada.txt": "aae3a519676a3021203bc34ce64f347d0d0a3802f7f341f9ca4746b14ea3df86",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\hueco\\resultado.json": "8737e31ec135c173a89c40e0a8629e7e11901ba1a7aca0fe2e69fce0eaed36b4",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\hueco\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\hueco\\stdout.txt": "0628a0f2358e3603d796a800576fad30cb025edf6160a267f8a08bb825518f5d"
+      }
+    },
+    "lento": {
+      "resultado": {
+        "ok": true,
+        "caso": "lento",
+        "muestras": 250,
+        "telemetria": 17,
+        "alarmas": [
+          {
+            "tick": 33,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 99,
+            "codigo": "COM_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 4294967294,
+            "limite": 1500
+          },
+          {
+            "tick": 99,
+            "codigo": "COM_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 0,
+            "limite": 1500
+          }
+        ],
+        "eventos": [
+          {
+            "tick": 0,
+            "codigo": "OTRO",
+            "texto": "CLINICO_10MS"
+          },
+          {
+            "tick": 0,
+            "codigo": "REINICIO",
+            "texto": "boot"
+          },
+          {
+            "tick": 0,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 100,
+            "codigo": "OTRO",
+            "texto": "TICK_10MS=1"
+          }
+        ]
+      },
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\lento\\entrada.txt": "baf96c38528f3c45c9d5fafba81b981520745b8472da61484d8eeb0f5c54f75f",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\lento\\resultado.json": "5d1867d865a3cf64cd97ac9326495698d4cf20cb0f9d4142745e88c5297f8c8d",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\lento\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\lento\\stdout.txt": "e8557f38a397f61bb02ea967919060a14ac0c4870ac9b97569016df9d6ac5761"
+      }
+    },
+    "com": {
+      "resultado": {
+        "ok": true,
+        "caso": "com",
+        "muestras": 1000,
+        "telemetria": 242,
+        "alarmas": [
+          {
+            "tick": 33,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 250,
+            "codigo": "COM_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 1500,
+            "limite": 1500
+          },
+          {
+            "tick": 650,
+            "codigo": "COM_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 0,
+            "limite": 1500
+          }
+        ],
+        "eventos": [
+          {
+            "tick": 0,
+            "codigo": "OTRO",
+            "texto": "CLINICO_10MS"
+          },
+          {
+            "tick": 0,
+            "codigo": "REINICIO",
+            "texto": "boot"
+          },
+          {
+            "tick": 0,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 100,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 200,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 300,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 400,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 500,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 600,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 700,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 800,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          },
+          {
+            "tick": 900,
+            "codigo": "OTRO",
+            "texto": "VBAT_MV=11818"
+          }
+        ]
+      },
+      "archivos": {
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\com\\entrada.txt": "f76facc3721a76fd2a93f74f3a635a53066c908d32730dddc8e410bbb888a5d0",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\com\\resultado.json": "f1de653514e9e0df40febd583c177428b4c0ce9d7211258f825499b17bebf3de",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\com\\stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\clinico012_20261125_111746\\escritorio\\com\\stdout.txt": "40ef8355467af1e274484759b9f5af4228420e6f17211a73b549ac0d2c7c0cf7"
+      }
+    }
+  }
+}
