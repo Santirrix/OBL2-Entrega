@@ -1,34 +1,28 @@
-# Protocolo Uno ↔ RPi (fase 6): propuesta para discutir
+# Enlace Uno ↔ RPi: qué implementa procesamiento del contrato UART3
 
-De Mateo (procesamiento) para Agustina (firmware). Nada de esto está implementado todavía de ningún lado: es para cerrarlo juntos.
+El contrato es el de Agustina: `protocolo-procesamiento-v3.txt`, en la raíz de la rama `firmware/clinico-0121` (firmware 0.12.1-twi). Este archivo no lo reemplaza. Dice qué parte del contrato ya cumple la RPi, dónde está en el código y qué falta.
 
-## Lo que ya está fijo
+La propuesta anterior de este archivo (texto `$...*XOR` y tramas V, Q, C, Z y F) quedó descartada. El firmware validado usa UART3 y la RPi se adaptó a él.
 
-- **Enlace:** D8 (RX) / D9 (TX) del Uno ↔ GPIO14/15 de la RPi, con el conversor BSS138 del esquema.
-- **Trama:** el mismo formato que con el banco: `$TIPO,campo1,...*CC\n`, checksum XOR, 64 caracteres como máximo, y campo vacío = «no disponible».
+## Lo que ya está
 
-## Propuesta
+| Qué | Contrato | En procesamiento |
+|---|---|---|
+| Transporte | D8/D9 del Uno ↔ GPIO14/15 de la RPi, 38400 baudios 8N1, conversor BSS138 | `enlace.BAUDIOS`; puerto `/dev/serial0` |
+| Formato | `A6 03 TIPO`, enteros little endian, CRC16 CCITT-FALSE de todo lo anterior | `uart3.py`. Da los mismos bytes que `protocolo_procesamiento.py` de Agustina: `test_uart3.py` lo compara contra su rama |
+| Telemetría | T, R, L, E y P del banco dentro de tramas D | Se leen con el parser del banco: mismos campos, y vacío = no disponible |
+| Estado | S cada 500 ms: id, revisión, alarmas, los seis parámetros y estado del equipo | La pantalla toma los parámetros aplicados del S, de K/N y de P |
+| Latido | Un B por cada S, con el id y el CRC de ese S. Sin latidos por 1,5 s → COM_FALLA | `enlace.tramas()` lo manda apenas llega el S, sin depender de la pantalla |
+| Cambio de parámetros | C con los seis valores contra un S reciente → K (aceptado) o N (rechazado). Si falta la respuesta, se reenvía la misma C. 3 s sin respuesta = resultado desconocido | `enlace.Cambios`. La pantalla registra `CAMBIO_PARAMETRO` solo con K; si no, `CAMBIO_NO_CONFIRMADO` y un aviso |
+| Versión | En modo clínico: `E OTRO "CLINICO_10MS 0.12.1-twi"` al arrancar | Se muestra en la línea de estado |
+| Tramas dañadas | Se descartan y se cuentan | Cada tramo descartado queda en el log como `TRAMA_INVALIDA` |
 
-**Capa física:** AltSoftSerial (lo pide el PDF de Santiago) a **38400 baudios 8N1**. Se necesita ~1000 B/s y 38400 da ~3800 B/s.
+Para probar sin el Uno, `arduino_falso.py` habla UART3 como el firmware: repite una corrida grabada dentro de tramas D, manda un S cada 500 ms y contesta las C como `enlace_procesamiento.cpp`. No simula COM_FALLA ni cuenta latidos.
 
-**Control → RPi:** las mismas tramas que van al banco, **H, P, T, R, L y E**. Sin las A, que son para el banco.
+## Lo que falta
 
-**RPi → control:** tramas nuevas, con letras que el banco no usa:
-
-| Trama | Campos | Para qué | Respuesta del control |
-|---|---|---|---|
-| `V` | ninguno | Latido, cada 1 s | Ninguna. Si pasan **3 s sin V**: alarma COM_FALLA, que se resuelve cuando vuelve |
-| `Q` | ninguno | "Mandame el estado": la RPi arrancó o se reconectó | Reenvía **H y P** |
-| `C` | `vt_ml,fr_x10,ie_x10,peep_x10,plim_x10,fio2_pct` (como P, sin tick) | Pedido de cambio de parámetros | Si lo acepta: **P** con los valores aplicados. Si no: **E** `OTRO` con texto `RECHAZO <campo>` y P sin cambios |
-| `Z` | `codigo` | El operador silencia una alarma | **L** de esa alarma con estado 2 (silenciada) |
-| `F` | ninguno | FIN_VENTILACION confirmado y log cerrado: la RPi está lista para el corte | Suelta la retención (D13) |
-
-**Apagado suave:** cuando abren el interruptor con ventilación en curso, el control manda **E** `OTRO` con texto `APAGADO`. La RPi lo muestra como alarma, pide confirmación al operador, cierra el log, manda `F` y apaga Linux. Si `F` no llega, el control corta a los ~30 s, como dice el PDF.
-
-## Para decidir juntos
-
-1. ¿Te sirven las letras V, Q, C, Z y F, o preferís otras?
-2. ¿3 s sin latido para COM_FALLA, o otro tiempo?
-3. ¿El rechazo va en una E, o preferís una trama propia?
-4. ¿Silenciar lo decide el control (como acá) o la RPi?
-5. ¿Para cuándo calculás tener AltSoftSerial y la recepción en D8?
+1. **Probar con el Uno real**, primero en Wokwi y después en la placa con el conversor, viendo que no aparezca COM_FALLA y que un cambio vuelva con K.
+2. **Apagado (Q y F).** Q confirma el apagado seguro y F confirma FIN_VENTILACION, siempre contra un S vigente con los bits 3 y 4 del estado del equipo. Antes de Q, la RPi cierra el registro y prepara el apagado del sistema operativo. Falta la pantalla de confirmación del operador y el `shutdown`.
+3. **Silencio.** El control manda las alarmas L solo como activa (1) o resuelta (0). Falta acordar con Agustina cómo silencia la RPi su propio parlante sin resolver la alarma ni apagar el buzzer del Uno. Hoy la pantalla solo reconoce el estado 2, que el firmware no manda.
+4. **Reconexión.** La máscara de alarmas del S dice cuáles están activas al reconectar, pero no trae prioridad, valores ni el historial. Falta mostrarlas y dejar en el log que falta el historial, sin inventar tramas L.
+5. **Estado del equipo.** Falta mostrar los bits del S: watchdog, VINSP trabada, rail de válvulas, fallo temporal (bit 6 en modo clínico), pérdida de cola, etc. También falta separar «hay enlace» de «hay medidas»: el S llega aunque no haya T ni R.

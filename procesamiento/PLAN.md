@@ -1,43 +1,45 @@
 # Plan del carril de procesamiento (Raspberry Pi)
 
-Responsable: Mateo · 24/11/2026
+Responsable: Mateo · 24/11/2026 (estado al 25/11/2026)
 
 Fuentes:
 - `Fase1_para_carril_procesamiento.pdf` (Santiago, 23/11).
 - Banco: `banco_lib/protocolo.py` y `comparar_logs.py`.
-- Firmware de Agustina en `origin/firmware/fase4-control`.
+- Firmware de Agustina en `origin/firmware/fase4-control`; el contrato del enlace, en `protocolo-procesamiento-v3.txt` de `origin/firmware/clinico-0121`.
 
-## Estado (24/11/2026)
+## Estado (25/11/2026)
 
 | Fase | Estado | Archivos |
 |---|---|---|
-| F1 Protocolo | ✅ | `protocolo.py` |
-| F2 Datos simulados (Arduino falso A) | ✅ | `enlace.py`, `arduino_falso.py` |
+| F1 Protocolo | ✅ UART3 con CRC16; los cuerpos D usan el parser del banco | `uart3.py`, `protocolo.py` |
+| F2 Datos simulados (Arduino falso A) | ✅ Habla UART3: D, S cada 500 ms y respuestas K/N | `enlace.py`, `arduino_falso.py` |
 | F3 Log | ✅ Pasa `comparar_logs.py` | `registro.py` |
 | F4 Lógica de pantalla (PDF, secciones 1–5) | ✅ | `parametros.py`, `calculos.py`, `alarmas.py` |
 | F5 Interfaz | ✅ Pantalla de 800×480 mínimo | `interfaz.py` |
-| F6 Enlace real y envío de cambios | ⛔ Falta acordar el protocolo | Propuesta en `PROTOCOLO_RPI.md` |
+| F6 Enlace real y envío de cambios | ✅ Latido B y cambios C/K/N. Falta probarlo con el Uno | `enlace.py`, `PROTOCOLO_RPI.md` |
 | F7 Sonido | ✅ Patrones IEC (confirmar con la norma) | `sonido.py` |
-| F7 Apagado suave | ⛔ Necesita el aviso del control | `PROTOCOLO_RPI.md` |
-| Arduino falso B (firmware real) | ⛔ Cuando Agustina tenga las fases 5 y 6 | — |
+| F7 Apagado suave | ⏳ Q/F definidos en el contrato; falta implementarlos | `PROTOCOLO_RPI.md` |
+| Arduino falso B (firmware real) | ⏳ El firmware 0.12.1 ya tiene las fases 5 y 6: falta conectarlo | — |
 | Puesta en marcha en la RPi | 📝 Escrita, sin probar en la placa | `RASPBERRY.md` |
 
 ## 0. ¿Qué depende de Agustina y qué no?
 
 | Tema | ¿Quién lo fija? | Estado |
 |---|---|---|
-| Formato de trama `$TIPO,campos*CC\n` con checksum XOR y 64 caracteres como máximo | **Manual del banco (§4)** | Fijo. El parser se puede escribir ya |
+| Formato de trama `$TIPO,campos*CC\n` con checksum XOR y 64 caracteres como máximo | **Manual del banco (§4)** | Fijo. Por el enlace con la RPi viaja el mismo cuerpo, sin `$` ni checksum, dentro de tramas D de UART3 |
 | Campos de las tramas T, R, L, E, P, D y H | **Manual del banco** | Fijo: T, R, L, E y P tienen 5, 8, 6, 3 y 7 campos. Un campo vacío significa «no disponible» |
 | 11 códigos de alarma; prioridad A/M/B; estado 0 = resuelta, 1 = activa, 2 = silenciada | **Manual del banco** | Fijo |
 | Formato del log de procesamiento (§9.1) | **`comparar_logs.py`** | Fijo. Cada fila es un JSONL con `fecha`, `tick`, `origen`, `tipo`, `codigo`, `estado`, `detalle` y `usuario` |
-| Velocidad, biblioteca serie (Soft vs. AltSoftSerial) y pines | **Acuerdo Mateo + Agustina** | Hoy: SoftwareSerial a 38400 baudios 8N1 en D8/D9. El PDF pide AltSoftSerial |
-| Qué tramas reenvía el control a la RPi | **Acuerdo** | El PDF dice que son las mismas que van al banco. **Hoy no se envía ninguna**: por D9 sale solo un ensayo de 4 bytes (`A5`, tick bajo, tick alto, XOR) |
-| Tramas de la RPi al control (pedido de cambio de parámetros, confirmación o rechazo, heartbeat, FIN_VENTILACION, apagado) | **Acuerdo (fase 6)** | No existen todavía. Hay que diseñarlas juntos |
-| COM_FALLA: cuándo la declara el control | **Acuerdo** | Depende del heartbeat |
+| Velocidad, biblioteca serie y pines | **Acordado (UART3)** | 38400 baudios 8N1 en D8/D9, con la UART temporizada del firmware (Timer1 y PCINT0) en lugar de AltSoftSerial |
+| Qué tramas reenvía el control a la RPi | **Acordado (UART3)** | T, R, L, E y P dentro de D, más S, K y N. La H va solo por USB |
+| Tramas de la RPi al control (pedido de cambio de parámetros, confirmación o rechazo, heartbeat, FIN_VENTILACION, apagado) | **Acordado (UART3)** | B (latido), C (cambio, contestado con K o N), Q (apagado seguro) y F (FIN_VENTILACION) |
+| COM_FALLA: cuándo la declara el control | **Acordado (UART3)** | A los 1,5 s sin un B válido; se resuelve con 3 S/B seguidos |
 
-**Conclusión:** el contenido de los datos ya está definido por el banco, así que se puede arrancar sin esperar. Lo que depende de Agustina es el transporte y los mensajes de vuelta de la RPi al control.
+**Conclusión:** el contenido de los datos lo define el banco, y el transporte, el contrato UART3 de Agustina. De lo que había que acordar, falta el silencio de alarmas (ver `PROTOCOLO_RPI.md`).
 
 ## 1. Preguntas para Agustina
+
+El contrato UART3 (25/11) respondió todas menos la 5. Quedan como registro.
 
 1. ¿Por el enlace con la RPi reenviás exactamente las mismas tramas T, R, L, E, P y H que al banco, con el mismo formato y el mismo tick?
 2. ¿Pasás a AltSoftSerial, como pide el PDF? ¿A qué velocidad? Propuesta: 38400 baudios. La carga es de ~800 B/s solo de T, y 38400 baudios da ~3840 B/s.
@@ -80,7 +82,7 @@ Fuentes:
 
 ### F6. Enlace real (depende de Agustina)
 - Configurar la UART de la Pi: `enable_uart=1`, `dtoverlay=disable-bt` y GPIO14/15.
-- Implementar los mensajes acordados en la sección 1: cambio de parámetros, heartbeat y COM_FALLA.
+- Hecho: el contrato UART3, el latido B por cada S y los cambios con C, K y N (`uart3.py`, `enlace.py`).
 - Probar con el Uno, el conversor de nivel BSS138 y el banco corriendo a la vez. Después correr `comparar_logs.py`.
 
 ### F7. Sonido y apagado

@@ -145,7 +145,7 @@ flowchart LR
 
 - **D3 usa el timer2:** el piloto tiene que estar en un pin del timer2 (D3 o D11), y con eso no se puede usar `tone()`.
 - **D5 y D6 usan el timer0** (`millis()`): son salidas digitales, nunca `analogWrite`.
-- **AltSoftSerial fija D8 (RX) y D9 (TX)** y le quita el PWM a **D10**, que por eso queda libre.
+- **La UART del enlace usa D8 (RX) y D9 (TX)** con el Timer1 y PCINT0: es una UART temporizada propia del firmware, en lugar de AltSoftSerial. Con el Timer1 ocupado, **D10** no tiene PWM y por eso queda libre.
 - **D2, D11 y D12 tienen pull-up o divisor externo:** van en `INPUT`, sin `INPUT_PULLUP`.
 - **Watchdog:** antes de tocar el buzzer, averiguar si el reset fue del watchdog. El bootloader puede borrar MCUSR; la alternativa es una marca en `.noinit`.
 
@@ -185,7 +185,7 @@ Uno D8 (RX, 5 V) ── Q402 BSS138 ── J401.2 ── RPi pin 8  GPIO14 (TXD,
 | Qué | Valor |
 |---|---|
 | Niveles | Uno a 5 V, RPi a 3,3 V. Conversor bidireccional con BSS138, simulado en LTspice en el peor caso (VGS(th) = 1,5 V) |
-| Biblioteca en el Uno | AltSoftSerial (PDF y esquema) |
-| Velocidad | A definir entre firmware y procesamiento en la fase 6. Hoy, 38400 baudios 8N1 |
-| Carga | Las tramas T solas son ~800 B/s (25/s × ~32 B), más R, L, E, el heartbeat y el protocolo |
+| Biblioteca en el Uno | UART temporizada del firmware (Timer1 y PCINT0). El PDF y el esquema decían AltSoftSerial |
+| Velocidad | 38400 baudios 8N1 (contrato UART3, `protocolo-procesamiento-v3.txt`) |
+| Carga | Unos 650 B/s de T (25/s × ~26 B, dentro de D), más 56 B/s de S y las R, L, E y P. Con 38400 baudios entran ~3840 B/s |
 | En la RPi | `enlace.tramas("/dev/serial0")` en `procesamiento/enlace.py` |
