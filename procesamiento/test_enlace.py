@@ -157,8 +157,10 @@ def test_trama_danada_se_descarta_y_el_enlace_sigue() -> None:
         lector = threading.Thread(target=lambda: primera.append(next(enlace)), daemon=True)
         lector.start()
         conexion, _ = servidor.accept()
+        time.sleep(0.2)  # pyserial vacía el buffer al abrir socket://: lo que llega antes se pierde
         conexion.sendall(bytes(mala) + buena)
         lector.join(timeout=5)
+        assert not lector.is_alive(), "no llegó la trama buena en 5 s"
         enlace.close()
         conexion.close()
     assert primera == [("T", {"tick": 0, "paw_x10": -1, "flujo_x10": 3, "vol_ml": 0, "fase": "E"})]
