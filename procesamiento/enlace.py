@@ -1,7 +1,7 @@
 """Enlace con el módulo de control: lo único que la interfaz usa para hablar con el Uno.
 
 Habla el contrato UART3 de Agustina (uart3.py, protocolo-procesamiento-v3.txt): recibe S, K, N y las tramas
-T, R, L, E y P dentro de D, y contesta cada S con su latido B.
+T, R, L, E y P dentro de D, contesta cada S con su latido B y manda los cambios de parámetros (C).
 
 El origen se elige solo con el puerto, el resto del código es igual:
     Uno real en la RPi:     /dev/serial0      (en la PC: COM3, etc.)
@@ -10,15 +10,94 @@ El origen se elige solo con el puerto, el resto del código es igual:
     python enlace.py socket://127.0.0.1:7000      # imprime las tramas que llegan
 """
 
+import queue
 import sys
 import threading
+import time
 from collections.abc import Callable, Iterator
+from dataclasses import dataclass
 
 import serial
 
-from uart3 import Decodificador, armar_latido
+from parametros import PARAMETROS
+from uart3 import Decodificador, armar_cambio, armar_latido
 
 BAUDIOS = 38400  # UART3: D8/D9 del Uno, 8N1
+PLAZO_CAMBIO_S = 3.0  # el plazo del contrato para que el control conteste un cambio
+
+# Cómo termina una orden de cambio de parámetros:
+ACEPTADO = "aceptado"  # K con los valores pedidos
+RECHAZADO = "rechazado"  # N: no se aplicó y siguen los parámetros anteriores
+DESCONOCIDO = "desconocido"  # ni K ni N en 3 s, o una K con otros valores: no es un rechazo, hay que mirar lo aplicado
+NO_ENVIADO = "no enviado"  # no llegó ningún S en 3 s: la orden no salió y no se aplicó
+
+
+@dataclass(frozen=True)
+class Resultado:
+    estado: str
+    pedidos: dict[str, int]
+    aplicados: dict[str, int] | None  # lo que el control dice tener aplicado (K o N); None si no contestó
+
+
+@dataclass
+class _Orden:
+    pedidos: dict[str, int]
+    inicio: float
+    trama: bytes | None = None  # la C, una vez armada contra un S; se reenvía igual hasta que haya respuesta
+    id_s: int | None = None
+
+
+class Cambios:
+    """Las órdenes de cambio de parámetros: de a una, cada una contra el S que acaba de llegar.
+
+    pedir() se llama desde la pantalla y solo deja el pedido en una cola. Todo lo demás lo hace el hilo del
+    enlace, que es el único que escribe al puerto. Cada orden termina en un Resultado, que se entrega a
+    al_resolver. Si falta la respuesta, con cada S se reenvía la MISMA C: el control no la vuelve a aplicar,
+    solo contesta K o N.
+    """
+
+    def __init__(self, al_resolver: Callable[[Resultado], None], reloj: Callable[[], float] = time.monotonic) -> None:
+        self.al_resolver = al_resolver
+        self.reloj = reloj
+        self._entrada: queue.SimpleQueue[tuple[dict[str, int], float]] = queue.SimpleQueue()
+        self._orden: _Orden | None = None
+
+    def pedir(self, parametros: dict[str, int]) -> None:
+        """Los seis parámetros a aplicar juntos. El plazo de 3 s corre desde acá."""
+        self._entrada.put(({c: parametros[c] for c in PARAMETROS}, self.reloj()))
+
+    def al_recibir_s(self, snapshot: dict[str, object]) -> bytes | None:
+        """La C que hay que mandar después del latido de este S, si hay una orden en curso."""
+        self.vencer()
+        if self._orden is None:
+            return None
+        if self._orden.trama is None:
+            self._orden.trama, self._orden.id_s = armar_cambio(snapshot, self._orden.pedidos), int(snapshot["id"])
+        return self._orden.trama
+
+    def al_recibir_respuesta(self, tipo: str, campos: dict[str, object]) -> None:
+        """Una K o una N. Solo cuenta si contesta a la orden en curso (lleva el id de su S)."""
+        if self._orden is None or campos["id"] != self._orden.id_s:
+            return
+        aplicados = {c: int(campos[c]) for c in PARAMETROS}
+        if tipo == "N":
+            self._resolver(RECHAZADO, aplicados)
+        else:
+            self._resolver(ACEPTADO if aplicados == self._orden.pedidos else DESCONOCIDO, aplicados)
+
+    def vencer(self) -> None:
+        """Toma el pedido nuevo, si lo hay, y cierra la orden si pasaron 3 s sin respuesta."""
+        if self._orden is None:
+            try:
+                self._orden = _Orden(*self._entrada.get_nowait())
+            except queue.Empty:
+                return
+        if self.reloj() - self._orden.inicio >= PLAZO_CAMBIO_S:
+            self._resolver(DESCONOCIDO if self._orden.trama else NO_ENVIADO, None)
+
+    def _resolver(self, estado: str, aplicados: dict[str, int] | None) -> None:
+        pedidos, self._orden = self._orden.pedidos, None
+        self.al_resolver(Resultado(estado, pedidos, aplicados))
 
 
 def tramas(
@@ -26,11 +105,13 @@ def tramas(
     baudios: int = BAUDIOS,
     al_descartar: Callable[[str, str], None] | None = None,
     parar: threading.Event | None = None,
+    cambios: Cambios | None = None,
 ) -> Iterator[tuple[str, dict[str, object]]]:
     """Devuelve (tipo, campos) por cada trama válida, en orden de llegada, y contesta cada S con su latido.
 
     Sin latidos por 1,5 s, el control da COM_FALLA y no acepta cambios de parámetros: por eso el latido sale
-    acá, apenas llega el S, y no depende de la pantalla.
+    acá, apenas llega el S, y no depende de la pantalla. Si se pasa cambios, después del latido sale la C de
+    la orden en curso, y las K/N la resuelven.
 
     Lo que no forma una trama válida se descarta y el enlace sigue; si se pasa al_descartar, se llama con
     (datos, motivo) por cada descarte, para registrarlo. Si el puerto no se puede abrir, lanza
@@ -46,8 +127,13 @@ def tramas(
                 datos = s.read(4096)
                 for tipo, campos in decodificador.alimentar(datos):
                     if tipo == "S":
-                        s.write(armar_latido("B", campos))
+                        orden = cambios.al_recibir_s(campos) if cambios else None
+                        s.write(armar_latido("B", campos) + (orden or b""))
+                    elif tipo in ("K", "N") and cambios:
+                        cambios.al_recibir_respuesta(tipo, campos)
                     yield tipo, campos
+                if cambios:
+                    cambios.vencer()
             except serial.SerialException:  # el otro extremo cerró (fin de la corrida o cable desconectado)
                 return
 

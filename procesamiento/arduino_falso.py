@@ -19,7 +19,7 @@ import time
 from collections.abc import Iterable
 from pathlib import Path
 
-from parametros import PARAMETROS
+from parametros import PARAMETROS, es_valido
 from protocolo import armar
 from uart3 import ALARMAS, DE_LA_RPI, Decodificador, armar_d, armar_estado
 
@@ -57,15 +57,23 @@ def cuerpo(tipo: str, campos: dict[str, object]) -> str:
 
 
 class Control:
-    """Lo que cuenta el S: los parámetros aplicados y las alarmas activas, según las P y L que va mandando."""
+    """Lo que cuenta el S: los parámetros aplicados y las alarmas activas, según las P y L que va mandando.
+
+    Contesta las C como enlace_procesamiento.cpp: solo contra el último S, de a una orden, y una C repetida
+    recibe la misma respuesta sin volver a aplicarse. No cuenta latidos (el firmware además pide 3 seguidos).
+    """
 
     def __init__(self) -> None:
         self.id = 0
         self.revision = 0
         self.parametros: dict[str, int] | None = None
         self.alarmas = 0
+        self.tick = 0
+        self.ultima_orden: tuple[int, dict[str, int]] | None = None  # id del S y valores de la última C vigente
+        self.aceptada = False
 
     def ver(self, tipo: str, campos: dict[str, object]) -> None:
+        self.tick = int(campos["tick"])
         if tipo == "P":
             self.parametros = {c: int(campos[c]) for c in PARAMETROS}
         elif tipo == "L":
@@ -74,7 +82,26 @@ class Control:
 
     def snapshot(self) -> bytes:
         self.id += 1
-        return armar_estado("S", self.id, self.revision, self.parametros, self.alarmas, equipo=0)
+        return self._estado("S", self.id)
+
+    def ordenar(self, c: dict[str, object]) -> bytes:
+        """La respuesta a una C: K o N con lo aplicado y, si cambió algo, la P nueva (como el firmware)."""
+        pedidos, id_ = {p: int(c[p]) for p in PARAMETROS}, int(c["id"])
+        if self.ultima_orden and id_ == self.ultima_orden[0]:  # repetida: misma respuesta, sin volver a aplicar
+            acepta, aplicar = self.aceptada and pedidos == self.ultima_orden[1], False
+        else:
+            vigente = id_ == self.id  # contra el último S: una C vieja se rechaza
+            acepta = vigente and all(es_valido(p, v) for p, v in pedidos.items())
+            aplicar = acepta and pedidos != self.parametros
+            if vigente:
+                self.ultima_orden, self.aceptada = (id_, pedidos), acepta
+        if aplicar:
+            self.parametros, self.revision = pedidos, self.revision + 1
+        respuesta = self._estado("K" if acepta else "N", id_)
+        return respuesta + (armar_d(cuerpo("P", {"tick": self.tick, **self.parametros})) if aplicar else b"")
+
+    def _estado(self, tipo: str, id_: int) -> bytes:
+        return armar_estado(tipo, id_, self.revision, self.parametros, self.alarmas, equipo=0)
 
 
 def servir(
@@ -100,9 +127,11 @@ def servir(
                 datos = cliente.recv(1024)
                 if not datos:
                     raise ConnectionError("la interfaz se desconectó")
-                for trama in lector.alimentar(datos):
+                for tipo, campos in lector.alimentar(datos):
                     if de_la_rpi is not None:
-                        de_la_rpi.append(trama)
+                        de_la_rpi.append((tipo, campos))
+                    if tipo == "C":
+                        cliente.sendall(control.ordenar(campos))
             if falta <= 0:
                 return
 
