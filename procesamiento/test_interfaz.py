@@ -1,4 +1,5 @@
 import json
+import math
 import socket
 import subprocess
 import threading
@@ -83,6 +84,7 @@ def test_valores_no_disponibles_se_muestran_con_guion(ventana: Ventana) -> None:
     assert ventana.valores["Ppico"].text() == "14,8"
     assert ventana.valores["Meseta"].text() == "—"
     assert ventana.valores["VTe"].text() == "—"
+    assert ventana.valores["VTi"].text() == "397"  # los enteros, sin decimales
     assert ventana.valores["ΔP"].text() == "—"  # sin meseta no se calcula
 
 
@@ -107,8 +109,9 @@ def test_alarma_del_control(ventana: Ventana) -> None:
 
 def test_sin_datos_no_muestra_valores_viejos(ventana: Ventana) -> None:
     ventana.recibir(*P)
-    ventana.recibir(*R)
     ventana._vigilar()
+    ventana.recibir(*R)
+    assert ventana.valores["Ppico"].text() == "14,8"
     ventana.ultima_trama -= 5  # 5 s sin tramas
     ventana._vigilar()
     assert "SIN DATOS" in ventana.estado_enlace.text()
@@ -140,6 +143,7 @@ def test_dialogo_vt_sugerido(app: QApplication) -> None:
     d = DialogoParametro("vt_ml", 400)
     d.talla.setValue(160)
     d.sexo.setCurrentText("mujer")
+    assert "Peso predicho 52,4 kg" in d.sugerencia.text()
     d._usar_sugerido()
     assert d.valor == 310
     d.accept()
@@ -207,3 +211,53 @@ def test_entra_en_800x480_sin_cortar_textos(app: QApplication, tmp_path: Path) -
     minimo = v.centralWidget().minimumSizeHint()
     destruir(v)
     assert minimo.width() <= 800 and minimo.height() <= 480, minimo
+
+
+def test_se_resalta_solo_por_encima_del_limite(ventana: Ventana) -> None:
+    ventana.recibir(*trama("R", 400, 300, 228, 78, 400, 395, 200, 24))  # ΔP = 15,0: justo en el límite
+    assert ventana.valores["ΔP"].text() == "15,0"
+    ventana.recibir(*trama("R", 404, 300, 229, 78, 600, 595, 300, 100))  # ΔP = 15,1 y consumo de 19 L/min
+    assert ventana.valores["ΔP"].text() == "15,1 ▲"
+    assert ventana.valores["Consumo O2"].text().endswith("▲")
+
+
+def test_dialogo_no_deja_bajar_del_minimo(app: QApplication) -> None:
+    d = DialogoParametro("vt_ml", 110)
+    d.menos.click()
+    assert d.valor == 100 and not d.menos.isEnabled()
+    d.mas.click()
+    assert d.valor == 110 and d.menos.isEnabled()
+    destruir(d)
+
+
+def test_si_el_control_se_reinicia_las_curvas_vuelven_a_empezar(ventana: Ventana) -> None:
+    for tick in (500, 504, 508):
+        ventana.recibir(*trama("T", tick, 50, 100, 200, "I"))
+    assert list(ventana.curvas["paw"].getData()[0]) == [5.0, 5.04, 5.08]  # el tick es de 10 ms
+    ventana.recibir(*trama("T", 0, 50, 100, 0, "E"))  # el tick volvió a 0
+    assert list(ventana.curvas["paw"].getData()[0]) == [0.0]
+
+
+def test_varias_alarmas_muestra_la_mas_grave_y_cuantas_mas_hay(ventana: Ventana) -> None:
+    ventana.recibir(*trama("L", 100, "VT_BAJO", "B", 1, 250, 300))
+    assert "más" not in ventana.banner.text()
+    ventana.recibir(*trama("L", 120, "PAW_ALTA", "A", 1, 360, 350))
+    assert "Presión alta" in ventana.banner.text() and "(+1 más)" in ventana.banner.text()
+
+
+def test_muestra_la_version_del_firmware(ventana: Ventana) -> None:
+    ventana.recibir(*trama("H", 1, "GRUPO-A-C-O", "0.9-control-aj4"))
+    ventana._vigilar()
+    assert "fw 0.9-control-aj4" in ventana.estado.text()
+
+
+def test_un_valor_no_disponible_corta_la_curva(ventana: Ventana) -> None:
+    ventana.recibir(*trama("T", 100, 50, 100, 200, "I"))
+    ventana.recibir(*trama("T", 104, None, 100, 200, "I"))  # sin presión: hueco, nunca 0
+    _, y = ventana.curvas["paw"].getData()
+    assert y[0] == 5.0 and math.isnan(y[1])
+
+
+def test_alarma_silenciada_se_sigue_viendo(ventana: Ventana) -> None:
+    ventana.recibir(*trama("L", 100, "PAW_ALTA", "A", 2, 360, 350))
+    assert "Presión alta" in ventana.banner.text() and "silenciada" in ventana.banner.text()
