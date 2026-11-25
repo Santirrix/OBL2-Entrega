@@ -1,0 +1,51 @@
+VALIDACION DEL ENLACE CON PROCESAMIENTO — FIRMWARE0.11-PROTO
+25/11/2026
+
+ALCANCE APROBADO
+Firmware del enlace en modo ingenieria, pruebas de escritorio y observador Wokwi.
+La integracion con la aplicacion real/RPi y el modo clinico completo siguen pendientes.
+
+ESCRITORIO
+APROBADO:8 casos de parametros y14 regresiones, kernel y9 pruebas de codec.
+Incluye CRC/incompletas, actualizacion atomica, limites/pasos, duplicados/replay,
+heartbeat/COM, Q/F, VTe vacio, saturacion/recuperacion de cola y prueba negativa:
+el observador rechaza una trama alterada incluso con su CRC recalculado.
+Evidencia:resultados/protocolo011_20261125_072515/escritorio/
+
+WOKWI APROBADO
+Evidencia:resultados/wokwi011_reintento_20261125_075056/
+1700 S/A,425 T,5 R,4 L,2 E,1 P en la captura principal.
+3 resumenes con VTe vacio. Confirmacion positiva externa P410.
+El observador valido8 transacciones:4 K,3 N y CRC malo ignorado; luego otro
+cambio a VT410 confirma la comparacion de los cuerpos USB/UART T/R/L/E/P.
+La configuracion de ensayo queda en VT410 en RAM: seleccionar receptor normal
+con preparar_protocolo.py y detener/iniciar Wokwi para volver a los defaults.
+
+RECURSOS
+Uno ATmega328P16MHz; perfil Arduino Uno (OBL2 compacto).
+Flash32198/32256:58bytes disponibles. SRAM global1299/2048:749 para pila/locales.
+HEX reproducible identificado en firmware/simulacion/precompilado/compilacion_avr.json.
+Reportes y comparador de prueba estan en PC/WASM, fuera de la flash del Uno.
+
+INCIDENCIAS CONSERVADAS
+La primera corrida Wokwi quedo INCOMPLETA por falta de P410:
+resultados/protocolo011_20261125_072515/wokwi/.
+Se corrigio la seleccion del receptor y se agrego procesamiento_ensayo.chip.json,
+requerido junto al WASM del mismo nombre. El helper conserva la ruta del firmware
+salvo --ruta-firmware explicita. El HEX de la ruta local fue verificado por SHA256.
+El fallo inicial no se presenta como una prueba aprobada.
+
+LO QUE FALTA
+1. Modo clinico autonomo10ms: adquisicion ADC/SDP810 y salidas GPIO/PWM separadas
+   del algoritmo, con variantes ingenieria/clinico compilables y pruebas de I/O.
+   Evitar enlazar ambos backends simultaneamente: el presupuesto de flash es ajustado.
+2. Integracion contra la aplicacion real: curvas/medidas, alarmas, parametros,
+   registros, reconexion y secuencia real de apagado/Q/F.
+3. Uno fisico: plazos del banco original, UART/niveles, GPIO, buzzer/watchdog,
+   bootloader, retencion y regresion final. Esta prueba Wokwi NO aprueba esos plazos.
+
+CONFIGURACION PARA GIT
+wokwi.ejemplo.toml usa el HEX verificado incluido, para preparar un clon limpio.
+El wokwi.toml local conserva la ruta de trabajo y se excluye de este commit.
+Se incluye a proposito solo firmware-011.hex (aunque *.hex esta ignorado), con
+su SHA256; compilaciones locales y ejecutables de escritorio permanecen excluidos.

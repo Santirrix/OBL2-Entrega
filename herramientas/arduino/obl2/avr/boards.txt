@@ -1,0 +1,15 @@
+uno.name=Arduino Uno (OBL2 compacto)
+uno.upload.tool=arduino:avrdude
+uno.upload.protocol=arduino
+uno.upload.maximum_size=32256
+uno.upload.maximum_data_size=2048
+uno.upload.speed=115200
+uno.build.mcu=atmega328p
+uno.build.f_cpu=16000000L
+uno.build.board=AVR_UNO
+uno.build.core=arduino:arduino
+uno.build.variant=arduino:standard
+uno.build.extra_flags=-mcall-prologues -maccumulate-args
+uno.compiler.c.extra_flags=-mcall-prologues -maccumulate-args
+uno.compiler.cpp.extra_flags=-mcall-prologues -maccumulate-args
+uno.compiler.c.elf.extra_flags=-mcall-prologues -maccumulate-args -Wl,--relax

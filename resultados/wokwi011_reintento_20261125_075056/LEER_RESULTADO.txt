@@ -1,0 +1,2 @@
+APROBADO: parametros8/8; T/R/L/E/P, CRC y campos vacios; confirmacion externa P410.
+Validacion temporal oficial en placa: pendiente.

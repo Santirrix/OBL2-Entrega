@@ -1,21 +1,13 @@
 #include "protocolo_sesion.h"
-
 #include "supervision.h"
-
+#include "protecciones_equipo.h"
 void setup() {
-
-  iniciarSesion();
-
+  iniciarProteccionesEquipo();
   iniciarSupervision();
-
+  iniciarSesion();
 }
-
 void loop() {
-
+  atenderProteccionesEquipo();
   atenderSesion();
-
-  // Se alimenta al terminar una vuelta, incluso mientras el banco está desconectado.
-
   alimentarWatchdog();
-
 }

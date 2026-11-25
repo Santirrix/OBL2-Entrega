@@ -74,9 +74,32 @@ int main() {
   }
   ResumenRespiracion r;
   assert(extraerResumen(r));
-  assert(r.cortePresion && r.tick==299);
+  assert(r.bloqueoPreventivo && r.cortePresion && r.motivoFinEntrega==FIN_PRESION && r.tick==299);
   assert(std::fabs(r.frecuencia-20)<.01);
   assert(!extraerResumen(r));
+
+  // Un bloqueo transitorio no es corte efectivo si luego se termina por tiempo.
+  reiniciar();
+  for (unsigned tick=0;tick<300;++tick)
+    paso(tick,lectura(tick<3 ? 34.0f : 15.0f,.81f,0),a);
+  assert(extraerResumen(r));
+  assert(r.bloqueoPreventivo && !r.cortePresion && r.motivoFinEntrega==FIN_TIEMPO);
+
+  // Una entrega que alcanza su objetivo tras un veto transitorio no es corte.
+  reiniciar();
+  for (unsigned tick=0;tick<300;++tick)
+    paso(tick,lectura(tick<3 ? 34.0f : 15.0f,.81f,
+                     tick>=10 && tick<50 ? 60.0f : 0.0f),a);
+  assert(extraerResumen(r));
+  assert(r.bloqueoPreventivo && !r.cortePresion);
+  assert(r.motivoFinEntrega==FIN_OBJETIVO || r.motivoFinEntrega==FIN_CUOTA);
+
+  // Al agotarse Ti con la ultima apertura solicitada aun impedida, hay corte.
+  reiniciar();
+  for (unsigned tick=0;tick<300;++tick)
+    paso(tick,lectura(tick>=93 && tick<100 ? 34.0f : 15.0f,.81f,0),a);
+  assert(extraerResumen(r));
+  assert(r.bloqueoPreventivo && r.cortePresion && r.motivoFinEntrega==FIN_TIEMPO_PRESION);
 
   // Margen de presion aun si la ultima subida observada fue cero.
   reiniciar();
@@ -113,6 +136,7 @@ int main() {
   }
   assert(extraerResumen(r));
   assert(!r.vtiValido && !r.vteValido);
+  assert(!r.cortePresion && r.motivoFinEntrega==FIN_DISCONTINUIDAD);
 
   // Reiniciar sesión elimina resumen, estado y correcciones.
   reiniciar();
@@ -149,5 +173,5 @@ int main() {
   }
   reiniciar();
   assert(capturarCiclo()==referencia);
-  std::cout<<"OK: parametros atomicos, calendario, presion, saturacion, huecos y reinicio\n";
+  std::cout<<"OK: control, bloqueos preventivos, corte efectivo, tiempo con presion, datos omitidos y reinicio\n";
 }

@@ -1,0 +1,5 @@
+name=OBL2 AVR compacto
+version=1.0.0
+compiler.c.extra_flags=-mcall-prologues -maccumulate-args
+compiler.cpp.extra_flags=-mcall-prologues -maccumulate-args
+compiler.c.elf.extra_flags=-mcall-prologues -maccumulate-args -Wl,--relax

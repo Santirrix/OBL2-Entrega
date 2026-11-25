@@ -16,11 +16,11 @@ int fio2_pct = 100;     // FiO2 (%)
 static uint32_t revision = 0;
 
 bool configurarParametros(int vt, int fr, int ie, int peep, int plim, int fio2) {
-  if (vt < 100 || vt > 600 || vt % 10 ||
-      fr < 60 || fr > 300 || fr % 10 ||
-      ie < 10 || ie > 30 || ie % 5 ||
-      peep < 50 || peep > 200 || peep % 10 ||
-      plim < 150 || plim > 700 || plim % 10 ||
+  if (vt < 100 || vt > 600 || (uint16_t)vt % 10 ||
+      fr < 60 || fr > 300 || (uint16_t)fr % 10 ||
+      ie < 10 || ie > 30 || (uint16_t)ie % 5 ||
+      peep < 50 || peep > 200 || (uint16_t)peep % 10 ||
+      plim < 150 || plim > 700 || (uint16_t)plim % 10 ||
       fio2 < 21 || fio2 > 100) return false;
   if (vt == vt_ml && fr == fr_x10 && ie == ie_x10 &&
       peep == peep_x10 && plim == plim_x10 && fio2 == fio2_pct) return true;

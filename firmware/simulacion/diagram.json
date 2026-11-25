@@ -3,12 +3,91 @@
   "author": "GRUPO-A-C-O",
   "editor": "wokwi",
   "parts": [
-    {"type":"wokwi-arduino-uno","id":"uno","top":0,"left":0,"attrs":{}},
-    {"type":"wokwi-logic-analyzer","id":"receptor","top":0,"left":300,
-     "attrs":{"channelNames":"SOFT_TX,D1,D2,D3,D4,D5,D6,D7","bufferSize":"1000000"}}
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "receptor",
+      "top": 0,
+      "left": 300,
+      "attrs": {
+        "channelNames": "SOFT_TX,D1,D2,D3,D4,D5,D6,D7",
+        "bufferSize": "1000000"
+      }
+    },
+    {
+      "type": "chip-procesamiento",
+      "id": "procesamiento",
+      "top": 160,
+      "left": 350,
+      "attrs": {}
+    }
   ],
   "connections": [
-    ["uno:9","receptor:D0","green",[]],
-    ["uno:GND.1","receptor:GND","black",[]]
+    [
+      "uno:9",
+      "receptor:D0",
+      "green",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "receptor:GND",
+      "black",
+      []
+    ],
+    [
+      "uno:9",
+      "procesamiento:RX",
+      "green",
+      []
+    ],
+    [
+      "uno:8",
+      "procesamiento:TX",
+      "green",
+      []
+    ],
+    [
+      "uno:4",
+      "procesamiento:FAULT",
+      "green",
+      []
+    ],
+    [
+      "uno:5",
+      "procesamiento:CRC",
+      "green",
+      []
+    ],
+    [
+      "uno:6",
+      "procesamiento:OLD",
+      "green",
+      []
+    ],
+    [
+      "uno:7",
+      "procesamiento:ACK",
+      "green",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "procesamiento:GND",
+      "green",
+      []
+    ],
+    [
+      "uno:1",
+      "procesamiento:USB",
+      "blue",
+      []
+    ]
   ]
 }

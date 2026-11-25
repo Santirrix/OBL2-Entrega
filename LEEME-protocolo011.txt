@@ -1,0 +1,79 @@
+FIRMWARE0.11-PROTO — PRUEBAS DE FASE6
+25/11/2026
+
+Extraer el ZIP sobre la raiz de OBL2-Entrega. Incluye firmware, HEX compilado,
+observador externo WASM, verificadores, biblioteca de referencia y contrato.
+Las constantes de calibracion no se pisan; se requieren las actuales de prueba02.
+El MISMO firmware sirve para normal y ensayo. No incorpora reportes de prueba.
+Memoria verificada:32198/32256flash (58libres),1299/2048SRAM (749libres).
+
+ESCRITORIO — PowerShell desde la raiz del repo
+  $env:Path = "C:\msys64\ucrt64\bin;$env:Path"
+  $r = ".\resultados\protocolo011_$(Get-Date -Format yyyyMMdd_HHmmss)"
+  python .\firmware\tests\probar_procesamiento.py --repo . --salida "$r\escritorio"
+  if ($LASTEXITCODE -ne 0) { throw "Ensayo incompleto; revisar la salida." }
+  Get-Content "$r\escritorio\LEER_RESULTADO.txt"
+
+Esperado: APROBADO; enlace8/8; regresion14/14; codec9/9; observador negativo OK.
+Incluye limites/pasos, atomicos, incompletas/CRC, duplicados/replay, COM, Q/F,
+VTe vacio, saturacion de cola y recuperacion. El observador rechaza una T alterada
+incluso con CRC recalculado correctamente. Node.js y g++ deben estar disponibles.
+Si Windows bloquea un EXE, queda INCOMPLETA. Repetir el MISMO comando con
+--continuar, sin modificar fuentes ni $r. No se omite ni aprueba el binario.
+
+WOKWI — HEX incluido, sin recompilar
+  python .\calibracion\configurar_wokwi_protocolo.py --repo . --precompilado
+  if ($LASTEXITCODE -ne 0) { throw "HEX/fuentes no coinciden; revisar el mensaje." }
+
+El helper verifica SHA256 del HEX y fuentes/calibraciones, actualiza la ruta
+wokwi.toml, selecciona el observador de ensayo y agrega esta conexion de lectura:
+  UnoD1 -> procesamiento:USB (250000)
+Conserva las existentes:
+  UnoD9 -> procesamiento:RX; procesamiento:TX -> UnoD8; GND comun (38400).
+El chip nuevo incluye los pines USB y UNUSED. UNUSED queda sin conectar.
+FAULT/CRC/OLD/ACK pueden seguir conectados; este ensayo no los utiliza.
+
+En VS Code abrir firmware/simulacion/diagram.json. Detener simulacion anterior,
+cerrar Monitor Serie e iniciar Wokwi de nuevo. Mantenerlo visible. En PowerShell:
+  python .\firmware\simulacion\probar_procesamiento_wokwi.py --repo . --puerto rfc2217://localhost:4000 --salida "$r\wokwi"
+  if ($LASTEXITCODE -ne 0) { throw "Wokwi incompleto; conservar evidencia." }
+  Get-Content "$r\wokwi\LEER_RESULTADO.txt"
+
+Primero espera44 presentaciones H (~22s de MCU) mientras el peer prueba cambios.
+Luego1700 S/A,425 T,5 R y sus alarmas/eventos. El peer escucha ambas salidas y las
+compara sin ocupar flash del Uno. SOLO si todo coincide solicita VT410. La nueva
+sesion del PC debe recibir P410: es la confirmacion positiva del ensayo.
+Esperado: APROBADO; parametros8/8; comparacion externa confirmada por P410; ok=true.
+Puede llevar varios minutos de PC. Se espera cada A y no se avanza sin ella.
+La latencia PC queda separada: NO valida el plazo oficial en la placa.
+Para repetir: reiniciar Wokwi y usar carpeta nueva con otra fecha/hora.
+
+AL TERMINAR — regresar al receptor normal
+  python .\calibracion\preparar_protocolo.py --repo . --perfil normal
+Detener e iniciar Wokwi. El Uno arranca otra vez con VT400 y los valores iniciales.
+No hay que cambiar ni recompilar el firmware para salir del ensayo externo.
+
+SI CAMBIAS FUENTES O CONSTANTES Y NECESITAS UN HEX NUEVO
+Usar Arduino Uno (OBL2 compacto), instalado previamente. Para instalarlo en otra PC:
+  python .\calibracion\instalar_perfil_avr.py --sketchbook "RUTA_DEL_SKETCHBOOK"
+Reiniciar IDE y elegir Herramientas/Placa/OBL2 AVR compacto/Arduino Uno (OBL2 compacto).
+Compilar y exportar con Sketch/Export compiled Binary. Elegir HEX sin bootloader:
+  python .\calibracion\configurar_wokwi_protocolo.py --repo . --hex "RUTA_AL_firmware_base.ino.hex"
+El perfil conserva ATmega328P16MHz y limites32256/2048; optimiza compilacion.
+El precompilado solo se acepta si sus fuentes y calibraciones coinciden.
+
+QUE REVISAR SIN ENVIAR CAPTURAS GRANDES
+Salida0, APROBADO en ambos LEER_RESULTADO y ok=true en ambos JSON.
+Enviar solo esos resumenes. Si falla: primer error y campo error del JSON.
+Conservar usb_recibido/enviado, los JSON y compilacion_avr.json como evidencia.
+
+PARA EL CARRIL PROCESAMIENTO
+protocolo-procesamiento-v3.txt y firmware/simulacion/protocolo_procesamiento.py.
+Pendientes: ensayo Wokwi del usuario, integracion con aplicacion real y tiempos
+oficiales/comprobaciones en Arduino Uno fisico.
+
+AHORRO DE FLASH
+Opciones compactas AVR, calendario entero de10ms, serializacion compartida,
+accesos de bytes simplificados y exclusiones de diagnosticos internos no usados.
+El ensayo y el comparador estan en PC/WASM, fuera del Uno. Se abreviaron textos
+de E de arranque/watchdog/sensor/secuenciador; sus codigos y protecciones siguen.

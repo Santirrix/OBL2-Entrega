@@ -1,0 +1,16 @@
+{
+  "origen_sha256": "058a0b250d06678f66a1e5c1135c0c9550ba1fc4d32a09a598593114b3d33032",
+  "entradas_sha256": "c55126e7c8214e1edaaed9165714cf2de892766868078a0357ddbad76e33cc43",
+  "ticks": 30000,
+  "juego": "prueba02",
+  "semilla": 2,
+  "parametros": [
+    400,
+    200,
+    20,
+    150,
+    350,
+    100
+  ],
+  "nota": "Reproduccion de entradas del banco; equivalencia antes/despues, no una nueva validacion clinica"
+}

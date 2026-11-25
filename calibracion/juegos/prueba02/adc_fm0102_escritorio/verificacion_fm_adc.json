@@ -1,0 +1,146 @@
+{
+  "ok": true,
+  "modelo": "adc_fm1",
+  "juego": "prueba02",
+  "id_fm": "0F636F62",
+  "emboladas": [
+    {
+      "numero": 1,
+      "volumen_firmware_ml": 999.0,
+      "error_ml": 1.0,
+      "reproduccion_ml": 0.5785053629975891
+    },
+    {
+      "numero": 2,
+      "volumen_firmware_ml": -1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.246980519176077
+    },
+    {
+      "numero": 3,
+      "volumen_firmware_ml": 1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.038427364525091434
+    },
+    {
+      "numero": 4,
+      "volumen_firmware_ml": -1001.25,
+      "error_ml": 1.25,
+      "reproduccion_ml": 0.16675913622088956
+    },
+    {
+      "numero": 5,
+      "volumen_firmware_ml": 1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.2873615567152683
+    },
+    {
+      "numero": 6,
+      "volumen_firmware_ml": -1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.2790816607416673
+    },
+    {
+      "numero": 7,
+      "volumen_firmware_ml": 1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.005060726106989932
+    },
+    {
+      "numero": 8,
+      "volumen_firmware_ml": -1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.36425342855420695
+    },
+    {
+      "numero": 9,
+      "volumen_firmware_ml": 1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.03072365392699794
+    },
+    {
+      "numero": 10,
+      "volumen_firmware_ml": -1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.25334210404980695
+    },
+    {
+      "numero": 11,
+      "volumen_firmware_ml": 1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.07397935725282423
+    },
+    {
+      "numero": 12,
+      "volumen_firmware_ml": -1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.014227915906076305
+    },
+    {
+      "numero": 13,
+      "volumen_firmware_ml": 1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.2401279770280098
+    },
+    {
+      "numero": 14,
+      "volumen_firmware_ml": -1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.3104907783484805
+    },
+    {
+      "numero": 15,
+      "volumen_firmware_ml": 1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.029255344497414626
+    },
+    {
+      "numero": 16,
+      "volumen_firmware_ml": -1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.19842770070897586
+    },
+    {
+      "numero": 17,
+      "volumen_firmware_ml": 1001.0,
+      "error_ml": 1.0,
+      "reproduccion_ml": 0.6322324409030671
+    },
+    {
+      "numero": 18,
+      "volumen_firmware_ml": -1000.0,
+      "error_ml": 0.0,
+      "reproduccion_ml": 0.11260112247657617
+    }
+  ],
+  "error_volumen_max_ml": 1.25,
+  "mezclador": {
+    "aire": {
+      "caudal_lmin": 74.9491417495206,
+      "subida_bar_tick": 0.01265703631295029,
+      "diferencia_pct": 0.3420752565563734
+    },
+    "o2": {
+      "caudal_lmin": 71.69048341258484,
+      "subida_bar_tick": 0.012106730386300266,
+      "diferencia_pct": 0.3601440576228798
+    }
+  },
+  "incidencias": {
+    "flujo": null,
+    "mezclador": null
+  },
+  "tiempo_real_validado": false,
+  "fuentes": {
+    "flujo": {
+      "archivo": "banco_2026-11-24_094158_jeringa.jsonl",
+      "sha256": "42c7ce99765379155f3fbf370a4aef060bd9e85f0748260143f3df374c03a372"
+    },
+    "mezclador": {
+      "archivo": "banco_2026-11-24_094204_sano.jsonl",
+      "sha256": "bbb184500be7f8fe7f5263376cbb3629c0b4a605e0b85ad0479b49da8e3f1e75"
+    }
+  },
+  "coeficientes_sha256": "e066e6c2640f41b372fe87a087c07858fd52f97fe2d5c1aae08c3dc77746a518",
+  "o2": "Fuera del alcance de esta validacion de flujo/mezclador"
+}

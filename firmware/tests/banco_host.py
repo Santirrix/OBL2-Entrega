@@ -17,11 +17,12 @@ p.add_argument("--parametros",nargs=6,type=int,default=[400,200,20,150,350,100])
 p.add_argument("--r",type=float)
 p.add_argument("--c",type=float)
 p.add_argument("--semilla",type=int,default=2)
+p.add_argument("--evento",action="append",default=[])
 args=p.parse_args()
 sys.path.insert(0,str(args.repo/"banco_pruebas_estudiantes/banco_pruebas"))
 from banco_lib.nucleo import Prueba
 from banco_lib.simulacion import Equipo,Paciente
-from banco_lib.escenarios import PUBLICADOS,Escenario
+from banco_lib.escenarios import PUBLICADOS,Escenario,parsear_evento
 from banco_lib.sensores import JuegoSensores
 from banco_lib import informe
 
@@ -63,7 +64,7 @@ if args.r is not None or args.c is not None:
         args.r if args.r is not None else escenario.paciente.r,
         args.c if args.c is not None else escenario.paciente.c))
 prueba=Prueba(TransporteHost(),eq,escenario,JuegoSensores("prueba02",args.semilla),
-    "prueba",args.duracion,[],args.salida,rapido=True,sin_procesamiento=True,
+    "prueba",args.duracion,[parsear_evento(e) for e in args.evento],args.salida,rapido=True,sin_procesamiento=True,
     mostrar=lambda texto:None)
 res=prueba.ejecutar()
 informe.generar(res,prueba.ruta_informe,prueba.ruta_ciclos)

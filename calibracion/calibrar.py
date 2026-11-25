@@ -15,6 +15,8 @@ from analizar_mezclador import analizar
 def leer_log(ruta, juego, modo):
     with ruta.open(encoding="utf-8-sig") as archivo:
         registros = [json.loads(l) for l in archivo]
+    if any((r.get("tipo") == "presentacion" and str(r.get("fw", "")).startswith("0.10")) or (r.get("trama") == "D" and r.get("campos", {}).get("texto", "").startswith("sens=adc1 ")) for r in registros):
+        raise ValueError("Captura ADC: usar recalibrar_o2_adc.py para O2 y calibrar_fm_adc.py para flujo/mezclador; conservar las herramientas anteriores para evidencias historicas.")
     inicio = next((r for r in registros if r.get("tipo") == "inicio"), None)
     fin = next((r for r in reversed(registros) if r.get("tipo") == "fin"), None)
     if not inicio or inicio.get("juego_sensores") != juego or inicio.get("modo") != modo:

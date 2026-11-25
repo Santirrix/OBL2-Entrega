@@ -1,0 +1,127 @@
+PROTOCOLO CON PROCESAMIENTO — UART3 — firmware0.11-proto
+25/11/2026. Referencia: PDF Fase1_para_carril_procesamiento del repositorio.
+
+Alcance: firmware en modo ingenieria, receptor simulado y biblioteca de referencia
+para el equipo de procesamiento. La interfaz grafica, registro y apagado del OS de
+la Raspberry Pi pertenecen al otro carril; su integracion real queda pendiente.
+El protocolo USB1 del banco conserva sus tipos y XOR. No se requieren cambios en
+equipo.json, modelos del banco ni constantes ADC.
+
+TRANSPORTE
+Uno RX=D8, TX=D9, Timer1/PCINT0. UART38400,8N1, GND comun. En montaje con RPi,
+respetar adaptacion5V/3.3V indicada por el PDF. No conectar TX5V directo a RPi.
+Version3 reemplaza los snapshots/heartbeat binarios de version2.
+
+Todas las tramas empiezan A6 03 TIPO. Enteros unsigned, little endian. CRC16
+CCITT-FALSE (polinomio1021, inicialFFFF, sin reflexion/XOR final); CRC de TODOS
+los bytes anteriores, incluidos cabecera y longitud. CRC se envia little endian.
+Referencia conocida: CRC("123456789")=29B1. CRC no autentica al emisor.
+
+CONTROL -> PROCESAMIENTO
+S/K/N,28bytes:
+  0 A6;1 version03;2 tipo;3..6 id uint32;7..10 revision uint32;
+  11..12 alarmas uint16;13..24 seis parametros uint16;
+  25 estado equipo;26..27 CRC.
+  S: snapshot cada500ms, id creciente; K: orden aceptada; N: rechazada.
+  K/N usan el id del S referenciado por C y SIEMPRE incluyen estado aplicado.
+  La revision solo cambia si cambia alguno de los seis valores.
+
+D,6+N bytes:
+  A6 03 44 longitud(uint8) cuerpoASCII CRC16.
+  Cuerpo de hasta63bytes, sin $,asterisco,checksum USB ni LF.
+  Contenido identico al cuerpo USB T,R,L,E,P. Las escalas son las del banco:
+  T tick,paw*10,flujo*10,volumen_mL,fase(I/P/E),25Hz por tick del banco;
+  R tick,pico*10,meseta*10,PEEP*10,VTi,VTe,FR*10,FiO2;
+  L tick,codigo,prioridad(A/M),estado(1/0),valor,limite;
+  E tick,codigo,texto; P tick,VT,FR*10,IE*10,PEEP*10,Plim*10,FiO2.
+  Un campo vacio significa no disponible: nunca convertirlo en cero.
+  L/E se transmiten al producirse; R al completar el ciclo. A USB sigue primero.
+
+Mascara de alarmas, bits0..10:
+  PAW_ALTA,PAW_BAJA,PEEP_BAJA,APNEA,VT_ALTO,VT_BAJO,FIO2_ALTA,FIO2_BAJA,
+  GAS_FALLA,ALIM_FALLA,COM_FALLA.
+  S permite recuperar las activas al reconectar. No reconstruye el historial de
+  transiciones ocurrido durante una perdida: registrar que falta ese historial.
+Estado equipo, bits0..7:
+  watchdog persistente,VINSP trabada,rail valvulas ausente,apagado solicitado,
+  espera FIN_VENTILACION,retencion liberada,ensayo COM de desarrollo,perdida cola UART.
+
+PROCESAMIENTO -> CONTROL
+B/Q/F,11bytes: A6 03 tipo idS(uint32) CRCdelS(uint16) CRCpropio(uint16).
+  B es heartbeat: responder una vez por S. B nunca autoriza apagar.
+  Q confirma apagado seguro. F confirma FIN_VENTILACION, solo en estado de espera.
+  Q/F se aceptan con snapshot vigente y contexto de apagado correcto. Q no salta
+  una espera de FIN. Procesamiento cierra registros/prepara el OS ANTES de Q.
+
+C,23bytes: A6 03 43 idS(uint32) CRCdelS(uint16) seisParametros(uint16) CRCpropio.
+  Usar un S de menos450ms (recomendado menos400ms desde recepcion en cliente).
+  Estado/revision deben seguir vigentes y haber3 heartbeat validos distintos.
+  Se inhibe si COM_FALLA, watchdog, apagado/retencion o perdida de cola.
+  Una orden por snapshot. Los seis valores se aplican juntos entre muestras.
+  La siguiente muestra observa la nueva revision y descarta el ciclo parcial.
+  Reintentar exactamente la misma C si falta K/N: no vuelve a aplicar la orden.
+  Una C conflictiva/replay/antigua se rechaza; CRC incorrecto o parcial se ignora.
+  K/N sale inmediatamente por la cola, incluso sin muestras S del banco.
+  Plazo del cliente3s: si falta confirmacion, resultado DESCONOCIDO. Resincronizar
+  con S y revisar estado real; no suponer rechazo ni aplicar valores locales.
+  El cliente comprueba ademas que K contiene los valores solicitados.
+
+PARAMETROS, en este orden:
+  VT100..600 paso10; FR*10=60..300 paso10; IE*10=10..30 paso5;
+  PEEP*10=50..200 paso10; Plim*10=150..700 paso10; FiO2=21..100 paso1.
+  Valor/paso invalido: N y configuracion anterior intacta. Nunca recortar valores.
+  GUI inicia los controles sin valores hasta recibir S; mostrar siempre aplicados.
+  Cambiar Plim por encima35cmH2O exige confirmacion extra de la GUI. La biblioteca
+  Cliente.cambiar requiere confirmar_presion_alta=True para ese cambio.
+  No se envian talla, sexo, peso predicho, driving pressure ni consumo de O2.
+
+PERDIDA/RESINCRONIZACION
+  COM_FALLA tras1500ms sin heartbeat valido, recupera con3 S/B vigentes distintos,
+  separados menos750ms. Ventilacion independiente y buzzer propio del Uno.
+  Un B duplicado no cuenta como otro latido. RX parcial caduca tras20ms sin bytes.
+  FIFO TX255bytes utiles: reserva tramas completas, sin esperar por TX. Si no
+  alcanza, se pierde la trama ENTERA y se informa E OTRO UART_TX_SAT, bit7 y buzzer.
+  No se presenta una captura con perdidas como completa. Tres S/B vigentes y cola
+  despejada permiten resincronizar; el historial perdido sigue faltando en el log.
+
+REFERENCIA PARA PROCESAMIENTO
+  firmware/simulacion/protocolo_procesamiento.py: CRC, codec incremental, Cliente.
+  Conectar la UART real a38400, alimentar Decodificador.recibir con bloques recibidos.
+  Para Cliente.observar, entregar tramas completas (S/K/N o D encapsulado).
+  Escribir los B que devuelve, registrar las T/R/L/E/P y confirmar cambios con K/N.
+  No bloquear recepcion/graficos esperando una confirmacion: procesar todo el flujo.
+  El decodificador contabiliza ruido/CRC invalidos; guardar ese diagnostico.
+
+ENSAYO EXTERNO, SIN CODIGO DE INSTRUMENTACION EN EL UNO
+  Se usa el MISMO firmware/HEX para uso normal y ensayo. El observador de Wokwi
+  tiene dos entradas: RX desde UnoD9 a38400 y USB desde UnoD1 a250000.
+  USB es una entrada de solo lectura; no interfiere con el puerto del banco.
+  procesamiento_ensayo.chip.wasm prueba8 transacciones: cambio, repeticion,
+  conflicto, paso invalido, cambio de seis valores, restauracion, CRC malo y replay.
+  Espera4 K,3 N y revision3, y restaura400/200/20/150/350/100.
+  Despues compara conteos y hash de T/R/L/E/P recibidos por UART con el USB.
+  Tras X/H verifica425 T,5 R, alarmas y campos vacios preservados.
+  SOLO si todo fue correcto solicita otro cambio real a VT410. La nueva K del PC
+  recibe P con410: es la confirmacion positiva del observador (revision4, quinto K).
+  No se valida por ausencia de errores: si falta esa P410 el ensayo falla.
+  Una prueba negativa en PC altera una T, recalcula su CRC y verifica que el
+  observador rechaza la captura: no solicita el cambio de confirmacion.
+  Para salir: seleccionar receptor normal, detener e iniciar Wokwi. El Uno vuelve
+  a los parametros iniciales de su programa. No hay flags especiales ni recompilacion.
+
+COMPILACION
+  El perfil Arduino Uno (OBL2 compacto) conserva ATmega328P16MHz,32256flash/2048SRAM.
+  Usa -mcall-prologues,-maccumulate-args y relajacion del enlazador. No cambia
+  bootloader, fusibles ni limites anunciados. Basado en core AVR oficial instalado.
+  Referencias oficiales: https://gcc.gnu.org/onlinedocs/gcc-7.5.0/gcc/AVR-Options.html
+  https://docs.arduino.cc/arduino-cli/platform-specification/
+
+VALIDACION
+  Escritorio: kernel,9 casos del codec,8 casos con sketch real+peer WASM,14
+  regresiones de alarmas/R2/R6; saturacion y resincronizacion de cola, y rechazo de una captura alterada incluidos.
+  Wokwi: ejecutar el nuevo ensayo; por comprobar en la instalacion del usuario.
+  Integracion con aplicacion real de procesamiento y plazo oficial de la placa:
+  pendientes. La latencia PC/Wokwi no se confunde con el reloj del MCU.
+
+Memoria verificada con Uno compacto:32198flash/1299SRAM; quedan58bytes de flash.
+El HEX incluido corresponde a las fuentes y constantes identificadas por SHA256.

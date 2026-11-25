@@ -5,30 +5,41 @@
 #include "calibracion_mezclador.h"
 #include "calibracion_sensores.h"
 #include "medicion_flujo.h"
-#include "medicion_o2.h"
+#include "capa_sensores.h"
+#include "compensacion_peep.h"
+#include "protecciones_equipo.h"
 
 #if MODO_CONTROL_VENTILACION
 namespace {
 const float PRES_RES_TOPE_BAR = .8f;
-const float PAUSA_MS = 150;
+const uint8_t PAUSA_TICKS = 15;
 const float RAMPA_ESP_CM = 7.5f;
 const float SUBIDA_INICIAL_CM = 11.1f;
 const float FLUJO_FIN_ESP_LMIN = .5f;
 
 enum Etapa { LLENANDO, ENTREGA, PAUSA, ESPIRACION };
 Etapa etapa = LLENANDO;
-long pasoMs = 10;
-uint32_t inicioCiclo = 0, ultimoTick = 0, ticksCiclo = 300, ticksInsp = 100;
+const long pasoMs = 10;
+bool pasoValido=true;
+uint32_t inicioCiclo = 0, ultimoTick = 0;
+// Los parametros admitidos y dt=10 limitan el ciclo a1000ticks y Ti a500.
+uint16_t ticksCiclo = 300, ticksInsp = 100;
+uint8_t pausaTicks=0;
 uint32_t tickCierre = 0, revisionAplicada = 0;
 bool iniciada = false, hayCiclo = false, hayResumen = false;
 bool entregaLimitada = false;
+// Se conserva corte como seÃƒÆ’Ã‚Â±al interna historica para no cambiar la adaptacion.
 bool corte = false, pulsado = false, mesetaLista = false;
+bool aperturaSolicitadaBloqueada = false;
+bool huboSolicitudBloqueada = false;
+uint32_t ultimaSolicitudBloqueada = 0;
+MotivoFinEntrega motivoFin = FIN_NINGUNO;
 bool satInsp = false, satEsp = false, continua = true;
 bool aperturaAnterior = false, primerPulso = true;
 unsigned cerradas = 0;
 float qAnterior = 0, pAnterior = 0, neto = 0;
 float pico = 0, meseta = 0, vti = 0, sumaO2 = 0;
-uint32_t muestrasO2 = 0, ticksAbiertos = 0, presupuestoPulsos = 0;
+uint16_t muestrasO2 = 0, ticksAbiertos = 0, presupuestoPulsos = 0;
 float subida = SUBIDA_INICIAL_CM, subidaPrimerTick = SUBIDA_INICIAL_CM;
 float correccionVol = 0, objetivo = 400;
 float correccionMezcla = 0, acumuladorMezcla = 0;
@@ -38,23 +49,43 @@ bool inicioPulsoAnterior = false;
 float vtiAnterior = 0;
 bool hayVtiAnterior = false;
 ResumenRespiracion pendiente{};
+bool secuenciadorArmado=false, falloSecuenciador=false;
+uint32_t referenciaSecuenciador=0;
+GestionGases gases;
+bool nuevoInicio=false;
+CompensacionPeep compensacion;
+AlarmaPawBaja alarmaPawBaja;
+CambioPawBaja cambioPawBaja{};
+bool hayCambioPawBaja=false, compensoEsp=false, compensoPausa=false;
+bool vinspAnterior=false;
+float picoInsp=0;
+bool bloquearSecuencia(uint32_t tick) {
+#if ENSAYO_FALLO_SECUENCIADOR
+ return (tick-static_cast<uint32_t>(ENSAYO_APNEA_DESDE)) <
+        static_cast<uint32_t>(ENSAYO_APNEA_HASTA-ENSAYO_APNEA_DESDE);
+#else
+ (void)tick;return false;
+#endif
+}
 
-float limitar(float valor, float minimo, float maximo) {
+float __attribute__((noinline)) limitar(float valor, float minimo, float maximo) {
   return fminf(maximo, fmaxf(minimo, valor));
 }
 
-uint8_t piloto(float cm) {
-  return static_cast<uint8_t>(lroundf(limitar(cm * 255 / 75, 0, 255)));
+uint8_t __attribute__((noinline)) piloto(float cm) {
+  return static_cast<uint8_t>(lroundf(limitar(cm * (255.0f/75.0f), 0, 255)));
 }
 
 void duraciones() {
-  ticksCiclo = static_cast<uint32_t>(lroundf(600000.0f / (fr_x10 * pasoMs)));
-  ticksInsp = static_cast<uint32_t>(lroundf(ticksCiclo * 10.0f / (10 + ie_x10)));
+  ticksCiclo = (60000U+(uint16_t)fr_x10/2)/(uint16_t)fr_x10;
+  const uint16_t den=10+ie_x10;
+  ticksInsp = (ticksCiclo*10U+den/2)/den;
 }
 
 void comenzar(uint32_t tick, float q, float p) {
+  nuevoInicio=true;
   duraciones();
-  const float tiempoEntrega = fmaxf(1, ticksInsp - PAUSA_MS / pasoMs);
+  const float tiempoEntrega = fmaxf(1, ticksInsp - PAUSA_TICKS);
   // Distribuir pulsos evita terminar la entrega muy pronto dentro de Ti.
   const bool distribuir = vt_ml / tiempoEntrega < .9f * volumenTick;
   if (distribuir && !pulsado) correccionVol = 0;
@@ -66,6 +97,11 @@ void comenzar(uint32_t tick, float q, float p) {
   qAnterior = q;
   pAnterior = p;
   pico = p;
+  picoInsp=p;
+  compensacion.comenzar(alarmaPawBaja.falloAnterior());
+  alarmaPawBaja.comenzar(peep_x10);
+  compensoEsp=compensoPausa=false;
+  vinspAnterior=false;
   sumaO2 = 0;
   muestrasO2 = 0;
   ticksAbiertos = 0;
@@ -73,16 +109,20 @@ void comenzar(uint32_t tick, float q, float p) {
   mesetaLista = satInsp = satEsp = corte = false;
   continua = true;
   entregaLimitada = false;
+  aperturaSolicitadaBloqueada = false;
+  huboSolicitudBloqueada = false;
+  ultimaSolicitudBloqueada = 0;
+  motivoFin = FIN_NINGUNO;
   primerPulso = true;
   cerradas = 0;
   aperturaAnterior = false;
   subida = subidaPrimerTick;
   objetivo = limitar(vt_ml + correccionVol, 50, 700);
   presupuestoPulsos = hayVtiAnterior && pulsado ?
-      static_cast<uint32_t>(ceilf(objetivo/volumenTick)) : 0;
+      static_cast<uint16_t>(ceilf(objetivo/volumenTick)) : 0;
 }
 
-void terminar(uint32_t tick, float p, float q) {
+void __attribute__((noinline)) terminar(uint32_t tick, float p, float q) {
   pendiente.tick = tick;
   pendiente.pico = pico;
   pendiente.meseta = meseta;
@@ -93,17 +133,27 @@ void terminar(uint32_t tick, float p, float q) {
   pendiente.oxigeno = muestrasO2 ? sumaO2 / muestrasO2 : 0;
   pendiente.mesetaValida = mesetaLista && continua;
   pendiente.vtiValido = continua && !satInsp;
-  pendiente.vteValido = continua && !satEsp;
-  pendiente.cortePresion = corte;
+  pendiente.vteValido = continua && !satEsp && !compensoEsp;
+  pendiente.compensada=compensacion.usada();
+  pendiente.espiracionCompensada=compensoEsp;
+  pendiente.compensacionInhibida=compensacion.inhibida();
+  pendiente.peepReferencia=alarmaPawBaja.referencia();
+  if(alarmaPawBaja.terminar(tick,picoInsp,compensacion.usada(),continua,cambioPawBaja))
+    hayCambioPawBaja=true;
+  pendiente.presionFallida=alarmaPawBaja.falloAnterior();
+  pendiente.cicloContinuo = continua;
+  pendiente.bloqueoPreventivo = corte;
+  pendiente.motivoFinEntrega = motivoFin;
+  pendiente.cortePresion = motivoFin==FIN_PRESION || motivoFin==FIN_TIEMPO_PRESION;
   pendiente.pulsado = pulsado;
   pendiente.autoPeep = q < -FLUJO_FIN_ESP_LMIN;
   hayResumen = true;
-  if (pendiente.vtiValido && ticksAbiertos && vti>0)
+  if (pendiente.vtiValido && !pendiente.compensada && ticksAbiertos && vti>0)
     volumenTick = limitar(vti/ticksAbiertos,1,30);
   if (corte && !pulsado) {
     pulsado = true;
     correccionVol = 0;
-  } else if (pendiente.vtiValido && fabsf(p-peep_x10/10.0f)<=2.0f &&
+  } else if (pendiente.vtiValido && !pendiente.compensada && fabsf(p-peep_x10/10.0f)<=2.0f &&
              (!entregaLimitada || vti>vt_ml)) {
     const float gananciaNormal = 2.0f;
     const float ganancia = pulsado ? .3f*gananciaNormal : gananciaNormal;
@@ -128,27 +178,31 @@ void terminar(uint32_t tick, float p, float q) {
     const float limiteCorreccion = .5f*volumenTick;
     correccionVol = limitar(correccionVol + cambioObjetivo, -limiteCorreccion, limiteCorreccion);
   }
-  hayVtiAnterior = pendiente.vtiValido && !entregaLimitada;
+  hayVtiAnterior = pendiente.vtiValido && !entregaLimitada && !pendiente.compensada;
   if (hayVtiAnterior) vtiAnterior=vti;
-  // La celda es lenta: corregir solo después de 30 s, con acción acotada.
-  if (tick * (float)pasoMs >= 30000 && muestrasO2 && fio2_pct > 21 && fio2_pct < 100) {
+  // La celda es lenta: corregir solo despuÃƒÆ’Ã‚Â©s de 30 s, con acciÃƒÆ’Ã‚Â³n acotada.
+  if (!gases.activa() && tick >= 3000 && muestrasO2 && fio2_pct > 21 && fio2_pct < 100) {
     const float segundos = (tick-inicioCiclo) * pasoMs / 1000.0f;
     correccionMezcla = limitar(correccionMezcla +
         .00015f * (fio2_pct-pendiente.oxigeno) * segundos, -.1f, .1f);
   }
 }
 
-void cerrarEntrega(uint32_t tick) {
+void __attribute__((noinline)) cerrarEntrega(uint32_t tick, MotivoFinEntrega motivo) {
+  motivoFin = motivo;
   etapa = PAUSA;
   tickCierre = tick;
+  const uint32_t tiempo=tick-inicioCiclo;
+  const uint16_t queda=tiempo>=ticksInsp ? 0 : ticksInsp-tiempo;
+  pausaTicks=queda<PAUSA_TICKS ? queda : PAUSA_TICKS;
   cerradas = 0;
 }
 
-void mezclar(float presBar, Actuadores &a) {
+void __attribute__((noinline)) mezclar(float presBar, Actuadores &a) {
   if (presBar >= PRES_RES_TOPE_BAR) return;
   const float puro = limitar((fio2_pct/100.0f - .2095f) / (1-.2095f) +
                             correccionMezcla, 0, 1);
-  // Pasar fracción volumétrica a fracción temporal con los dos caudales medidos.
+  // Pasar fracciÃƒÆ’Ã‚Â³n volumÃƒÆ’Ã‚Â©trica a fracciÃƒÆ’Ã‚Â³n temporal con los dos caudales medidos.
   const float tiempoO2 = puro * CAUDAL_AIRE_LMIN /
       (puro * CAUDAL_AIRE_LMIN + (1-puro) * CAUDAL_O2_LMIN);
   acumuladorMezcla += tiempoO2;
@@ -161,9 +215,17 @@ void mezclar(float presBar, Actuadores &a) {
 #endif
 
 void reiniciarControl(long dt_ms) {
+  capaSensores.reiniciar();
   reiniciarCalibracionMezclador();
 #if MODO_CONTROL_VENTILACION
-  pasoMs = dt_ms;
+  pasoValido=dt_ms==10;
+  gases.reiniciar(dt_ms);
+  secuenciadorArmado=falloSecuenciador=nuevoInicio=false;
+  referenciaSecuenciador=0;
+  alarmaPawBaja.reiniciar();hayCambioPawBaja=false;
+  compensacion.reiniciar();compensoEsp=compensoPausa=false;
+  vinspAnterior=false;
+  duraciones();
   etapa = LLENANDO;
   iniciada = hayCiclo = hayResumen = false;
   pulsado = false;
@@ -181,25 +243,46 @@ void reiniciarControl(long dt_ms) {
 
 void controlar(unsigned long tick, const Sensores &s, Actuadores &a) {
   a = Actuadores{};
+  capaSensores.desdeBanco(tick,s);
+  const MedidasSensores &m=capaSensores.medidas();
+  if(!protecciones.permiteVentilar())return;
+  if(!m.ceroListo || !m.valida)return;
 #if ENSAYO_CALIBRACION_MEZCLADOR
-  pasoCalibracionMezclador(tick, s.pres_mv, a);
+  pasoCalibracionMezclador(tick,m.reservorioBar,a);
 #elif MODO_CONTROL_VENTILACION
-  const float p = presionViaAereaCmH2O(s.paw_mv);
-  const float presBar = (s.pres_mv-PRES_CERO_MV) / 4500.0f;
+  nuevoInicio=false;
+  if(!capaSensores.calibrada())return;
+  const float p = m.paw;
+  const float presBar = m.reservorioBar;
   const float q = flujoLmin();
-  const float oxigeno = oxigenoCompensadoPct(s.o2_uv,p);
-  if (!isfinite(p) || !isfinite(q) || !isfinite(oxigeno) || pasoMs<=0) return;
+  const float oxigeno = m.o2Pct;
+  if (!isfinite(p) || !isfinite(q) || !isfinite(oxigeno) || !pasoValido) return;
   if (iniciada && tick<=ultimoTick) return;
   const uint32_t delta = iniciada ? tick-ultimoTick : 0;
   iniciada = true;
   ultimoTick = tick;
+  if (revisionAplicada != revisionParametros()) {
+    // Aplicar los seis valores juntos, sin reutilizar un ciclo parcial.
+    hayCiclo = false;
+    secuenciadorArmado=false;
+    etapa = LLENANDO;
+    correccionVol = correccionMezcla = 0;
+    pulsado = false;
+    hayVtiAnterior = false;
+    revisionAplicada = revisionParametros();
+    duraciones();
+  }
+
   if (hayCiclo) {
     if (delta != 1) {
       continua = false;
-      if (etapa==ENTREGA) cerrarEntrega(tick);
+      if (etapa==ENTREGA) cerrarEntrega(tick,FIN_DISCONTINUIDAD);
     }
     neto += (qAnterior+q) * .5f * delta * pasoMs / 60.0f;
     pico = fmaxf(pico,p);
+    if(etapa!=ESPIRACION)picoInsp=fmaxf(picoInsp,p);
+    if(alarmaPawBaja.muestra(tick,p,!vinspAnterior && delta==1,cambioPawBaja))
+      hayCambioPawBaja=true;
     if (aperturaAnterior) {
       subida = fmaxf(0,p-pAnterior);
       if (inicioPulsoAnterior) subidaReapertura = subida;
@@ -217,28 +300,24 @@ void controlar(unsigned long tick, const Sensores &s, Actuadores &a) {
   qAnterior = q;
   pAnterior = p;
 
-  if (revisionAplicada != revisionParametros()) {
-    // Aplicar los seis valores juntos, sin reutilizar un ciclo parcial.
-    hayCiclo = false;
-    etapa = LLENANDO;
-    correccionVol = correccionMezcla = 0;
-    pulsado = false;
-    hayVtiAnterior = false;
-    revisionAplicada = revisionParametros();
-  }
 
-  if (!hayCiclo && presBar>=.78f) comenzar(tick,q,p);
-  if (hayCiclo && tick-inicioCiclo>=ticksCiclo) {
+  if (!hayCiclo && presBar>=.78f && !bloquearSecuencia(tick)) comenzar(tick,q,p);
+  if (hayCiclo && tick-inicioCiclo>=ticksCiclo && !bloquearSecuencia(tick)) {
     comenzar(tick,q,p);
   }
   if (hayCiclo) {
     const uint32_t transcurridos = tick-inicioCiclo;
-    if (etapa!=ESPIRACION && transcurridos>=ticksInsp) {
-      if (etapa==PAUSA && tick-tickCierre>=5 && !mesetaLista) {
-        meseta=p;
-        mesetaLista=true;
-      }
+    if(etapa==ENTREGA && transcurridos>=ticksInsp)cerrarEntrega(tick,FIN_TIEMPO);
+    if (etapa==PAUSA && tick-tickCierre>=pausaTicks) {
+      meseta=p;
+      mesetaLista=pausaTicks>=5 && !compensoPausa;
       vti=neto;
+      // Confirmar al final de Ti que las oportunidades recientes impedidas
+      // dejaron deficit mayor que la cuantizacion. Un veto antiguo no basta.
+      if (motivoFin==FIN_TIEMPO && huboSolicitudBloqueada &&
+          tickCierre-ultimaSolicitudBloqueada<25 &&
+          vti < objetivo-fmaxf(10.0f,.55f*volumenTick))
+        motivoFin=FIN_TIEMPO_PRESION;
       etapa=ESPIRACION;
     }
     if (etapa==ENTREGA) {
@@ -248,10 +327,14 @@ void controlar(unsigned long tick, const Sensores &s, Actuadores &a) {
       // incluso cuando el caudal actual es cero.
       const float alCerrar = neto + medioTick;
       const float reservaPulso = .55f*volumenTick;
-      const uint32_t entregaTicks = ticksInsp > 15 ? ticksInsp-15 : 1;
-      if (alCerrar + reservaPulso >= objetivo || transcurridos>=ticksInsp-5 ||
+      const uint16_t entregaTicks = ticksInsp > 15 ? ticksInsp-15 : 1;
+      if (alCerrar + reservaPulso >= objetivo ||
           (presupuestoPulsos && ticksAbiertos>=presupuestoPulsos)) {
-        cerrarEntrega(tick);
+        // Solo clasificar el motivo: no cambia la decision de cierre ni el predictor.
+        MotivoFinEntrega motivo = FIN_TIEMPO;
+        if (alCerrar + reservaPulso >= objetivo) motivo=FIN_OBJETIVO;
+        else if (presupuestoPulsos && ticksAbiertos>=presupuestoPulsos) motivo=FIN_CUOTA;
+        cerrarEntrega(tick,motivo);
       } else {
         bool abrir=true;
         if (pulsado) {
@@ -262,6 +345,11 @@ void controlar(unsigned long tick, const Sensores &s, Actuadores &a) {
         // Tras un tick cerrado no reutilizar la pequena subida de flujo continuo.
         const float prediccion = aperturaAnterior ? subida : fmaxf(subida,subidaReapertura);
         const bool bloqueo = p + prediccion + 1.0f >= plim_x10/10.0f;
+        aperturaSolicitadaBloqueada = abrir && bloqueo;
+        if (aperturaSolicitadaBloqueada) {
+          huboSolicitudBloqueada=true;
+          ultimaSolicitudBloqueada=tick;
+        }
         if (bloqueo) {
           abrir=false;
           corte=true;
@@ -270,7 +358,7 @@ void controlar(unsigned long tick, const Sensores &s, Actuadores &a) {
         if (cerradas>=25) {
           if (bloqueo) {
             entregaLimitada=true;
-            cerrarEntrega(tick);
+            cerrarEntrega(tick,FIN_PRESION);
           }
           else {
             abrir=true;
@@ -282,11 +370,6 @@ void controlar(unsigned long tick, const Sensores &s, Actuadores &a) {
     }
     if (etapa==PAUSA) {
       a.piloto=255;
-      const uint32_t pausaTicks = static_cast<uint32_t>(lroundf(PAUSA_MS/pasoMs));
-      if (!mesetaLista && tick-tickCierre>=pausaTicks && pausaTicks>=5) {
-        meseta=p;
-        mesetaLista=true;
-      }
     }
     if (etapa==ESPIRACION) {
       a.piloto=piloto(fmaxf(peep_x10/10.0f,p-RAMPA_ESP_CM));
@@ -295,11 +378,32 @@ void controlar(unsigned long tick, const Sensores &s, Actuadores &a) {
       ++muestrasO2;
     }
   } else a.piloto=piloto(peep_x10/10.0f);
-  if (a.vinsp) ++ticksAbiertos;
-  inicioPulsoAnterior=a.vinsp && !aperturaAnterior;
-  aperturaAnterior=a.vinsp;
+  // Guardar el predictor y su historial exclusivamente de la entrega.
+  if (etapa==ENTREGA && a.vinsp) ++ticksAbiertos;
+  inicioPulsoAnterior=etapa==ENTREGA && a.vinsp && !aperturaAnterior;
+  aperturaAnterior=etapa==ENTREGA && a.vinsp;
+  const bool permitir=p+fmaxf(subida,subidaReapertura)+1<plim_x10*.1f;
+  if(hayCiclo && compensacion.paso(p,peep_x10*.1f,etapa==PAUSA || etapa==ESPIRACION,
+                                  delta==1,permitir)) {
+    a.vinsp=1;
+    if(etapa==ESPIRACION)compensoEsp=true;
+    else compensoPausa=true;
+  }
   mezclar(presBar,a);
-  if (hayCiclo && tick-inicioCiclo==ticksCiclo-1) terminar(tick,p,q);
+  if (hayCiclo && tick-inicioCiclo==ticksCiclo-1u) terminar(tick,p,q);
+  // Proteccion tecnica independiente de APNEA por VTi (PDF23/11).
+  if(!secuenciadorArmado && presBar>=.78f) {
+    secuenciadorArmado=true;referenciaSecuenciador=tick;
+  }
+  if(secuenciadorArmado && tick-referenciaSecuenciador>=(3UL*ticksCiclo+1)/2) {
+    falloSecuenciador=true;referenciaSecuenciador=tick;
+    a.vinsp=0;a.piloto=piloto(peep_x10/10.0f);
+    hayCiclo=false;etapa=ESPIRACION;hayResumen=false;
+    aperturaAnterior=inicioPulsoAnterior=false;
+    hayVtiAnterior=false;correccionVol=0;
+  } else if(nuevoInicio) referenciaSecuenciador=tick;
+  gases.paso(tick,lroundf(PRES_CERO_MV+m.reservorioBar*4500),a);
+  vinspAnterior=a.vinsp;
 #else
   (void)tick;
   (void)s;
@@ -331,5 +435,59 @@ float volumenRespiratorioMl() {
   return neto;
 #else
   return 0;
+#endif
+}
+
+bool ventilacionIniciada() {
+#if MODO_CONTROL_VENTILACION
+  return hayCiclo && protecciones.permiteVentilar();
+#else
+  return false;
+#endif
+}
+
+bool pawBajaActiva() {
+#if MODO_CONTROL_VENTILACION
+  return alarmaPawBaja.activa();
+#else
+  return false;
+#endif
+}
+bool extraerCambioPawBaja(CambioPawBaja &c) {
+#if MODO_CONTROL_VENTILACION
+  if(!hayCambioPawBaja)return false;
+  c=cambioPawBaja;hayCambioPawBaja=false;return true;
+#else
+  (void)c;return false;
+#endif
+}
+
+bool extraerFalloSecuenciador() {
+#if MODO_CONTROL_VENTILACION
+  const bool fallo=falloSecuenciador;falloSecuenciador=false;return fallo;
+#else
+  return false;
+#endif
+}
+
+bool gasFallaActiva() {
+#if MODO_CONTROL_VENTILACION
+ return gases.activa();
+#else
+ return false;
+#endif
+}
+bool extraerCambioGas(CambioGas &c) {
+#if MODO_CONTROL_VENTILACION
+ return gases.extraerCambio(c);
+#else
+ (void)c;return false;
+#endif
+}
+bool extraerDiagnosticoGas(DiagnosticoGas &d) {
+#if MODO_CONTROL_VENTILACION
+ return gases.extraerDiagnostico(d);
+#else
+ (void)d;return false;
 #endif
 }

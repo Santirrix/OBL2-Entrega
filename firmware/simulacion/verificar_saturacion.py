@@ -26,7 +26,7 @@ def verificar(ruta):
                 fin = d
 
     errores = []
-    if version != "0.9-control-aj4":
+    if version not in ("0.9-control-aj4", "0.9.1-presion", "0.9.11-com"):
         errores.append(f"Version inesperada: {version!r}.")
     if not inyecciones:
         errores.append("No hay inyecciones: este ensayo no prueba la saturacion.")

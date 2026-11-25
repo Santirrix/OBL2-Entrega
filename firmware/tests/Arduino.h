@@ -34,3 +34,11 @@ extern PuertoSimulado Serial;
 unsigned long millis();
 
 unsigned long micros();
+#include "SoftwareSerial.h"
+#define OUTPUT 1
+#define HIGH 1
+#define LOW 0
+#define INPUT 0
+inline void pinMode(uint8_t,int){}
+inline void digitalWrite(uint8_t p,int v){if(p<16)uartSimulada().pines[p]=(uint8_t)v;}
+inline int digitalRead(uint8_t p){return p<16 ? uartSimulada().pines[p]:LOW;}

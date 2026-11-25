@@ -5,16 +5,22 @@
 #include <avr/io.h>
 
 #include <avr/wdt.h>
+#include <avr/interrupt.h>
 
 // Conservar MCUSR antes de que la inicialización de C borre las variables.
 
 uint8_t causaReinicio __attribute__((section(".noinit")));
+volatile uint16_t marcaWd __attribute__((section(".noinit")));
+volatile uint16_t inversoWd __attribute__((section(".noinit")));
+ISR(WDT_vect) {marcaWd=0xa5c3;inversoWd=0x5a3c;}
 
 void capturarReinicio() __attribute__((used, naked, section(".init3")));
 
 void capturarReinicio() {
 
   causaReinicio = MCUSR;
+  if(marcaWd==0xa5c3 && inversoWd==0x5a3c)causaReinicio|=_BV(WDRF);
+  marcaWd=inversoWd=0;
 
   MCUSR = 0;
 
@@ -24,13 +30,17 @@ void capturarReinicio() {
 
 void iniciarSupervision() {
 
-  wdt_enable(WDTO_2S);
+  // Interrupcion a1s (marca .noinit); reset al siguiente vencimiento.
+  wdt_enable(WDTO_1S);
+  WDTCSR|=_BV(WDIE);
 
 }
 
 void alimentarWatchdog() {
 
-  wdt_reset();
+  const uint8_t s=SREG;cli();
+  wdt_reset();marcaWd=inversoWd=0;WDTCSR|=_BV(WDIE);
+  SREG=s;
 
 }
 

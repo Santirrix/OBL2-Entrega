@@ -12,7 +12,9 @@ p.add_argument("--repo",type=Path,default=Path("."))
 p.add_argument("--salida",type=Path,default=Path("resultados/matriz09"))
 p.add_argument("--duracion",type=int,default=300)
 p.add_argument("--semilla",type=int,default=2)
+p.add_argument("--referencia",type=Path,help="Matriz previa del ajuste4 para comparar S, A, verdad y R.")
 p.add_argument("--fuentes",type=Path,help="Directorio firmware alternativo; el banco se carga desde --repo.")
+p.add_argument("--ejecutable",type=Path,help="Reutiliza host compilado; no ejecuta unitarios C++.")
 args=p.parse_args()
 repo=args.repo.resolve()
 firmware=args.fuentes.resolve() if args.fuentes else repo/"firmware"
@@ -22,13 +24,23 @@ exe=build/"control_host.exe"
 comando=["g++","-std=c++11","-Wall","-Wextra","-Werror","-I"+str(firmware/"tests"),
          str(firmware/"tests/firmware_host.cpp"),
          *[str(p) for p in (firmware/"firmware_base").glob("*.cpp")],"-o",str(exe)]
-subprocess.run(comando,check=True)
-unitario=build/"control_unitario.exe"
-nombres=["control.cpp","configuracion.cpp","calibracion_mezclador.cpp","medicion_flujo.cpp","medicion_o2.cpp"]
-subprocess.run(["g++","-std=c++11","-Wall","-Wextra","-Werror","-I"+str(firmware/"tests"),
-    str(firmware/"tests/control_unitario.cpp"),
-    *[str(firmware/"firmware_base"/n) for n in nombres],"-o",str(unitario)],check=True)
-subprocess.run([str(unitario)],check=True)
+if args.ejecutable:
+    exe=args.ejecutable.resolve()
+else:
+    subprocess.run(comando,check=True)
+    unitario=build/"control_unitario.exe"
+    nombres=["control.cpp","gestion_gases.cpp","alarma_apnea.cpp","configuracion.cpp","calibracion_mezclador.cpp","medicion_flujo.cpp","medicion_o2.cpp"]
+    subprocess.run(["g++","-std=c++11","-Wall","-Wextra","-Werror","-I"+str(firmware/"tests"),
+        str(firmware/"tests/control_unitario.cpp"),
+        *[str(firmware/"firmware_base"/n) for n in nombres],"-o",str(unitario)],check=True)
+    subprocess.run([str(unitario)],check=True)
+    unit_paw=build/"paw_alta.exe"
+    subprocess.run(["g++","-std=c++11","-Wall","-Wextra","-Werror","-I"+str(firmware/"tests"),
+        str(firmware/"tests/paw_alta.cpp"),str(firmware/"firmware_base/alarma_paw_alta.cpp"),
+        "-o",str(unit_paw)],check=True)
+    subprocess.run([str(unit_paw)],check=True)
+    subprocess.run([sys.executable,str(firmware/"tests/protocolo_paw_alta.py"),
+        "--repo",str(repo),"--firmware",str(exe)],check=True)
 fuentes_sha={p.relative_to(firmware).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
     for p in sorted((firmware/"firmware_base").glob("*")) if p.is_file() and p.suffix in (".cpp",".h",".ino")}
 casos=[
@@ -40,6 +52,9 @@ casos=[
  ("saturacion","sano",[400,200,20,100,350,21],3,80),
  ("limite_presion","sdra",[400,200,20,150,350,100],None,None),
 ]
+sys.path.insert(0,str(firmware/"simulacion"))
+from verificar_cortes_presion import analizar_cortes,comparar_referencia
+from verificar_paw_alta import verificar as verificar_paw
 resumen=[]
 for nombre,escenario,parametros,r,c in casos:
     destino=args.salida/nombre
@@ -57,8 +72,14 @@ for nombre,escenario,parametros,r,c in casos:
             dato=json.loads(linea)
             if dato.get("tipo")=="presentacion": version=dato["fw"]
             if dato.get("tipo")=="tick": pico_total=max(pico_total,dato["verdad"]["paw"])
-    if version!="0.9-control-aj4":
-        raise SystemExit(f"Firmware inesperado: {version}; se esperaba 0.9-control-aj4.")
+    if version!="0.9.11-com":
+        raise SystemExit(f"Firmware inesperado: {version}; se esperaba 0.9.11-com.")
+    diagnostico=analizar_cortes(captura,esperar_corte=nombre=="limite_presion")
+    paw=verificar_paw(captura,"activa" if nombre=="limite_presion" else "ninguna")
+    regresion=None
+    if args.referencia:
+        anterior=max((args.referencia/nombre).glob("banco_*.jsonl"),key=lambda p:p.stat().st_mtime)
+        regresion=comparar_referencia(captura,anterior)
     archivo=max(destino.glob("ciclos_*.csv"),key=lambda p:p.stat().st_mtime)
     with archivo.open(encoding="utf-8-sig",newline="") as f:
         filas=list(csv.DictReader(f))[5:]
@@ -74,6 +95,9 @@ for nombre,escenario,parametros,r,c in casos:
         "vt_exigido_en_este_caso":nombre!="limite_presion",
         "version_observada":version,
         "semilla":args.semilla,
+        "diagnostico_presion":diagnostico,
+        "paw_alta":paw,
+        "regresion_ajuste4":regresion,
         "pico_total_cmH2O":pico_total,
         "fuentes_sha256":fuentes_sha,
         "supera_plim":pico_total>parametros[4]/10,
@@ -85,8 +109,18 @@ salida.write_text(json.dumps(resumen,indent=2),encoding="utf-8")
 print("Matriz guardada en",salida)
 for r in resumen:
     print(r["caso"],"VT fuera de tolerancia:",r["ciclos_fuera_vt_10ml"],"/",r["ciclos"],
-          "limite de presion:","FALLA" if r["supera_plim"] else "OK")
-if any(r["supera_plim"] or (r["vt_exigido_en_este_caso"] and not r["cumple_vt_10ml"]) for r in resumen):
-    print("VALIDACION PENDIENTE: hay criterios incumplidos; revisar resumen_matriz.json.")
-else:
-    print("OK: criterios de VT y pico de esta matriz. Quedan otras verificaciones de fase 4.")
+          "limite de presion:","FALLA" if r["supera_plim"] else "OK",
+          "preventivos:",r["diagnostico_presion"]["bloqueos_preventivos"],
+          "cortes:",r["diagnostico_presion"]["cortes_efectivos"],
+          "diagnostico:","OK" if r["diagnostico_presion"]["ok"] else "FALLA",
+          "PAW_ALTA:","OK" if r["paw_alta"]["ok"] else "FALLA")
+fallo=any(r["supera_plim"] or (r["vt_exigido_en_este_caso"] and not r["cumple_vt_10ml"])
+    or not r["diagnostico_presion"]["ok"] or not r["paw_alta"]["ok"]
+    or (r["regresion_ajuste4"] is not None and not r["regresion_ajuste4"]["ok"])
+    for r in resumen)
+if fallo:
+    print("VALIDACION PENDIENTE: revisar criterios y diagnosticos en resumen_matriz.json.")
+    raise SystemExit(1)
+print("OK: VT, pico y separacion preventivo/corte efectivo verificados.")
+if args.referencia:
+    print("OK: S, A, verdad y R identicas a la referencia del ajuste4.")

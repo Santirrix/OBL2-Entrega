@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 
 DT_MS = 10
-VERSION = "0.9-control-aj4"
+VERSIONES = {"0.9-control-aj4", "0.9.1-presion", "0.9.11-com"}
 METRICAS = ("vte", "pico", "meseta")
 
 
@@ -119,8 +119,8 @@ def analizar(ruta, descartar=5, duracion_minima=300):
                     destinos[d["trama"]].append(d["campos"])
     if not inicio or inicio.get("modo") != "prueba":
         errores.append("Falta inicio de modo prueba.")
-    if not presentaciones or any(d.get("fw") != VERSION for d in presentaciones):
-        errores.append(f"Se esperaba firmware {VERSION}.")
+    if not presentaciones or any(d.get("fw") not in VERSIONES for d in presentaciones):
+        errores.append(f"Firmware no admitido; versiones: {sorted(VERSIONES)}.")
     if not fin or fin.get("motivo") != "FIN":
         errores.append("La corrida no termino con FIN.")
     if len(ticks)*DT_MS/1000 < duracion_minima:
