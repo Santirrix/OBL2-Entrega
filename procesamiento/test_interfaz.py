@@ -7,8 +7,8 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
-from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtCore import QCoreApplication, QEvent, QTimer
+from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
 
 from arduino_falso import CORRIDA, leer_corrida, servir, tramas_de_corrida
 from interfaz import ESTILO, DialogoParametro, Lector, Ventana
@@ -36,18 +36,27 @@ R = trama("R", 364, 148, 79, 78, 397, 390, 200, 24)
 
 
 @pytest.fixture(scope="module")
-def app() -> QApplication:
+def app() -> Iterator[QApplication]:
     a = QApplication.instance() or QApplication([])
     a.setStyle("Fusion")
     a.setStyleSheet(ESTILO)  # el mismo estilo que la interfaz real, para medir bien los tamaños
-    return a
+    yield a
+    # Cada test pide destruir lo que creó (deleteLater) y acá se destruye, con Qt vivo. Si quedan para el final,
+    # Python los destruye en cualquier orden, a veces después de la QApplication, y el proceso se cae al salir.
+    QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+
+
+def destruir(*widgets: QWidget) -> None:
+    for w in widgets:
+        w.close()
+        w.deleteLater()
 
 
 @pytest.fixture
 def ventana(app: QApplication, tmp_path: Path) -> Iterator[Ventana]:
     v = Ventana(Registro(tmp_path, "test"), SonidoFalso(), "socket://prueba")
     yield v
-    v.close()
+    destruir(v)
 
 
 def log(v: Ventana) -> list[dict[str, object]]:
@@ -124,6 +133,7 @@ def test_dialogo_no_deja_pasar_el_maximo(app: QApplication) -> None:
     assert d.valor == 700 and not d.mas.isEnabled()
     d.menos.click()
     assert d.valor == 690 and d.etiqueta.text() == "69 cmH2O"
+    destruir(d)
 
 
 def test_dialogo_vt_sugerido(app: QApplication) -> None:
@@ -134,6 +144,7 @@ def test_dialogo_vt_sugerido(app: QApplication) -> None:
     assert d.valor == 310
     d.accept()
     assert d.extra["vt_sugerido_ml"] == 310 and d.extra["peso_predicho_kg"] == 52.4
+    destruir(d)
 
 
 def test_plim_mayor_a_35_pide_confirmacion(ventana: Ventana, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -194,5 +205,5 @@ def test_entra_en_800x480_sin_cortar_textos(app: QApplication, tmp_path: Path) -
     v._vigilar()
     v.show()
     minimo = v.centralWidget().minimumSizeHint()
-    v.close()
+    destruir(v)
     assert minimo.width() <= 800 and minimo.height() <= 480, minimo
