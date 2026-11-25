@@ -118,7 +118,7 @@ def test_se_detiene_al_pedirlo_aunque_no_lleguen_tramas() -> None:
         url = f"socket://127.0.0.1:{servidor.getsockname()[1]}"
         lector = threading.Thread(target=lambda: list(tramas(url, parar=parar)), daemon=True)
         lector.start()
-        time.sleep(0.1)
+        time.sleep(0.6)  # más que los ~0,3 s que tarda en cerrarse el socket si el iterador terminara solo
         assert lector.is_alive()  # sigue leyendo aunque no llegue nada
         parar.set()
         lector.join(timeout=1)
