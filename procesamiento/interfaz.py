@@ -11,6 +11,7 @@ import sys
 import threading
 import time
 from collections import deque
+from collections.abc import Callable
 from pathlib import Path
 
 import pyqtgraph as pg
@@ -48,6 +49,13 @@ from sonido import PwmSysfs, Sonido, prioridad_sonora
 
 VENTANA_S = 10  # un ciclo dura hasta 10 s (f = 6 rpm): las curvas muestran 10 s
 SIN_DATOS_S = 1.0  # sin tramas por más de 1 s: la pantalla deja de mostrar valores
+AVISO_CAMBIO = {
+    enlace.RECHAZADO: "El control rechazó el cambio: siguen los parámetros que se ven en pantalla.",
+    enlace.DESCONOCIDO: "El control no confirmó el cambio en 3 s. Puede haberse aplicado o no: revisá los "
+    "parámetros en pantalla antes de volver a intentarlo.",
+    enlace.NO_ENVIADO: "El cambio no se mandó: no llegaron datos del control en 3 s. Siguen los parámetros "
+    "que se ven en pantalla.",
+}
 VERSION_CLINICA = "CLINICO_10MS "  # el firmware clínico avisa su versión al arrancar: E OTRO "CLINICO_10MS 0.12.1-twi"
 
 # Paleta por roles. Fondo oscuro: encandila menos en una sala de internación.
@@ -94,16 +102,22 @@ def x10(valor: int | None) -> float | None:
 
 
 class Lector(QObject):
-    """Lee el enlace en un hilo aparte; las señales llevan cada trama al hilo de la pantalla."""
+    """Habla con el enlace en un hilo aparte; las señales llevan cada trama y cada resultado al hilo de la pantalla."""
 
     trama = Signal(str, object)
     descartada = Signal(str, str)
+    resultado = Signal(object)  # cómo terminó un cambio de parámetros (enlace.Resultado)
 
     def __init__(self, puerto: str) -> None:
         super().__init__()
         self.puerto = puerto
+        self.cambios = enlace.Cambios(self.resultado.emit)  # sobrevive a las reconexiones: una orden no se pierde
         self._parar = threading.Event()
         self._hilo = threading.Thread(target=self._correr, daemon=True)
+
+    def pedir_cambio(self, parametros: dict[str, int]) -> None:
+        """Desde la pantalla: los seis parámetros a aplicar. El resultado llega por la señal resultado."""
+        self.cambios.pedir(parametros)
 
     def iniciar(self) -> None:
         self._hilo.start()
@@ -121,10 +135,13 @@ class Lector(QObject):
     def _correr(self) -> None:
         while not self._parar.is_set():  # si el puerto no abre o el enlace se corta, reintenta cada 1 s
             try:
-                for tipo, campos in enlace.tramas(self.puerto, al_descartar=self.descartada.emit, parar=self._parar):
+                for tipo, campos in enlace.tramas(
+                    self.puerto, al_descartar=self.descartada.emit, parar=self._parar, cambios=self.cambios
+                ):
                     self.trama.emit(tipo, campos)
             except serial.SerialException:
                 pass
+            self.cambios.vencer()  # sin enlace también corre el plazo de un cambio pedido
             self._parar.wait(1)
 
 
@@ -207,9 +224,20 @@ class DialogoParametro(QDialog):
 
 
 class Ventana(QMainWindow):
-    def __init__(self, registro: Registro, sonido: Sonido, puerto: str, hay_sonido: bool = True) -> None:
+    def __init__(
+        self,
+        registro: Registro,
+        sonido: Sonido,
+        puerto: str,
+        hay_sonido: bool = True,
+        *,
+        enviar_cambio: Callable[[dict[str, int]], None],
+    ) -> None:
+        """enviar_cambio: Lector.pedir_cambio. El resultado vuelve por resultado_cambio()."""
         super().__init__()
         self.registro, self.sonido, self.puerto, self.hay_sonido = registro, sonido, puerto, hay_sonido
+        self.enviar_cambio = enviar_cambio
+        self.pendiente: dict[str, object] | None = None  # el detalle del cambio que espera respuesta del control
         self.alarmas = Alarmas()
         self.parametros: dict[str, int] = {}  # los aplicados, según el último S, K, N o P del control
         self.ultimo_tick: int | None = None
@@ -368,7 +396,7 @@ class Ventana(QMainWindow):
 
     # ---------------------------------------------------------------- pintar
     def _pintar_parametros(self) -> None:
-        habilitar = bool(self.parametros) and bool(self.con_datos)
+        habilitar = bool(self.parametros) and bool(self.con_datos) and self.pendiente is None
         for campo, boton in self.botones.items():
             valor = self.parametros.get(campo)
             boton.setText(f"{NOMBRE_PARAMETRO[campo]}\n{'—' if valor is None else a_pantalla(campo, valor)}")
@@ -384,6 +412,8 @@ class Ventana(QMainWindow):
     def _pintar_alarmas(self) -> None:
         lista = self.alarmas.por_prioridad()
         avisos = [aviso_plim(self.alarmas.activas())]
+        if self.pendiente is not None:
+            avisos.append("Esperando que el control confirme el cambio…")
         if not self.hay_sonido:  # que nunca pase desapercibido: las alarmas no van a sonar
             avisos.append("⚠ Sin sonido de alarma: no hay PWM (¿fuera de la RPi o falta el overlay?)")
         self.aviso.setText("\n".join(a for a in avisos if a))
@@ -454,7 +484,12 @@ class Ventana(QMainWindow):
             self.solicitar_cambio({campo: dialogo.valor}, dialogo.extra)
 
     def solicitar_cambio(self, nuevos: dict[str, int], extra: dict[str, object]) -> dict[str, object] | None:
-        """Valida, pide la confirmación del Plím > 35 si hace falta y devuelve el detalle para el log."""
+        """Valida, pide la confirmación del Plím > 35 si hace falta y manda el cambio al control.
+
+        Devuelve el detalle para el log, o None si no se mandó. Se registra recién cuando el control lo confirma.
+        """
+        if self.pendiente is not None:  # de a un cambio: el anterior todavía no tiene respuesta
+            return None
         try:
             detalle = validar_cambio(self.parametros, nuevos)
         except FaltaConfirmacion as e:
@@ -466,15 +501,22 @@ class Ventana(QMainWindow):
             QMessageBox.warning(self, "Valor no válido", str(e))
             return None
         detalle |= extra
-        # shortcut: falta el protocolo RPi -> control (fase 6, a acordar con firmware). Cuando exista: mandar el
-        # cambio, esperar la trama P que lo confirma y recién ahí llamar a registro.cambio_parametro(tick, detalle).
-        QMessageBox.information(
-            self,
-            "Cambio no enviado",
-            "El cambio es válido, pero todavía no se puede mandar al control: falta acordar el protocolo "
-            "con firmware (fase 6). Siguen los parámetros vigentes.",
-        )
+        self.pendiente = detalle
+        self.enviar_cambio({**self.parametros, **nuevos})
+        self._pintar_parametros()
+        self._pintar_alarmas()
         return detalle
+
+    def resultado_cambio(self, r: enlace.Resultado) -> None:
+        """La respuesta del control (o su falta) al cambio pendiente. En pantalla quedan siempre los aplicados."""
+        detalle, self.pendiente = self.pendiente or {}, None
+        if r.estado == enlace.ACEPTADO:
+            self.registro.cambio_parametro(self.ultimo_tick, detalle)
+        else:
+            self.registro.escribir(self.ultimo_tick, "pantalla", "usuario", "CAMBIO_NO_CONFIRMADO", r.estado, detalle)
+            QMessageBox.warning(self, "Cambio no aplicado", AVISO_CAMBIO[r.estado])
+        self._pintar_parametros()
+        self._pintar_alarmas()
 
     def closeEvent(self, evento: object) -> None:
         self.sonido.cerrar()
@@ -501,10 +543,12 @@ def main() -> None:
         salida, hay_sonido = PwmSysfs(), True
     except OSError:
         salida, hay_sonido = silencio, False
-    ventana = Ventana(Registro(args.registros, args.usuario), Sonido(salida), args.puerto, hay_sonido)
     lector = Lector(args.puerto)
+    registro = Registro(args.registros, args.usuario)
+    ventana = Ventana(registro, Sonido(salida), args.puerto, hay_sonido, enviar_cambio=lector.pedir_cambio)
     lector.trama.connect(ventana.recibir)
     lector.descartada.connect(ventana.descartada)
+    lector.resultado.connect(ventana.resultado_cambio)
     lector.iniciar()  # recién ahora, para no perder la P inicial antes de conectar las señales
     if args.pantalla_completa:
         ventana.showFullScreen()

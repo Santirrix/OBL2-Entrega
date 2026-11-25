@@ -12,6 +12,7 @@ from PySide6.QtCore import QCoreApplication, QEvent, QTimer
 from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
 
 from arduino_falso import CORRIDA, leer_corrida, servir, tramas_de_corrida
+from enlace import ACEPTADO, DESCONOCIDO, NO_ENVIADO, RECHAZADO, Resultado
 from interfaz import ESTILO, DialogoParametro, Lector, Ventana
 from protocolo import armar, parsear
 from registro import Registro
@@ -65,7 +66,7 @@ def destruir(*widgets: QWidget) -> None:
 
 @pytest.fixture
 def ventana(app: QApplication, tmp_path: Path) -> Iterator[Ventana]:
-    v = Ventana(Registro(tmp_path, "test"), SonidoFalso(), "socket://prueba")
+    v = Ventana(Registro(tmp_path, "test"), SonidoFalso(), "socket://prueba", enviar_cambio=lambda _: None)
     yield v
     destruir(v)
 
@@ -171,14 +172,71 @@ def test_dialogo_vt_sugerido(app: QApplication) -> None:
 
 
 def test_plim_mayor_a_35_pide_confirmacion(ventana: Ventana, monkeypatch: pytest.MonkeyPatch) -> None:
-    preguntas: list[str] = []
-    monkeypatch.setattr(QMessageBox, "question", lambda *a: preguntas.append(a[2]) or QMessageBox.StandardButton.Yes)
-    monkeypatch.setattr(QMessageBox, "information", lambda *a: None)
+    enviados: list[dict[str, int]] = []
+    ventana.enviar_cambio = enviados.append
     ventana.recibir(*P)
-    assert ventana.solicitar_cambio({"plim_x10": 400}, {}) == {"plim_x10": [350, 400], "plim_confirmado": True}
-    assert len(preguntas) == 1 and "40 cmH2O" in preguntas[0]
     monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.StandardButton.No)
     assert ventana.solicitar_cambio({"plim_x10": 400}, {}) is None  # si no confirma, no hay cambio
+    assert enviados == []
+    preguntas: list[str] = []
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: preguntas.append(a[2]) or QMessageBox.StandardButton.Yes)
+    assert ventana.solicitar_cambio({"plim_x10": 400}, {}) == {"plim_x10": [350, 400], "plim_confirmado": True}
+    assert len(preguntas) == 1 and "40 cmH2O" in preguntas[0]
+    assert enviados == [{**APLICADOS, "plim_x10": 400}]
+
+
+def test_el_cambio_se_manda_y_se_registra_recien_cuando_el_control_lo_confirma(ventana: Ventana) -> None:
+    enviados: list[dict[str, int]] = []
+    ventana.enviar_cambio = enviados.append
+    ventana.recibir(*snapshot())
+    ventana._vigilar()
+    ventana.solicitar_cambio({"vt_ml": 410}, {})
+    assert enviados == [{**APLICADOS, "vt_ml": 410}]  # los seis juntos, como pide la trama C
+    assert not ventana.botones["fr_x10"].isEnabled()  # de a un cambio: hasta que el control conteste
+    assert "confirme" in ventana.aviso.text()
+    assert ventana.solicitar_cambio({"fr_x10": 220}, {}) is None and len(enviados) == 1
+    assert "CAMBIO_PARAMETRO" not in [f["codigo"] for f in log(ventana)]
+    ventana.resultado_cambio(Resultado(ACEPTADO, enviados[0], enviados[0]))
+    assert [f["detalle"] for f in log(ventana) if f["codigo"] == "CAMBIO_PARAMETRO"] == [{"vt_ml": [400, 410]}]
+    assert ventana.botones["fr_x10"].isEnabled()
+    assert "confirme" not in ventana.aviso.text()
+
+
+@pytest.mark.parametrize(
+    ("estado", "texto"), [(RECHAZADO, "rechazó"), (DESCONOCIDO, "no confirmó"), (NO_ENVIADO, "no se mandó")]
+)
+def test_si_el_control_no_lo_confirma_avisa_y_no_lo_registra_como_cambio(
+    ventana: Ventana, monkeypatch: pytest.MonkeyPatch, estado: str, texto: str
+) -> None:
+    avisos: list[str] = []
+    monkeypatch.setattr(QMessageBox, "warning", lambda *a: avisos.append(a[2]))
+    ventana.recibir(*snapshot())
+    ventana._vigilar()
+    ventana.solicitar_cambio({"vt_ml": 410}, {})
+    ventana.resultado_cambio(Resultado(estado, {**APLICADOS, "vt_ml": 410}, None))
+    assert len(avisos) == 1 and texto in avisos[0]
+    filas = [f for f in log(ventana) if f["codigo"].startswith("CAMBIO")]
+    assert [(f["codigo"], f["estado"], f["detalle"]) for f in filas] == [("CAMBIO_NO_CONFIRMADO", estado, {"vt_ml": [400, 410]})]  # fmt: skip
+    assert ventana.botones["vt_ml"].isEnabled()
+
+
+def test_de_punta_a_punta_un_cambio_llega_al_control_y_vuelve_aplicado(ventana: Ventana, app: QApplication) -> None:
+    """Pantalla -> Lector -> C por el socket -> Arduino falso -> K, S y P nuevos -> pantalla y registro."""
+    t = trama("T", 0, 50, 100, 200, "I")[1]
+    corrida = [(0, *P), *((k, "T", {**t, "tick": k}) for k in range(4, 300, 4))]
+    with socket.create_server(("127.0.0.1", 0)) as servidor:
+        threading.Thread(target=servir, args=(corrida, servidor), daemon=True).start()
+        lector = Lector(f"socket://127.0.0.1:{servidor.getsockname()[1]}")
+        lector.trama.connect(ventana.recibir)
+        lector.resultado.connect(ventana.resultado_cambio)
+        ventana.enviar_cambio = lector.pedir_cambio
+        lector.iniciar()
+        QTimer.singleShot(800, lambda: ventana.solicitar_cambio({"vt_ml": 410}, {}))
+        QTimer.singleShot(2000, app.quit)
+        app.exec()
+        assert lector.detener()
+    assert ventana.botones["vt_ml"].text() == "Vt\n410 mL"
+    assert [f["detalle"] for f in log(ventana) if f["codigo"] == "CAMBIO_PARAMETRO"] == [{"vt_ml": [400, 410]}]
 
 
 def test_de_punta_a_punta_con_el_arduino_falso(ventana: Ventana, app: QApplication) -> None:
@@ -219,9 +277,28 @@ def test_el_lector_se_detiene_al_pedirlo(app: QApplication) -> None:
         conexion.close()
 
 
+def test_sin_enlace_un_cambio_pedido_termina_como_no_enviado(app: QApplication) -> None:
+    """Con el cable desconectado el puerto no abre: igual tiene que llegar un resultado a la pantalla."""
+    with socket.create_server(("127.0.0.1", 0)) as servidor:
+        url = f"socket://127.0.0.1:{servidor.getsockname()[1]}"  # al salir del with, nadie escucha ahí
+    lector, resultados, ahora = Lector(url), [], [0.0]
+    lector.cambios.reloj = lambda: ahora[0]
+    lector.resultado.connect(resultados.append)
+    lector.pedir_cambio({**APLICADOS, "vt_ml": 410})
+    ahora[0] = 3.0
+    lector.iniciar()
+    for _ in range(500):  # la señal sale del hilo del enlace: llega cuando la pantalla procesa sus eventos
+        app.processEvents()
+        if resultados:
+            break
+        time.sleep(0.01)
+    assert lector.detener()
+    assert [r.estado for r in resultados] == [NO_ENVIADO]
+
+
 def test_entra_en_800x480_sin_cortar_textos(app: QApplication, tmp_path: Path) -> None:
     """El peor caso: los dos avisos, una alarma y la ΔP resaltada. Si no entra, Qt corta los números."""
-    v = Ventana(Registro(tmp_path, "test"), SonidoFalso(), "socket://prueba", hay_sonido=False)
+    v = Ventana(Registro(tmp_path, "test"), SonidoFalso(), "socket://prueba", False, enviar_cambio=lambda _: None)
     v.recibir(*P)
     v.recibir(*trama("R", 400, 300, 250, 50, 400, 395, 200, 100))
     v.recibir(*trama("L", 1, "PAW_ALTA", "A", 1, 360, 350))
