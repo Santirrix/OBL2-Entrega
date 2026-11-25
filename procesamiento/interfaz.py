@@ -101,20 +101,30 @@ class Lector(QObject):
     def __init__(self, puerto: str) -> None:
         super().__init__()
         self.puerto = puerto
+        self._parar = threading.Event()
+        self._hilo = threading.Thread(target=self._correr, daemon=True)
 
     def iniciar(self) -> None:
-        threading.Thread(target=self._correr, daemon=True).start()
+        self._hilo.start()
+
+    def detener(self, espera_s: float = 3.0) -> bool:
+        """Corta la lectura y espera al hilo. True si terminó: desde ahí no llega ninguna señal más.
+
+        Hay que llamarlo antes de salir: un hilo que sigue emitiendo mientras Qt se destruye tira abajo Python.
+        """
+        self._parar.set()
+        if self._hilo.is_alive():
+            self._hilo.join(espera_s)
+        return not self._hilo.is_alive()
 
     def _correr(self) -> None:
-        while True:  # si el puerto no abre o el enlace se corta, reintenta cada 1 s
+        while not self._parar.is_set():  # si el puerto no abre o el enlace se corta, reintenta cada 1 s
             try:
-                for tipo, campos in enlace.tramas(self.puerto, al_descartar=self.descartada.emit):
+                for tipo, campos in enlace.tramas(self.puerto, al_descartar=self.descartada.emit, parar=self._parar):
                     self.trama.emit(tipo, campos)
             except serial.SerialException:
                 pass
-            except RuntimeError:  # la ventana ya se cerró
-                return
-            time.sleep(1)
+            self._parar.wait(1)
 
 
 class DialogoParametro(QDialog):
@@ -499,7 +509,9 @@ def main() -> None:
         ventana.showFullScreen()
     else:
         ventana.show()
-    sys.exit(app.exec())
+    codigo = app.exec()
+    lector.detener()
+    sys.exit(codigo)
 
 
 if __name__ == "__main__":

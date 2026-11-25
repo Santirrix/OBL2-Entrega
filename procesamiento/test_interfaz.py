@@ -2,6 +2,7 @@ import json
 import socket
 import subprocess
 import threading
+import time
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -159,10 +160,29 @@ def test_de_punta_a_punta_con_el_arduino_falso(ventana: Ventana, app: QApplicati
         lector.iniciar()
         QTimer.singleShot(1500, app.quit)
         app.exec()
+        assert lector.detener()
     ventana._vigilar()
     assert "Recibiendo" in ventana.estado_enlace.text()
     assert ventana.botones["vt_ml"].text() == "Vt\n400 mL"  # llegó la P inicial
     assert len(ventana.x) > 25  # más de 1 s de curvas a 25 tramas por segundo
+
+
+def test_el_lector_se_detiene_al_pedirlo(app: QApplication) -> None:
+    """Conectado sin datos o esperando para reconectar, detener() lo termina y no llegan más señales.
+
+    Si el hilo sigue vivo después de cerrar la ventana, Python se cae al salir (0xC0000409 en Windows).
+    """
+    with socket.create_server(("127.0.0.1", 0)) as servidor:
+        url = f"socket://127.0.0.1:{servidor.getsockname()[1]}"
+        sin_datos, reconectando = Lector(url), Lector(url)
+        sin_datos.iniciar()
+        conexion, _ = servidor.accept()  # conectado, pero el control no manda nada
+        reconectando.iniciar()
+        cliente, _ = servidor.accept()
+        cliente.close()  # se corta el enlace: queda esperando para reconectar
+        time.sleep(0.1)
+        assert sin_datos.detener() and reconectando.detener()
+        conexion.close()
 
 
 def test_entra_en_800x480_sin_cortar_textos(app: QApplication, tmp_path: Path) -> None:

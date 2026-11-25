@@ -112,6 +112,19 @@ def test_trama_danada_se_descarta_y_el_enlace_sigue() -> None:
     assert "checksum" in descartadas[0][1]
 
 
+def test_se_detiene_al_pedirlo_aunque_no_lleguen_tramas() -> None:
+    parar = threading.Event()
+    with socket.create_server(("127.0.0.1", 0)) as servidor:  # conecta, pero el control no manda nada
+        url = f"socket://127.0.0.1:{servidor.getsockname()[1]}"
+        lector = threading.Thread(target=lambda: list(tramas(url, parar=parar)), daemon=True)
+        lector.start()
+        time.sleep(0.1)
+        assert lector.is_alive()  # sigue leyendo aunque no llegue nada
+        parar.set()
+        lector.join(timeout=1)
+        assert not lector.is_alive()
+
+
 def test_respeta_el_ritmo_de_los_ticks() -> None:
     p = tramas_de_corrida(LINEAS)[0][1]
     (t0, _), (t1, _) = por_el_puerto([(0, p), (50, p)], 2, velocidad=1)  # 50 ticks = 0,5 s
