@@ -27,13 +27,14 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMessageBox,
     QPushButton,
+    QSizePolicy,
     QSpinBox,
     QVBoxLayout,
     QWidget,
 )
 
 import enlace
-from alarmas import SILENCIADA, Alarmas
+from alarmas import SILENCIADA, SILENCIO_S, Alarmas
 from calculos import (
     CONSUMO_RESALTAR_LMIN,
     DP_RESALTAR_CMH2O,
@@ -256,15 +257,21 @@ class Ventana(QMainWindow):
         self.setWindowTitle("Respirador · procesamiento")
         self.setMinimumSize(800, 480)
 
-        # Fila de arriba: la alarma más importante y el estado del enlace, siempre visibles.
+        # Fila de arriba: la alarma más importante, el silencio y el estado del enlace, siempre visibles.
         self.banner = QPushButton()
         self.banner.clicked.connect(self._lista_alarmas)
+        # El texto se corta al final si no entra (lo importante va primero): nunca ensancha la ventana.
+        self.banner.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self.boton_silencio = QPushButton("Silenciar 2 min")
+        self.boton_silencio.setToolTip("Calla el parlante de la pantalla 2 minutos. Las alarmas se siguen viendo.")
+        self.boton_silencio.clicked.connect(self._silenciar)
         self.estado_enlace = QLabel(alignment=Qt.AlignmentFlag.AlignCenter)
-        self.estado_enlace.setMinimumWidth(230)
+        self.estado_enlace.setMinimumWidth(200)
         arriba = QHBoxLayout()
         arriba.addWidget(self.banner, 1)
+        arriba.addWidget(self.boton_silencio)
         arriba.addWidget(self.estado_enlace)
-        self.aviso = QLabel()
+        self.aviso = QLabel(wordWrap=True)
         self.aviso.setStyleSheet(f"color: {RESALTE};")
 
         # Centro: curvas a la izquierda, valores medidos a la derecha.
@@ -445,26 +452,30 @@ class Ventana(QMainWindow):
             avisos.append("⚠ Sin sonido de alarma: no hay PWM (¿fuera de la RPi o falta el overlay?)")
         self.aviso.setText("\n".join(a for a in avisos if a))
         self.aviso.setVisible(bool(self.aviso.text()))
+        ahora = time.monotonic()
+        self.boton_silencio.setEnabled(any(not self.alarmas.silenciada(c, ahora) for c in self.alarmas.vigentes))
         if not lista:
             self.banner.setText("Sin alarmas")
             self.banner.setStyleSheet(f"color: {TENUE};")
             return
         a = lista[0]
         fondo, letra, simbolo, prioridad = ALARMA[str(a["prioridad"])]
-        texto = f"{simbolo}  {NOMBRE_ALARMA[str(a['codigo'])]} · prioridad {prioridad}"
-        if a["estado"] == SILENCIADA:
+        texto = f"{simbolo}  {NOMBRE_ALARMA[str(a['codigo'])]}"  # lo importante primero: si no entra, se corta el final
+        if self.alarmas.silenciada(str(a["codigo"]), ahora):
             texto += " · silenciada"
         if a.get("sin_historial"):
             texto += " · sin historial"
+        texto += f" · prioridad {prioridad}"
         if len(lista) > 1:
             texto += f"   (+{len(lista) - 1} más)"
         self.banner.setText(texto)
         hz = HZ_TITILEO.get(str(a["prioridad"]))
-        encendido = hz is None or int(time.monotonic() * hz * 2) % 2 == 0
+        encendido = hz is None or int(ahora * hz * 2) % 2 == 0
+        estilo = "text-align: left; padding-left: 10px; font-size: 20px; font-weight: 500;"
         if encendido:
-            self.banner.setStyleSheet(f"background: {fondo}; color: {letra}; font-size: 20px; font-weight: 500;")
+            self.banner.setStyleSheet(f"background: {fondo}; color: {letra}; {estilo}")
         else:  # titila solo el fondo: el texto se sigue leyendo
-            self.banner.setStyleSheet(f"color: {fondo}; font-size: 20px; font-weight: 500;")
+            self.banner.setStyleSheet(f"color: {fondo}; {estilo}")
 
     def _pintar_enlace(self) -> None:
         if self.datos == MEDIDAS:
@@ -497,6 +508,8 @@ class Ventana(QMainWindow):
                     valor.setText("—")
                     valor.setStyleSheet("")
             self._pintar_parametros()
+        # Un silencio que vence vuelve a sonar sin esperar a que llegue una trama.
+        self.sonido.actualizar(prioridad_sonora(self.alarmas))
         self._pintar_enlace()
         self._pintar_alarmas()
 
@@ -515,6 +528,14 @@ class Ventana(QMainWindow):
             for a in self.alarmas.por_prioridad()
         ]
         QMessageBox.information(self, "Alarmas vigentes", "\n".join(lineas) or "Sin alarmas")
+
+    def _silenciar(self) -> None:
+        """Calla el parlante de la RPi 2 minutos para las alarmas que ya sonaban; no toca el buzzer del Uno."""
+        codigos = self.alarmas.silenciar(time.monotonic())
+        detalle = {"codigos": codigos, "duracion_s": SILENCIO_S}
+        self.registro.escribir(self.ultimo_tick, "pantalla", "usuario", "SILENCIO_ALARMA", detalle=detalle)
+        self.sonido.actualizar(prioridad_sonora(self.alarmas))
+        self._pintar_alarmas()
 
     def _cambiar(self, campo: str) -> None:
         dialogo = DialogoParametro(campo, self.parametros[campo], self)

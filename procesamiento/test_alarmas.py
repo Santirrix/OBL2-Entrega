@@ -1,4 +1,4 @@
-from alarmas import PRIORIDAD_DEL_CONTROL, S_PARA_CORREGIR, Alarmas
+from alarmas import PRIORIDAD_DEL_CONTROL, S_PARA_CORREGIR, SILENCIO_S, Alarmas
 from parametros import AVISO_PLIM, aviso_plim
 from protocolo import armar, parsear
 from uart3 import ALARMAS
@@ -112,3 +112,23 @@ def test_las_discrepancias_tienen_que_ser_seguidas() -> None:
         a.con_mascara(mascara("COM_FALLA"))
     a.con_mascara(0)  # vuelve a coincidir: la cuenta empieza de nuevo
     assert a.con_mascara(mascara("COM_FALLA")) == [] and a.activas() == set()
+
+
+# ---------------------------------------------------------------- silencio local (parlante de la RPi)
+def test_silenciar_calla_las_vigentes_por_2_minutos() -> None:
+    a = Alarmas()
+    a.procesar(l_(1, "PAW_ALTA", "A", 1))
+    assert a.silenciar(100.0) == ["PAW_ALTA"]
+    assert a.silenciada("PAW_ALTA", 100.0 + SILENCIO_S - 0.1)
+    assert not a.silenciada("PAW_ALTA", 100.0 + SILENCIO_S)
+
+
+def test_una_alarma_nueva_o_una_que_vuelve_no_queda_silenciada() -> None:
+    a = Alarmas()
+    a.procesar(l_(1, "PAW_ALTA", "A", 1))
+    a.silenciar(0.0)
+    a.procesar(l_(2, "APNEA", "A", 1))
+    assert not a.silenciada("APNEA", 1.0)
+    a.procesar(l_(3, "PAW_ALTA", "A", 0))
+    a.procesar(l_(4, "PAW_ALTA", "A", 1))
+    assert not a.silenciada("PAW_ALTA", 1.0)

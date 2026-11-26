@@ -9,15 +9,18 @@ from pathlib import Path
 
 import pytest
 from PySide6.QtCore import QCoreApplication, QEvent, QTimer
+from PySide6.QtGui import QFont, QFontDatabase
 from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
 
-from alarmas import S_PARA_CORREGIR
+from alarmas import S_PARA_CORREGIR, SILENCIO_S
 from arduino_falso import CORRIDA, leer_corrida, servir, tramas_de_corrida
 from enlace import ACEPTADO, DESCONOCIDO, NO_ENVIADO, RECHAZADO, Resultado
 from interfaz import ESTILO, DialogoParametro, Lector, Ventana
 from protocolo import armar, parsear
 from registro import Registro
 from uart3 import ALARMAS, Decodificador, armar_estado
+
+FUENTES = ("DejaVu Sans", "Verdana", "Arial")  # en este orden: la primera que esté instalada
 
 
 class SonidoFalso:
@@ -57,6 +60,10 @@ def app() -> Iterator[QApplication]:
     a = QApplication.instance() or QApplication([])
     a.setStyle("Fusion")
     a.setStyleSheet(ESTILO)  # el mismo estilo que la interfaz real, para medir bien los tamaños
+    # Una fuente real y conocida: el alias "Sans Serif" de offscreen cae en cualquier fuente instalada (en una PC
+    # tomaba "AGA Arabesque" y la ventana medía 1183 px). DejaVu Sans es la de la RPi; Verdana tiene métricas parecidas.
+    familias = set(QFontDatabase.families())
+    a.setFont(QFont(next((f for f in FUENTES if f in familias), a.font().family())))
     yield a
     # Cada test pide destruir lo que creó (deleteLater) y acá se destruye, con Qt vivo. Si quedan para el final,
     # Python los destruye en cualquier orden, a veces después de la QApplication, y el proceso se cae al salir.
@@ -305,12 +312,21 @@ def test_sin_enlace_un_cambio_pedido_termina_como_no_enviado(app: QApplication) 
 
 
 def test_entra_en_800x480_sin_cortar_textos(app: QApplication, tmp_path: Path) -> None:
-    """El peor caso: los dos avisos, una alarma y la ΔP resaltada. Si no entra, Qt corta los números."""
+    """El peor caso: todos los avisos, una alarma silenciada sin historial y otras más, y la ΔP resaltada.
+
+    Si no entra, Qt corta los números o la ventana se ensancha más que la pantalla.
+    """
     v = Ventana(Registro(tmp_path, "test"), SonidoFalso(), "socket://prueba", False, enviar_cambio=lambda _: None)
     v.recibir(*P)
+    v.recibir(*T)
     v.recibir(*trama("R", 400, 300, 250, 50, 400, 395, 200, 100))
+    for id_ in range(1, S_PARA_CORREGIR + 1):  # ALIM_FALLA recuperada del S, con todos los bits de falla del equipo
+        v.recibir(*snapshot(id_=id_, alarmas=1 << ALARMAS.index("ALIM_FALLA"), equipo=0b11000111))
     v.recibir(*trama("L", 1, "PAW_ALTA", "A", 1, 360, 350))
+    v.recibir(*trama("L", 2, "FIO2_BAJA", "A", 1, 18, 21))
+    v.boton_silencio.click()
     v._vigilar()
+    assert "sin historial" in v.banner.text() and "silenciada" in v.banner.text()
     v.show()
     minimo = v.centralWidget().minimumSizeHint()
     destruir(v)
@@ -407,3 +423,24 @@ def test_con_s_pero_sin_t_hay_enlace_pero_no_medidas(ventana: Ventana) -> None:
     assert all(v.text() == "—" for v in ventana.valores.values()) and not ventana.x
     assert ventana.botones["vt_ml"].isEnabled()  # con enlace se pueden cambiar parámetros: hay S para la C
     assert [f["codigo"] for f in log(ventana) if f["tipo"] == "sistema"][-2:] == ["DATOS_OK", "SIN_MEDIDAS"]
+
+
+def test_silenciar_calla_el_parlante_2_minutos_y_la_alarma_se_sigue_viendo(
+    ventana: Ventana, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert not ventana.boton_silencio.isEnabled()  # sin alarmas no hay nada que silenciar
+    ventana.recibir(*trama("L", 100, "PAW_ALTA", "A", 1, 360, 350))
+    assert ventana.boton_silencio.isEnabled() and ventana.sonido.prioridades[-1] == "A"
+    ventana.boton_silencio.click()
+    assert ventana.sonido.prioridades[-1] is None
+    assert "Presión alta" in ventana.banner.text() and "silenciada" in ventana.banner.text()
+    filas = [f["detalle"] for f in log(ventana) if f["codigo"] == "SILENCIO_ALARMA"]
+    assert filas == [{"codigos": ["PAW_ALTA"], "duracion_s": SILENCIO_S}]
+    ventana.recibir(*trama("L", 120, "APNEA", "A", 1, None, None))  # una alarma nueva suena igual
+    assert ventana.sonido.prioridades[-1] == "A"
+    ventana.recibir(*trama("L", 130, "APNEA", "A", 0, None, None))
+    assert ventana.sonido.prioridades[-1] is None
+    ahora = time.monotonic()
+    monkeypatch.setattr(time, "monotonic", lambda: ahora + SILENCIO_S + 1)
+    ventana._vigilar()  # pasaron los 2 minutos: vuelve a sonar sin que llegue ninguna trama
+    assert ventana.sonido.prioridades[-1] == "A"

@@ -2,14 +2,15 @@
 
 Patrones de prioridad de IEC 60601-1-8. Los tiempos elegidos están dentro de los rangos de la norma;
 el PDF pide confirmarlos con el texto de la norma antes de la entrega.
-Suena la alarma vigente de mayor prioridad; una silenciada (estado 2) no suena.
+Suena la alarma vigente de mayor prioridad; una silenciada (desde la pantalla o con estado 2 en la L) no suena.
 """
 
 import threading
+import time
 from collections.abc import Callable
 from pathlib import Path
 
-from alarmas import ORDEN_PRIORIDAD, SILENCIADA, Alarmas
+from alarmas import ORDEN_PRIORIDAD, Alarmas
 
 # Onda cuadrada de 400 Hz (la norma pide 150–1000 Hz): con los armónicos impares 3.º a 9.º (1,2–3,6 kHz)
 # quedan 5 componentes entre 300 y 4000 Hz (la norma pide al menos 4).
@@ -37,9 +38,10 @@ PATRONES: dict[str, list[tuple[float, float]]] = {
 # agregarla con rampas de duty en PwmSysfs.
 
 
-def prioridad_sonora(alarmas: Alarmas) -> str | None:
+def prioridad_sonora(alarmas: Alarmas, ahora: float | None = None) -> str | None:
     """La prioridad que tiene que sonar: la más alta entre las vigentes no silenciadas."""
-    sonando = [str(a["prioridad"]) for a in alarmas.vigentes.values() if a["estado"] != SILENCIADA]
+    ahora = time.monotonic() if ahora is None else ahora
+    sonando = [str(a["prioridad"]) for c, a in alarmas.vigentes.items() if not alarmas.silenciada(c, ahora)]
     return min(sonando, key=ORDEN_PRIORIDAD.index, default=None)
 
 

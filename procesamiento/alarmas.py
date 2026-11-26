@@ -15,19 +15,38 @@ PRIORIDAD_DEL_CONTROL = {codigo: "M" if codigo in ("PEEP_BAJA", "VT_BAJO", "FIO2
 # La máscara corrige una alarma recién cuando no coincide en 4 S seguidos (~2 s): así no aparece la COM_FALLA que el
 # control resuelve con el tercer latido al conectarse, ni las carreras entre un S y la L que sale enseguida.
 S_PARA_CORREGIR = 4
+# Silencio local: calla el parlante de la RPi (no el buzzer del Uno) para las alarmas que ya sonaban. 2 minutos es el
+# máximo habitual de pausa de audio de IEC 60601-1-8: confirmarlo con la norma.
+SILENCIO_S = 120
 
 
 @dataclass
 class Alarmas:
     vigentes: dict[str, dict[str, object]] = field(default_factory=dict)
     _discrepancias: dict[str, int] = field(default_factory=dict)
+    _silenciadas: dict[str, float] = field(default_factory=dict)  # código -> hasta cuándo (time.monotonic)
 
     def procesar(self, l_: dict[str, object]) -> None:
         """Aplica una trama L ya parseada. Silenciada sigue vigente (solo se apaga el sonido)."""
         if l_["estado"] == RESUELTA:
-            self.vigentes.pop(str(l_["codigo"]), None)
+            self._resolver(str(l_["codigo"]))
         else:
             self.vigentes[str(l_["codigo"])] = l_
+
+    def _resolver(self, codigo: str) -> None:
+        """Una alarma que se resuelve pierde su silencio: si vuelve, vuelve a sonar."""
+        self.vigentes.pop(codigo, None)
+        self._silenciadas.pop(codigo, None)
+
+    def silenciar(self, ahora: float) -> list[str]:
+        """Silencia por SILENCIO_S las alarmas vigentes. Una que aparezca después suena igual."""
+        self._silenciadas = {codigo: ahora + SILENCIO_S for codigo in self.vigentes}
+        return sorted(self._silenciadas)
+
+    def silenciada(self, codigo: str, ahora: float) -> bool:
+        """Si no tiene que sonar: silenciada acá hace menos de SILENCIO_S, o por el control (estado 2 de la L)."""
+        alarma = self.vigentes.get(codigo)
+        return alarma is not None and (ahora < self._silenciadas.get(codigo, 0.0) or alarma["estado"] == SILENCIADA)
 
     def con_mascara(self, mascara: int) -> list[tuple[str, str]]:
         """Compara con la máscara de un S y corrige lo que no coincide hace S_PARA_CORREGIR S seguidos.
@@ -51,7 +70,7 @@ class Alarmas:
                                          "estado": ACTIVA, "valor": None, "limite": None, "sin_historial": True}  # fmt: skip
                 corregidas.append((codigo, "activa"))
             else:
-                del self.vigentes[codigo]
+                self._resolver(codigo)
                 corregidas.append((codigo, "resuelta"))
         return corregidas
 

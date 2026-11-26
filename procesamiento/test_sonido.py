@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from alarmas import Alarmas
+from alarmas import SILENCIO_S, Alarmas
 from protocolo import armar, parsear
 from sonido import F0_HZ, PATRONES, PwmSysfs, Sonido, prioridad_sonora
 
@@ -106,3 +106,16 @@ def test_pwm_por_sysfs_onda_cuadrada_de_400_hz(tmp_path: Path) -> None:
     assert (pwm0 / "enable").read_text() == "1"
     salida(False)
     assert (pwm0 / "enable").read_text() == "0"
+
+
+def test_las_silenciadas_no_suenan_hasta_que_pasan_los_2_minutos() -> None:
+    a = Alarmas()
+    a.procesar(l_("PAW_ALTA", "A", 1))
+    a.procesar(l_("VT_BAJO", "M", 1))
+    a.silenciar(0.0)
+    assert prioridad_sonora(a, 1.0) is None
+    a.procesar(l_("APNEA", "A", 1))  # una nueva suena igual
+    assert prioridad_sonora(a, 2.0) == "A"
+    a.procesar(l_("APNEA", "A", 0))
+    assert prioridad_sonora(a, 2.0) is None
+    assert prioridad_sonora(a, SILENCIO_S) == "A"
