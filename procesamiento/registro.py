@@ -23,6 +23,9 @@ class Registro:
     def escribir(
         self, tick: int | None, origen: str, tipo: str, codigo: str, estado: str | None = None, detalle: object = None
     ) -> None:
+        """Agrega una fila y la fuerza al disco. Con el registro cerrado (durante el apagado) no hace nada."""
+        if self.cerrado:
+            return
         fila = {
             "fecha": datetime.now().isoformat(timespec="milliseconds"),
             "tick": tick,
@@ -50,9 +53,20 @@ class Registro:
         """detalle: lo que devuelve parametros.validar_cambio(), más los datos del Vt sugerido si los hubo."""
         self.escribir(tick, "pantalla", "usuario", "CAMBIO_PARAMETRO", detalle=detalle)
 
+    @property
+    def cerrado(self) -> bool:
+        return self._archivo.closed
+
     def cerrar(self) -> None:
         """Escribe FIN_SESION y cierra. Llamarlo de nuevo no hace nada (la ventana puede cerrarse dos veces)."""
-        if self._archivo.closed:
+        if self.cerrado:
             return
         self.escribir(None, "procesamiento", "sistema", "FIN_SESION")
         self._archivo.close()
+
+    def reabrir(self) -> None:
+        """Sigue en el mismo archivo, por ejemplo si se canceló el apagado. Si ya está abierto, no hace nada."""
+        if not self.cerrado:
+            return
+        self._archivo = self.ruta.open("a", encoding="utf-8")
+        self.escribir(None, "procesamiento", "sistema", "REGISTRO_REABIERTO")

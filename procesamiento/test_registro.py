@@ -91,3 +91,18 @@ def test_cerrar_dos_veces_deja_un_solo_fin_de_sesion(tmp_path: Path) -> None:
     reg.cerrar()
     reg.cerrar()  # la ventana puede cerrarse más de una vez: no tiene que fallar
     assert [f["codigo"] for f in filas(reg.ruta)].count("FIN_SESION") == 1
+
+
+def test_cerrado_no_escribe_y_al_reabrir_sigue_en_el_mismo_archivo(tmp_path: Path) -> None:
+    """Para el apagado: se cierra antes de pedir la Q; si cierran el interruptor, se sigue en el mismo log."""
+    r = Registro(tmp_path, "ana")
+    r.cerrar()
+    assert r.cerrado
+    r.escribir(10, "control", "evento", "ESTADO_EQUIPO")  # una trama que llega con el registro cerrado: no falla
+    r.reabrir()
+    assert not r.cerrado
+    r.escribir(11, "procesamiento", "sistema", "APAGADO_CANCELADO")
+    r.cerrar()
+    filas = [json.loads(x)["codigo"] for x in r.ruta.read_text(encoding="utf-8").splitlines()]
+    assert filas == ["INICIO_SESION", "FIN_SESION", "REGISTRO_REABIERTO", "APAGADO_CANCELADO", "FIN_SESION"]
+    assert list(tmp_path.iterdir()) == [r.ruta]
