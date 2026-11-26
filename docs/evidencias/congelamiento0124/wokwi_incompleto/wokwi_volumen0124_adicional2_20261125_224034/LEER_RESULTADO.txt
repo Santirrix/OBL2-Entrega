@@ -1,0 +1,4 @@
+INCOMPLETA/FALLIDA: 0.12.4-vol adicional2; semilla4; S/A=5321/30000; pico=32.799.
+VT error maximo tras cinco ciclos=5.5mL (limite10).
+Errores: ['Sin A5321 en ventana funcional de2s; no se avanza el modelo', 'No completo FIN y todos los ticks solicitados', 'T menor a 24Hz o con ticks duplicados/fuera de orden', 'FiO2 real final fuera de +/-3 puntos porcentuales', 'Se requiere exactamente una A confirmada por S']
+Plazos oficiales en placa: PENDIENTES.

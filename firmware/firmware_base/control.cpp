@@ -48,6 +48,7 @@ float subidaReapertura = SUBIDA_INICIAL_CM;
 bool inicioPulsoAnterior = false;
 float vtiAnterior = 0;
 bool hayVtiAnterior = false;
+uint8_t ciclosArranque=0;
 ResumenRespiracion pendiente{};
 bool secuenciadorArmado=false, falloSecuenciador=false;
 uint32_t referenciaSecuenciador=0;
@@ -119,7 +120,7 @@ void comenzar(uint32_t tick, float q, float p) {
   subida = subidaPrimerTick;
   objetivo = limitar(vt_ml + correccionVol, 50, 700);
   presupuestoPulsos = hayVtiAnterior && pulsado ?
-      static_cast<uint16_t>(ceilf(objetivo/volumenTick)) : 0;
+      static_cast<uint16_t>(lroundf(objetivo/volumenTick)) : 0;
 }
 
 void __attribute__((noinline)) terminar(uint32_t tick, float p, float q) {
@@ -161,15 +162,15 @@ void __attribute__((noinline)) terminar(uint32_t tick, float p, float q) {
     // Evitar acumular ruido de pocos mL o un error de entrega limitada.
     float previsto = vti;
     const float cambio = vti-vtiAnterior;
-    if (hayVtiAnterior && cambio<-.15f*volumenTick && fabsf(cambio)<.5f*volumenTick)
+    if (ciclosArranque<5 && hayVtiAnterior && cambio<-.15f*volumenTick && fabsf(cambio)<.5f*volumenTick)
       previsto += limitar(cambio,-.25f*volumenTick,.25f*volumenTick);
     const float error = vt_ml-previsto;
     const float inferior = fminf(2.0f,.15f*volumenTick);
-    const float superior = fminf(11.0f,volumenTick);
+    const float superior = fminf(9.0f,volumenTick);
     float ajuste = error > 0 ? fmaxf(0,error-inferior) : fminf(0,error+superior);
     // Confirmar un cruce pequeno del borde superior: no deshacer por ruido
     // la seleccion de un pulso completo que acaba de corregir subentrega.
-    if (ajuste<0 && ajuste>-2 && hayVtiAnterior && vtiAnterior<=vt_ml+superior)
+    if (ajuste<0 && ajuste>-3 && hayVtiAnterior && vtiAnterior<=vt_ml+superior)
       ajuste=0;
     const float pasoMax = (ajuste<0 ? .4f : .3f)*volumenTick;
     float cambioObjetivo = limitar(ganancia*ajuste,-pasoMax,pasoMax);
@@ -178,10 +179,11 @@ void __attribute__((noinline)) terminar(uint32_t tick, float p, float q) {
     const float limiteCorreccion = .5f*volumenTick;
     correccionVol = limitar(correccionVol + cambioObjetivo, -limiteCorreccion, limiteCorreccion);
   }
+  if(ciclosArranque<5)++ciclosArranque;
   hayVtiAnterior = pendiente.vtiValido && !entregaLimitada && !pendiente.compensada;
   if (hayVtiAnterior) vtiAnterior=vti;
   // La celda es lenta: corregir solo despuÃƒÆ’Ã‚Â©s de 30 s, con acciÃƒÆ’Ã‚Â³n acotada.
-  if (!gases.activa() && tick >= 3000 && muestrasO2 && fio2_pct > 21 && fio2_pct < 100) {
+  if (!gases.activa() && tick-gases.ultimoCambioTick() >= 3000 && muestrasO2 && fio2_pct > 21 && fio2_pct < 100) {
     const float segundos = (tick-inicioCiclo) * pasoMs / 1000.0f;
     correccionMezcla = limitar(correccionMezcla +
         .00015f * (fio2_pct-pendiente.oxigeno) * segundos, -.1f, .1f);
@@ -231,7 +233,7 @@ void reiniciarControl(long dt_ms) {
   pulsado = false;
   correccionVol = correccionMezcla = acumuladorMezcla = 0;
   subidaPrimerTick = SUBIDA_INICIAL_CM;
-  hayVtiAnterior = false;
+  hayVtiAnterior = false;ciclosArranque=0;
   volumenTick = 15;
   subidaReapertura = SUBIDA_INICIAL_CM;
   inicioPulsoAnterior = false;
@@ -270,7 +272,7 @@ void controlar(unsigned long tick, const Sensores &s, Actuadores &a) {
     etapa = LLENANDO;
     correccionVol = correccionMezcla = 0;
     pulsado = false;
-    hayVtiAnterior = false;
+    hayVtiAnterior = false;ciclosArranque=0;
     revisionAplicada = revisionParametros();
     duraciones();
   }
@@ -283,7 +285,7 @@ void controlar(unsigned long tick, const Sensores &s, Actuadores &a) {
     neto += (qAnterior+q) * .5f * delta * pasoMs / 60.0f;
     pico = fmaxf(pico,p);
     if(etapa!=ESPIRACION)picoInsp=fmaxf(picoInsp,p);
-    if(alarmaPawBaja.muestra(tick,p,!vinspAnterior && delta==1,cambioPawBaja))
+    if(alarmaPawBaja.muestra(tick,p,!vinspAnterior,cambioPawBaja,delta==1))
       hayCambioPawBaja=true;
     if (aperturaAnterior) {
       subida = fmaxf(0,p-pAnterior);
@@ -405,6 +407,9 @@ void controlar(unsigned long tick, const Sensores &s, Actuadores &a) {
     hayVtiAnterior=false;correccionVol=0;
   } else if(nuevoInicio) referenciaSecuenciador=tick;
   gases.paso(tick,lroundf(PRES_CERO_MV+m.reservorioBar*4500),a);
+  // Volver al reparto calibrado y esperar el lavado del deposito/celda antes
+  // de adaptar con una lectura de O2 que aun describe el gas de emergencia.
+  if(gases.activa())correccionMezcla=0;
   vinspAnterior=a.vinsp;
 #else
   (void)tick;

@@ -1,0 +1,142 @@
+{
+  "ok": true,
+  "firmware": "0.12.2-paw",
+  "grupo": "desconexion",
+  "banco": {
+    "aprobados": 22,
+    "casos": 22,
+    "duracion_por_caso_s": 170,
+    "semilla": 3
+  },
+  "unidades": "11/11",
+  "clinico": "5/5",
+  "procesamiento": "8/8",
+  "regresiones": "14/14",
+  "fuentes_protegidas": 66,
+  "comparacion_referencia": {
+    "ok": true,
+    "casos": [
+      {
+        "caso": "sano",
+        "ticks": 30000,
+        "tramas_iguales": 37808
+      },
+      {
+        "caso": "sdra",
+        "ticks": 30000,
+        "tramas_iguales": 37806
+      },
+      {
+        "caso": "epoc",
+        "ticks": 30000,
+        "tramas_iguales": 37686
+      },
+      {
+        "caso": "adicional1",
+        "ticks": 30000,
+        "tramas_iguales": 37746
+      },
+      {
+        "caso": "adicional2",
+        "ticks": 30000,
+        "tramas_iguales": 37686
+      },
+      {
+        "caso": "adicional3",
+        "ticks": 30000,
+        "tramas_iguales": 37808
+      },
+      {
+        "caso": "limite_presion",
+        "ticks": 30000,
+        "tramas_iguales": 37807
+      },
+      {
+        "caso": "aspiracion_r6",
+        "ticks": 9000,
+        "tramas_iguales": 11344
+      }
+    ]
+  },
+  "desconexiones": [
+    {
+      "caso": "sano_desconexion_0",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "sano_desconexion_37",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "sano_desconexion_175",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "sano_desconexion_301",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "sano_desconexion_449",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "sdra_desconexion_0",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "sdra_desconexion_37",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "sdra_desconexion_175",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "sdra_desconexion_301",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "sdra_desconexion_449",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "epoc_desconexion_0",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "epoc_desconexion_37",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "epoc_desconexion_175",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "epoc_desconexion_301",
+      "demora_s": 2.0
+    },
+    {
+      "caso": "epoc_desconexion_449",
+      "demora_s": 2.0
+    }
+  ],
+  "compilacion_usuario": {
+    "fqbn": "obl2:avr:uno",
+    "flash_bytes": 32110,
+    "sram_global_bytes": 1300,
+    "margen_flash_bytes": 146,
+    "sram_para_pila_y_locales_bytes": 748
+  },
+  "wokwi_receptor_comprobado_con_transporte_host": [
+    "sano",
+    "sdra",
+    "epoc"
+  ],
+  "wokwi_avr_pendiente": true,
+  "validacion_temporal_oficial": false,
+  "pendientes": [
+    "GAS/FiO2 conservan pendientes de0.12.1; no cerrados por este cambio",
+    "Prueba Wokwi AVR con el HEX incluido",
+    "Pruebas fisicas Uno e integracion con procesamiento real"
+  ]
+}

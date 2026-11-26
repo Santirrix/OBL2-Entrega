@@ -1,7 +1,7 @@
 """Ensayo de UART3 con observador externo de USB/UART. Sin instrumentacion en MCU."""
-import argparse,json,sys,time
+import argparse,json,sys,time,re
 from pathlib import Path
-FW='0.11-proto'
+FW=re.search(r'VERSION_CLINICA \"([^\"]+)\"',(Path(__file__).resolve().parents[1]/'firmware_base/configuracion.h').read_text())[1]
 
 def estadisticas(raw):
     from protocolo_procesamiento import hash_cuerpo

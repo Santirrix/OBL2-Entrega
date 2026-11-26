@@ -4,7 +4,8 @@ from pathlib import Path
 RAIZ=Path(__file__).resolve().parents[2]
 VERSION='0.10.5-eq2';PARAMETROS=[400,200,20,150,350,100]
 
-def clase_prueba(repo,espera_a,reloj=time.perf_counter,firmware_esperado=VERSION,espera_cierre=.2):
+def clase_prueba(repo,espera_a,reloj=time.perf_counter,firmware_esperado=VERSION,espera_cierre=.2,parametros=None):
+    esperados=PARAMETROS if parametros is None else parametros
     sys.path.insert(0,str(Path(repo)/'banco_pruebas_estudiantes/banco_pruebas'))
     from banco_lib.nucleo import Prueba,ESPERA_RAPIDO
     from banco_lib.protocolo import parsear
@@ -27,8 +28,8 @@ def clase_prueba(repo,espera_a,reloj=time.perf_counter,firmware_esperado=VERSION
                 self._error(str(e),linea);raise
             if t=='H' and c['fw']!=firmware_esperado:raise ValueError('HEX incorrecto: '+str(c))
             if t=='H' and self.en_curso:raise ValueError('Reinicio durante ensayo funcional')
-            if t=='P' and [c[k] for k in ('vt_ml','fr_x10','ie_x10','peep_x10','plim_x10','fio2_pct')]!=PARAMETROS:
-                raise ValueError('Preparar perfil normal400/20/15/35/100')
+            if t=='P' and [c[k] for k in ('vt_ml','fr_x10','ie_x10','peep_x10','plim_x10','fio2_pct')]!=esperados:
+                raise ValueError('Preparar parametros '+str(esperados))
             if t=='A' and (c['tick']!=self.k or self.a_tick==self.k):
                 if c['tick']<self.k:self.res.a_atrasadas+=1
                 else:self._error('A desordenada/duplicada',linea)

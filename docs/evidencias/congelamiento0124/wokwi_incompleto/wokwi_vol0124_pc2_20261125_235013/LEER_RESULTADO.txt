@@ -1,0 +1,5 @@
+INCOMPLETA: 0.12.4-vol adicional2; semilla4; S/A=4274/30000; pico=32.795.
+VT parcial=4.800000000000011mL; criterios finales NO EVALUADOS.
+Espera funcional PC=10.0s; respuestas sobre2s=0.
+Errores: ['Sin A4274 en ventana funcional de10.0s; no se avanza el modelo']
+Plazos oficiales en placa: PENDIENTES.

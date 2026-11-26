@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "firmware": "0.9.7-apnea",
+  "caso": "inhibiciones",
+  "alarmas": [
+    {
+      "tick": 2250,
+      "codigo": "APNEA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 45,
+      "limite": 45
+    },
+    {
+      "tick": 3300,
+      "codigo": "APNEA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 30,
+      "limite": 45
+    }
+  ],
+  "max_bytes_tick": 124
+}

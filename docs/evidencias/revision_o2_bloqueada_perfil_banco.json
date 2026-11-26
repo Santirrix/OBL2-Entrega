@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "firmware": "0.9.8-gas",
+  "captura": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\wokwi098_gases\\o2_bloqueada\\banco_2026-11-22_120600_sano.jsonl",
+  "estados_finales": [
+    1,
+    1
+  ],
+  "esperadas": [
+    {
+      "tick": 6070,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 2,
+      "limite": null
+    },
+    {
+      "tick": 9077,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 2,
+      "limite": null
+    }
+  ],
+  "observadas": [
+    {
+      "tick": 6070,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 2,
+      "limite": null
+    },
+    {
+      "tick": 9077,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 2,
+      "limite": null
+    }
+  ],
+  "bloqueos": [
+    0,
+    1
+  ],
+  "ticks_sondeo_bloqueada": [
+    0,
+    2
+  ],
+  "cambios_lineas": [
+    {
+      "tick": 2,
+      "linea": 2,
+      "estado": 1,
+      "ratio": 0.9951
+    },
+    {
+      "tick": 3070,
+      "linea": 1,
+      "estado": 1,
+      "ratio": 0.9802
+    },
+    {
+      "tick": 6070,
+      "linea": 2,
+      "estado": 3,
+      "ratio": -0.129
+    },
+    {
+      "tick": 9077,
+      "linea": 2,
+      "estado": 1,
+      "ratio": 1.0135
+    }
+  ],
+  "comunicacion": {
+    "perfil": "banco",
+    "ticks": 30000,
+    "plazos_vencidos": 3,
+    "a_atrasadas": 3,
+    "tramas_invalidas": 0,
+    "reinicios": 0,
+    "porcentaje_plazos_vencidos": 0.01,
+    "limite_porcentaje": 5
+  },
+  "advertencias": [
+    "3 plazos vencidos de 30000 (0.0100%); 3 A atrasadas"
+  ],
+  "errores": [],
+  "caso": "o2_bloqueada",
+  "modo_rapido": true,
+  "alcance": "Solo este caso; los otros tres perfiles Wokwi siguen pendientes"
+}

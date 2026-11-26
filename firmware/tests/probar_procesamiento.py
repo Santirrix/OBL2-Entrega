@@ -1,11 +1,12 @@
 """UART3: pruebas del sketch, peer WASM y14 regresiones. --continuar no omite fallos."""
-import argparse,hashlib,json,subprocess,sys
+import argparse,hashlib,json,subprocess,sys,re
 from pathlib import Path
 from vectores_procesamiento import crear
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',type=Path,default=Path('.'));p.add_argument('--salida',type=Path,required=True);p.add_argument('--continuar',action='store_true');a=p.parse_args()
     repo=a.repo.resolve();fw=Path(__file__).resolve().parents[1];out=a.salida.resolve();out.mkdir(parents=True,exist_ok=True)
     diario=out/'continuacion_procesamiento.json';resumen=out/'verificacion_procesamiento.json'
+    version=re.search(r'VERSION_CLINICA \"([^\"]+)\"',(fw/'firmware_base/configuracion.h').read_text())[1]
     def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
     fuentes=[*(fw/'firmware_base').glob('*.cpp'),*(fw/'firmware_base').glob('*.h'),*(fw/'firmware_base').glob('*.inc'),fw/'firmware_base/firmware_base.ino',
              *(fw/'tests').glob('*.cpp'),*(fw/'tests').glob('*.h'),*(fw/'tests').glob('*.py'),fw/'tests/test_peer_procesamiento.mjs',
@@ -47,11 +48,11 @@ def main():
         paso('observador_negativo',negativo)
         def transporte(data,fio=100):return subprocess.run([exe,'400','200','20','150','350',str(fio)],input=data,capture_output=True,check=True).stdout
         from protocolo_alarmas_pdf import probar
-        paso('regresion_normal',lambda d:probar(repo,fw,d,transporte,'normal','0.11-proto'))
-        paso('regresion_fio2',lambda d:probar(repo,fw,d,lambda b:transporte(b,50),'fio2','0.11-proto'))
+        paso('regresion_normal',lambda d:probar(repo,fw,d,transporte,'normal',version))
+        paso('regresion_fio2',lambda d:probar(repo,fw,d,lambda b:transporte(b,50),'fio2',version))
         from protocolo_r26 import probar as r26
-        paso('regresion_r26',lambda d:r26(repo,fw,d,transporte,'0.11-proto'))
-        r=dict(ok=True,firmware='0.11-proto',enlace=enlace,regresiones=14,validacion_temporal_oficial=False)
+        paso('regresion_r26',lambda d:r26(repo,fw,d,transporte,version))
+        r=dict(ok=True,firmware=version,enlace=enlace,regresiones=14,validacion_temporal_oficial=False)
         resumen.write_text(json.dumps(r,indent=2)+'\n');(out/'LEER_RESULTADO.txt').write_text('APROBADO: enlace8/8; regresion14/14; CRC, T/R/L/E/P y campos vacios correctos.\nWokwi y plazo oficial en placa: verificaciones separadas.\n',encoding='utf-8')
         print((out/'LEER_RESULTADO.txt').read_text());return 0
     except Exception as e:

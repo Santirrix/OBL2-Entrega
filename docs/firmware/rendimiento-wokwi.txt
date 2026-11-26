@@ -1,0 +1,43 @@
+PERFIL DE RENDIMIENTO PARA BANCO WOKWI
+
+Aplicar con Wokwi detenido. Si una corrida ya esta en marcha, dejar que termine.
+No cambia ni recompila firmware, dt10ms, modelo del banco ni criterios.
+Retira solo el analizador logico pasivo y sus conexiones; conserva el Uno,
+chip de procesamiento, sensores y todas las conexiones entre partes activas.
+Agrega a wokwi.toml un ELF cuyo codigo se verifica contra el HEX configurado.
+La linea firmware y su ruta permanecen iguales. Conserva los binarios.
+
+No garantiza llegar a100% ni una reduccion determinada; comparar el progreso
+S/A y el tiempo de PC. No usar este perfil para pruebas que necesitan VCD.
+Fuentes: https://docs.wokwi.com/vscode/project-config
+https://docs.wokwi.com/parts/wokwi-logic-analyzer
+
+$repoVol = "C:\Users\agust\OneDrive\Documents\ORT\Ingenieria Biomedica\OBL2-Entrega"
+Expand-Archive -LiteralPath "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs\perfil-rendimiento-wokwi.zip" -DestinationPath "$repoVol" -Force
+$respaldoWokwi = Join-Path "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs" ("respaldo_wokwi_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+python "$repoVol\calibracion\preparar_rendimiento_wokwi.py" --repo "$repoVol" --perfil banco --respaldo "$respaldoWokwi"
+
+Esperado: PERFIL LISTO, ELF coincide con HEX, ruta firmware conservada,
+3 partes activas y13conexiones para el circuito actual. Los originales quedan
+en $respaldoWokwi. Si falta el ELF o no coincide, se detiene sin aplicar cambios.
+
+Iniciar Wokwi. Para el HEX adicional2 actual, con el parche vol0124-pc2 instalado:
+
+$rWVol = Join-Path "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs" ("wokwi_vol0124_rendimiento_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+python "$repoVol\firmware\simulacion\probar_volumen_wokwi.py" --repo "$repoVol" --puerto rfc2217://localhost:4000 --caso adicional2 --espera-a 10 --salida "$rWVol"
+Get-Content "$rWVol\LEER_RESULTADO.txt"
+
+Siguen siendo necesarias30000 A/300s de simulacion y los mismos criterios.
+La falla tardia aparecio a247s en una variante intermedia: no acortar este caso.
+La matriz de escritorio semillas3/4 ya aprobada no se repite por estos cambios
+que afectan solo a captura y configuracion del simulador.
+
+ANTES de cambiar el HEX de escenario, o antes de una prueba clinica/UART/I2C
+que requiera VCD, detener Wokwi y restaurar:
+
+python "$repoVol\calibracion\preparar_rendimiento_wokwi.py" --repo "$repoVol" --perfil restaurar --respaldo "$respaldoWokwi"
+
+Despues se puede preparar/compilar el siguiente caso y volver a aplicar el
+perfil con un respaldo nuevo. Asi se valida de nuevo que su ELF coincida.
+La restauracion no sobrescribe cambios manuales posteriores en los dos archivos.
+Si se cerro la terminal, asignar $respaldoWokwi a la carpeta de respaldo creada.

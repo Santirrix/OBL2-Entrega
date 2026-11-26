@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "casos": [
+    "adicional2",
+    "sano_encadenados"
+  ],
+  "restauracion_clinica": true,
+  "rutas_y_constantes_identicas": [
+    "firmware/simulacion/wokwi.toml",
+    "firmware/simulacion/diagram.json",
+    "firmware/firmware_base/calibracion_sensores.h",
+    "firmware/firmware_base/calibracion_o2_adc.h"
+  ]
+}

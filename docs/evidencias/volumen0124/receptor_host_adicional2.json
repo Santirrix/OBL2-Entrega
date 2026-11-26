@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "caso": {
+    "id": "adicional2",
+    "escenario": "sano",
+    "rc": [
+      18,
+      45
+    ],
+    "parametros": [
+      400,
+      120,
+      30,
+      50,
+      350,
+      80
+    ]
+  },
+  "duracion_s": 300.0,
+  "firmware_h": {
+    "proto": 1,
+    "grupo": "GRUPO-A-C-O",
+    "fw": "0.12.4-vol"
+  },
+  "comunicacion": {
+    "tramas_invalidas": 0,
+    "a_atrasadas": 0,
+    "reinicios": 0,
+    "plazos_vencidos": 0
+  },
+  "ciclos_completos": 59,
+  "ciclos_evaluados": 54,
+  "error_vt_max_ml": 9.699999999999989,
+  "pico_real_max_cmh2o": 32.799,
+  "error_fio2_final_max_pp": 0.20000000000000284,
+  "telemetria": 7500,
+  "alarmas": [],
+  "eventos": [],
+  "vt_bajo_por_resistencia": [],
+  "errores": [],
+  "advertencias": [],
+  "firmware": "0.12.4-vol",
+  "semilla": 4,
+  "tipo": "FUNCIONAL_SIN_CALIFICACION_TEMPORAL",
+  "validacion_temporal_oficial": false,
+  "ticks": 30000,
+  "respuestas_a": 30000,
+  "respuestas_sobre100ms": 0,
+  "tiempo_pc_s": 6.39
+}

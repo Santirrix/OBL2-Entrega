@@ -3,7 +3,7 @@
 #include <math.h>
 void GestionGases::reiniciar(long dt) {
  pasoMs=dt;anteriorTick=0;anteriorPres=0;anterior=Actuadores{};
- hayAnterior=encendida=hayCambio=false;desencadenante=0;
+ hayAnterior=encendida=hayCambio=false;desencadenante=0;cambio.tick=0;
 #if GASES_DIAGNOSTICO
  hayDiagnostico=false;sondeo=demora=0;
 #endif
@@ -47,7 +47,7 @@ void __attribute__((noinline)) GestionGases::paso(uint32_t tick,long pres,Actuad
    const float medida=(pres-anteriorPres)/4500.0f/ref;
    // Filtrar la pendiente POR LINEA, no la presion absoluta. No mezclar
    // descarga inspiratoria ni aperturas de la otra linea en el estimador.
-   if(!hayPendiente[i]){pendienteFiltrada[i]=medida;hayPendiente[i]=true;}
+   if(!hayPendiente[i]){pendienteFiltrada[i]=medida;hayPendiente[i]=true;cuentas[i]=0;}
    else pendienteFiltrada[i]+=.5f*(medida-pendienteFiltrada[i]);
    const float ratio=pendienteFiltrada[i];
 #if GASES_DIAGNOSTICO
@@ -89,6 +89,9 @@ void __attribute__((noinline)) GestionGases::paso(uint32_t tick,long pres,Actuad
   if(cuentas[0])i=0;else if(cuentas[1])i=1;
   else if((pendientes&3)==3)i=(tick-usados[0]>=tick-usados[1]) ? 0 : 1;
   else i=(pendientes&1) ? 0 : 1;
+  // Un sondeo nuevo no debe heredar la pendiente de la falla de hace30s.
+  // La primera medida fresca arma la confirmacion; siguen siendo necesarias2.
+  if(tick-usados[i]>=espera && estados[i]!=GAS_NORMAL)hayPendiente[i]=false;
   a.vaire=i==0;a.vo2=i==1;
 #if GASES_DIAGNOSTICO
  nuevoSondeo=1u<<i;

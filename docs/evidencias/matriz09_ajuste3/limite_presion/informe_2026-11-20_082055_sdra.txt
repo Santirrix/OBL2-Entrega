@@ -1,0 +1,35 @@
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.9-control-aj3
+Modo: prueba   Juego de sensores: prueba02   Fin: FIN
+Escenario: sdra – SDRA moderado, complacencia baja; mujer, 165 cm, peso ideal 57 kg
+Simulado: 300.0 s de 300 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 400 mL, f 20 rpm, I:E 1:2, PEEP 15 cmH2O, límite 35 cmH2O, FiO2 100 %
+
+VENTILACIÓN (se descartan los primeros 5 ciclos; detalle en ciclos_2026-11-20_082055_sdra.csv)
+  Toda la prueba: 94 ciclos
+    Volumen corriente real: 241.9 mL (ajustado 400 mL), error medio -39.5 %, error máximo -39.7 %
+    Presión pico real: media 34.3 cmH2O, máxima 34.4 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 27.3 cmH2O
+    PEEP real: 15.0 cmH2O (ajustada 15), auto-PEEP media 0.0 cmH2O
+    FiO2 real: 98.6 % (ajustada 100 %)
+    Vte informado por el firmware vs. volumen real: error medio 1.7 %
+
+OXÍGENO Y CONSUMO DE GASES
+  Tiempo hasta FiO2 estable (±3 % durante 30 s): 52 s
+  Consumo medio: aire 0.0 L/min, oxígeno 5.6 L/min
+
+ALARMAS
+  El firmware no informó ninguna alarma (trama L).
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 0 de 30000 ticks = 0.0 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 0   Reinicios del firmware: 0
+  Telemetría (T): 25.0 por segundo (mínimo 24)   Resúmenes (R): 99   Alarmas (L): 0   Eventos técnicos (E): 1
+    t = 0.0 s  REINICIO  inicio firmware
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.

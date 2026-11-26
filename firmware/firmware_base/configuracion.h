@@ -2,7 +2,7 @@
 #ifndef MODO_INGENIERIA
 #define MODO_INGENIERIA 0
 #endif
-#define VERSION_CLINICA "0.12.1-twi"
+#define VERSION_CLINICA "0.12.4-vol"
 
 const int  VERSION_PROTOCOLO = 1;
 
@@ -23,7 +23,7 @@ const bool ENSAYO_BLOQUEO_WATCHDOG = false;
 #define ENSAYO_DIAGNOSTICO_CONTROL 0
 #endif
 
-// 0 para referencia sin carga; 1 para el ensayo de transmisiÃ³n por software.
+// 0 para referencia sin carga; 1 para el ensayo de transmisiÃƒÆ’Ã‚Â³n por software.
 #ifndef ENSAYO_UART_SOFTWARE
 #define ENSAYO_UART_SOFTWARE 1
 #endif
@@ -83,7 +83,7 @@ const unsigned char PIN_TX_PROCESAMIENTO = 9;
 const char FIRMWARE[] = "0.10.5-time";
 #else
 #if MODO_INGENIERIA
-const char FIRMWARE[] = "0.11-proto";
+const char FIRMWARE[] = VERSION_CLINICA;
 #else
 const char FIRMWARE[] = VERSION_CLINICA;
 #endif
@@ -100,9 +100,9 @@ const char FIRMWARE[] = "0.10-adc-cal";
 #error "Medir con perfil normal de control, sin inyeccion de fallas."
 #endif
 
-// ----------------------------------------------------------- Modo ingenierÃ­a
+// ----------------------------------------------------------- Modo ingenierÃƒÆ’Ã‚Â­a
 
-// En modo ingenierÃ­a los parÃ¡metros se cargan acÃ¡ y la base de tiempo es el tick del banco.
+// En modo ingenierÃƒÆ’Ã‚Â­a los parÃƒÆ’Ã‚Â¡metros se cargan acÃƒÆ’Ã‚Â¡ y la base de tiempo es el tick del banco.
 
 // MODO_INGENIERIA es una seleccion de compilacion, no una orden remota.
 

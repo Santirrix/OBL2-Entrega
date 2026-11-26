@@ -1,0 +1,48 @@
+DIAGNOSTICO DE TRANSPORTE - 0.12.4-vol / vol0124-pc2
+
+Parche SOLO de PC sobre el ZIP final de0.12.4. No cambia firmware, calibraciones,
+circuito ni rutas HEX/ELF. No requiere compilar o exportar otra vez Arduino.
+Extraer este parche despues del ZIP completo para conservar el receptor nuevo.
+
+En las capturas previas faltaron A5321 y A4472. No hubo tramas invalidas ni
+reinicios registrados. La causa concreta sigue sin identificarse. Conservar
+ambas carpetas: los intentos nuevos no sustituyen esa evidencia.
+
+Detener Wokwi, extraer el ZIP en el repo y volver a iniciarlo desde cero con el
+mismo HEX adicional2 de0.12.4. Mantener Wokwi visible, el PC sin suspension y
+el puerto4000 libre de otros programas. En PowerShell:
+
+$repoVol = "C:\Users\agust\OneDrive\Documents\ORT\Ingenieria Biomedica\OBL2-Entrega"
+Expand-Archive -LiteralPath "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs\volumen0124-diagnostico-serie.zip" -DestinationPath "$repoVol" -Force
+
+Despues de reiniciar Wokwi:
+
+$rWVol = Join-Path "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs" ("wokwi_vol0124_pc2_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+python "$repoVol\firmware\simulacion\probar_volumen_wokwi.py" --repo "$repoVol" --puerto rfc2217://localhost:4000 --caso adicional2 --espera-a 10 --salida "$rWVol"
+Get-Content "$rWVol\LEER_RESULTADO.txt"
+
+Debe aparecer primero Ensayo vol0124-pc2, firmware0.12.4-vol y espera PC10s.
+Imprime progreso cada3000 A. El modelo siempre espera la A del tick correcto;
+no reenvia S, no ignora A faltantes ni acepta duplicadas o reinicios.
+
+Esta opcion amplia SOLO la ventana funcional del simulador en PC, de2 a10s.
+Registra por separado las respuestas que excedieron2s y100ms. Un APROBADO
+requiere las30000 A y los mismos criterios funcionales de volumen/presion,
+telemetria, FiO2 y alarmas. Sigue pendiente la validacion temporal oficial.
+
+Si no llega la A, corta sin avanzar el modelo y conserva:
+- diagnostico_transporte.json: ultima S, A, T, bytes y fragmento incompleto.
+- ultimos_bytes_transporte.jsonl: ultimos256 bloques TX/RX en hexadecimal.
+- verificacion_volumen_wokwi.json y los archivos originales del banco.
+
+TX solo demuestra que se llamo al transporte; no prueba recepcion en el MCU.
+No atribuir el fallo automaticamente a una pausa de Wokwi. En una captura
+incompleta, VT total, telemetria total, FiO2 final y eventos completos quedan
+NO EVALUADOS, en lugar de presentarlos como incumplimientos independientes.
+El informe docente original se conserva sin modificar.
+
+Si vuelve a detenerse, no repetir otra corrida larga: alcanza enviar
+LEER_RESULTADO.txt y diagnostico_transporte.json; si hace falta, la cola RX/TX.
+Una corrida completa adicional2 sigue siendo300s simulados y puede llevar
+45-90min de PC segun la velocidad real de Wokwi. La espera10s solo se utiliza
+cuando una respuesta demora; no agrega10s a cada tick.

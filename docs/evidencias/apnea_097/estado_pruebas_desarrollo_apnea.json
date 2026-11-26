@@ -1,0 +1,189 @@
+{
+  "validacion_completa": false,
+  "firmware": "0.9.7-apnea",
+  "unitario_apnea": "OK",
+  "unitario_control": "OK",
+  "capturas_normales_sin_apnea": 14,
+  "regresion_s_a_verdad_r": {
+    "adicional1": {
+      "ok": true,
+      "comparados": {
+        "tick": 30000,
+        "R": 79
+      },
+      "errores": []
+    },
+    "adicional2": {
+      "ok": true,
+      "comparados": {
+        "tick": 30000,
+        "R": 59
+      },
+      "errores": []
+    },
+    "epoc": {
+      "ok": true,
+      "comparados": {
+        "tick": 30000,
+        "R": 59
+      },
+      "errores": []
+    },
+    "limite_presion": {
+      "ok": true,
+      "comparados": {
+        "tick": 30000,
+        "R": 99
+      },
+      "errores": []
+    },
+    "sano": {
+      "ok": true,
+      "comparados": {
+        "tick": 30000,
+        "R": 99
+      },
+      "errores": []
+    },
+    "saturacion": {
+      "ok": true,
+      "comparados": {
+        "tick": 30000,
+        "R": 99
+      },
+      "errores": []
+    },
+    "sdra": {
+      "ok": true,
+      "comparados": {
+        "tick": 30000,
+        "R": 99
+      },
+      "errores": []
+    }
+  },
+  "casos_ejecutados": [
+    {
+      "ok": true,
+      "firmware": "0.9.7-apnea",
+      "caso": "inhibiciones",
+      "alarmas": [
+        {
+          "tick": 2250,
+          "codigo": "APNEA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 45,
+          "limite": 45
+        },
+        {
+          "tick": 3300,
+          "codigo": "APNEA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 30,
+          "limite": 45
+        }
+      ],
+      "max_bytes_tick": 124
+    },
+    {
+      "ok": true,
+      "firmware": "0.9.7-apnea",
+      "caso": "llenado",
+      "alarmas": [],
+      "max_bytes_tick": 111
+    },
+    {
+      "ok": true,
+      "firmware": "0.9.7-apnea",
+      "caso": "presion",
+      "alarmas": [
+        {
+          "tick": 450,
+          "codigo": "APNEA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 45,
+          "limite": 45
+        },
+        {
+          "tick": 1100,
+          "codigo": "APNEA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 30,
+          "limite": 45
+        }
+      ],
+      "max_bytes_tick": 151
+    },
+    {
+      "ok": true,
+      "firmware": "0.9.7-apnea",
+      "caso": "primer_inicio",
+      "alarmas": [
+        {
+          "tick": 450,
+          "codigo": "APNEA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 45,
+          "limite": 45
+        },
+        {
+          "tick": 1100,
+          "codigo": "APNEA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 30,
+          "limite": 45
+        }
+      ],
+      "max_bytes_tick": 120
+    }
+  ],
+  "pendientes_por_app_control_4551": [
+    "en_marcha",
+    "persistente"
+  ],
+  "nota": "La suite final se debe repetir en el equipo del usuario; las pruebas bloqueadas no estan aprobadas.",
+  "fuentes_entregadas_sha256": {
+    "firmware_base/alarma_apnea.cpp": "6f8370a6938cd7d273e56d6b387d9843d33c808b953c139280b52d8f57809b8a",
+    "firmware_base/alarma_apnea.h": "c56de03db6b31e289ad8f3f74a769bc225dfabb5d9256856862f8f316e310e3f",
+    "firmware_base/alarma_paw_alta.cpp": "2675ebdaecd3c12258ca6513b2efb3b6729033746f6ed2ab808ac74d67763344",
+    "firmware_base/alarma_paw_alta.h": "8b706a254e2b0070c1f83cb18c5ea4a92ada25fabcfb4c9d1cd0a6eeb2f8f03d",
+    "firmware_base/alarma_paw_baja.cpp": "f5ab85ab3483fdbe97988ed5340f983963f42c5160eeba94499b0c4d68d15adc",
+    "firmware_base/alarma_paw_baja.h": "6e8eb243fa73c4a50c15dac05bf2e9d6cab5dc28df22cdefe899e9a0a6f915b2",
+    "firmware_base/alarma_peep_baja.cpp": "206753f3d4e24818497239d9805a4960fdb114a08f12f2f991a5c3659ea66a33",
+    "firmware_base/alarma_peep_baja.h": "7f7d47a93b4133321733b145235e03cb3975ffbe1f8097e2f3930e9977757b27",
+    "firmware_base/alarma_vt_alto.cpp": "c7804c95ef0af3d38df46e15f517583b80477f093ef6c41fc280dacda2a41e4d",
+    "firmware_base/alarma_vt_alto.h": "052f6aebfe24bed73531f6ca07ebcd6aefc853dde05c790e93995f66218ce743",
+    "firmware_base/alarma_vt_bajo.cpp": "3ab818e804eb3a30630125dccd73b69debaf6c9525019c202ea367c78fe21eb3",
+    "firmware_base/alarma_vt_bajo.h": "48022b1ad3ae73613e8819410742b2a529346f4fb1ff3f1e124911fb30618728",
+    "firmware_base/calibracion_flujo.h": "b427730d78252f64f83f51ba9aa93e49dde8bde7eaf624f87241ae23b9ae1c27",
+    "firmware_base/calibracion_mezclador.cpp": "ac1bc85832619657f3d2107b8a103d2256d542ce3c98c46f1af1f747d6a0d7ca",
+    "firmware_base/calibracion_mezclador.h": "87c92b26b24eb72daeaaad1b316b8234fe612cbfcb0a239d45a08796fdc5b740",
+    "firmware_base/calibracion_sensores.h": "0965eeb31b68fa21e859b2e4a8307d6881692929aed290b6427112906a6e51ca",
+    "firmware_base/configuracion.cpp": "c8e5a2e0e7c9f113f14264577e1a69fa8a88290e6a1c233d5d9e62d68dedc1af",
+    "firmware_base/configuracion.h": "2e5d2760a043b380d58e9397b18ed00c3805a45ce571e078892f73336a469bf2",
+    "firmware_base/control.cpp": "6fd042c67b4451edb9f2e57928f2c3605281d00fb18b01bcc5f919fc1393ad2d",
+    "firmware_base/control.h": "a652d16f8c0c8ab78bc54094c7f78cd7195f9ae522c32cdc8ff3610d76b0f5ad",
+    "firmware_base/diagnostico.cpp": "802a9ef63d78c2d7bec23eca17f49c98e1131091c22600b0f72ed61fc7ca5314",
+    "firmware_base/diagnostico.h": "579f466e280a6274a134ded557b97c45c615bc4aed70ebb1132edb95c2d47b2b",
+    "firmware_base/ensayo_uart.cpp": "702f5d0167a7c2713deedf7db0966bb5db115da7d18f87e2fe72741ab7019485",
+    "firmware_base/ensayo_uart.h": "fd8e052d070a89382cf337414fe911d17727492841bf872390a1919cccba8281",
+    "firmware_base/firmware_base.ino": "0f7a6a6139a748d9046fbd464f3684b02aaef1b2c000d7e3cb24e5772b95d4c7",
+    "firmware_base/medicion_flujo.cpp": "850aa04d6ba27f4b4ee6bfb8e679294fcec8f3e306f34dc1a209fc3bbc5e2551",
+    "firmware_base/medicion_flujo.h": "3060ac45f3b3364504cd98244cb1b9f37159462efd0656080c7611aaf6136d19",
+    "firmware_base/medicion_o2.cpp": "74cc1705bcd1610e5d1522f21efbcb1503a296465fa41a6f56136582040ee5c9",
+    "firmware_base/medicion_o2.h": "1724fc753b29df692608d5029744c2398bd1147d29acbcba984555748bd58e96",
+    "firmware_base/protocolo_sesion.cpp": "dccc37b9892a32ddd9989bf45aa1c86f48905b4a7636aca5763c90adad013a05",
+    "firmware_base/protocolo_sesion.h": "ba9beb5f5ee8d61a8024ea799641dd7a5b2c847b7ae8b3996670b8d399bdbd3b",
+    "firmware_base/sensores_actuadores.cpp": "dbef2d0888aad52652f7bdd76eb580f577028792d529a85b3ff2cd74bbb6ae75",
+    "firmware_base/sensores_actuadores.h": "257d25660199a8b1146e5780906f98d5c8da55c2257e81ba523147967f9c6abe",
+    "firmware_base/supervision.cpp": "5240917971257b8660c28f60ee5aa26a4b49aac51e5e77ddec1662d423965d1e",
+    "firmware_base/supervision.h": "c640c61f3333da06fba981720f27ec2b870ed673817a4a55d578e3601a006d2c"
+  },
+  "comprobaciones_finales": "Sintaxis C++ estricta y compilacion Python OK; validacion completa pendiente por App Control."
+}

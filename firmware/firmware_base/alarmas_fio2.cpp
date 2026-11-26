@@ -1,9 +1,9 @@
 #include "alarmas_fio2.h"
 #include <math.h>
-static bool transcurrio(uint32_t tick,uint32_t inicio,long dt,uint32_t ms) {
- return tick-inicio >= (ms+(uint32_t)dt-1)/(uint32_t)dt;
+static bool __attribute__((noinline)) transcurrio(uint32_t delta,long dt,uint16_t ms) {
+ return delta >= ((uint32_t)ms+(uint32_t)dt-1)/(uint32_t)dt;
 }
-void AlarmasFio2::persistencias() {
+void __attribute__((noinline)) AlarmasFio2::persistencias() {
  alta.hayDesvio=alta.hayRecuperacion=baja.hayDesvio=baja.hayRecuperacion=false;
 }
 void AlarmasFio2::reiniciar() {
@@ -21,16 +21,18 @@ void AlarmasFio2::actualizar(uint32_t tick,float valor,bool valido,int f,bool ga
  if(!continuo){persistencias();hayEstable=false;}
  // La calidad electrica se recibe por separado: cero crudo es una lectura,
  // no se transforma un dato invalido en cero. El limite evita overflow de L.
- valido=valido && isfinite(valor) && valor>-2147483520.0f && valor<2147483520.0f;
+ valido=valido && fabsf(valor)<2147483520.0f;
  if(f<21 || f>100){persistencias();hayEstable=false;return;}
- if(valido && fabsf(valor-f)<=3) {
+ // Tras volver a disponer de ambos gases, rearmar con el mismo criterio de
+ // estabilizacion inicial. Las alarmas ya activas siguen su recuperacion2s.
+ if(gas){origen=tick;armada=hayEstable=false;}
+ if(!gas && valido && fabsf(valor-f)<=3) {
   if(!hayEstable){estable=tick;hayEstable=true;}
-  if(transcurrio(tick,estable,dt,3000))armada=true;
+  if(transcurrio(tick-estable,dt,3000))armada=true;
  } else hayEstable=false;
- if(transcurrio(tick,origen,dt,60000))armada=true;
- Estado *estados[2]={&alta,&baja};
+ if(transcurrio(tick-origen,dt,60000))armada=true;
  for(uint8_t i=0;i<2;i++) {
-  Estado &e=*estados[i];const bool esAlta=i==0;
+  const bool esAlta=i==0;Estado &e=esAlta ? alta:baja;
   const int disparo=f+(esAlta ? 5 : -5),recuperado=f+(esAlta ? 3 : -3);
   bool cambio=false;
   if(!valido) {e.hayDesvio=e.hayRecuperacion=false;}
@@ -40,7 +42,7 @@ void AlarmasFio2::actualizar(uint32_t tick,float valor,bool valido,int f,bool ga
    if(!recupera)e.hayRecuperacion=false;
    else {
     if(!e.hayRecuperacion){e.recuperacion=tick;e.hayRecuperacion=true;}
-    if(transcurrio(tick,e.recuperacion,dt,2000)){e.activa=false;cambio=true;e.hayRecuperacion=false;}
+    if(transcurrio(tick-e.recuperacion,dt,2000)){e.activa=false;cambio=true;e.hayRecuperacion=false;}
    }
   } else {
    e.hayRecuperacion=false;
@@ -48,7 +50,7 @@ void AlarmasFio2::actualizar(uint32_t tick,float valor,bool valido,int f,bool ga
    if(!desviada)e.hayDesvio=false;
    else {
     if(!e.hayDesvio){e.desvio=tick;e.hayDesvio=true;}
-    if(transcurrio(tick,e.desvio,dt,10000)){e.activa=true;cambio=true;e.hayDesvio=false;}
+    if(transcurrio(tick-e.desvio,dt,10000)){e.activa=true;cambio=true;e.hayDesvio=false;}
    }
   }
   if(cambio) {

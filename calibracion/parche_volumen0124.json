@@ -1,0 +1,7 @@
+{
+  "version": "0.12.4-vol",
+  "fuentes_normalizadas": {
+    "firmware/firmware_base/configuracion.h": "aaa6ba45455a6870a86c1d89c779700caab8694e64cff7bd45bf6ed1445dff6e",
+    "firmware/firmware_base/control.cpp": "e90c809f2e3c67deb5a3bb3211ed1eddb9b93a443b74f891ea51b155c3cc1b55"
+  }
+}

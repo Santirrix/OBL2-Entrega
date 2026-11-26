@@ -1,0 +1,1 @@
+OK: PAW_BAJA arranque, llenado, transitorio, 300 ms/1 s, huecos, duplicados, saturacion, regimen, histeresis, XOR y A primero

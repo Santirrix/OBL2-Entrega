@@ -1,0 +1,424 @@
+{
+  "ok": true,
+  "criterios": {
+    "vte": "error <= 4 + 0.15*VT_real mL; VT_real > 50 mL; referencia del banco",
+    "pico": "error <= 2 + 0.04*abs(pico_real) cmH2O",
+    "meseta": "error <= 2 + 0.04*abs(paw_real_fin_pausa) cmH2O para todas las muestras compatibles",
+    "descarte": "primeros 5 ciclos; ultimo ciclo incompleto excluido"
+  },
+  "capturas": [
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-resultados\\paw_alta\\aceptacion\\matriz\\sano\\banco_2026-11-21_132131_sano.jsonl",
+      "sha256_captura": "9cfe6514d117bf2e453170aecaf7b504cc692e08a86a82f87814a8be9ebcc4ff",
+      "firmware": "0.9.2-paw",
+      "escenario": "sano",
+      "paciente": {
+        "descripcion": "Adulto sin patolog\u00eda pulmonar, sedado",
+        "sexo": "M",
+        "talla_cm": 175,
+        "r": 5,
+        "c": 50
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 400,
+        "fr_x10": 200,
+        "ie_x10": 20,
+        "peep_x10": 150,
+        "plim_x10": 350,
+        "fio2_pct": 100
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 99,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 94,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 7.5,
+          "ciclo_peor_error": 6,
+          "tolerancia_en_peor_error": 64.375
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.1789999999999985,
+          "ciclo_peor_error": 16,
+          "tolerancia_en_peor_error": 3.20716
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.18499999999999872,
+          "ciclo_peor_error": 78,
+          "tolerancia_en_peor_error": 2.9326
+        }
+      },
+      "plazos_vencidos": 0,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "work\\fase5-resultados\\paw_alta\\aceptacion\\precision\\banco_2026-11-21_132131_sano_precision.csv"
+    },
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-resultados\\paw_alta\\aceptacion\\matriz\\sdra\\banco_2026-11-21_132136_sdra.jsonl",
+      "sha256_captura": "7f01cb00f078dea26e1576caafbe909669f752674c396dcafec9dec8f8570a16",
+      "firmware": "0.9.2-paw",
+      "escenario": "sdra",
+      "paciente": {
+        "descripcion": "SDRA moderado, complacencia baja",
+        "sexo": "F",
+        "talla_cm": 165,
+        "r": 10,
+        "c": 20
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 300,
+        "fr_x10": 200,
+        "ie_x10": 20,
+        "peep_x10": 100,
+        "plim_x10": 350,
+        "fio2_pct": 60
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 99,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 94,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 5.199999999999989,
+          "ciclo_peor_error": 6,
+          "tolerancia_en_peor_error": 48.22
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.21999999999999886,
+          "ciclo_peor_error": 39,
+          "tolerancia_en_peor_error": 3.3232
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.18900000000000006,
+          "ciclo_peor_error": 69,
+          "tolerancia_en_peor_error": 3.0244400000000002
+        }
+      },
+      "plazos_vencidos": 0,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "work\\fase5-resultados\\paw_alta\\aceptacion\\precision\\banco_2026-11-21_132136_sdra_precision.csv"
+    },
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-resultados\\paw_alta\\aceptacion\\matriz\\epoc\\banco_2026-11-21_132141_epoc.jsonl",
+      "sha256_captura": "5c6b85985cb7966625d60c505b2b9bbcc656656148293b31e641dce9a741db75",
+      "firmware": "0.9.2-paw",
+      "escenario": "epoc",
+      "paciente": {
+        "descripcion": "EPOC exacerbado, resistencia alta",
+        "sexo": "M",
+        "talla_cm": 170,
+        "r": 25,
+        "c": 60
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 400,
+        "fr_x10": 120,
+        "ie_x10": 30,
+        "peep_x10": 50,
+        "plim_x10": 350,
+        "fio2_pct": 40
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 59,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 54,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 54
+          },
+          "error_abs_max": 2.0,
+          "ciclo_peor_error": 46,
+          "tolerancia_en_peor_error": 65.19999999999999
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 54
+          },
+          "error_abs_max": 0.15499999999999403,
+          "ciclo_peor_error": 25,
+          "tolerancia_en_peor_error": 3.2942
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 54
+          },
+          "error_abs_max": 0.5120000000000005,
+          "ciclo_peor_error": 16,
+          "tolerancia_en_peor_error": 2.54048
+        }
+      },
+      "plazos_vencidos": 0,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "work\\fase5-resultados\\paw_alta\\aceptacion\\precision\\banco_2026-11-21_132141_epoc_precision.csv"
+    },
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-resultados\\paw_alta\\aceptacion\\matriz\\adicional1\\banco_2026-11-21_132147_adicional.jsonl",
+      "sha256_captura": "3f6facf50ec41aac7511f4e35315d00521d6bb186c2e843dfb1429f270558718",
+      "firmware": "0.9.2-paw",
+      "escenario": "adicional",
+      "paciente": {
+        "descripcion": "adicional",
+        "sexo": "M",
+        "talla_cm": 175,
+        "r": 7.0,
+        "c": 35.0
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 400,
+        "fr_x10": 160,
+        "ie_x10": 20,
+        "peep_x10": 80,
+        "plim_x10": 350,
+        "fio2_pct": 50
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 79,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 74,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 74
+          },
+          "error_abs_max": 6.5,
+          "ciclo_peor_error": 6,
+          "tolerancia_en_peor_error": 63.625
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 74
+          },
+          "error_abs_max": 0.17999999999999972,
+          "ciclo_peor_error": 66,
+          "tolerancia_en_peor_error": 3.1672000000000002
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 74
+          },
+          "error_abs_max": 0.17600000000000193,
+          "ciclo_peor_error": 40,
+          "tolerancia_en_peor_error": 2.77696
+        }
+      },
+      "plazos_vencidos": 0,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "work\\fase5-resultados\\paw_alta\\aceptacion\\precision\\banco_2026-11-21_132147_adicional_precision.csv"
+    },
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-resultados\\paw_alta\\aceptacion\\matriz\\adicional2\\banco_2026-11-21_132152_adicional.jsonl",
+      "sha256_captura": "cd4a2cfdbc74da60079fa5aadb345bdc5739f9544377c76ae2a66a15febd873b",
+      "firmware": "0.9.2-paw",
+      "escenario": "adicional",
+      "paciente": {
+        "descripcion": "adicional",
+        "sexo": "M",
+        "talla_cm": 175,
+        "r": 18.0,
+        "c": 45.0
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 400,
+        "fr_x10": 120,
+        "ie_x10": 30,
+        "peep_x10": 50,
+        "plim_x10": 350,
+        "fio2_pct": 80
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 59,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 54,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 54
+          },
+          "error_abs_max": 3.1999999999999886,
+          "ciclo_peor_error": 46,
+          "tolerancia_en_peor_error": 65.32
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 54
+          },
+          "error_abs_max": 0.1319999999999979,
+          "ciclo_peor_error": 27,
+          "tolerancia_en_peor_error": 3.27728
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 54
+          },
+          "error_abs_max": 0.2859999999999996,
+          "ciclo_peor_error": 12,
+          "tolerancia_en_peor_error": 2.58344
+        }
+      },
+      "plazos_vencidos": 0,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "work\\fase5-resultados\\paw_alta\\aceptacion\\precision\\banco_2026-11-21_132152_adicional_precision.csv"
+    },
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-resultados\\paw_alta\\aceptacion\\matriz\\saturacion\\banco_2026-11-21_132157_adicional.jsonl",
+      "sha256_captura": "37971f96bde7c90fe69cddd9b8a3beba1fb8d62d8831592fe5a57d0c64098114",
+      "firmware": "0.9.2-paw",
+      "escenario": "adicional",
+      "paciente": {
+        "descripcion": "adicional",
+        "sexo": "M",
+        "talla_cm": 175,
+        "r": 3.0,
+        "c": 80.0
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 400,
+        "fr_x10": 200,
+        "ie_x10": 20,
+        "peep_x10": 100,
+        "plim_x10": 350,
+        "fio2_pct": 21
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 99,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 94,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 10.100000000000023,
+          "ciclo_peor_error": 82,
+          "tolerancia_en_peor_error": 63.23499999999999
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.1769999999999996,
+          "ciclo_peor_error": 52,
+          "tolerancia_en_peor_error": 2.79292
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.15799999999999947,
+          "ciclo_peor_error": 73,
+          "tolerancia_en_peor_error": 2.61368
+        }
+      },
+      "plazos_vencidos": 0,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "work\\fase5-resultados\\paw_alta\\aceptacion\\precision\\banco_2026-11-21_132157_adicional_precision.csv"
+    },
+    {
+      "ok": true,
+      "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-resultados\\paw_alta\\aceptacion\\matriz\\limite_presion\\banco_2026-11-21_132202_sdra.jsonl",
+      "sha256_captura": "d275733ef8fee378c2d21c3e6b8b8de4b979fc7b60e790698ec0984664129ce6",
+      "firmware": "0.9.2-paw",
+      "escenario": "sdra",
+      "paciente": {
+        "descripcion": "SDRA moderado, complacencia baja",
+        "sexo": "F",
+        "talla_cm": 165,
+        "r": 10,
+        "c": 20
+      },
+      "parametros": {
+        "tick": 0,
+        "vt_ml": 400,
+        "fr_x10": 200,
+        "ie_x10": 20,
+        "peep_x10": 150,
+        "plim_x10": 350,
+        "fio2_pct": 100
+      },
+      "duracion_s": 300.0,
+      "ciclos_completos": 99,
+      "ciclos_descartados": 5,
+      "ciclos_evaluados": 94,
+      "metricas": {
+        "vte": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 4.900000000000006,
+          "ciclo_peor_error": 6,
+          "tolerancia_en_peor_error": 40.614999999999995
+        },
+        "pico": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.1700000000000017,
+          "ciclo_peor_error": 94,
+          "tolerancia_en_peor_error": 3.3731999999999998
+        },
+        "meseta": {
+          "ok": true,
+          "estados": {
+            "OK": 94
+          },
+          "error_abs_max": 0.2129999999999974,
+          "ciclo_peor_error": 85,
+          "tolerancia_en_peor_error": 3.09252
+        }
+      },
+      "plazos_vencidos": 0,
+      "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T",
+      "detalle_csv": "work\\fase5-resultados\\paw_alta\\aceptacion\\precision\\banco_2026-11-21_132202_sdra_precision.csv"
+    }
+  ]
+}

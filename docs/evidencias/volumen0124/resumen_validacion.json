@@ -1,0 +1,78 @@
+{
+  "firmware": "0.12.4-vol",
+  "ok_escritorio": true,
+  "baterias": {
+    "3": {
+      "aprobados": 34,
+      "casos": 34,
+      "unidades": 13,
+      "clinico": "5/5",
+      "enlace": "8/8",
+      "regresiones": "14/14",
+      "duracion_por_caso_s": 300,
+      "errores": []
+    },
+    "4": {
+      "aprobados": 34,
+      "casos": 34,
+      "unidades": 13,
+      "clinico": "5/5",
+      "enlace": "8/8",
+      "regresiones": "14/14",
+      "duracion_por_caso_s": 300,
+      "errores": []
+    }
+  },
+  "adicional2_error_vt_max_ml": 9.699999999999989,
+  "vt_bajo_por_resistencia": [
+    {
+      "activacion": 6523,
+      "evento": "aumento_r:5@60.21",
+      "ticks_bajos": [
+        6223,
+        6523
+      ],
+      "vte_bajos_ml": [
+        299,
+        306
+      ],
+      "cortes_efectivos": [
+        6523
+      ],
+      "evidencia_corte": "D",
+      "confirmacion_paw_alta": 6823,
+      "resolucion": 10423,
+      "ticks_buenos": [
+        10123,
+        10423
+      ],
+      "vte_buenos_ml": [
+        394,
+        426
+      ]
+    }
+  ],
+  "compilacion_usuario": {
+    "fuente": "Resultado de Arduino IDE comunicado por el usuario el25/11/2026",
+    "firmware": "0.12.4-vol",
+    "perfil": "banco/SDRA",
+    "placa": "Arduino Uno (OBL2 compacto)",
+    "flash_bytes": 31918,
+    "limite_flash_bytes": 32256,
+    "margen_flash_bytes": 338,
+    "sram_global_bytes": 1301,
+    "sram_libre_estatica_bytes": 747,
+    "hex_incluido": false
+  },
+  "oraculos_python": "17/17",
+  "protecciones_fuentes_comparadas": 66,
+  "receptor_probado_con_host_sin_D": "2/2; adicional2 300s y encadenados180s",
+  "wokwi_avr_0124": "Pendiente de ejecucion por el usuario",
+  "pendiente": [
+    "Integracion con la aplicacion real de procesamiento",
+    "Plazo oficial y pruebas electricas en Arduino Uno fisico",
+    "Equivalencia con el banco en tiempo real y variantes de evaluacion no publicadas",
+    "Repetir matriz completa con el otro juego y su O2 ADC calibrada"
+  ],
+  "validacion_temporal_oficial": false
+}

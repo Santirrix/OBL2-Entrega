@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "sesiones": 2,
+  "alarmas": [
+    {
+      "tick": 10,
+      "codigo": "ALIM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 0,
+      "limite": 1
+    }
+  ]
+}

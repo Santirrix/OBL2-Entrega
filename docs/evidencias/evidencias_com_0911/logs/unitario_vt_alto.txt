@@ -1,0 +1,1 @@
+OK: VT_ALTO 5 ciclos iniciales, 2/2, histeresis, invalidez, duplicados, cambios y reinicio

@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "referencia": "0.9.9-fio2",
+  "actual": "0.9.10-alim",
+  "casos": [
+    {
+      "caso": "sano",
+      "ok": true,
+      "registros_S_A_T_R_identicos": 37599,
+      "sha256": "30cc4ad456f33f63220545b4fe16813a33ec32f7318098f0f5e41dbb1b21346d"
+    },
+    {
+      "caso": "sdra",
+      "ok": true,
+      "registros_S_A_T_R_identicos": 37599,
+      "sha256": "16ed3335af866a91caa82f9e0f8f438076b8617524e903d9d43c1ea8949d29c6"
+    },
+    {
+      "caso": "epoc",
+      "ok": true,
+      "registros_S_A_T_R_identicos": 37559,
+      "sha256": "f333e40c061d63ae20882c742b036a5175de336487e8b6c835ae29f6e4dadf00"
+    },
+    {
+      "caso": "adicional1",
+      "ok": true,
+      "registros_S_A_T_R_identicos": 37579,
+      "sha256": "8adf3eb8a8f552acc7101081ce0185c004f732f75266f098156c2c69631da7e3"
+    },
+    {
+      "caso": "adicional2",
+      "ok": true,
+      "registros_S_A_T_R_identicos": 37559,
+      "sha256": "684b7181c0619a203a438e975c3aa55c1eaf93e3db2e37e477525a41b7ce1185"
+    },
+    {
+      "caso": "saturacion",
+      "ok": true,
+      "registros_S_A_T_R_identicos": 37599,
+      "sha256": "abac1058095c095bd29c24364152ed9765b0af62c7f01379a56a4423aebf1f90"
+    },
+    {
+      "caso": "limite_presion",
+      "ok": true,
+      "registros_S_A_T_R_identicos": 37599,
+      "sha256": "f77835af5f0864d422ffab2063b45d3f0248726bc45f88000c8a573bf8b5abfd"
+    }
+  ]
+}

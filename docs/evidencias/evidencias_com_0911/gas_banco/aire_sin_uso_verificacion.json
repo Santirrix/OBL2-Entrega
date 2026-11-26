@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "fio2": {
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\gas_banco\\aire_sin_uso\\banco_2026-11-23_122244_sano.jsonl",
+    "ok": true,
+    "firmware": "0.9.11-com",
+    "muestras": 30000,
+    "habilitaciones": [
+      4615
+    ],
+    "supresiones_por_gas": [],
+    "esperadas": [],
+    "observadas": [],
+    "activas_finales": [
+      false,
+      false
+    ],
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 30000,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": []
+  },
+  "gas": {
+    "ok": true,
+    "firmware": "0.9.11-com",
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\gas_banco\\aire_sin_uso\\banco_2026-11-23_122244_sano.jsonl",
+    "estados_finales": [
+      1,
+      1
+    ],
+    "esperadas": [
+      {
+        "tick": 6071,
+        "codigo": "GAS_FALLA",
+        "prioridad": "A",
+        "estado": 1,
+        "valor": 1,
+        "limite": null
+      },
+      {
+        "tick": 9080,
+        "codigo": "GAS_FALLA",
+        "prioridad": "A",
+        "estado": 0,
+        "valor": 1,
+        "limite": null
+      }
+    ],
+    "observadas": [
+      {
+        "tick": 6071,
+        "codigo": "GAS_FALLA",
+        "prioridad": "A",
+        "estado": 1,
+        "valor": 1,
+        "limite": null
+      },
+      {
+        "tick": 9080,
+        "codigo": "GAS_FALLA",
+        "prioridad": "A",
+        "estado": 0,
+        "valor": 1,
+        "limite": null
+      }
+    ],
+    "bloqueos": [
+      1,
+      0
+    ],
+    "ticks_sondeo_bloqueada": [
+      2,
+      0
+    ],
+    "cambios_lineas": [
+      {
+        "tick": 2,
+        "linea": 2,
+        "estado": 1,
+        "ratio": 0.9951
+      },
+      {
+        "tick": 3070,
+        "linea": 1,
+        "estado": 1,
+        "ratio": 0.9802
+      },
+      {
+        "tick": 6071,
+        "linea": 1,
+        "estado": 3,
+        "ratio": 0.07
+      },
+      {
+        "tick": 9080,
+        "linea": 1,
+        "estado": 1,
+        "ratio": 1.0327
+      }
+    ],
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 30000,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": []
+  }
+}

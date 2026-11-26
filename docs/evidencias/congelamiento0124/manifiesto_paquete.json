@@ -1,0 +1,33 @@
+{
+  "version": "0.12.4-vol",
+  "fecha": "2026-11-26",
+  "archivos_sha256": {
+    "calibracion/parametros_antes_paw0122.json": "a976181e5009b4a3319ba783ce1ed15ec4b2ac9a3570cd8acf52be3a41404730",
+    "calibracion/verificar_congelamiento0124.py": "a27327158537fed6a1f2f5fa8dce3736c7e9285125d70510ec1affdd4177c21c",
+    "docs/avances/congelamiento-firmware-0124-2026-11-26.md": "c01990968c3b58141a6b2103fc491cbb00970c1783e0126dfc5dea6c6ca406fb",
+    "docs/estado-firmware.txt": "c2b9d3c590d0ddbb0b19b31f0525f4b79525094cb1670cf8be33b08c9872dcc6",
+    "docs/evidencias/congelamiento0124/capturas_completas/semilla3_epoc.zip": "17a287a06c6253d7119d764c1e0a95d164bf9d9db2e243095ad93319dbb20ac4",
+    "docs/evidencias/congelamiento0124/capturas_completas/semilla3_sano.zip": "5d2378ec0b50f32bc3540a803f31d868d6a38228918388ae7c4c462919be26c3",
+    "docs/evidencias/congelamiento0124/capturas_completas/semilla3_sdra.zip": "2cb8a3d126bf6a1063dd9dd7b9d5611763234a466460170a79a839ff480b85c1",
+    "docs/evidencias/congelamiento0124/capturas_completas/semilla4_adicional2.zip": "181b8e8f86cdc649c33777115cd464bdd184182710eb93d413981edf712896c0",
+    "docs/evidencias/congelamiento0124/capturas_completas/semilla4_sano_encadenados.zip": "618269b2df68d4ccfda35463d5595abb73186aba42197f91c51900a8668dff24",
+    "docs/evidencias/congelamiento0124/compilacion_usuario.json": "5304480a8124c0ec83b882a375fefab8fd22a9809a11d425cf629e5ebc33551e",
+    "docs/evidencias/congelamiento0124/escritorio_informes_y_ciclos.zip": "f80d5645ea116208cb5788263fecbe1185216039336ddce2c5c502d44659a78b",
+    "docs/evidencias/congelamiento0124/escritorio_usuario_semilla3.json": "b42a353a2f396035861bcec570e29aca456c66c604b879b15074654df23dc283",
+    "docs/evidencias/congelamiento0124/escritorio_usuario_semilla4.json": "6e0bfba08c197c6f4e352fdf4b04553bdb052c037d58cc3ba5792888ece755f7",
+    "docs/evidencias/congelamiento0124/fuentes_mcu.json": "85a0726fca7240c801801710305ca89e553800241351266ba110e084868dc3d5",
+    "docs/evidencias/congelamiento0124/fuentes_y_ajustes_semilla3.json": "bd4f418fb75eef0aec0de5e25d7f50def995ac455e5db33ba675c96acc82e93c",
+    "docs/evidencias/congelamiento0124/fuentes_y_ajustes_semilla4.json": "5518fe147d6b154d2d648423205c7a75fb51caf38b567ae6caffdb579544104a",
+    "docs/evidencias/congelamiento0124/indice_capturas_originales.json": "ddee8271f10c01227ab98fbe97786a3a64e61bdb5bc694987e50ff446faf513f",
+    "docs/evidencias/congelamiento0124/resumen_congelamiento.json": "0b9a26b89412a21ae1896964bc451e34ff1faa59c4f946dbcb8e6d118c05259b",
+    "docs/evidencias/congelamiento0124/wokwi_incompleto/wokwi_vol0124_pc2_20261125_235013/diagnostico_transporte.json": "7fbff010ec0517caa89b2427b894e1c286e05d0c6c5f4e8bd46bd1dc4a125909",
+    "docs/evidencias/congelamiento0124/wokwi_incompleto/wokwi_vol0124_pc2_20261125_235013/LEER_RESULTADO.txt": "5e17d2ae0054979545da5011475720062ac07e53cb191abe049f35d7ddcf455f",
+    "docs/evidencias/congelamiento0124/wokwi_incompleto/wokwi_vol0124_pc2_20261125_235013/ultimos_bytes_transporte.jsonl": "50ac39ece19d5289ae2bd58b6d7ac76fb5e4f9cb220381b497657cd94bc42d36",
+    "docs/evidencias/congelamiento0124/wokwi_incompleto/wokwi_vol0124_pc2_20261125_235013/verificacion_volumen_wokwi.json": "ae096fc5ba570e49c3913eb9407f2a09ecacbd079ddd48e23c44c79fc3b6f6d6",
+    "docs/evidencias/congelamiento0124/wokwi_incompleto/wokwi_volumen0124_adicional2_20261125_224034/LEER_RESULTADO.txt": "4f0e32ec9f4989c6de89264f2a2eec45e094adfa2336b0c9785a0069cf066afb",
+    "docs/evidencias/congelamiento0124/wokwi_incompleto/wokwi_volumen0124_adicional2_20261125_224034/verificacion_volumen_wokwi.json": "8e06920a760c71f0172111241ea8a9dbd257d72b35e7d840e22e141700d1dc59",
+    "docs/evidencias/congelamiento0124/wokwi_incompleto/wokwi_volumen0124_adicional2_20261125_225534/LEER_RESULTADO.txt": "915c59bf4b4177ffc8a33843b5ffbb6878b7923f154cc3e7aca4f5a8f961693a",
+    "docs/evidencias/congelamiento0124/wokwi_incompleto/wokwi_volumen0124_adicional2_20261125_225534/verificacion_volumen_wokwi.json": "87fbace8de03d29df5ef6a170931476a9ff401d1bc18a2ad2a47e8992a6d1c82",
+    "docs/firmware/congelamiento-0124-git.txt": "bf3c896d5125897e71117075ce082d58fa6171f84ba3e7ce7624ca0e394e6763"
+  }
+}

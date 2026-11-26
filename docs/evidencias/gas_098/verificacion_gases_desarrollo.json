@@ -1,0 +1,3069 @@
+{
+  "ok": true,
+  "firmware": "0.9.8-gas",
+  "modalidad": "Validacion por componentes despues de bloqueo inicial App Control4551",
+  "unitario_control": "OK",
+  "unitario_gases": "OK",
+  "unitarios_alarmas_previas": [
+    {
+      "caso": "apnea",
+      "ok": true
+    },
+    {
+      "caso": "paw_alta",
+      "ok": true
+    },
+    {
+      "caso": "paw_baja",
+      "ok": true
+    },
+    {
+      "caso": "peep_baja",
+      "ok": true
+    },
+    {
+      "caso": "vt_alto",
+      "ok": true
+    },
+    {
+      "caso": "vt_bajo",
+      "ok": true
+    }
+  ],
+  "tests_verificador": 6,
+  "tests_enlace": 5,
+  "matriz": [
+    {
+      "ok": true,
+      "firmware": "0.9.8-gas",
+      "captura": "work\\fase5-resultados\\gas\\matriz_final\\adicional1\\banco_2026-11-22_104344_adicional.jsonl",
+      "estados_finales": [
+        1,
+        1
+      ],
+      "esperadas": [],
+      "observadas": [],
+      "bloqueos": [
+        0,
+        0
+      ],
+      "ticks_sondeo_bloqueada": [
+        0,
+        0
+      ],
+      "cambios_lineas": [
+        {
+          "tick": 2,
+          "linea": 1,
+          "estado": 1,
+          "ratio": 0.9977
+        },
+        {
+          "tick": 4,
+          "linea": 2,
+          "estado": 1,
+          "ratio": 0.9951
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "firmware": "0.9.8-gas",
+      "captura": "work\\fase5-resultados\\gas\\matriz_final\\adicional2\\banco_2026-11-22_104350_adicional.jsonl",
+      "estados_finales": [
+        1,
+        1
+      ],
+      "esperadas": [],
+      "observadas": [],
+      "bloqueos": [
+        0,
+        0
+      ],
+      "ticks_sondeo_bloqueada": [
+        0,
+        0
+      ],
+      "cambios_lineas": [
+        {
+          "tick": 2,
+          "linea": 1,
+          "estado": 1,
+          "ratio": 0.9977
+        },
+        {
+          "tick": 4,
+          "linea": 2,
+          "estado": 1,
+          "ratio": 0.9951
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "firmware": "0.9.8-gas",
+      "captura": "work\\fase5-resultados\\gas\\matriz_final\\epoc\\banco_2026-11-22_104339_epoc.jsonl",
+      "estados_finales": [
+        1,
+        1
+      ],
+      "esperadas": [],
+      "observadas": [],
+      "bloqueos": [
+        0,
+        0
+      ],
+      "ticks_sondeo_bloqueada": [
+        0,
+        0
+      ],
+      "cambios_lineas": [
+        {
+          "tick": 2,
+          "linea": 1,
+          "estado": 1,
+          "ratio": 0.9977
+        },
+        {
+          "tick": 5,
+          "linea": 2,
+          "estado": 1,
+          "ratio": 0.9951
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "firmware": "0.9.8-gas",
+      "captura": "work\\fase5-resultados\\gas\\matriz_final\\limite_presion\\banco_2026-11-22_104402_sdra.jsonl",
+      "estados_finales": [
+        1,
+        1
+      ],
+      "esperadas": [],
+      "observadas": [],
+      "bloqueos": [
+        0,
+        0
+      ],
+      "ticks_sondeo_bloqueada": [
+        0,
+        0
+      ],
+      "cambios_lineas": [
+        {
+          "tick": 2,
+          "linea": 2,
+          "estado": 1,
+          "ratio": 0.9951
+        },
+        {
+          "tick": 3070,
+          "linea": 1,
+          "estado": 1,
+          "ratio": 0.9802
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "firmware": "0.9.8-gas",
+      "captura": "work\\fase5-resultados\\gas\\matriz_final\\sano\\banco_2026-11-22_104328_sano.jsonl",
+      "estados_finales": [
+        1,
+        1
+      ],
+      "esperadas": [],
+      "observadas": [],
+      "bloqueos": [
+        0,
+        0
+      ],
+      "ticks_sondeo_bloqueada": [
+        0,
+        0
+      ],
+      "cambios_lineas": [
+        {
+          "tick": 2,
+          "linea": 2,
+          "estado": 1,
+          "ratio": 0.9951
+        },
+        {
+          "tick": 3070,
+          "linea": 1,
+          "estado": 1,
+          "ratio": 0.9802
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "firmware": "0.9.8-gas",
+      "captura": "work\\fase5-resultados\\gas\\matriz_final\\saturacion\\banco_2026-11-22_104356_adicional.jsonl",
+      "estados_finales": [
+        1,
+        1
+      ],
+      "esperadas": [],
+      "observadas": [],
+      "bloqueos": [
+        0,
+        0
+      ],
+      "ticks_sondeo_bloqueada": [
+        0,
+        0
+      ],
+      "cambios_lineas": [
+        {
+          "tick": 2,
+          "linea": 1,
+          "estado": 1,
+          "ratio": 0.9977
+        },
+        {
+          "tick": 3072,
+          "linea": 2,
+          "estado": 1,
+          "ratio": 0.9029
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "firmware": "0.9.8-gas",
+      "captura": "work\\fase5-resultados\\gas\\matriz_final\\sdra\\banco_2026-11-22_104333_sdra.jsonl",
+      "estados_finales": [
+        1,
+        1
+      ],
+      "esperadas": [],
+      "observadas": [],
+      "bloqueos": [
+        0,
+        0
+      ],
+      "ticks_sondeo_bloqueada": [
+        0,
+        0
+      ],
+      "cambios_lineas": [
+        {
+          "tick": 2,
+          "linea": 1,
+          "estado": 1,
+          "ratio": 0.9977
+        },
+        {
+          "tick": 5,
+          "linea": 2,
+          "estado": 1,
+          "ratio": 0.9951
+        }
+      ],
+      "errores": []
+    }
+  ],
+  "banco": {
+    "ok": true,
+    "casos": [
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "captura": "work\\fase5-resultados\\gas\\banco_final\\o2_bloqueada\\banco_2026-11-22_104353_sano.jsonl",
+        "estados_finales": [
+          1,
+          1
+        ],
+        "esperadas": [
+          {
+            "tick": 6070,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 9077,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 6070,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 9077,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "bloqueos": [
+          0,
+          1
+        ],
+        "ticks_sondeo_bloqueada": [
+          0,
+          2
+        ],
+        "cambios_lineas": [
+          {
+            "tick": 2,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 0.9951
+          },
+          {
+            "tick": 3070,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 0.9802
+          },
+          {
+            "tick": 6070,
+            "linea": 2,
+            "estado": 3,
+            "ratio": -0.129
+          },
+          {
+            "tick": 9077,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 1.0135
+          }
+        ],
+        "errores": [],
+        "caso": "o2_bloqueada"
+      },
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "captura": "work\\fase5-resultados\\gas\\banco_final\\aire_bloqueada\\banco_2026-11-22_104359_sano.jsonl",
+        "estados_finales": [
+          1,
+          1
+        ],
+        "esperadas": [
+          {
+            "tick": 6066,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 1,
+            "limite": null
+          },
+          {
+            "tick": 9076,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 1,
+            "limite": null
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 6066,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 1,
+            "limite": null
+          },
+          {
+            "tick": 9076,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 1,
+            "limite": null
+          }
+        ],
+        "bloqueos": [
+          1,
+          0
+        ],
+        "ticks_sondeo_bloqueada": [
+          2,
+          0
+        ],
+        "cambios_lineas": [
+          {
+            "tick": 2,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 0.9977
+          },
+          {
+            "tick": 3066,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 0.9214
+          },
+          {
+            "tick": 6066,
+            "linea": 1,
+            "estado": 3,
+            "ratio": 0.0175
+          },
+          {
+            "tick": 9076,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 0.9977
+          }
+        ],
+        "errores": [],
+        "caso": "aire_bloqueada"
+      },
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "captura": "work\\fase5-resultados\\gas\\banco_final\\aire_sin_uso\\banco_2026-11-22_104404_sano.jsonl",
+        "estados_finales": [
+          1,
+          1
+        ],
+        "esperadas": [
+          {
+            "tick": 6071,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 1,
+            "limite": null
+          },
+          {
+            "tick": 9080,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 1,
+            "limite": null
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 6071,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 1,
+            "limite": null
+          },
+          {
+            "tick": 9080,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 1,
+            "limite": null
+          }
+        ],
+        "bloqueos": [
+          1,
+          0
+        ],
+        "ticks_sondeo_bloqueada": [
+          2,
+          0
+        ],
+        "cambios_lineas": [
+          {
+            "tick": 2,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 0.9951
+          },
+          {
+            "tick": 3070,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 0.9802
+          },
+          {
+            "tick": 6071,
+            "linea": 1,
+            "estado": 3,
+            "ratio": 0.07
+          },
+          {
+            "tick": 9080,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 1.0327
+          }
+        ],
+        "errores": [],
+        "caso": "aire_sin_uso"
+      },
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "captura": "work\\fase5-resultados\\gas\\banco_final\\o2_degradada\\banco_2026-11-22_104410_sano.jsonl",
+        "estados_finales": [
+          1,
+          1
+        ],
+        "esperadas": [
+          {
+            "tick": 6070,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 9070,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 6070,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 9070,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "bloqueos": [
+          0,
+          0
+        ],
+        "ticks_sondeo_bloqueada": [
+          0,
+          0
+        ],
+        "cambios_lineas": [
+          {
+            "tick": 2,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 0.9951
+          },
+          {
+            "tick": 3070,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 0.9802
+          },
+          {
+            "tick": 6070,
+            "linea": 2,
+            "estado": 2,
+            "ratio": 0.3686
+          },
+          {
+            "tick": 9070,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 1.0319
+          }
+        ],
+        "errores": [],
+        "caso": "o2_degradada"
+      },
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "captura": "work\\fase5-resultados\\gas\\banco_final\\ambas\\banco_2026-11-22_104416_sano.jsonl",
+        "estados_finales": [
+          1,
+          1
+        ],
+        "esperadas": [
+          {
+            "tick": 6070,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 13268,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 6070,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 13268,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "bloqueos": [
+          1,
+          1
+        ],
+        "ticks_sondeo_bloqueada": [
+          3,
+          3
+        ],
+        "cambios_lineas": [
+          {
+            "tick": 2,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 0.9951
+          },
+          {
+            "tick": 3070,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 0.9802
+          },
+          {
+            "tick": 6070,
+            "linea": 2,
+            "estado": 3,
+            "ratio": -0.129
+          },
+          {
+            "tick": 7003,
+            "linea": 1,
+            "estado": 3,
+            "ratio": 0.035
+          },
+          {
+            "tick": 12162,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 1.0319
+          },
+          {
+            "tick": 13268,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 0.9277
+          }
+        ],
+        "errores": [],
+        "caso": "ambas"
+      }
+    ]
+  },
+  "fixture": {
+    "ok": true,
+    "firmware": "0.9.8-gas",
+    "casos": [
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "captura": "work\\fase5-resultados\\gas\\fixture_final\\o2_bloqueada\\captura_gases.jsonl",
+        "estados_finales": [
+          1,
+          1
+        ],
+        "esperadas": [
+          {
+            "tick": 3016,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 6030,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 3016,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 6030,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "bloqueos": [
+          0,
+          1
+        ],
+        "ticks_sondeo_bloqueada": [
+          0,
+          2
+        ],
+        "cambios_lineas": [
+          {
+            "tick": 2,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 1.0135
+          },
+          {
+            "tick": 3011,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 1.0152
+          },
+          {
+            "tick": 3016,
+            "linea": 2,
+            "estado": 3,
+            "ratio": 0.0
+          },
+          {
+            "tick": 6030,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 0.9951
+          }
+        ],
+        "errores": [],
+        "caso": "o2_bloqueada",
+        "max_bytes_tick": 125
+      },
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "captura": "work\\fase5-resultados\\gas\\fixture_final\\aire_bloqueada\\captura_gases.jsonl",
+        "estados_finales": [
+          1,
+          1
+        ],
+        "esperadas": [
+          {
+            "tick": 3011,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 1,
+            "limite": null
+          },
+          {
+            "tick": 6022,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 1,
+            "limite": null
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 3011,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 1,
+            "limite": null
+          },
+          {
+            "tick": 6022,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 1,
+            "limite": null
+          }
+        ],
+        "bloqueos": [
+          1,
+          0
+        ],
+        "ticks_sondeo_bloqueada": [
+          2,
+          0
+        ],
+        "cambios_lineas": [
+          {
+            "tick": 2,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 1.0135
+          },
+          {
+            "tick": 3011,
+            "linea": 1,
+            "estado": 3,
+            "ratio": 0.0
+          },
+          {
+            "tick": 6022,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 0.9977
+          }
+        ],
+        "errores": [],
+        "caso": "aire_bloqueada",
+        "max_bytes_tick": 125
+      },
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "captura": "work\\fase5-resultados\\gas\\fixture_final\\o2_degradada\\captura_gases.jsonl",
+        "estados_finales": [
+          1,
+          1
+        ],
+        "esperadas": [
+          {
+            "tick": 3016,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 6015,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 3016,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 6015,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "bloqueos": [
+          0,
+          0
+        ],
+        "ticks_sondeo_bloqueada": [
+          0,
+          0
+        ],
+        "cambios_lineas": [
+          {
+            "tick": 2,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 1.0135
+          },
+          {
+            "tick": 3011,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 0.9977
+          },
+          {
+            "tick": 3016,
+            "linea": 2,
+            "estado": 2,
+            "ratio": 0.4975
+          },
+          {
+            "tick": 6015,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 0.9951
+          }
+        ],
+        "errores": [],
+        "caso": "o2_degradada",
+        "max_bytes_tick": 125
+      },
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "captura": "work\\fase5-resultados\\gas\\fixture_final\\ambas\\captura_gases.jsonl",
+        "estados_finales": [
+          1,
+          1
+        ],
+        "esperadas": [
+          {
+            "tick": 3016,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 9622,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 3016,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 2,
+            "limite": null
+          },
+          {
+            "tick": 9622,
+            "codigo": "GAS_FALLA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 2,
+            "limite": null
+          }
+        ],
+        "bloqueos": [
+          1,
+          1
+        ],
+        "ticks_sondeo_bloqueada": [
+          3,
+          2
+        ],
+        "cambios_lineas": [
+          {
+            "tick": 2,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 1.0135
+          },
+          {
+            "tick": 3011,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 1.0152
+          },
+          {
+            "tick": 3016,
+            "linea": 2,
+            "estado": 3,
+            "ratio": 0.0
+          },
+          {
+            "tick": 3611,
+            "linea": 1,
+            "estado": 3,
+            "ratio": 0.0
+          },
+          {
+            "tick": 6104,
+            "linea": 2,
+            "estado": 1,
+            "ratio": 1.0135
+          },
+          {
+            "tick": 9622,
+            "linea": 1,
+            "estado": 1,
+            "ratio": 0.9977
+          }
+        ],
+        "errores": [],
+        "caso": "ambas",
+        "max_bytes_tick": 150
+      }
+    ]
+  },
+  "apnea": {
+    "ok": true,
+    "casos": [
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "caso": "llenado",
+        "alarmas": [],
+        "max_bytes_tick": 111
+      },
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "caso": "primer_inicio",
+        "alarmas": [
+          {
+            "tick": 450,
+            "codigo": "APNEA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 45,
+            "limite": 45
+          },
+          {
+            "tick": 1100,
+            "codigo": "APNEA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 30,
+            "limite": 45
+          }
+        ],
+        "max_bytes_tick": 119
+      },
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "caso": "presion",
+        "alarmas": [
+          {
+            "tick": 450,
+            "codigo": "APNEA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 45,
+            "limite": 45
+          },
+          {
+            "tick": 1100,
+            "codigo": "APNEA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 30,
+            "limite": 45
+          }
+        ],
+        "max_bytes_tick": 151
+      },
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "caso": "en_marcha",
+        "alarmas": [
+          {
+            "tick": 1350,
+            "codigo": "APNEA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 45,
+            "limite": 45
+          },
+          {
+            "tick": 2100,
+            "codigo": "APNEA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 30,
+            "limite": 45
+          }
+        ],
+        "max_bytes_tick": 122
+      },
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "caso": "persistente",
+        "alarmas": [
+          {
+            "tick": 450,
+            "codigo": "APNEA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 45,
+            "limite": 45
+          }
+        ],
+        "max_bytes_tick": 119
+      },
+      {
+        "ok": true,
+        "firmware": "0.9.8-gas",
+        "caso": "inhibiciones",
+        "alarmas": [
+          {
+            "tick": 2250,
+            "codigo": "APNEA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 45,
+            "limite": 45
+          },
+          {
+            "tick": 3300,
+            "codigo": "APNEA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 30,
+            "limite": 45
+          }
+        ],
+        "max_bytes_tick": 123
+      }
+    ],
+    "pendientes_app_control": []
+  },
+  "eventos_previos": {
+    "ok": true,
+    "casos": [
+      {
+        "caso": "arranque",
+        "presion": {
+          "ok": true,
+          "captura": "work\\fase5-resultados\\gas\\eventos_previos\\arranque\\banco_2026-11-22_104931_sano.jsonl",
+          "demora_s": 1.75,
+          "alarmas": [
+            {
+              "tick": 175,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 20
+            },
+            {
+              "tick": 9520,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 153,
+              "limite": 135
+            }
+          ],
+          "errores": []
+        },
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.8-gas",
+          "captura": "work\\fase5-resultados\\gas\\eventos_previos\\arranque\\banco_2026-11-22_104931_sano.jsonl",
+          "estados_finales": [
+            1,
+            1
+          ],
+          "esperadas": [],
+          "observadas": [],
+          "bloqueos": [
+            0,
+            0
+          ],
+          "ticks_sondeo_bloqueada": [
+            0,
+            0
+          ],
+          "cambios_lineas": [
+            {
+              "tick": 2,
+              "linea": 2,
+              "estado": 1,
+              "ratio": 0.9951
+            },
+            {
+              "tick": 3069,
+              "linea": 1,
+              "estado": 1,
+              "ratio": 0.9977
+            }
+          ],
+          "errores": []
+        }
+      },
+      {
+        "caso": "inspiracion",
+        "presion": {
+          "ok": true,
+          "captura": "work\\fase5-resultados\\gas\\eventos_previos\\inspiracion\\banco_2026-11-22_104938_sano.jsonl",
+          "demora_s": 0.3,
+          "alarmas": [
+            {
+              "tick": 6110,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 120
+            },
+            {
+              "tick": 9523,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 154,
+              "limite": 135
+            }
+          ],
+          "errores": []
+        },
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.8-gas",
+          "captura": "work\\fase5-resultados\\gas\\eventos_previos\\inspiracion\\banco_2026-11-22_104938_sano.jsonl",
+          "estados_finales": [
+            1,
+            1
+          ],
+          "esperadas": [],
+          "observadas": [],
+          "bloqueos": [
+            0,
+            0
+          ],
+          "ticks_sondeo_bloqueada": [
+            0,
+            0
+          ],
+          "cambios_lineas": [
+            {
+              "tick": 2,
+              "linea": 2,
+              "estado": 1,
+              "ratio": 0.9951
+            },
+            {
+              "tick": 3070,
+              "linea": 1,
+              "estado": 1,
+              "ratio": 0.9802
+            }
+          ],
+          "errores": []
+        }
+      },
+      {
+        "caso": "espiracion",
+        "presion": {
+          "ok": true,
+          "captura": "work\\fase5-resultados\\gas\\eventos_previos\\espiracion\\banco_2026-11-22_104944_sano.jsonl",
+          "demora_s": 0.3,
+          "alarmas": [
+            {
+              "tick": 6230,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": -1,
+              "limite": 120
+            },
+            {
+              "tick": 9523,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 153,
+              "limite": 135
+            }
+          ],
+          "errores": []
+        },
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.8-gas",
+          "captura": "work\\fase5-resultados\\gas\\eventos_previos\\espiracion\\banco_2026-11-22_104944_sano.jsonl",
+          "estados_finales": [
+            1,
+            1
+          ],
+          "esperadas": [],
+          "observadas": [],
+          "bloqueos": [
+            0,
+            0
+          ],
+          "ticks_sondeo_bloqueada": [
+            0,
+            0
+          ],
+          "cambios_lineas": [
+            {
+              "tick": 2,
+              "linea": 2,
+              "estado": 1,
+              "ratio": 0.9951
+            },
+            {
+              "tick": 3070,
+              "linea": 1,
+              "estado": 1,
+              "ratio": 0.9802
+            }
+          ],
+          "errores": []
+        }
+      },
+      {
+        "caso": "epoc_arranque",
+        "presion": {
+          "ok": true,
+          "captura": "work\\fase5-resultados\\gas\\eventos_previos\\epoc_arranque\\banco_2026-11-22_104950_epoc.jsonl",
+          "demora_s": 1.96,
+          "alarmas": [
+            {
+              "tick": 196,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 20
+            },
+            {
+              "tick": 9228,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 52,
+              "limite": 45
+            }
+          ],
+          "errores": []
+        },
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.8-gas",
+          "captura": "work\\fase5-resultados\\gas\\eventos_previos\\epoc_arranque\\banco_2026-11-22_104950_epoc.jsonl",
+          "estados_finales": [
+            1,
+            1
+          ],
+          "esperadas": [],
+          "observadas": [],
+          "bloqueos": [
+            0,
+            0
+          ],
+          "ticks_sondeo_bloqueada": [
+            0,
+            0
+          ],
+          "cambios_lineas": [
+            {
+              "tick": 2,
+              "linea": 1,
+              "estado": 1,
+              "ratio": 0.9977
+            },
+            {
+              "tick": 5,
+              "linea": 2,
+              "estado": 1,
+              "ratio": 0.9951
+            }
+          ],
+          "errores": []
+        }
+      },
+      {
+        "caso": "epoc_estable",
+        "presion": {
+          "ok": true,
+          "captura": "work\\fase5-resultados\\gas\\eventos_previos\\epoc_estable\\banco_2026-11-22_104956_epoc.jsonl",
+          "demora_s": 0.3,
+          "alarmas": [
+            {
+              "tick": 6230,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": -1,
+              "limite": 40
+            },
+            {
+              "tick": 9229,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 52,
+              "limite": 45
+            }
+          ],
+          "errores": []
+        },
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.8-gas",
+          "captura": "work\\fase5-resultados\\gas\\eventos_previos\\epoc_estable\\banco_2026-11-22_104956_epoc.jsonl",
+          "estados_finales": [
+            1,
+            1
+          ],
+          "esperadas": [],
+          "observadas": [],
+          "bloqueos": [
+            0,
+            0
+          ],
+          "ticks_sondeo_bloqueada": [
+            0,
+            0
+          ],
+          "cambios_lineas": [
+            {
+              "tick": 2,
+              "linea": 1,
+              "estado": 1,
+              "ratio": 0.9977
+            },
+            {
+              "tick": 5,
+              "linea": 2,
+              "estado": 1,
+              "ratio": 0.9951
+            }
+          ],
+          "errores": []
+        }
+      },
+      {
+        "caso": "r5",
+        "presion": {
+          "ok": true,
+          "firmware": "0.9.8-gas",
+          "expectativa": "recuperacion",
+          "ciclos": 99,
+          "activaciones": 1,
+          "resoluciones": 1,
+          "activa_final": false,
+          "esperadas": [
+            {
+              "tick": 6664,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 339,
+              "limite": 350
+            },
+            {
+              "tick": 9664,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 302,
+              "limite": 350
+            }
+          ],
+          "observadas": [
+            {
+              "tick": 6664,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 339,
+              "limite": 350
+            },
+            {
+              "tick": 9664,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 302,
+              "limite": 350
+            }
+          ],
+          "detalle": [
+            {
+              "tick": 364,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 664,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 964,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 1264,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 1564,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 1864,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 2164,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 2464,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 2764,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 3064,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 3364,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 3664,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 3964,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 4264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 4564,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 4864,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 5164,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 5464,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 5764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 6064,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 6364,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 6664,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 6964,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 7264,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 7564,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 7864,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 8164,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 8464,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 8764,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 9064,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 9364,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 9664,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 9964,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 10264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 10564,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 10864,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 11164,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 11464,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 11764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 12064,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 12364,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 12664,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 12964,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 13264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 13564,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 13864,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 14164,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 14464,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 14764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 15064,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 15364,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 15664,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 15964,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 16264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 16564,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 16864,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 17164,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 17464,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 17764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 18064,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 18364,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 18664,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 18964,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 19264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 19564,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 19864,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 20164,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 20464,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 20764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 21064,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 21364,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 21664,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 21964,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 22264,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 22564,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 22864,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 23164,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 23464,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 23764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 24064,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 24364,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 24664,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 24964,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 25264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 25564,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 25864,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 26164,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 26464,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 26764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 27064,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 27364,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 27664,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 27964,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 28264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 28564,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 28864,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 29164,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 29464,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 29764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            }
+          ],
+          "errores": []
+        },
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.8-gas",
+          "captura": "work\\fase5-resultados\\gas\\eventos_previos\\r5\\banco_2026-11-22_105002_sano.jsonl",
+          "estados_finales": [
+            1,
+            1
+          ],
+          "esperadas": [],
+          "observadas": [],
+          "bloqueos": [
+            0,
+            0
+          ],
+          "ticks_sondeo_bloqueada": [
+            0,
+            0
+          ],
+          "cambios_lineas": [
+            {
+              "tick": 2,
+              "linea": 2,
+              "estado": 1,
+              "ratio": 0.9951
+            },
+            {
+              "tick": 3070,
+              "linea": 1,
+              "estado": 1,
+              "ratio": 0.9802
+            }
+          ],
+          "errores": []
+        }
+      },
+      {
+        "caso": "r10",
+        "presion": {
+          "ok": true,
+          "firmware": "0.9.8-gas",
+          "expectativa": "recuperacion",
+          "ciclos": 99,
+          "activaciones": 1,
+          "resoluciones": 1,
+          "activa_final": false,
+          "esperadas": [
+            {
+              "tick": 6664,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 342,
+              "limite": 350
+            },
+            {
+              "tick": 9664,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 302,
+              "limite": 350
+            }
+          ],
+          "observadas": [
+            {
+              "tick": 6664,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 342,
+              "limite": 350
+            },
+            {
+              "tick": 9664,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 302,
+              "limite": 350
+            }
+          ],
+          "detalle": [
+            {
+              "tick": 364,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 664,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 964,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 1264,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 1564,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 1864,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 2164,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 2464,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 2764,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 3064,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 3364,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 3664,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 3964,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 4264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 4564,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 4864,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 5164,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 5464,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 5764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 6064,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 6364,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 6664,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 6964,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 7264,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 7564,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 7864,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 8164,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 8464,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 8764,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 9064,
+              "preventivo": 1,
+              "corte": 1,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 9364,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": true
+            },
+            {
+              "tick": 9664,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 9964,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 10264,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 10564,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 10864,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 11164,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 11464,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 11764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 12064,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 12364,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 12664,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 12964,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 13264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 13564,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 13864,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 14164,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 14464,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 14764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 15064,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 15364,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 15664,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 15964,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 16264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 16564,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 16864,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 17164,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 17464,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 17764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 18064,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 18364,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 18664,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 18964,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 19264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 19564,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 19864,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 20164,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 20464,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 20764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 21064,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 21364,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 21664,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 21964,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 22264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 22564,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 22864,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 23164,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 23464,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 23764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 24064,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 24364,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 24664,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 24964,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 25264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 25564,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 25864,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 26164,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 26464,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 26764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 27064,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 27364,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 27664,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 27964,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 28264,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 28564,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 28864,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 29164,
+              "preventivo": 1,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 29464,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            },
+            {
+              "tick": 29764,
+              "preventivo": 0,
+              "corte": 0,
+              "continuo": 1,
+              "activa_esperada": false
+            }
+          ],
+          "errores": []
+        },
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.8-gas",
+          "captura": "work\\fase5-resultados\\gas\\eventos_previos\\r10\\banco_2026-11-22_105009_sano.jsonl",
+          "estados_finales": [
+            1,
+            1
+          ],
+          "esperadas": [],
+          "observadas": [],
+          "bloqueos": [
+            0,
+            0
+          ],
+          "ticks_sondeo_bloqueada": [
+            0,
+            0
+          ],
+          "cambios_lineas": [
+            {
+              "tick": 2,
+              "linea": 2,
+              "estado": 1,
+              "ratio": 0.9951
+            },
+            {
+              "tick": 3070,
+              "linea": 1,
+              "estado": 1,
+              "ratio": 0.9802
+            }
+          ],
+          "errores": []
+        }
+      }
+    ]
+  },
+  "wokwi": "Pendiente de ejecutar en el equipo; adaptador probado por reproduccion de una captura de PC",
+  "fuentes_sha256": {
+    "firmware_base/alarma_apnea.cpp": "6f8370a6938cd7d273e56d6b387d9843d33c808b953c139280b52d8f57809b8a",
+    "firmware_base/alarma_apnea.h": "c56de03db6b31e289ad8f3f74a769bc225dfabb5d9256856862f8f316e310e3f",
+    "firmware_base/alarma_paw_alta.cpp": "2675ebdaecd3c12258ca6513b2efb3b6729033746f6ed2ab808ac74d67763344",
+    "firmware_base/alarma_paw_alta.h": "8b706a254e2b0070c1f83cb18c5ea4a92ada25fabcfb4c9d1cd0a6eeb2f8f03d",
+    "firmware_base/alarma_paw_baja.cpp": "f5ab85ab3483fdbe97988ed5340f983963f42c5160eeba94499b0c4d68d15adc",
+    "firmware_base/alarma_paw_baja.h": "6e8eb243fa73c4a50c15dac05bf2e9d6cab5dc28df22cdefe899e9a0a6f915b2",
+    "firmware_base/alarma_peep_baja.cpp": "206753f3d4e24818497239d9805a4960fdb114a08f12f2f991a5c3659ea66a33",
+    "firmware_base/alarma_peep_baja.h": "7f7d47a93b4133321733b145235e03cb3975ffbe1f8097e2f3930e9977757b27",
+    "firmware_base/alarma_vt_alto.cpp": "c7804c95ef0af3d38df46e15f517583b80477f093ef6c41fc280dacda2a41e4d",
+    "firmware_base/alarma_vt_alto.h": "052f6aebfe24bed73531f6ca07ebcd6aefc853dde05c790e93995f66218ce743",
+    "firmware_base/alarma_vt_bajo.cpp": "3ab818e804eb3a30630125dccd73b69debaf6c9525019c202ea367c78fe21eb3",
+    "firmware_base/alarma_vt_bajo.h": "48022b1ad3ae73613e8819410742b2a529346f4fb1ff3f1e124911fb30618728",
+    "firmware_base/calibracion_flujo.h": "b427730d78252f64f83f51ba9aa93e49dde8bde7eaf624f87241ae23b9ae1c27",
+    "firmware_base/calibracion_mezclador.cpp": "ac1bc85832619657f3d2107b8a103d2256d542ce3c98c46f1af1f747d6a0d7ca",
+    "firmware_base/calibracion_mezclador.h": "87c92b26b24eb72daeaaad1b316b8234fe612cbfcb0a239d45a08796fdc5b740",
+    "firmware_base/calibracion_sensores.h": "0965eeb31b68fa21e859b2e4a8307d6881692929aed290b6427112906a6e51ca",
+    "firmware_base/configuracion.cpp": "c8e5a2e0e7c9f113f14264577e1a69fa8a88290e6a1c233d5d9e62d68dedc1af",
+    "firmware_base/configuracion.h": "58397ddf6902861e232fa18e383e462e8d4f795acc9a1677909bba9a4c24dee4",
+    "firmware_base/control.cpp": "ad5f5857457156a1b8aad36a2df7cf19598b115805ff3f0a57c90660c7e529b0",
+    "firmware_base/control.h": "d4d2c5f6b879200723105a49e52e57e13c55e1b1bae4fdffbb438ba41268819a",
+    "firmware_base/diagnostico.cpp": "802a9ef63d78c2d7bec23eca17f49c98e1131091c22600b0f72ed61fc7ca5314",
+    "firmware_base/diagnostico.h": "579f466e280a6274a134ded557b97c45c615bc4aed70ebb1132edb95c2d47b2b",
+    "firmware_base/ensayo_uart.cpp": "702f5d0167a7c2713deedf7db0966bb5db115da7d18f87e2fe72741ab7019485",
+    "firmware_base/ensayo_uart.h": "fd8e052d070a89382cf337414fe911d17727492841bf872390a1919cccba8281",
+    "firmware_base/firmware_base.ino": "0f7a6a6139a748d9046fbd464f3684b02aaef1b2c000d7e3cb24e5772b95d4c7",
+    "firmware_base/formato_serie.h": "fd58141f88dcd951de0872449f1c77186010bb65bc080ad8af63ed1052cbe378",
+    "firmware_base/gestion_gases.cpp": "0099c504802d94f1151d2b0b85a40596305e40e8fc1b02bb031ab9efdab74677",
+    "firmware_base/gestion_gases.h": "525d8b24bd15a01aa3af55e2ca1b1fc57723d84bea6b8e72ccf1a6953bed7000",
+    "firmware_base/medicion_flujo.cpp": "850aa04d6ba27f4b4ee6bfb8e679294fcec8f3e306f34dc1a209fc3bbc5e2551",
+    "firmware_base/medicion_flujo.h": "3060ac45f3b3364504cd98244cb1b9f37159462efd0656080c7611aaf6136d19",
+    "firmware_base/medicion_o2.cpp": "74cc1705bcd1610e5d1522f21efbcb1503a296465fa41a6f56136582040ee5c9",
+    "firmware_base/medicion_o2.h": "1724fc753b29df692608d5029744c2398bd1147d29acbcba984555748bd58e96",
+    "firmware_base/protocolo_sesion.cpp": "70f31bf1abc6d5c84f256771239a1e26453702868f7734763b0caefded5cc1c9",
+    "firmware_base/protocolo_sesion.h": "ba9beb5f5ee8d61a8024ea799641dd7a5b2c847b7ae8b3996670b8d399bdbd3b",
+    "firmware_base/sensores_actuadores.cpp": "dbef2d0888aad52652f7bdd76eb580f577028792d529a85b3ff2cd74bbb6ae75",
+    "firmware_base/sensores_actuadores.h": "257d25660199a8b1146e5780906f98d5c8da55c2257e81ba523147967f9c6abe",
+    "firmware_base/supervision.cpp": "5240917971257b8660c28f60ee5aa26a4b49aac51e5e77ddec1662d423965d1e",
+    "firmware_base/supervision.h": "c640c61f3333da06fba981720f27ec2b870ed673817a4a55d578e3601a006d2c"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\rebotes\\falla\\captura_alimentacion.jsonl",
+  "ok": true,
+  "firmware": "0.9.11-com",
+  "muestras": 1200,
+  "watchdog_simulado": false,
+  "esperadas": [],
+  "observadas": [],
+  "activa_final": false,
+  "ticks_buzzer_activo": 0,
+  "comunicacion": {
+    "perfil": "estricto",
+    "ticks": 1200,
+    "plazos_vencidos": 0,
+    "a_atrasadas": 0,
+    "tramas_invalidas": 0,
+    "reinicios": 0,
+    "porcentaje_plazos_vencidos": 0.0,
+    "limite_porcentaje": 0
+  },
+  "advertencias": [],
+  "errores": [],
+  "caso": "rebotes",
+  "referencia": false,
+  "max_bytes_tick": 129,
+  "ram_min_bytes": -1,
+  "control_us_max": 1
+}

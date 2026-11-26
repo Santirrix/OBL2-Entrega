@@ -1,0 +1,62 @@
+{
+  "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-alimentacion\\validacion\\watchdog_alim\\falla_recuperacion\\falla\\captura_alimentacion.jsonl",
+  "ok": true,
+  "firmware": "0.9.10-alim",
+  "muestras": 2000,
+  "watchdog_simulado": true,
+  "esperadas": [
+    {
+      "tick": 510,
+      "codigo": "ALIM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 0,
+      "limite": 1
+    },
+    {
+      "tick": 1000,
+      "codigo": "ALIM_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 1,
+      "limite": 1
+    }
+  ],
+  "observadas": [
+    {
+      "tick": 510,
+      "codigo": "ALIM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 0,
+      "limite": 1
+    },
+    {
+      "tick": 1000,
+      "codigo": "ALIM_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 1,
+      "limite": 1
+    }
+  ],
+  "activa_final": false,
+  "ticks_buzzer_activo": 2000,
+  "comunicacion": {
+    "perfil": "estricto",
+    "ticks": 2000,
+    "plazos_vencidos": 0,
+    "a_atrasadas": 0,
+    "tramas_invalidas": 0,
+    "reinicios": 0,
+    "porcentaje_plazos_vencidos": 0.0,
+    "limite_porcentaje": 0
+  },
+  "advertencias": [],
+  "errores": [],
+  "caso": "falla_recuperacion",
+  "referencia": false,
+  "max_bytes_tick": 122,
+  "ram_min_bytes": -1,
+  "control_us_max": 1
+}

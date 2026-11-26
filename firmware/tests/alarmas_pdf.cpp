@@ -76,8 +76,8 @@ int main() {
     fio.actualizar(1801,50,true,50,true,10,r);assert(r.cantidad==1 && !r.cambios[0].activa && !r.suprimioActiva);
     fio.reiniciar();for(unsigned k=0;k<=300;k++)fio.actualizar(k,50,true,50,false,10,r);
     for(unsigned k=301;k<2000;k++){fio.actualizar(k,desvio,true,50,true,10,r);assert(!r.cantidad);}
-    for(unsigned k=2000;k<3000;k++){fio.actualizar(k,desvio,true,50,false,10,r);assert(!r.cantidad);}
-    fio.actualizar(3000,desvio,true,50,false,10,r);assert(r.cantidad==1 && r.cambios[0].activa);
+    for(unsigned k=2000;k<8999;k++){fio.actualizar(k,desvio,true,50,false,10,r);assert(!r.cantidad);}
+    fio.actualizar(8999,desvio,true,50,false,10,r);assert(r.cantidad==1 && r.cambios[0].activa);
   }
   puts("OK: PEEP-3 2/2, APNEA VTi<50 2/2, inhibiciones y conservacion de activas, FiO2 bajo GAS, invalidos, cambios y duplicados");
 }

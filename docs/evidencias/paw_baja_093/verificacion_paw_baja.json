@@ -1,0 +1,267 @@
+{
+  "ok": true,
+  "firmware": "0.9.3-paw-baja",
+  "casos": [
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\paw_baja\\aceptacion\\arranque\\banco_2026-11-21_220417_sano.jsonl",
+      "demora_s": 1.75,
+      "alarmas": [
+        {
+          "tick": 175,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 0,
+          "limite": 20
+        },
+        {
+          "tick": 9517,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 151,
+          "limite": 135
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\paw_baja\\aceptacion\\epoc_arranque\\banco_2026-11-21_220431_epoc.jsonl",
+      "demora_s": 1.96,
+      "alarmas": [
+        {
+          "tick": 196,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 0,
+          "limite": 20
+        },
+        {
+          "tick": 9229,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 52,
+          "limite": 45
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\paw_baja\\aceptacion\\epoc_estable\\banco_2026-11-21_220436_epoc.jsonl",
+      "demora_s": 0.3,
+      "alarmas": [
+        {
+          "tick": 6230,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": -1,
+          "limite": 40
+        },
+        {
+          "tick": 9228,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 52,
+          "limite": 45
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\paw_baja\\aceptacion\\espiracion\\banco_2026-11-21_220427_sano.jsonl",
+      "demora_s": 0.3,
+      "alarmas": [
+        {
+          "tick": 6230,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": -1,
+          "limite": 120
+        },
+        {
+          "tick": 9523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 153,
+          "limite": 135
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\paw_baja\\aceptacion\\inspiracion\\banco_2026-11-21_220422_sano.jsonl",
+      "demora_s": 0.3,
+      "alarmas": [
+        {
+          "tick": 6110,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 0,
+          "limite": 120
+        },
+        {
+          "tick": 9522,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 153,
+          "limite": 135
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\paw_baja\\aceptacion\\matriz\\adicional1\\banco_2026-11-21_220356_adicional.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": [],
+      "regresion_actuadores": {
+        "ok": true,
+        "comparados": {
+          "tick": 30000,
+          "R": 79
+        },
+        "errores": []
+      }
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\paw_baja\\aceptacion\\matriz\\adicional2\\banco_2026-11-21_220400_adicional.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": [],
+      "regresion_actuadores": {
+        "ok": true,
+        "comparados": {
+          "tick": 30000,
+          "R": 59
+        },
+        "errores": []
+      }
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\paw_baja\\aceptacion\\matriz\\epoc\\banco_2026-11-21_220351_epoc.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": [],
+      "regresion_actuadores": {
+        "ok": true,
+        "comparados": {
+          "tick": 30000,
+          "R": 59
+        },
+        "errores": []
+      }
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\paw_baja\\aceptacion\\matriz\\limite_presion\\banco_2026-11-21_220411_sdra.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": [],
+      "regresion_actuadores": {
+        "ok": true,
+        "comparados": {
+          "tick": 30000,
+          "R": 99
+        },
+        "errores": []
+      }
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\paw_baja\\aceptacion\\matriz\\sano\\banco_2026-11-21_220340_sano.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": [],
+      "regresion_actuadores": {
+        "ok": true,
+        "comparados": {
+          "tick": 30000,
+          "R": 99
+        },
+        "errores": []
+      }
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\paw_baja\\aceptacion\\matriz\\saturacion\\banco_2026-11-21_220405_adicional.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": [],
+      "regresion_actuadores": {
+        "ok": true,
+        "comparados": {
+          "tick": 30000,
+          "R": 99
+        },
+        "errores": []
+      }
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\paw_baja\\aceptacion\\matriz\\sdra\\banco_2026-11-21_220346_sdra.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": [],
+      "regresion_actuadores": {
+        "ok": true,
+        "comparados": {
+          "tick": 30000,
+          "R": 99
+        },
+        "errores": []
+      }
+    }
+  ],
+  "nota": "Suite inicial ejecutada; repeticion del orquestador ampliado bloqueada por App Control 4551. Sin cambios posteriores al firmware.",
+  "pruebas_adicionales": {
+    "unitario_paw_baja": "OK ejecutado",
+    "protocolos_sinteticos": "OK primera version; agregado nueva sesion pendiente de repeticion por App Control",
+    "unitarios_verificadores": "20 tests OK",
+    "regresion_eventos_paw_alta_r5_r10": "Pendiente de repeticion con 0.9.3; incluida en comando"
+  },
+  "fuentes_sha256": {
+    "firmware_base\\alarma_paw_alta.cpp": "2675ebdaecd3c12258ca6513b2efb3b6729033746f6ed2ab808ac74d67763344",
+    "firmware_base\\alarma_paw_alta.h": "06194b160e9dda078325cf72ac1b636797f161a94f127fa737a48ea2c6ba4972",
+    "firmware_base\\alarma_paw_baja.cpp": "f5ab85ab3483fdbe97988ed5340f983963f42c5160eeba94499b0c4d68d15adc",
+    "firmware_base\\alarma_paw_baja.h": "6e8eb243fa73c4a50c15dac05bf2e9d6cab5dc28df22cdefe899e9a0a6f915b2",
+    "firmware_base\\calibracion_flujo.h": "4f4649a431042a16172e459c52f2dce2ec7472e270136464b24129605494586a",
+    "firmware_base\\calibracion_mezclador.cpp": "ac1bc85832619657f3d2107b8a103d2256d542ce3c98c46f1af1f747d6a0d7ca",
+    "firmware_base\\calibracion_mezclador.h": "edae2f0b23ce568d2b98a2d2bb79d452cbc1a7c8779225602c0e35f2e4d7b949",
+    "firmware_base\\calibracion_sensores.h": "e59bc2a92367a2a990c55589d4b4f33f1d8087aee6d46540e14d70918285e30c",
+    "firmware_base\\configuracion.cpp": "c8e5a2e0e7c9f113f14264577e1a69fa8a88290e6a1c233d5d9e62d68dedc1af",
+    "firmware_base\\configuracion.h": "696a90cf3b6b4260f5ab0d0b5596e9e284d02d2a850c6f6b0ce9ff7f44b97b94",
+    "firmware_base\\control.cpp": "0a04f9cf5a2f28bc9c37c6c3c6c74d862465bc46b18fffbf5db84216ea75dbfb",
+    "firmware_base\\control.h": "4faec7beabc4df85b1518df977cb8803ec33e93c44d944aaaa9ef0174a375c35",
+    "firmware_base\\diagnostico.cpp": "802a9ef63d78c2d7bec23eca17f49c98e1131091c22600b0f72ed61fc7ca5314",
+    "firmware_base\\diagnostico.h": "a6f30d8663ad9a29f763defcbf6b2f40c21df09f341e6c636f8c2b0d6b7207f9",
+    "firmware_base\\ensayo_uart.cpp": "702f5d0167a7c2713deedf7db0966bb5db115da7d18f87e2fe72741ab7019485",
+    "firmware_base\\ensayo_uart.h": "02195e8220e8f6c265eb6bd12857b0720b6278c9a802523215bbec5fcf3bfdfd",
+    "firmware_base\\firmware_base.ino": "0f7a6a6139a748d9046fbd464f3684b02aaef1b2c000d7e3cb24e5772b95d4c7",
+    "firmware_base\\medicion_flujo.cpp": "850aa04d6ba27f4b4ee6bfb8e679294fcec8f3e306f34dc1a209fc3bbc5e2551",
+    "firmware_base\\medicion_flujo.h": "5ce1bb3ef71bc762f13d96c028c62e1c9a09e68cd07f05d82e340fa9e5090510",
+    "firmware_base\\medicion_o2.cpp": "74cc1705bcd1610e5d1522f21efbcb1503a296465fa41a6f56136582040ee5c9",
+    "firmware_base\\medicion_o2.h": "1724fc753b29df692608d5029744c2398bd1147d29acbcba984555748bd58e96",
+    "firmware_base\\protocolo_sesion.cpp": "dd80e35c0899049eeb6752165044a11ab3b57e6506daca0f1e9c82528c076ccf",
+    "firmware_base\\protocolo_sesion.h": "dd6fa10850fe0014ebbd24c1a9068605c2cabc2bf0d14c153dc0b66d704bd636",
+    "firmware_base\\sensores_actuadores.cpp": "dbef2d0888aad52652f7bdd76eb580f577028792d529a85b3ff2cd74bbb6ae75",
+    "firmware_base\\sensores_actuadores.h": "d45ed761a217aa3275809f5a395f7c83f740c0fcc003fa5c38d7145c9398ac3b",
+    "firmware_base\\supervision.cpp": "5240917971257b8660c28f60ee5aa26a4b49aac51e5e77ddec1662d423965d1e",
+    "firmware_base\\supervision.h": "b90d77f2b25847e125143d0abc5b091454b2b00a09ffa1bcac684243cb026a99"
+  }
+}

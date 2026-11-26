@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "firmware": "0.9.10-alim",
+  "activacion_recuperacion": [
+    {
+      "tick": 2099,
+      "codigo": "VT_ALTO",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 709,
+      "limite": 480
+    },
+    {
+      "tick": 2699,
+      "codigo": "VT_ALTO",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 302,
+      "limite": 440
+    }
+  ],
+  "invalidez": [
+    {
+      "tick": 2699,
+      "codigo": "VT_ALTO",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 709,
+      "limite": 480
+    },
+    {
+      "tick": 3599,
+      "codigo": "VT_ALTO",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 302,
+      "limite": 440
+    }
+  ],
+  "max_bytes_tick": 178
+}

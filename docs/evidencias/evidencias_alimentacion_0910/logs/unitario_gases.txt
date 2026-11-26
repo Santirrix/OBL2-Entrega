@@ -1,0 +1,1 @@
+OK: GAS 70/30/90, atribucion previa, dos muestras, bloqueo/fallback, sondeos30s, dt, invalidez y global

@@ -1,0 +1,1 @@
+OK: COM independiente de X/K, conserva buzzer y publica estado vigente en nueva sesion

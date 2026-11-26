@@ -1,0 +1,4 @@
+FIN FIN invalidas 0 atrasadas 0
+Informe C:\Users\agust\Documents\Codex\2026-11-17\ho\work\fase5-alimentacion\validacion\banco_alimentacion\informe_2026-11-23_105535_sano.txt
+Ciclos 94 VT min/media/max 399.2 400.32 403.0 Pico 30.51 PEEP 15.1 FiO2 99.86
+VTe errores 7.5 R 99

@@ -1,0 +1,132 @@
+VOLUMEN / SEMILLA 4 - 0.12.4-vol
+================================
+
+Paquete sobre 0.12.3-gas. Detener Wokwi y cerrar Arduino IDE antes de extraer
+en la raiz de OBL2-Entrega. Reemplaza los parches preliminares de 0.12.4.
+Conserva las constantes de calibracion, configuracion.cpp, diagram.json y
+wokwi.toml. El preparador cambia los seis parametros solo al elegir un caso.
+
+Compilacion final confirmada por el usuario en banco/SDRA, Uno OBL2 compacto:
+31918 bytes de flash (338 libres), SRAM global1301bytes (747 libres estaticos).
+Son174bytes menos de flash y1byte mas de SRAM que0.12.3.
+
+CAMBIOS
+
+1. El cupo de pulsos se redondea al entero mas cercano. Un cociente apenas
+   superior a26 deja de agregar automaticamente el pulso27.
+2. La extrapolacion de la tendencia de VTi se limita a los primeros cinco
+   ciclos completos y se reinicia con la sesion o un cambio de parametros.
+   La adaptacion del volumen sigue funcionando despues de esos cinco ciclos.
+3. La banda superior interna pasa de11 a9mL. Se confirman los cruces negativos
+   pequenos hasta3mL para evitar que el ruido quite un pulso entero.
+   El criterio externo sigue siendo VT REAL dentro de +/-10mL; no se amplio.
+4. VT_BAJO en sano_encadenados era una alarma correcta: dos VTe bajos durante
+   aumento de resistencia y corte efectivo. El oraculo exige dos R consecutivas
+   bajo80%, corte corroborado y resolucion con dos R al menos90% dentro del plazo.
+   En escritorio usa el D de corte; AVR, que omite D para ahorrar flash, exige
+   PAW_ALTA (dos cortes efectivos) como confirmacion cercana. Conserva la prueba
+   original de deteccion de PAW_ALTA: VT_BAJO no puede sustituirla.
+5. No se modificaron las reglas/inhibiciones de VT_BAJO ni el predictor de
+   presion, GAS/FiO2, R2/R6, watchdog, ADC/I2C ni el protocolo con procesamiento.
+
+1. EXTRAER Y VERIFICAR
+
+Desde PowerShell, con Arduino IDE cerrado y Wokwi detenido:
+
+$repoVol = "C:\Users\agust\OneDrive\Documents\ORT\Ingenieria Biomedica\OBL2-Entrega"
+Expand-Archive -LiteralPath "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs\firmware-0124-volumen-final.zip" -DestinationPath "$repoVol" -Force
+python "$repoVol\calibracion\verificar_parche_volumen.py" --repo "$repoVol"
+
+Esperado: OK 2/2. --repo SIEMPRE debe ir seguido de una ruta o de un punto.
+El paquete contiene fuentes; no incluye un HEX precompilado.
+
+2. ESCRITORIO - MATRIZ COMPLETA, SEMILLA 4
+
+$env:Path = "C:\msys64\ucrt64\bin;C:\Program Files\nodejs;$env:Path"
+python "$repoVol\calibracion\preparar_volumen.py" --repo "$repoVol" --perfil clinico
+$rVol = Join-Path "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs" ("volumen0124_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+python "$repoVol\firmware\tests\bateria_final.py" --repo "$repoVol" --salida "$rVol\semilla4" --grupo completa --duracion 300 --semilla 4
+$codigoVol = $LASTEXITCODE
+Get-Content "$rVol\semilla4\LEER_RESULTADO.txt"
+Write-Host "Codigo: $codigoVol"
+
+Esperado: APROBADO, banco34/34, unidades13/13, clinico5/5, enlace8/8,
+regresiones14/14, criterios incumplidos0 y codigo0.
+Los resultados quedan fuera de OneDrive. La bateria conserva los registros
+del banco como ZIP verificados por CRC y SHA256. Aproximadamente5-10min de PC.
+
+Ante WinError4551, conservar $rVol y repetir SOLO el comando de la bateria,
+agregando --continuar. No cambiar fuentes/perfil ni recompilar manualmente
+mientras se retoma ese intento. Un error no cuenta como una prueba aprobada.
+
+Para reproducir tambien la semilla3 en el mismo conjunto de resultados:
+
+python "$repoVol\firmware\tests\bateria_final.py" --repo "$repoVol" --salida "$rVol\semilla3" --grupo completa --duracion 300 --semilla 3
+Get-Content "$rVol\semilla3\LEER_RESULTADO.txt"
+
+3. WOKWI - ADICIONAL2, R=18 Y C=45
+
+Cerrar Arduino IDE antes de preparar el caso. No reutilizar el HEX SDRA.
+
+$casoVol = "adicional2"
+python "$repoVol\calibracion\preparar_volumen.py" --repo "$repoVol" --perfil banco --caso $casoVol
+python "$repoVol\calibracion\verificar_parche_volumen.py" --repo "$repoVol"
+
+Parametros: VT400, fr12, I:E1:3, PEEP5, Plim35, FiO2 80%.
+Abrir el sketch indicado por el verificador, seleccionar Arduino Uno (OBL2
+compacto) y usar Programa -> Exportar binarios compilados (Ctrl+Alt+S).
+Debe compilar sin errores y ocupar como maximo32256bytes. Despues:
+
+python "$repoVol\calibracion\instalar_hex_banco.py" --repo "$repoVol" --ultimo
+
+Conserva las rutas de HEX/ELF existentes en wokwi.toml. El R/C del paciente
+se configura en el script de PC; no hay que editar equipo.json ni el circuito.
+Detener e iniciar Wokwi, mantenerlo visible y dejar libre el puerto4000.
+
+$rWVol = Join-Path "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs" ("wokwi_volumen0124_" + $casoVol + "_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+python "$repoVol\firmware\simulacion\probar_volumen_wokwi.py" --repo "$repoVol" --puerto rfc2217://localhost:4000 --caso $casoVol --salida "$rWVol"
+Get-Content "$rWVol\LEER_RESULTADO.txt"
+
+Son300s simulados, necesarios para incluir tambien el ciclo tardio a247s
+detectado durante la preparacion. Puede llevar45-60min de PC segun Wokwi.
+Revisar APROBADO, S/A30000/30000, VT error maximo<=10, pico<=35 y errores[].
+
+4. WOKWI - SANO_ENCADENADOS
+
+Detener Wokwi y cerrar Arduino IDE. Cambiar $casoVol y repetir TODO el paso3:
+preparar, verificar, abrir, compilar/exportar e instalar el nuevo HEX.
+
+$casoVol = "sano_encadenados"
+
+Parametros: VT400, fr20, I:E1:2, PEEP15, Plim35, FiO2 100%.
+R/C inicial5/50. Eventos identicos a los de la matriz: aumento_r:5 a60.21s,
+caida_o2 a65.53s, retorno de O2 a95.53s y retorno de resistencia a100.21s.
+La caida de volumen durante la limitacion por presion esta permitida: la
+proteccion tiene prioridad. Deben detectarla las alarmas y recuperarse luego.
+
+Esta corrida dura180s simulados, aproximadamente25-35min de PC.
+Revisar APROBADO, S/A18000/18000, errores[] y VT_BAJO/PAW_ALTA/GAS_FALLA[1,0].
+El JSON debe registrar vt_bajo_por_resistencia con dos VTe bajos, confirmacion
+de corte por L PAW_ALTA y dos VTe buenos de recuperacion. No basta ocultar L.
+Tambien exige VT final dentro de+/-10mL, FiO2 final dentro de+/-3pp, pico<=35,
+telemetria completa y ninguna alarma activa al terminar.
+
+No requiere VCD. La espera S/A de PC es ampliada y sincronizada: no se avanza
+el modelo sin A. Ninguna de estas corridas certifica los plazos oficiales
+del enlace en la placa fisica.
+
+5. RESTAURAR
+
+Detener Wokwi, cerrar Arduino IDE y ejecutar:
+
+python "$repoVol\calibracion\preparar_volumen.py" --repo "$repoVol" --perfil clinico
+
+Restaura los parametros guardados y MODO_INGENIERIA=0. Para ejecutar el modo
+autonomo hay que compilar e instalar su HEX clinico; cambiar las fuentes no
+sustituye el HEX de banco ya cargado.
+
+PARA INFORMAR EL RESULTADO SIN ENVIAR TODOS LOS ARCHIVOS
+
+Alcanzan las lineas APROBADO de escritorio y de cada Wokwi, el maximo error
+de VT de adicional2 y el registro vt_bajo_por_resistencia del encadenado.
+Conservar los CSV, JSONL, informes y JSON de verificacion como evidencia.

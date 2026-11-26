@@ -1,0 +1,1 @@
+OK: FiO2 nueva sesion, sin resolucion ficticia en X/K ni estado heredado

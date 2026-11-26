@@ -1,5 +1,5 @@
 """Modo clinico real con HAL simulada; no sustituye el plazo oficial en Uno."""
-import argparse,hashlib,json,subprocess,sys
+import argparse,hashlib,json,subprocess,sys,re
 from pathlib import Path
 
 def main():
@@ -89,7 +89,7 @@ def main():
    r=dict(ok=True,caso=caso,muestras=n,telemetria=len(ts),alarmas=ls,eventos=es)
    (d/'resultado.json').write_text(json.dumps(r,indent=2)+'\n');return r
   casos=[paso(c,lambda d,c=c:ensayo(d,c)) for c in ('normal','sin_sdp','hueco','lento','com')]
-  r=dict(ok=True,firmware='0.12.1-twi',casos=casos,validacion_temporal_oficial=False)
+  r=dict(ok=True,firmware=re.search(r'VERSION_CLINICA \"([^\"]+)\"',(fw/'firmware_base/configuracion.h').read_text())[1],casos=casos,validacion_temporal_oficial=False)
   resumen.write_text(json.dumps(r,indent=2)+'\n');(out/'LEER_RESULTADO.txt').write_text('APROBADO: 5/5 casos; 10ms, ADC/I2C, GPIO, D2, fallos y recuperacion.\nPlazo oficial y componentes reales: pendientes en placa.\n',encoding='utf-8');print((out/'LEER_RESULTADO.txt').read_text());return 0
  except Exception as e:
   resumen.write_text(json.dumps(dict(ok=False,error=str(e)),indent=2));print('INCOMPLETA:',repr(e),'\nRepetir el mismo comando con --continuar; no se omiten pasos.');return 1

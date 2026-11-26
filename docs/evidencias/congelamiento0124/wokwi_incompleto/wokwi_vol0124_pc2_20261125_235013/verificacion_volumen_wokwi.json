@@ -1,0 +1,46 @@
+{
+  "error_vt_max_ml": null,
+  "pico_real_max_cmh2o": 32.795,
+  "vt_bajo_por_resistencia": [],
+  "alarmas": [],
+  "criterios_no_evaluados": [
+    "VT de la corrida completa",
+    "telemetria total",
+    "FiO2 final",
+    "activacion/recuperacion de todos los eventos"
+  ],
+  "error_vt_parcial_ml": 4.800000000000011,
+  "ok": false,
+  "estado": "INCOMPLETA",
+  "errores": [
+    "Sin A4274 en ventana funcional de10.0s; no se avanza el modelo"
+  ],
+  "firmware": "0.12.4-vol",
+  "semilla": 4,
+  "revision_ensayo": "vol0124-pc2",
+  "tipo": "FUNCIONAL_SIN_CALIFICACION_TEMPORAL",
+  "validacion_temporal_oficial": false,
+  "ticks": 4274,
+  "respuestas_a": 4274,
+  "espera_a_pc_s": 10.0,
+  "respuestas_sobre2s": 0,
+  "sin_a": 1,
+  "diagnostico_transporte": {
+    "completa": false,
+    "bytes_tx": 139437,
+    "bytes_rx": 118815,
+    "s_enviadas": 4275,
+    "ultima_s": 4274,
+    "ultima_a": 4273,
+    "ultima_t": 4272,
+    "tick_esperado": 4274,
+    "ultima_linea": "$A,4273,0,0,0,255,0*71",
+    "parcial_rx_hex": "",
+    "rx_invalidas": 0,
+    "segundos_pc_desde_ultimo_rx": 7705.277409600036,
+    "clasificacion": "causa_no_identificada",
+    "nota": "TX registra llamadas al transporte, no confirma recepcion en MCU. Los bytes no prueban por si solos si Wokwi se pauso o el MCU dejo de responder."
+  },
+  "respuestas_sobre100ms": 4247,
+  "tiempo_pc_s": 8358.52
+}

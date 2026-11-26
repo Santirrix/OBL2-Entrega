@@ -1,0 +1,1 @@
+OK: PEEP_BAJA 2/2, histeresis, PAW_BAJA, invalidez, duplicados, cambio y reinicio

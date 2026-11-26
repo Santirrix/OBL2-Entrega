@@ -1,0 +1,1 @@
+OK: UART8N1, 256 bytes, TX/RX, start falso y stop invalido

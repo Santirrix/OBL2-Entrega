@@ -22,7 +22,7 @@ def probar(repo,fw,salida,transporte,grupo='normal',firmware_esperado=VERSION):
     salida=Path(salida);salida.mkdir(parents=True,exist_ok=True);resultados=[]
     for caso in NORMALES if grupo=='normal' else FIO2:
         ciclos=10 if caso.startswith('vt_') else 6 if caso.endswith('_activa') else 4
-        n=INICIO+300*ciclos if grupo=='normal' else (5200 if caso=='fio2_inhibida' else 3000)
+        n=INICIO+300*ciclos if grupo=='normal' else (13000 if caso=='fio2_inhibida' else 3000)
         entrada=bytearray(armar('K',1,10,60))
         for k in range(n):
             fase=(k-INICIO)%300;ciclo=(k-INICIO)//300
@@ -44,7 +44,7 @@ def probar(repo,fw,salida,transporte,grupo='normal',firmware_esperado=VERSION):
             if grupo=='fio2':
                 ox=50
                 if caso=='fio2_inhibida':
-                    if 700<=k<4500:ox=40
+                    if 700<=k<12000:ox=40
                     if 300<=k<3300:pres=.70
                     # Respuesta franca durante los sondeos: confirma >=90%
                     # pese al historial filtrado de la falla de ambas lineas.
@@ -104,7 +104,7 @@ def probar(repo,fw,salida,transporte,grupo='normal',firmware_esperado=VERSION):
             if caso!='fio2_inhibida':
                 if not(fi[0][0]<gas[0][0]<fi[1][0]) or len(gas)!=1:raise ValueError('Activa no conservada/recuperada bajo GAS: '+str(ls))
             else:
-                if len(gas)!=2 or gas[1][1]!=0 or fi[0][0]<gas[1][0]+1000:raise ValueError('No exige persistencia nueva tras GAS: '+str(ls))
+                if len(gas)!=2 or gas[1][1]!=0 or not 6999<=fi[0][0]-gas[1][0]<=7001:raise ValueError('Rearme60s y persistencia10s tras GAS incorrectos: '+str(ls))
         result=dict(caso=caso,ok=True,alarmas=ls,resumenes=len(rr),max_bytes_trama=max(len(x)+1 for x in lineas),max_bytes_tick=maximo)
         if grupo=='fio2':
             result['gas_activa_final']=gas[-1][1]==1

@@ -1,0 +1,1 @@
+OK: FiO2 10s/2s, habilitacion3s/60s, histeresis, invalidez, GAS, cambios, huecos y reinicio

@@ -1,0 +1,1 @@
+OK: COM 1500ms/3HB, CRC, replay, resincronizacion, huecos, parciales, ventana RX y rollover

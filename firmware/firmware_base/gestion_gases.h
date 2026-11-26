@@ -17,6 +17,7 @@ class GestionGases {
   void reiniciar(long dt);
   void paso(uint32_t tick,long pres_mv,Actuadores &a);
   bool activa() const { return encendida; }
+  uint32_t ultimoCambioTick() const { return cambio.tick; }
   EstadoGas estado(uint8_t linea) const { return estados[linea==2 ? 1 : 0]; }
   bool extraerCambio(CambioGas&);
   bool extraerDiagnostico(DiagnosticoGas&);
