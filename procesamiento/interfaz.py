@@ -14,6 +14,7 @@ import threading
 import time
 from collections import deque
 from collections.abc import Callable
+from datetime import datetime
 from pathlib import Path
 
 import pyqtgraph as pg
@@ -266,6 +267,7 @@ class Ventana(QMainWindow):
         self.apagado, self.apagar_sistema = apagado, apagar_sistema
         self.apagando = False  # el control pidió apagar (bit 3 del estado del equipo)
         self.pendiente: dict[str, object] | None = None  # el detalle del cambio que espera respuesta del control
+        self.pedido_en: tuple[datetime, int | None] | None = None  # fecha y tick del pedido, para el log
         self.alarmas = Alarmas()
         self.parametros: dict[str, int] = {}  # los aplicados, según el último S, K, N o P del control
         self.ultimo_tick: int | None = None
@@ -646,7 +648,8 @@ class Ventana(QMainWindow):
     def solicitar_cambio(self, nuevos: dict[str, int], extra: dict[str, object]) -> dict[str, object] | None:
         """Valida, pide la confirmación del Plím > 35 si hace falta y manda el cambio al control.
 
-        Devuelve el detalle para el log, o None si no se mandó. Se registra recién cuando el control lo confirma.
+        Devuelve el detalle para el log, o None si no se mandó. Se registra recién cuando el control lo confirma,
+        pero con la fecha y el tick de ahora: comparar_logs.py empareja la P del banco con el momento del pedido.
         """
         if self.pendiente is not None:  # de a un cambio: el anterior todavía no tiene respuesta
             return None
@@ -662,6 +665,7 @@ class Ventana(QMainWindow):
             return None
         detalle |= extra
         self.pendiente = detalle
+        self.pedido_en = (datetime.now(), self.ultimo_tick)
         self.enviar_cambio({**self.parametros, **nuevos})
         self._pintar_parametros()
         self._pintar_alarmas()
@@ -670,10 +674,11 @@ class Ventana(QMainWindow):
     def resultado_cambio(self, r: enlace.Resultado) -> None:
         """La respuesta del control (o su falta) al cambio pendiente. En pantalla quedan siempre los aplicados."""
         detalle, self.pendiente = self.pendiente or {}, None
+        (fecha, tick), self.pedido_en = self.pedido_en or (None, self.ultimo_tick), None
         if r.estado == enlace.ACEPTADO:
-            self.registro.cambio_parametro(self.ultimo_tick, detalle)
+            self.registro.cambio_parametro(tick, detalle, fecha)
         else:
-            self.registro.escribir(self.ultimo_tick, "pantalla", "usuario", "CAMBIO_NO_CONFIRMADO", r.estado, detalle)
+            self.registro.escribir(tick, "pantalla", "usuario", "CAMBIO_NO_CONFIRMADO", r.estado, detalle, fecha)
             aviso = AVISO_RECHAZO_TARDE if r.estado == enlace.RECHAZADO and r.reenviada else AVISO_CAMBIO[r.estado]
             QMessageBox.warning(self, "Cambio no aplicado", aviso)
         self._pintar_parametros()

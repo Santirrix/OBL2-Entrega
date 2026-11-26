@@ -1,7 +1,8 @@
 """Log del módulo de procesamiento: un JSONL por sesión, en el formato que verifica comparar_logs.py del banco.
 
 Cada fila tiene fecha, tick, origen, tipo, codigo, estado, detalle y usuario. Las alarmas se registran con el
-tick exacto de la trama L; los cambios de parámetros, como tipo "usuario" y código CAMBIO_PARAMETRO.
+tick exacto de la trama L; los cambios de parámetros, como tipo "usuario" y código CAMBIO_PARAMETRO, con la fecha
+en que el operador los pidió (comparar_logs.py busca la P del banco en los 3 s siguientes a esa fecha).
 """
 
 import json
@@ -21,13 +22,23 @@ class Registro:
         self.escribir(None, "procesamiento", "sistema", "INICIO_SESION")
 
     def escribir(
-        self, tick: int | None, origen: str, tipo: str, codigo: str, estado: str | None = None, detalle: object = None
+        self,
+        tick: int | None,
+        origen: str,
+        tipo: str,
+        codigo: str,
+        estado: str | None = None,
+        detalle: object = None,
+        fecha: datetime | None = None,
     ) -> None:
-        """Agrega una fila y la fuerza al disco. Con el registro cerrado (durante el apagado) no hace nada."""
+        """Agrega una fila y la fuerza al disco. Con el registro cerrado (durante el apagado) no hace nada.
+
+        fecha: cuándo pasó, si no es ahora (un cambio se escribe al confirmarse, pero ocurrió al pedirlo).
+        """
         if self.cerrado:
             return
         fila = {
-            "fecha": datetime.now().isoformat(timespec="milliseconds"),
+            "fecha": (fecha or datetime.now()).isoformat(timespec="milliseconds"),
             "tick": tick,
             "origen": origen,
             "tipo": tipo,
@@ -49,9 +60,12 @@ class Registro:
         """Una trama E del control (REINICIO, WATCHDOG, SENSOR_FALLA, OTRO)."""
         self.escribir(e["tick"], "control", "evento", str(e["codigo"]), detalle=e["texto"])
 
-    def cambio_parametro(self, tick: int | None, detalle: dict[str, object]) -> None:
-        """detalle: lo que devuelve parametros.validar_cambio(), más los datos del Vt sugerido si los hubo."""
-        self.escribir(tick, "pantalla", "usuario", "CAMBIO_PARAMETRO", detalle=detalle)
+    def cambio_parametro(self, tick: int | None, detalle: dict[str, object], fecha: datetime | None = None) -> None:
+        """detalle: lo que devuelve parametros.validar_cambio(), más los datos del Vt sugerido si los hubo.
+
+        tick y fecha: los del pedido del operador, no los de la K. La P del banco llega antes que la K a la RPi.
+        """
+        self.escribir(tick, "pantalla", "usuario", "CAMBIO_PARAMETRO", detalle=detalle, fecha=fecha)
 
     @property
     def cerrado(self) -> bool:

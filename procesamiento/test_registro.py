@@ -72,6 +72,24 @@ def test_pasa_la_prueba_de_integracion_del_banco(tmp_path: Path, capsys: pytest.
     assert "Registradas correctamente: 2" in capsys.readouterr().out
 
 
+def test_el_cambio_lleva_la_fecha_del_pedido_aunque_la_k_llegue_despues_de_la_p(tmp_path: Path) -> None:
+    """En la RPi la UART se lee cada 20 ms: cuando llega la K, el banco ya tiene la P con el cambio aplicado."""
+    pedido = datetime.now() - timedelta(seconds=5)
+    reg = Registro(tmp_path / "registros", usuario="mateo")
+    reg.cambio_parametro(1300, {"vt_ml": [400, 450]}, fecha=pedido)  # se escribe al confirmarse (ahora)
+    reg.cerrar()
+    cambio = next(f for f in filas(reg.ruta) if f["codigo"] == "CAMBIO_PARAMETRO")
+    assert cambio["fecha"] == pedido.isoformat(timespec="milliseconds")
+    banco = banco_con(
+        tmp_path,
+        [
+            (pedido - timedelta(seconds=10), "P", P),
+            (pedido + timedelta(seconds=0.03), "P", P | {"tick": 1303, "vt_ml": 450}),  # antes que la K a la RPi
+        ],
+    )
+    assert comparar(banco, reg.ruta) == 0
+
+
 def test_la_prueba_detecta_una_alarma_con_otro_tick(tmp_path: Path) -> None:
     ruta, cuando = sesion(tmp_path, tick_alarma=1210)
     banco = banco_con(tmp_path, [(cuando, "L", L_ACTIVA), (cuando, "L", L_RESUELTA)])

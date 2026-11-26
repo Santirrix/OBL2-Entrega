@@ -5,6 +5,7 @@ import subprocess
 import threading
 import time
 from collections.abc import Iterator
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -217,6 +218,24 @@ def test_el_cambio_se_manda_y_se_registra_recien_cuando_el_control_lo_confirma(v
     assert [f["detalle"] for f in log(ventana) if f["codigo"] == "CAMBIO_PARAMETRO"] == [{"vt_ml": [400, 410]}]
     assert ventana.botones["fr_x10"].isEnabled()
     assert "confirme" not in ventana.aviso.text()
+
+
+def test_el_cambio_se_registra_con_la_fecha_y_el_tick_del_pedido(ventana: Ventana) -> None:
+    """comparar_logs.py busca la P del banco en los 3 s después de la fecha del cambio; la P llega antes que la K."""
+    ventana.enviar_cambio = lambda _: None
+    ventana.recibir(*snapshot())
+    ventana._vigilar()
+    tick_pedido = ventana.ultimo_tick
+    ahora = datetime.now()
+    antes = ahora.replace(microsecond=ahora.microsecond // 1000 * 1000)  # el log guarda milisegundos
+    ventana.solicitar_cambio({"vt_ml": 410}, {})
+    time.sleep(0.05)
+    ventana.ultimo_tick = (tick_pedido or 0) + 8  # siguieron llegando tramas mientras se esperaba la K
+    confirmada = datetime.now()
+    ventana.resultado_cambio(Resultado(ACEPTADO, {**APLICADOS, "vt_ml": 410}, {**APLICADOS, "vt_ml": 410}))
+    cambio = next(f for f in log(ventana) if f["codigo"] == "CAMBIO_PARAMETRO")
+    assert antes <= datetime.fromisoformat(str(cambio["fecha"])) < confirmada
+    assert cambio["tick"] == tick_pedido
 
 
 @pytest.mark.parametrize(
