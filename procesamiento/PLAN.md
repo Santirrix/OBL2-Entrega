@@ -1,13 +1,13 @@
 # Plan del carril de procesamiento (Raspberry Pi)
 
-Responsable: Mateo · 24/11/2026 (estado al 25/11/2026)
+Responsable: Mateo · 24/11/2026 (estado al 26/11/2026)
 
 Fuentes:
 - `Fase1_para_carril_procesamiento.pdf` (Santiago, 23/11).
 - Banco: `banco_lib/protocolo.py` y `comparar_logs.py`.
 - Firmware de Agustina en `origin/firmware/fase4-control`; el contrato del enlace, en `protocolo-procesamiento-v3.txt` de `origin/firmware/clinico-0121`.
 
-## Estado (25/11/2026)
+## Estado (26/11/2026)
 
 | Fase | Estado | Archivos |
 |---|---|---|
@@ -15,11 +15,11 @@ Fuentes:
 | F2 Datos simulados (Arduino falso A) | ✅ Habla UART3: D, S cada 500 ms y respuestas K/N | `enlace.py`, `arduino_falso.py` |
 | F3 Log | ✅ Pasa `comparar_logs.py` | `registro.py` |
 | F4 Lógica de pantalla (PDF, secciones 1–5) | ✅ | `parametros.py`, `calculos.py`, `alarmas.py` |
-| F5 Interfaz | ✅ Pantalla de 800×480 mínimo | `interfaz.py` |
+| F5 Interfaz | ✅ 800×480; enlace y medidas por separado; estado del equipo; alarmas recuperadas del S; silencio local de 2 min | `interfaz.py`, `alarmas.py` |
 | F6 Enlace real y envío de cambios | ✅ Latido B y cambios C/K/N. Falta probarlo con el Uno | `enlace.py`, `PROTOCOLO_RPI.md` |
 | F7 Sonido | ✅ Patrones IEC (confirmar con la norma) | `sonido.py` |
-| F7 Apagado suave | ⏳ Q/F definidos en el contrato; falta implementarlos | `PROTOCOLO_RPI.md` |
-| Arduino falso B (firmware real) | ⏳ El firmware 0.12.1 ya tiene las fases 5 y 6: falta conectarlo | — |
+| F7 Apagado suave | ✅ F con la confirmación del operador; Q después de cerrar el registro. Falta probarlo con el Uno | `enlace.py`, `interfaz.py` |
+| Arduino falso B (firmware real) | ⏳ Probado a mano contra el firmware 0.12.4 compilado para PC (20 de 20 chequeos); falta sumarlo al repo | — |
 | Puesta en marcha en la RPi | 📝 Escrita, sin probar en la placa | `RASPBERRY.md` |
 
 ## 0. ¿Qué depende de Agustina y qué no?
@@ -35,7 +35,7 @@ Fuentes:
 | Tramas de la RPi al control (pedido de cambio de parámetros, confirmación o rechazo, heartbeat, FIN_VENTILACION, apagado) | **Acordado (UART3)** | B (latido), C (cambio, contestado con K o N), Q (apagado seguro) y F (FIN_VENTILACION) |
 | COM_FALLA: cuándo la declara el control | **Acordado (UART3)** | A los 1,5 s sin un B válido; se resuelve con 3 S/B seguidos |
 
-**Conclusión:** el contenido de los datos lo define el banco, y el transporte, el contrato UART3 de Agustina. De lo que había que acordar, falta el silencio de alarmas (ver `PROTOCOLO_RPI.md`).
+**Conclusión:** el contenido de los datos lo define el banco, y el transporte, el contrato UART3 de Agustina. De lo que había que acordar, falta el silencio del buzzer del Uno (la RPi ya tiene el suyo), la gracia de COM_FALLA al arrancar y que la versión se repita al reconectar (ver `PROTOCOLO_RPI.md`).
 
 ## 1. Preguntas para Agustina
 

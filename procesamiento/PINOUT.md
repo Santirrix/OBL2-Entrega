@@ -116,7 +116,7 @@ flowchart LR
 
 | Pin | Red | Controla | Circuito | Lógica |
 |---|---|---|---|---|
-| D3 | PILOTO_PWM | Presión piloto (regulador E/P MD3100) | Filtro RC de 2 polos (10 kΩ/100 nF y 100 kΩ/10 nF) → LM358 no inversor G = 1,50 → E/P 0–10 V = 0–100 cmH2O. R2092 100 kΩ a masa | Timer2 a 31,37 kHz: `TCCR2A = _BV(COM2B1) \| _BV(WGM20)`, `TCCR2B = _BV(CS20)`, `OCR2B = piloto`. `round(P × 255 / 75)` |
+| D3 | PILOTO_PWM | Presión piloto (regulador E/P MD3100) | Filtro RC de 2 polos (10 kΩ/100 nF y 100 kΩ/10 nF) → LM358 no inversor G = 1,50 → E/P 0–10 V = 0–101,6 cmH2O (0–40 inH2O, MD3100). R2092 100 kΩ a masa | Timer2 a 31,37 kHz: `TCCR2A = _BV(COM2B1) \| _BV(WGM20)`, `TCCR2B = _BV(CS20)`, `OCR2B = piloto`. `round(P × 255 / 75)`. Falta la calibración de dos puntos: `calibracion_piloto.h` del firmware sigue con los nominales 0/255 |
 | D4 | V_O2_CMD | Válvula de O2 (Y201) | R2011 330 Ω → Q201 IRLZ44N (R2012 100 kΩ a GNDPWR), flyback D201 UF4007 | Alto = abierta. Solenoide NC de 24 V |
 | D5 | V_AIRE_CMD | Válvula de aire (Y202) | Ídem con Q202 / D202 | Alto = abierta. **Nunca `analogWrite`** (timer0) |
 | D6 | V_INSP_CMD | Válvula inspiratoria (Y203) | Ídem con Q203 / D203 | Alto = abierta. **Nunca `analogWrite`** (timer0) |
@@ -169,7 +169,8 @@ flowchart LR
 **Configuración de la RPi** (en `/boot/firmware/config.txt`):
 
 - `enable_uart=1` y `dtoverlay=disable-bt` (o `miniuart-bt`): en la Pi 4 el Bluetooth ocupa la UART de GPIO14/15. El puerto queda en `/dev/serial0`.
-- PWM por hardware en GPIO18 para la alarma. Los patrones de prioridad alta, media y baja son de IEC 60601-1-8: confirmarlos con la norma.
+- PWM por hardware en GPIO18 para la alarma (`dtoverlay=pwm,pin=18,func=2`). Los patrones de prioridad alta, media y baja son de IEC 60601-1-8: confirmarlos con la norma.
+- `dtparam=audio=off`: el audio analógico de la Pi usa el mismo periférico PWM y puede pisar la alarma. A confirmar en la placa; la interfaz no usa ese audio.
 
 ---
 
