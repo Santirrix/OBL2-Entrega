@@ -46,6 +46,7 @@ from calculos import (
 from parametros import PARAMETROS, FaltaConfirmacion, a_pantalla, aviso_plim, validar_cambio
 from registro import Registro
 from sonido import PwmSysfs, Sonido, prioridad_sonora
+from uart3 import EQUIPO
 
 VENTANA_S = 10  # un ciclo dura hasta 10 s (f = 6 rpm): las curvas muestran 10 s
 SIN_DATOS_S = 1.0  # sin tramas por más de 1 s: la pantalla deja de mostrar valores
@@ -245,6 +246,7 @@ class Ventana(QMainWindow):
         self.con_datos: bool | None = None
         self.firmware = "—"
         self.evento = ""
+        self.equipo = 0  # bits del estado del equipo del último S
         self.x: deque[float] = deque(maxlen=VENTANA_S * 25)
         self.y = {clave: deque(maxlen=VENTANA_S * 25) for clave in CURVAS}
         self.setWindowTitle("Respirador · procesamiento")
@@ -348,6 +350,8 @@ class Ventana(QMainWindow):
         elif tipo in ("P", "S", "K", "N"):  # los parámetros que el control tiene aplicados
             self.parametros = {campo: c[campo] for campo in PARAMETROS}
             self._pintar_parametros()
+            if tipo == "S":
+                self._estado_del_control(c)
         elif tipo == "L":
             self.alarmas.procesar(c)
             self.registro.alarma(c)
@@ -358,6 +362,22 @@ class Ventana(QMainWindow):
             self.evento = f"{c['codigo']}: {c['texto']} (tick {c['tick']})"
             if c["codigo"] == "OTRO" and str(c["texto"]).startswith(VERSION_CLINICA):
                 self.firmware = str(c["texto"]).removeprefix(VERSION_CLINICA)
+
+    def _estado_del_control(self, s: dict[str, object]) -> None:
+        """Lo que el S cuenta además de los parámetros: las alarmas activas y el estado del equipo."""
+        corregidas = self.alarmas.con_mascara(int(s["alarmas"]))
+        for codigo, estado in corregidas:
+            detalle = {"codigo": codigo, "motivo": "la máscara del S no coincide con las tramas L recibidas"}
+            self.registro.escribir(
+                self.ultimo_tick, "procesamiento", "sistema", "ALARMA_SIN_HISTORIAL", estado, detalle
+            )
+        if corregidas:
+            self.sonido.actualizar(prioridad_sonora(self.alarmas))
+            self._pintar_alarmas()
+        if int(s["equipo"]) != self.equipo:
+            self.equipo = int(s["equipo"])
+            detalle = {"bits": self.equipo, "activos": [n for b, n in enumerate(EQUIPO) if self.equipo >> b & 1]}
+            self.registro.escribir(self.ultimo_tick, "control", "evento", "ESTADO_EQUIPO", detalle=detalle)
 
     def descartada(self, linea: str, motivo: str) -> None:
         self.registro.escribir(self.ultimo_tick, "control", "error", "TRAMA_INVALIDA", detalle={"linea": linea, "motivo": motivo})  # fmt: skip
@@ -414,6 +434,8 @@ class Ventana(QMainWindow):
         avisos = [aviso_plim(self.alarmas.activas())]
         if self.pendiente is not None:
             avisos.append("Esperando que el control confirme el cambio…")
+        if self.equipo and self.con_datos:
+            avisos.append("⚠ Equipo: " + ", ".join(n for b, n in enumerate(EQUIPO) if self.equipo >> b & 1))
         if not self.hay_sonido:  # que nunca pase desapercibido: las alarmas no van a sonar
             avisos.append("⚠ Sin sonido de alarma: no hay PWM (¿fuera de la RPi o falta el overlay?)")
         self.aviso.setText("\n".join(a for a in avisos if a))
@@ -427,6 +449,8 @@ class Ventana(QMainWindow):
         texto = f"{simbolo}  {NOMBRE_ALARMA[str(a['codigo'])]} · prioridad {prioridad}"
         if a["estado"] == SILENCIADA:
             texto += " · silenciada"
+        if a.get("sin_historial"):
+            texto += " · sin historial"
         if len(lista) > 1:
             texto += f"   (+{len(lista) - 1} más)"
         self.banner.setText(texto)
@@ -472,7 +496,8 @@ class Ventana(QMainWindow):
     # ---------------------------------------------------------------- acciones del operador
     def _lista_alarmas(self) -> None:
         lineas = [
-            f"{ALARMA[str(a['prioridad'])][2]} {NOMBRE_ALARMA[str(a['codigo'])]} ({a['codigo']}) · tick {a['tick']}"
+            f"{ALARMA[str(a['prioridad'])][2]} {NOMBRE_ALARMA[str(a['codigo'])]} ({a['codigo']})"
+            + (" · activa desde antes de conectar, sin historial" if a["tick"] is None else f" · tick {a['tick']}")
             + (" · silenciada" if a["estado"] == SILENCIADA else "")
             for a in self.alarmas.por_prioridad()
         ]

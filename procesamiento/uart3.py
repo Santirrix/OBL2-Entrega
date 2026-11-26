@@ -31,6 +31,9 @@ DEL_CONTROL_EN_D = {"T", "R", "L", "E", "P"}
 # Bits 0..10 de la máscara de alarmas del S/K/N, en este orden.
 ALARMAS = ("PAW_ALTA", "PAW_BAJA", "PEEP_BAJA", "APNEA", "VT_ALTO", "VT_BAJO", "FIO2_ALTA", "FIO2_BAJA", "GAS_FALLA", "ALIM_FALLA", "COM_FALLA")  # fmt: skip
 MASCARA_ALARMAS = (1 << len(ALARMAS)) - 1
+# Bits 0..7 del estado del equipo del S/K/N (protecciones_equipo.h y capturarEstadoProcesamiento() del firmware).
+EQUIPO = ("watchdog", "VINSP trabada", "sin 24 V en las válvulas", "apagado solicitado", "espera el fin de la ventilación", "alimentación liberada", "fallo temporal enclavado", "el control perdió tramas")  # fmt: skip
+APAGADO_SOLICITADO, ESPERA_FIN, ALIMENTACION_LIBERADA = 1 << 3, 1 << 4, 1 << 5
 MOSTRAR_BYTES = 64  # en el log, lo descartado se guarda en hexadecimal hasta este largo
 
 

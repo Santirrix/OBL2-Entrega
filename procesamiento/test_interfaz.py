@@ -11,12 +11,13 @@ import pytest
 from PySide6.QtCore import QCoreApplication, QEvent, QTimer
 from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
 
+from alarmas import S_PARA_CORREGIR
 from arduino_falso import CORRIDA, leer_corrida, servir, tramas_de_corrida
 from enlace import ACEPTADO, DESCONOCIDO, NO_ENVIADO, RECHAZADO, Resultado
 from interfaz import ESTILO, DialogoParametro, Lector, Ventana
 from protocolo import armar, parsear
 from registro import Registro
-from uart3 import Decodificador, armar_estado
+from uart3 import ALARMAS, Decodificador, armar_estado
 
 
 class SonidoFalso:
@@ -38,9 +39,12 @@ P = trama("P", 0, 400, 200, 20, 150, 350, 100)
 APLICADOS = {campo: valor for campo, valor in P[1].items() if campo != "tick"}
 
 
-def snapshot(tipo: str = "S", id_: int = 1, **parametros: int) -> tuple[str, dict[str, object]]:
+def snapshot(
+    tipo: str = "S", id_: int = 1, alarmas: int = 0, equipo: int = 0, **parametros: int
+) -> tuple[str, dict[str, object]]:
     """Un S (o K/N) tal como lo entrega el enlace, con los parámetros por defecto salvo los que se pasen."""
-    ((t, campos),) = Decodificador().alimentar(armar_estado(tipo, id_, 0, {**APLICADOS, **parametros}, 0, 0))
+    datos = armar_estado(tipo, id_, 0, {**APLICADOS, **parametros}, alarmas, equipo)
+    ((t, campos),) = Decodificador().alimentar(datos)
     return t, campos
 
 
@@ -361,3 +365,25 @@ def test_un_valor_no_disponible_corta_la_curva(ventana: Ventana) -> None:
 def test_alarma_silenciada_se_sigue_viendo(ventana: Ventana) -> None:
     ventana.recibir(*trama("L", 100, "PAW_ALTA", "A", 2, 360, 350))
     assert "Presión alta" in ventana.banner.text() and "silenciada" in ventana.banner.text()
+
+
+def test_al_conectarse_muestra_las_alarmas_que_el_control_ya_tenia_activas(ventana: Ventana) -> None:
+    """La L de GAS_FALLA salió antes de que arrancara la RPi: la alarma se recupera de la máscara del S."""
+    for id_ in range(1, S_PARA_CORREGIR + 1):
+        ventana.recibir(*snapshot(id_=id_, alarmas=1 << ALARMAS.index("GAS_FALLA")))
+    assert "Falla de gas" in ventana.banner.text() and "sin historial" in ventana.banner.text()
+    assert ventana.sonido.prioridades[-1] == "A"
+    filas = [f for f in log(ventana) if f["codigo"] == "ALARMA_SIN_HISTORIAL"]
+    assert [(f["estado"], f["detalle"]["codigo"]) for f in filas] == [("activa", "GAS_FALLA")]
+
+
+def test_muestra_y_registra_el_estado_del_equipo(ventana: Ventana) -> None:
+    ventana.recibir(*snapshot(equipo=0b10))  # VINSP trabada
+    ventana._vigilar()
+    assert "VINSP trabada" in ventana.aviso.text()
+    ventana.recibir(*snapshot(id_=2, equipo=0b10))  # sin cambios: no se vuelve a registrar
+    ventana.recibir(*snapshot(id_=3, equipo=0))
+    ventana._vigilar()
+    assert "VINSP" not in ventana.aviso.text()
+    filas = [f["detalle"] for f in log(ventana) if f["codigo"] == "ESTADO_EQUIPO"]
+    assert filas == [{"bits": 2, "activos": ["VINSP trabada"]}, {"bits": 0, "activos": []}]
