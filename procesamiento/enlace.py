@@ -41,6 +41,9 @@ class Resultado:
     estado: str
     pedidos: dict[str, int]
     aplicados: dict[str, int] | None  # lo que el control dice tener aplicado (K o N); None si no contestó
+    # La C salió más de una vez. Una N a una C reenviada no dice que el control rechazó los valores: si la primera
+    # se perdió, la reenviada ya no es vigente y el control contesta N sin aplicarla.
+    reenviada: bool = False
 
 
 @dataclass
@@ -49,6 +52,7 @@ class _Orden:
     inicio: float
     trama: bytes | None = None  # la C, una vez armada contra un S; se reenvía igual hasta que haya respuesta
     id_s: int | None = None
+    envios: int = 0
 
 
 class Cambios:
@@ -89,6 +93,7 @@ class Cambios:
             if self._latidos < LATIDOS_PARA_ORDENAR:
                 return None
             self._orden.trama, self._orden.id_s = armar_cambio(snapshot, self._orden.pedidos), int(snapshot["id"])
+        self._orden.envios += 1
         return self._orden.trama
 
     def al_recibir_respuesta(self, tipo: str, campos: dict[str, object]) -> None:
@@ -112,8 +117,8 @@ class Cambios:
             self._resolver(DESCONOCIDO if self._orden.trama else NO_ENVIADO, None)
 
     def _resolver(self, estado: str, aplicados: dict[str, int] | None) -> None:
-        pedidos, self._orden = self._orden.pedidos, None
-        self.al_resolver(Resultado(estado, pedidos, aplicados))
+        orden, self._orden = self._orden, None
+        self.al_resolver(Resultado(estado, orden.pedidos, aplicados, reenviada=orden.envios > 1))
 
 
 class Apagado:

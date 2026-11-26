@@ -125,3 +125,11 @@ def test_contesta_el_latido_igual_que_el_cliente_de_referencia(referencia: Modul
     s = referencia.armar("S", 4, 0, *PARAM.values(), 3, 0)
     ((_, campos),), _ = decodificar(s)
     assert armar_latido("B", campos) == referencia.Cliente().observar(s)
+
+
+def test_acepta_cuerpos_d_de_hasta_63_bytes() -> None:
+    """El contrato permite 63; el parser del banco corta en 64 caracteres con $ y checksum (60 de cuerpo)."""
+    cuerpo = "E,123456,OTRO,TWI_ERR=" + "9" * 41
+    assert len(cuerpo) == 63
+    tramas, descartes = decodificar(armar_d(cuerpo))
+    assert descartes == [] and tramas == [("E", {"tick": 123456, "codigo": "OTRO", "texto": "TWI_ERR=" + "9" * 41})]

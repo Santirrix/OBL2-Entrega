@@ -66,6 +66,11 @@ AVISO_CAMBIO = {
 # Bits del estado del equipo que tienen su propio panel (el del apagado) y no van en el aviso "⚠ Equipo".
 BITS_APAGADO = APAGADO_SOLICITADO | ESPERA_FIN | ALIMENTACION_LIBERADA
 ESPERA_CORTE_MS = 5000  # después de la Q, si el control no cortó la alimentación en 5 s, la RPi se apaga sola
+AVISO_RECHAZO_TARDE = (
+    "El cambio no se aplicó. La orden se reenvió porque no llegaba la respuesta, y pudo llegar tarde al control. "
+    "Siguen los parámetros que se ven en pantalla."
+)
+BATERIA = "VBAT_MV="  # el firmware clínico manda E OTRO "VBAT_MV=<mV>" cada 1 s
 VERSION_CLINICA = "CLINICO_10MS "  # el firmware clínico avisa su versión al arrancar: E OTRO "CLINICO_10MS 0.12.1-twi"
 
 # Paleta por roles. Fondo oscuro: encandila menos en una sala de internación.
@@ -270,6 +275,7 @@ class Ventana(QMainWindow):
         self.firmware = "—"
         self.evento = ""
         self.equipo = 0  # bits del estado del equipo del último S
+        self.bateria_mv: int | None = None
         self.x: deque[float] = deque(maxlen=VENTANA_S * 25)
         self.y = {clave: deque(maxlen=VENTANA_S * 25) for clave in CURVAS}
         self.setWindowTitle("Respirador · procesamiento")
@@ -404,6 +410,10 @@ class Ventana(QMainWindow):
             self._pintar_alarmas()
         elif tipo == "E":
             self.registro.evento(c)
+            texto = str(c["texto"])
+            if c["codigo"] == "OTRO" and texto.startswith(BATERIA) and texto.removeprefix(BATERIA).isdigit():
+                self.bateria_mv = int(texto.removeprefix(BATERIA))  # va aparte: cada 1 s taparía los eventos
+                return
             self.evento = f"{c['codigo']}: {c['texto']} (tick {c['tick']})"
             if c["codigo"] == "OTRO" and str(c["texto"]).startswith(VERSION_CLINICA):
                 self.firmware = str(c["texto"]).removeprefix(VERSION_CLINICA)
@@ -579,7 +589,8 @@ class Ventana(QMainWindow):
             self.estado_enlace.setStyleSheet(f"background: {ALARMA['A'][0]}; color: #ffffff; font-weight: 500;")
         tick = "—" if self.ultimo_tick is None else self.ultimo_tick
         evento = f"  ·  {self.evento}" if self.evento else ""
-        self.estado.setText(f"{self.puerto}  ·  fw {self.firmware}  ·  tick {tick}{evento}")
+        bateria = "" if self.bateria_mv is None else f"  ·  batería {fmt(self.bateria_mv / 1000, 1)} V"
+        self.estado.setText(f"{self.puerto}  ·  fw {self.firmware}  ·  tick {tick}{bateria}{evento}")
 
     def _vigilar(self) -> None:
         """Cada 250 ms. Sin T por más de 1 s no se muestran medidas viejas (pantalla segura), aunque sigan
@@ -663,7 +674,8 @@ class Ventana(QMainWindow):
             self.registro.cambio_parametro(self.ultimo_tick, detalle)
         else:
             self.registro.escribir(self.ultimo_tick, "pantalla", "usuario", "CAMBIO_NO_CONFIRMADO", r.estado, detalle)
-            QMessageBox.warning(self, "Cambio no aplicado", AVISO_CAMBIO[r.estado])
+            aviso = AVISO_RECHAZO_TARDE if r.estado == enlace.RECHAZADO and r.reenviada else AVISO_CAMBIO[r.estado]
+            QMessageBox.warning(self, "Cambio no aplicado", aviso)
         self._pintar_parametros()
         self._pintar_alarmas()
 

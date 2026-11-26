@@ -301,7 +301,7 @@ def test_sin_respuesta_reenvia_la_misma_c_y_a_los_3_s_es_desconocido() -> None:
     assert resultados == []
     reloj.ahora = 4.0
     cambios.vencer()
-    assert resultados == [Resultado(DESCONOCIDO, PEDIDOS, None)]
+    assert resultados == [Resultado(DESCONOCIDO, PEDIDOS, None, reenviada=True)]
     assert cambios.al_recibir_s(estado("S", 9)) is None
 
 
@@ -485,3 +485,22 @@ def test_con_el_arduino_falso_el_apagado_termina_con_f_q_y_el_corte() -> None:
     assert ordenes[0] == "F" and "Q" in ordenes and ordenes.index("Q") > ordenes.index("F")
     equipos = [c["equipo"] for tipo, c in recibidas if tipo == "S"]
     assert APAGADO_SOLICITADO | ESPERA_FIN in equipos and equipos[-1] & ALIMENTACION_LIBERADA
+
+
+def test_una_n_a_una_c_reenviada_avisa_que_pudo_llegar_tarde() -> None:
+    """Si la primera C se perdió, la reenviada ya no es vigente y el control contesta N sin mirar los valores."""
+    cambios, resultados, reloj = con_latidos()
+    cambios.pedir(PEDIDOS)
+    cambios.al_recibir_s(estado("S", 4))
+    reloj.ahora = 1.5
+    cambios.al_recibir_s(estado("S", 5))  # sin respuesta: se reenvía la misma C
+    cambios.al_recibir_respuesta("N", estado("N", 4))
+    assert [(r.estado, r.reenviada) for r in resultados] == [(RECHAZADO, True)]
+
+
+def test_una_n_a_la_primera_c_es_un_rechazo_comun() -> None:
+    cambios, resultados, _ = con_latidos()
+    cambios.pedir(PEDIDOS)
+    cambios.al_recibir_s(estado("S", 4))
+    cambios.al_recibir_respuesta("N", estado("N", 4))
+    assert [(r.estado, r.reenviada) for r in resultados] == [(RECHAZADO, False)]

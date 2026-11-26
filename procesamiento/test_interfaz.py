@@ -538,3 +538,24 @@ def test_de_punta_a_punta_el_apagado_sin_ventilar_cierra_el_registro_y_el_uno_co
     assert not falso.is_alive()  # el Uno cortó la alimentación
     assert "Q" in [tipo for tipo, _ in de_la_rpi]
     assert ventana.registro.cerrado and "APAGADO" in [f["codigo"] for f in log(ventana)]
+
+
+def test_si_la_n_contesta_una_c_reenviada_no_dice_que_el_control_rechazo_los_valores(
+    ventana: Ventana, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    avisos: list[str] = []
+    monkeypatch.setattr(QMessageBox, "warning", lambda *a: avisos.append(a[2]))
+    ventana.recibir(*snapshot())
+    ventana._vigilar()
+    ventana.solicitar_cambio({"vt_ml": 410}, {})
+    ventana.resultado_cambio(Resultado(RECHAZADO, {**APLICADOS, "vt_ml": 410}, APLICADOS, reenviada=True))
+    assert len(avisos) == 1 and "no se aplicó" in avisos[0] and "tarde" in avisos[0]
+
+
+def test_la_bateria_va_aparte_y_no_tapa_los_eventos(ventana: Ventana) -> None:
+    """En modo clínico llega E OTRO VBAT_MV=... cada 1 s: no puede tapar un REINICIO o un TWI_ERR."""
+    ventana.recibir(*trama("E", 100, "REINICIO", "inicio firmware"))
+    ventana.recibir(*trama("E", 200, "OTRO", "VBAT_MV=12480"))
+    ventana._vigilar()
+    assert "REINICIO" in ventana.estado.text() and "batería 12,5 V" in ventana.estado.text()
+    assert "VBAT_MV=12480" in [f["detalle"] for f in log(ventana) if f["codigo"] == "OTRO"]  # queda en el registro

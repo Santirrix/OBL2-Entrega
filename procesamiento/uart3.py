@@ -16,7 +16,7 @@ import struct
 from collections.abc import Callable
 
 from parametros import PARAMETROS
-from protocolo import ErrorTrama, checksum, parsear
+from protocolo import ErrorTrama, parsear_cuerpo
 
 CABECERA = b"\xa6\x03"
 ORDEN = tuple(PARAMETROS)  # vt, fr, ie, peep, plim, fio2: el mismo orden que la trama P
@@ -97,7 +97,7 @@ def _convertir(marco: bytes) -> tuple[str, dict[str, object]]:
             raise ErrorTrama("cuerpo D no es ASCII") from e
         if cuerpo.split(",")[0] not in DEL_CONTROL_EN_D:
             raise ErrorTrama(f"trama D con {cuerpo[:1]!r}: el control solo manda T, R, L, E y P")
-        return parsear(f"${cuerpo}*{checksum(cuerpo)}")
+        return parsear_cuerpo(cuerpo)
     if tipo in DE_LA_RPI:
         id_, crc_s = TOKEN.unpack(marco[3:9])
         return tipo, {"id": id_, "crc_s": crc_s, **dict(zip(ORDEN, SEIS.unpack(marco[9:-2]) if tipo == "C" else ()))}
