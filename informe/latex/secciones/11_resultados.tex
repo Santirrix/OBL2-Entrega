@@ -1,0 +1,54 @@
+% =============================================================================
+% CARRIL DE DISEÑO Y DOCUMENTACIÓN (fase 9). Planificada: se redacta con las
+% corridas finales del firmware congelado (campo fw de la trama H).
+%
+% Cada afirmación numérica apunta a un archivo de resultados/ (con el comando
+% usado y la semilla). Por escenario, la letra pide [consigna p. 11]:
+%   1) ajustar la ventilación y justificarlo con las reglas de la sección 2.2;
+%   2) analizar curvas y alarmas explicando su causa;
+%   3) proponer y justificar al menos una modificación del diseño.
+% Fuentes: muestras_*.csv (curvas), ciclos_*.csv (real contra informado),
+% informe_*.txt (verificación automática). Eventos en tiempos distintos de los
+% de prueba (p. ej. desconexión en 73 s), con fin_evento 30 s después.
+% Corridas de robustez: lote02, Diseño/escenarios_variantes.json,
+% --sin-procesamiento.
+% =============================================================================
+\section{Resultados con el Paciente Virtual}
+\label{sec:resultados}
+
+\pendiente{Fase 9: se redacta con las corridas finales del \en{firmware} congelado. Ver los comentarios del archivo \cod{secciones/11\_resultados.tex}.}
+
+\subsection{Condiciones de las Corridas}
+% Versión de firmware, juego de sensores, semillas, duración, comandos; tabla.
+
+\subsection{Calibraciones en el Banco}
+% Resultado de --modo jeringa y --modo calibracion_o2 con lote01 y lote02.
+
+\subsection{Paciente Sano de Referencia}
+% Ajuste (PP 70,6 kg -> Vt, f, I:E, PEEP); error de Vt; PEEP real; FiO2 y su
+% tiempo de estabilización; curvas P/Q/V; modificación de diseño propuesta.
+
+\subsection{SDRA con Complacencia Baja}
+% Ajuste por la regla A (meseta < 30); pico contra Plím; meseta; Vt en mL/kg;
+% respuesta del límite de presión; modificación de diseño propuesta.
+
+\subsection{EPOC con Resistencia Alta}
+% Ajuste por la regla D (I:E y f según tau_esp = 1,8 s); pico elevado;
+% auto-PEEP medida contra la I:E; entrega pulsada; modificación propuesta.
+
+\subsection{Eventos durante la Ventilación}
+% Fuga, desconexión, aumento brusco de R, caída de O2, caída de aire y falla de
+% alimentación: curvas alrededor del evento con la alarma marcada, demora de
+% activación y de resolución contra los 60 s del banco; modificación propuesta.
+
+\subsection{Efecto de la Resolución de 10 ms}
+% Lo pide el manual [§3.4]: error de Vt medido contra la cuantización de un tick
+% (13-16 mL), comparado con la estimación de la sección 3.6.
+
+\subsection{Comunicación con el Banco}
+% Plazos vencidos (<= 5 %), tasa de T (>= 24/s), tramas inválidas, A atrasadas,
+% reinicios.
+
+\subsection{Integración con el Módulo de Procesamiento}
+% Salida de comparar_logs.py (fase 7): alarmas faltantes/discordantes, demora,
+% CAMBIO_PARAMETRO -> P en <= 3 s.

@@ -3,7 +3,7 @@
 * Amplificador: LT1013 (misma topología que el LM358B del esquema: entradas PNP, alimentación simple, salida
 * hasta masa). No hay modelo del LM358B en la biblioteca; su peor caso (Ib 35 nA, Vos 4 mV, salida hasta
 * V+ - 1,61 V) se calcula aparte en Diseño/fase8_esquema_electrico.md.
-* Regulador E/P: entrada de mando modelada como 10 kOhm (supuesto: no hay hoja de datos del modelo).
+* Regulador E/P (MD3100): entrada de mando de 10 kOhm, según su hoja de datos (0-10 V sobre 10 kOhm).
 *
 * PWM de fase correcta: el pin está alto mientras el triángulo (0..1) está por debajo de OCR2B/255.
 * Perfil de OCR2B: 0 hasta 5 ms, 51 (15 cmH2O) hasta 35 ms, 255 (75 cmH2O) hasta 65 ms, 17 (5 cmH2O) hasta 95 ms.
@@ -27,7 +27,8 @@ Rep CMD 0 10k
 Vcc vplus 0 {vcc}
 .lib LT1013.sub
 .step param fpwm list 31372.5 490.196
-.step param vcc list 13.8 10
+* Bus: 13,8 V con red; 10 V y 9,5 V, corte de la batería nominal y con su tolerancia (10 +- 0,5 V).
+.step param vcc list 13.8 10 9.5
 .tran 0 95m 0 0.2u
 * valores finales (promedio en los últimos 3 ms de cada tramo) y rizado pico a pico
 .meas TRAN v51  AVG V(CMD) FROM 32m TO 35m

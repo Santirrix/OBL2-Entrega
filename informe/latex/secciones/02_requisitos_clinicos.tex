@@ -1,0 +1,105 @@
+% Carril de diseño y documentación (fase 1).
+% Fuentes: Diseño/fase1_diseno.md §1; registro de decisiones D-001 a D-013, D-024, D-032.
+\section{Requisitos Clínicos}
+\label{sec:clinica}
+
+Dado que el control se evalúa con pacientes no publicados~\cite{manualbanco}, el criterio clínico se expresó como reglas válidas para cualquier paciente y no como valores ajustados a los casos publicados.
+
+\subsection{Parámetros Ajustables}
+\label{sec:parametros}
+
+Como piso de cada rango se tomó la especificación RMVS001 v4.0~\cite{rmvs}, cuyos requisitos se citan por sección e ítem (por ejemplo, Vent~7a). Los rangos adoptados se resumen en el Cuadro~\ref{tab:parametros}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\centering\arraybackslash}p{2.4cm}|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \hline
+    \textbf{Parámetro} & \textbf{Rango} & \textbf{Paso} & \textbf{Por defecto} & \textbf{Origen} \\
+    \hline
+    Volumen corriente (\Vt) & 100--600~mL & 10~mL & 400~mL & Vent~7a--c; el mínimo de 100~mL es una extensión \\
+    \hline
+    Frecuencia ($f$) & 6--30~rpm & 1~rpm & 20~rpm & Vent~6a (10--30~rpm); el mínimo de 6~rpm es una extensión \\
+    \hline
+    Relación I:E & 1:1 a 1:3 & 0,5 & 1:2 & Vent~5a--b \\
+    \hline
+    PEEP & 5--20~\cmA & 1~\cmA & 15~\cmA & Vent~4a \\
+    \hline
+    Límite de presión pico (\Plim) & 15--70~\cmA & 1~\cmA & 35~\cmA & Vent~3a y 3c \\
+    \hline
+    \FiO & 21--100~\% & 1~\% & 100~\% & Gas~3a--c \\
+    \hline
+  \end{tabular}
+  \caption{Rangos, pasos y valores por defecto de los parámetros ajustables, con el requisito de RMVS001 que les da origen.}
+  \label{tab:parametros}
+\end{table}
+
+El \Vt máximo de 600~mL cubre 8~mL/kg de peso predicho hasta 75~kg. No se llegó a los 800~mL deseables (Vent~7d) porque, con el tiempo de entrega mínimo de 0,45~s (sección~\ref{sec:demandas}), exigirían unos 107~L/min de flujo medio, por encima del pico admisible del sensor de flujo. El mínimo se bajó a 100~mL porque un pulmón de 10~mL/\cmA con PEEP de 20~\cmA solo admite ese volumen bajo la regla de meseta. La frecuencia mínima se bajó a 6~rpm para dar tres constantes de tiempo de espiración a pacientes obstructivos de hasta 2,5~s. El límite de presión llega a 70~\cmA porque, en volumen controlado, el pico supera a la meseta en la caída resistiva, y un tope de 40~\cmA haría perder volumen a un paciente de resistencia alta. Por encima de 35~\cmA, la interfaz pide una confirmación explícita (Vent~3a).
+
+RMVS001 recomienda además que el pico no supere a la meseta en más de 2~\cmA (Vent~3b, requisito de tipo \en{should}). En volumen controlado, esa diferencia es la caída resistiva $R \cdot Q$ durante la entrega. Con el flujo de unos 1,5~L/s que deja pasar el orificio inspiratorio, la caída es de unos 7,5~\cmA aun en el paciente sano ($R = 5$~\cmA/(L/s)). Para cumplir Vent~3b con ese paciente, el flujo debería bajar a 0,4~L/s, y entregar 600~mL llevaría 1,5~s, más que el tiempo inspiratorio de 0,5 a 1~s que exigen las frecuencias altas (Vent~6a). Por lo tanto, Vent~3b no se cumple, ya que es incompatible con los rangos obligatorios de volumen y frecuencia, y se declara en la matriz de cumplimiento (sección~\ref{sec:rmvs}). Para que el operador vea ambas presiones, la meseta se mide en cada ciclo y se muestra junto al pico.
+
+Los valores por defecto son los que RMVS001 pide indicar en el etiquetado (Apéndice~B). Con \Plim en 35~\cmA quedan unos 5~\cmA para la caída resistiva, por lo que, con resistencias altas, el límite recorta el volumen y la alarma de presión alta le indica al operador que lo suba.
+
+\subsection{Estrategia de Ventilación Protectora}
+\label{sec:protectora}
+
+La estrategia se resume en las cuatro reglas del Cuadro~\ref{tab:reglas}. Las dos primeras surgen del ensayo de la \en{Acute Respiratory Distress Syndrome Network} (ARDS Network)~\cite{ardsnet}, en el que ventilar con 6~mL/kg en lugar de 12~mL/kg redujo la mortalidad del 39,8~\% al 31,0~\%, y se mantienen en las guías posteriores~\cite{fan2017,qadir2024}. Las otras dos siguen los criterios del curso~\cite{clase06}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|c|>{\raggedright\arraybackslash}p{7.6cm}|>{\raggedright\arraybackslash}p{5.6cm}|}
+    \hline
+    \textbf{Regla} & \textbf{Criterio} & \textbf{Fuente} \\
+    \hline
+    A & Presión meseta menor que 30~\cmA; si no se cumple, se reduce el \Vt & \cite{ardsnet}, \cite{fan2017}, \cite{qadir2024} \\
+    \hline
+    B & \Vt entre 4 y 8~mL/kg de peso predicho, comenzando en 6~mL/kg & \cite{ardsnet}, \cite{fan2017}, \cite{clase06} \\
+    \hline
+    C & Presión de distensión (meseta menos PEEP) de hasta unos 15~\cmA, como meta orientativa & \cite{clase06} \\
+    \hline
+    D & Tiempo espiratorio de al menos $3\tau_{\mathrm{esp}}$; si no alcanza, se pasa a I:E 1:3 y luego se baja la frecuencia, hasta 6~rpm & \cite{clase06} \\
+    \hline
+  \end{tabular}
+  \caption{Reglas de la estrategia de ventilación protectora.}
+  \label{tab:reglas}
+\end{table}
+
+El peso predicho ($PP$, en kg) se calcula con la fórmula de Devine que usan la ARDS Network y el banco, y la constante de tiempo espiratoria, con la resistencia de la vía aérea $R$, la complacencia $C$ y la resistencia de la válvula espiratoria del banco, $R_{\mathrm{v}} = 5$~\cmA/(L/s):
+\begin{equation}
+  PP = P_0 + 0{,}91 \cdot (h - 152{,}4) \qquad\qquad \tau_{\mathrm{esp}} = (R + R_{\mathrm{v}}) \cdot C
+  \label{eq:peso_predicho}
+\end{equation}
+Donde $h$ es la talla en cm y $P_0$ vale 50~kg en hombres y 45,5~kg en mujeres.
+
+Ante un conflicto, prevalecen las reglas en el orden A, B, C y D, que sigue la solidez de la evidencia; ese orden es una propuesta del grupo. Así, en un pulmón muy rígido el volumen puede quedar por debajo de 4~mL/kg sin que suene una alarma, ya que la de volumen bajo compara con el \Vt ajustado.
+
+En el equipo, las reglas se aplican de tres maneras. En primer lugar, el control hace una pausa inspiratoria para medir la meseta. Durante la pausa, la presión del circuito se iguala con la alveolar con una constante de tiempo $R \cdot C_{\mathrm{c}}$, donde $C_{\mathrm{c}} = 1{,}5$~mL/\cmA es la complacencia del circuito. La pausa objetivo es de 150~ms, unas tres constantes de tiempo para resistencias de hasta unos 33~\cmA/(L/s). Con resistencias altas, la entrega es pulsada y la pausa es siempre de 150~ms: en el simulador, con 50~ms la meseta medida quedaba entre 6 y 12~\cmA por encima de la real, y con 150~ms, entre 0,6 y 2,6~\cmA, siempre del lado seguro. Con resistencias bajas, la pausa se recorta a lo que deja libre el tiempo inspiratorio, hasta 50~ms en el caso más exigente (sección~\ref{sec:demandas}). Ese caso tiene $R = 10$~\cmA/(L/s), por lo que la constante es de 15~ms, y 50~ms alcanzan para medir la meseta. En segundo lugar, la interfaz calcula el peso predicho y sugiere un \Vt de 6~mL/kg, que el operador confirma. Finalmente, la presión de distensión se resalta por encima de 15~\cmA, sin alarma.
+
+\subsection{Pacientes Publicados y Envolvente de Diseño}
+\label{sec:envolvente}
+
+El Cuadro~\ref{tab:pacientes} presenta los tres pacientes publicados del banco. El de síndrome de distrés respiratorio agudo (SDRA) queda limitado por la meseta. En el de enfermedad pulmonar obstructiva crónica (EPOC), la constante de 1,8~s exige 5,4~s de espiración, por lo que la frecuencia y la relación I:E determinan la PEEP intrínseca (auto-PEEP).
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|l|>{\raggedright\arraybackslash}p{4.4cm}|c|c|c|c|}
+    \hline
+    \textbf{Escenario} & \textbf{Paciente} & \textbf{\shortstack{$R$\\{[}\cmA/(L/s){]}}} & \textbf{\shortstack{$C$\\{[}mL/\cmA{]}}} & \textbf{\shortstack{$PP$\\{[}kg{]}}} & \textbf{\shortstack{$\tau_{\mathrm{esp}}$\\{[}s{]}}} \\
+    \hline
+    \cod{sano} & Adulto sin patología, hombre de 175~cm & 5 & 50 & 70,6 & 0,50 \\
+    \hline
+    \cod{sdra} & SDRA moderado, mujer de 165~cm & 10 & 20 & 57,0 & 0,30 \\
+    \hline
+    \cod{epoc} & EPOC exacerbado, hombre de 170~cm & 25 & 60 & 66,0 & 1,80 \\
+    \hline
+  \end{tabular}
+  \caption{Pacientes publicados del banco de pruebas~\cite{manualbanco}.}
+  \label{tab:pacientes}
+\end{table}
+
+Como la evaluación usa otros pacientes, el dimensionado se hizo sobre una grilla genérica: resistencias de 5 a 50~\cmA/(L/s), que incluyen las de los pulmones de ensayo de RMVS001, complacencias de 10 a 100~mL/\cmA (el máximo es un supuesto del grupo), PEEP de 5, 10 y 20~\cmA, con oxígeno puro y con aire. Para cada paciente, $V_t = \min(600,\ C \cdot (30 - \mathrm{PEEP}))$ por la regla A y $f = \min(30,\ \lfloor 15/\tau_{\mathrm{esp}} \rfloor)$ por la regla D. Se descartaron los casos con menos de 100~mL. Hay 27 pacientes que quedan por debajo de 6~rpm; esos se ventilan a 6~rpm, aceptando la auto-PEEP. La envolvente resultante tiene 189 pacientes.

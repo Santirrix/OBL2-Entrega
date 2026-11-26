@@ -27,3 +27,10 @@ desktop.ini
 *.aux
 *.synctex.gz
 ~$*
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.toc
+informe/latex/*.log

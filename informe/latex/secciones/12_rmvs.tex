@@ -1,0 +1,29 @@
+% =============================================================================
+% CARRIL DE DISEÑO Y DOCUMENTACIÓN (fase 9). Planificada.
+% Borrador completo de la matriz en notas_diseno_documentacion/07_rmvs001.md §7;
+% falta completar la evidencia con las corridas del firmware.
+% La matriz completa va en el Anexo 5; aquí, el método y el resumen.
+% Columnas: requisito (número y texto), aplica, verificable en simulación,
+% evidencia (archivo o figura), estado, justificación.
+% Incumplimientos y parciales ya identificados: Gas 1d (consumo de O2 > 6 L/min
+% con FiO2 100 %), Vent 3b (pico <= meseta + 2), Gas 1a (mangueras ISO 5359), Gas 4 (materiales: VX214,
+% MD3100, selectora), PVC en tubos del Hamilton, biocompatibilidad no evaluada.
+% Vent 3d: CUMPLE (decisión del 25/11). RV2 abre entre 72,2 y 79,8 cmH2O y el
+% ensayo de alivio de RMVS lo cubre el corte predictivo con alarma (evidencia:
+% corrida del firmware). La falla con V_INSP trabada (82,3 cmH2O hasta D-065 o
+% el watchdog) va como análisis adicional en la sección 13, y el riesgo de
+% tolerancia de la Circle Seal (<= 1 psi) como criterio de aceptación del Anexo 4.
+% =============================================================================
+\section{Verificación contra la Especificación RMVS001}
+\label{sec:rmvs}
+
+\pendiente{Fase 9: se completa con la evidencia de las corridas del \en{firmware}. Ver los comentarios del archivo \cod{secciones/12\_rmvs.tex}.}
+
+\subsection{Método}
+% Versión citada (v4.0, 10/04/2020), cómo se clasificaron los requisitos
+% (aplica, verificable en simulación, Must/Should/Could), qué cuenta como
+% evidencia.
+
+\subsection{Resumen del Cumplimiento}
+% Cuadro resumen por sección de RMVS001 (cumple / parcial / no cumple / no
+% verificable en simulación) y discusión de cada incumplimiento o parcial.

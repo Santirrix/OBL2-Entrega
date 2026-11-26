@@ -3113,7 +3113,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Regulador electrónico de presión proporcional con lazo interno (válvula piloto). Especificación de diseño en fase8_esquema_electrico.md; modelo a definir en la lista de materiales."
+			(property "Description" "Regulador electrónico de presión proporcional con lazo interno (válvula piloto): Marsh Bellofram MD3100, mando 0-10 V sobre 10 kOhm, alimentación estándar de 15-24 V CC desde +V_VALV (PS103 ajustada a 23,5 V). Ver fase8_esquema_electrico.md, secciones 5.2 y 12.3."
 				(at 0 0 0)
 				(effects
 					(font
@@ -3151,8 +3151,8 @@
 						)
 					)
 				)
-				(text "0-5 V cmd"
-					(at 0 0 0)
+				(text "0-10 V cmd"
+					(at 1.5 0 0)
 					(effects
 						(font
 							(size 1 1)
@@ -3160,7 +3160,7 @@
 					)
 				)
 				(text "lazo interno"
-					(at 0 -2.54 0)
+					(at 1.5 -4.3 0)
 					(effects
 						(font
 							(size 1 1)
@@ -3422,7 +3422,7 @@
 		)
 		(uuid "030d6415-98db-5442-b975-c35b9d5455e0")
 	)
-	(text "MOSFET de nivel lógico IRLZ44N: RDS(on) <= 35 mOhm con VGS = 4,0 V (hoja Infineon). Bobina de 24 V CC y 4,5 W: 0,19 A, disipa ~2 mW: sin disipador.\nR de gate de 330 Ohm: pico de 15 mA del pin (< 20 mA). 100 kOhm a GNDPWR: válvula cerrada mientras el pin está en alta impedancia (reset, cargador de arranque).\nUF4007 de rueda libre: VDS máx. = 24,2 + 1,7 = 25,9 V < 55 V (riel de 24 V de PS103, hoja 2)."
+	(text "MOSFET de nivel lógico IRLZ44N: RDS(on) <= 35 mOhm con VGS = 4,0 V (hoja Infineon). Bobina de 24 V CC y 4,5 W: 0,18 A con 23,5 V, disipa ~2 mW: sin disipador.\nR de gate de 330 Ohm: pico de 15 mA del pin (< 20 mA). 100 kOhm a GNDPWR: válvula cerrada mientras el pin está en alta impedancia (reset, cargador de arranque).\nUF4007 de rueda libre: VDS máx. = 23,7 + 1,7 = 25,4 V < 55 V (PS103 en 23,5 V + 1 %, hoja 2)."
 		(exclude_from_sim no)
 		(at 21.336 102.616 0)
 		(effects
@@ -3595,7 +3595,7 @@
 		)
 		(uuid "e30d33e8-a5d6-5810-9c22-97bc80e4f753")
 	)
-	(text "D3 = OC2B (timer2), PWM de fase correcta a 31,37 kHz (prescaler 1). Dos polos de 1 ms:\nrizado 0,16 mV pp y asentamiento a 1 cuenta en 6-9 ms (simulado). Ganancia 1 + 4,99/10 = 1,50: 255 -> 7,5 V\n-> 76 cmH2O nominales con el MD3100 (0-10 V = 0-40 inH2O = 0-101,6 cmH2O; 12 V; masa única a GNDPWR).\nCon los 7,35 V simulados, 74,7 cmH2O: se calibra en 2 puntos para que 255 dé 75 cmH2O. Con el pin en alta\nimpedancia, 100 kOhm llevan la orden a 0: piloto en 0 y válvula espiratoria abierta.\nLM358B: la salida llega hasta V+ - 1,6 V, así que da 7,5 V aun con 10 V de batería."
+	(text "D3 = OC2B (timer2), PWM de fase correcta a 31,37 kHz (prescaler 1). Dos polos de 1 ms:\nrizado 0,16 mV pp y asentamiento a 1 cuenta en 6-9 ms (simulado). Ganancia 1 + 4,99/10 = 1,50: 255 -> 7,5 V\n-> 76 cmH2O nominales con el MD3100 (0-10 V = 0-40 inH2O = 0-101,6 cmH2O; 15-24 V desde +V_VALV; masa única a GNDPWR).\nCon los 7,35 V simulados, 74,7 cmH2O: se calibra en 2 puntos para que 255 dé 75 cmH2O. Con el pin en alta\nimpedancia, 100 kOhm llevan la orden a 0: piloto en 0 y válvula espiratoria abierta.\nLM358B: la salida llega hasta V+ - 1,6 V, así que da 7,5 V aun con 9,5 V en el bus (corte de la batería)."
 		(exclude_from_sim no)
 		(at 28.448 218.694 0)
 		(effects
@@ -8726,7 +8726,7 @@
 		)
 	)
 	(symbol
-		(lib_id "respirador:+13V8")
+		(lib_id "respirador:+V_VALV")
 		(at 115.57 165.1 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8743,7 +8743,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+13V8"
+		(property "Value" "+V_VALV"
 			(at 117.57 161.5 0)
 			(effects
 				(font
@@ -11115,7 +11115,7 @@
 		)
 		(uuid "60c94a0f-0899-4aee-b731-83e07de56bed")
 	)
-	(text "Divisor 100k/22k: 24 V -> 4,33 V en D12.\nCon 5 V el pin lee alto seguro desde 16,6 V (VIH >= 0,6 Vcc)\ny bajo seguro hasta 8,3 V (VIL <= 0,3 Vcc). RC: 18 kOhm x 100 nF = 1,8 ms.\nSobretensión de PS103 (37,5 V): 6,8 V por 18 kOhm, 70 uA al diodo del pin.\nD12 en bajo = sin 24 V (falla de PS103 o F103): alarma técnica."
+	(text "Divisor 100k/22k: 23,5 V -> 4,24 V en D12.\nCon 5 V el pin lee alto seguro desde 16,6 V (VIH >= 0,6 Vcc)\ny bajo seguro hasta 8,3 V (VIL <= 0,3 Vcc). RC: 18 kOhm x 100 nF = 1,8 ms.\nSobretensión de PS103 (37,5 V): 6,8 V por 18 kOhm, 70 uA al diodo del pin.\nD12 en bajo = sin 24 V (falla de PS103 o F103): alarma técnica.\nSin 24 V quedan sin alimentación las válvulas y el E/P."
 		(exclude_from_sim no)
 		(at 305.31 236.22 0)
 		(effects

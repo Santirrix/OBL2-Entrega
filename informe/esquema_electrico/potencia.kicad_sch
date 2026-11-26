@@ -4049,7 +4049,7 @@
 		)
 		(uuid "0c761c63-83c2-545f-8162-cf1d81528d34")
 	)
-	(text "+9V -> VIN del Uno: por encima de 6,6 V el Uno desconecta el USB.\nCon 13,8 V directos el regulador del Uno disiparía 0,79 W; con el L7809 delante, 0,36 W.\nEl L7809 sigue dando > 6,6 V hasta el corte de la batería (10 V)."
+	(text "+9V -> VIN del Uno: por encima de 6,6 V el Uno desconecta el USB.\nCon 13,8 V directos el regulador del Uno disiparía 0,79 W; con el L7809 delante, 0,36 W.\nEl L7809 sigue dando > 6,6 V hasta el corte más bajo de la batería (9,5 V)."
 		(exclude_from_sim no)
 		(at 192.12 146.08 0)
 		(effects
@@ -4105,7 +4105,7 @@
 		)
 		(uuid "95e89cc2-9744-5c19-aadd-9aa80825894f")
 	)
-	(text "BUS +13V8 (13,8 V con red; 10 a 13 V con batería)"
+	(text "BUS +13V8 (13,8 V con red; 9,5 a 13 V con batería)"
 		(exclude_from_sim no)
 		(at 192.12 56.04 0)
 		(effects
@@ -4151,7 +4151,7 @@
 		)
 		(uuid "ca7e613e-6484-56e9-aae1-0f290ea6f826")
 	)
-	(text "Fuente con cargador y función UPS: la batería queda conectada a la fuente y toma la carga sin corte cuando falla la red.\nAutonomía calculada: unas 2 h con la carga media; RMVS Elec. 2c pide 20 min."
+	(text "Fuente con cargador y función UPS: la batería queda conectada a la fuente y toma la carga sin corte cuando falla la red.\nAutonomía calculada con la carga media: 2,4 h (88 min con la batería degradada); RMVS Elec. 2c pide 20 min."
 		(exclude_from_sim no)
 		(at 20 28 0)
 		(effects
@@ -7291,7 +7291,7 @@
 		)
 		(uuid "20d2098b-5e5a-4752-8384-10487752f9ad")
 	)
-	(text "PS103: Mean Well SD-25A-24, entrada 9,2-18 V, salida 24 V 1,1 A, aislado (1500 V CA).\nAlimenta las tres bobinas de 24 V CC (SMC VX214, 4,5 W: 0,19 A cada una; 0,56 A las tres, 51 % de la salida).\nEl corte de la batería (10 ± 0,5 V) queda por encima de los 9,2 V mínimos de entrada.\n-Vo a GNDPWR: cada bobina vuelve por su MOSFET (hoja 3)."
+	(text "PS103: Mean Well SD-25A-24, entrada 9,2-18 V, salida 24 V 1,1 A, aislado (1500 V CA), ajustada a 23,5 V.\nAlimenta las tres bobinas de 24 V CC (SMC VX214, 4,5 W: 0,18 A cada una) y el E/P (MD3100, 15-24 V, 0,25 A máx.):\n0,80 A, 73 % de la salida; alcanza hasta 58 °C de ambiente montada vertical (53 °C horizontal).\nEl corte de la batería (10 ± 0,5 V) queda por encima de los 9,2 V mínimos de entrada.\n-Vo a GNDPWR: cada bobina vuelve por su MOSFET (hoja 3)."
 		(exclude_from_sim no)
 		(at 192.12 194.31 0)
 		(effects

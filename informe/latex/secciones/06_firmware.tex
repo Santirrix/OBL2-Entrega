@@ -1,0 +1,57 @@
+% =============================================================================
+% CARRIL DE FIRMWARE (fases 2 y 4 del roadmap). Sección planificada, sin redactar.
+%
+% Lo que exige la letra [consigna p. 8 y 10] y el manual del banco [§3.3, §4, §10.1]:
+%   - control en tiempo real del mezclador (llenado del reservorio y proporción
+%     de tiempos de la FiO2, lazo cerrado con la celda), válvulas on-off, línea
+%     piloto (PEEP), volumen por tiempo de apertura con corrección ciclo a ciclo
+%     con el sensor de flujo, límite de presión;
+%   - modo clínico y modo ingeniería seleccionables con un flag;
+%   - capa de sensores y actuadores separada del algoritmo de control, con
+%     variante simulada (banco) y real elegidas por el mismo flag;
+%   - lazo principal no bloqueante, tiempo en ticks en modo ingeniería, sin String;
+%   - watchdog y buzzer de falla (pitido continuo).
+%
+% Requisitos que vienen del diseño (secciones 3.7, 4.7 y 5): reposición bajo
+% 0,8 bar, entrega pulsada, corte predictivo, rampa del piloto, falla de gas por
+% velocidad de llenado, compensación de PEEP, réplica del RC de la celda sobre
+% Paw, transferencias del Cuadro de transferencias, D2 invertido, Timer2 a
+% 31,37 kHz, AltSoftSerial en D8/D9, buzzer después del watchdog, apagado suave
+% (D11/D13), V_INSP trabada abierta -> piloto en 0.
+%
+% Cada subsección: diseño -> implementación -> verificación en el banco, con la
+% justificación de cada decisión (la defensa pregunta por esto).
+% =============================================================================
+\section{Firmware del Módulo de Control}
+\label{sec:firmware}
+
+\pendiente{Sección a cargo del carril de \en{firmware}. Ver los comentarios del archivo \cod{secciones/06\_firmware.tex} para el contenido previsto.}
+
+\subsection{Arquitectura y Modos de Operación}
+% Estructura del programa, lazo principal no bloqueante, base de tiempo en ticks,
+% flag de modo clínico / ingeniería y qué cambia con él.
+
+\subsection{Capa de Sensores y Actuadores}
+% Separación del control; variante simulada (tramas S/A del banco, conversión a
+% cuentas de analogRead según el Cuadro de transferencias) y variante real.
+% Conversión de presión diferencial a flujo (no lineal, dependiente de la FiO2).
+
+\subsection{Ciclo Respiratorio y Control del Volumen}
+% Fases I/P/E, tiempos a partir de f e I:E, volumen por tiempo de apertura,
+% corrección ciclo a ciclo, entrega pulsada, pausa y medición de meseta,
+% integración del flujo (trapecios), predicción de medio tick.
+
+\subsection{Control de la PEEP y Límite de Presión}
+% Orden del piloto, rampa espiratoria, corte predictivo en Plím, compensación de
+% PEEP, reacción ante V_INSP trabada abierta.
+
+\subsection{Mezclador y Control de la \FiO}
+% Reposición del reservorio, proporción de tiempos con los caudales calibrados,
+% lazo cerrado con la celda (compensada por Paw), sondeo de la línea sin uso.
+
+\subsection{Supervisión, \en{Watchdog} y Buzzer de Falla}
+% Watchdog, detección de su reinicio (marca .noinit), buzzer continuo, trama E,
+% pérdida del heartbeat del procesamiento (COM_FALLA), apagado suave.
+
+\subsection{Uso de Memoria y Tiempos de Ejecución}
+% RAM y flash usadas, tiempo por tick medido, plazos vencidos en el banco.

@@ -1,0 +1,34 @@
+% =============================================================================
+% CARRIL DE FIRMWARE (fase 3 del roadmap). Sección planificada, sin redactar.
+% Los procedimientos completos son un entregable aparte (calibracion/); aquí va
+% su resumen, sus resultados y el criterio de aceptación de cada uno.
+%
+% Requisitos de la letra [consigna p. 7]:
+%   - sensor de flujo: jeringa de 1 L, ajuste de cero, curva del sensor y
+%     verificación del volumen integrado, con criterio de aceptación definido;
+%   - celda de O2: procedimiento con criterio de aceptación definido;
+%   - caudal de cada línea del mezclador a partir de la velocidad de llenado del
+%     reservorio medida con su transductor; el control usa esos valores.
+% En el banco: --modo jeringa (18 emboladas de 1,000 L) y --modo calibracion_o2
+% (21 / 100 / 21 %). Las constantes valen solo para el nombre del juego de
+% sensores [manual §6.4]: probar con dos juegos (lote01 y otro).
+% Para el equipo real: corrección por temperatura del gas en la calibración por
+% velocidad de llenado (exponente politrópico; Anexo 4). Comparar los caudales
+% calibrados con los de la sección 3.3 (75,0 / 71,4 L/min).
+% =============================================================================
+\section{Procedimientos de Calibración}
+\label{sec:calibraciones}
+
+\pendiente{Sección a cargo del carril de \en{firmware}. Ver los comentarios del archivo \cod{secciones/10\_calibraciones.tex} para el contenido previsto.}
+
+\subsection{Sensor de Flujo}
+% Cero, obtención de los coeficientes a y b, verificación del volumen
+% integrado con la jeringa; criterio de aceptación y resultados con dos juegos.
+
+\subsection{Celda de Oxígeno}
+% Calibración en dos puntos (21 y 100 %), espera por el t90, rechazo de celda
+% fuera de 104--183 cuentas en aire; criterio y resultados.
+
+\subsection{Caudal de Cada Línea del Mezclador}
+% Pendiente de la presión del reservorio con una línea abierta, cálculo del
+% caudal, uso en la proporción de tiempos y como referencia de GAS_FALLA.

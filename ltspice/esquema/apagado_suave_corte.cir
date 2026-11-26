@@ -1,8 +1,8 @@
 * Apagado suave: CORTE NORMAL. Equipo encendido con SW101 cerrado y D13 en alto. SW101 se abre en
 * t = 50 ms (la retención por D13 sostiene) y el firmware pone D13 en bajo en t = 150 ms.
-* Cgd = 1p es el circuito actual. Pc = 44,8 W (cota alta: la peor para la disipación de Q101).
+* Cgd = 1p es el circuito actual. Pc = 48,8 W (cota alta con el E/P en +V_VALV desde el 26/11: la peor para la disipación de Q101).
 .include apagado_suave_comun.lib
-.param Pc=44.8 Vq2=1.5
+.param Pc=48.8 Vq2=1.5
 .step param Cgd list 1p 1u 2.2u 4.7u
 .step param Vb list 13.8 10.5
 Vsw csw 0 PWL(0 1 50m 1 50.001m 0)

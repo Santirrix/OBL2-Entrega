@@ -2,7 +2,7 @@
 * En t = 50 ms el Uno entra en reset: D13 queda en alta impedancia y C104 se descarga por R104.
 * Cgd = 1p es el circuito actual. Vq2: Vgs(th) del BSS138, mínimo y máximo de la hoja.
 .include apagado_suave_comun.lib
-.param Pc=44.8 Vb=13.8
+.param Pc=48.8 Vb=13.8
 .step param Cgd list 1p 1u 2.2u 4.7u
 .step param Vq2 list 0.8 1.5
 Vsw csw 0 0

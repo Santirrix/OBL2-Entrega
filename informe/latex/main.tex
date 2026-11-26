@@ -1,0 +1,132 @@
+% =============================================================================
+% Informe técnico: Obligatorio 2, Opción A. Respirador mecánico de emergencia.
+% Fundamentos de Ingeniería Biomédica, Universidad ORT Uruguay, 2026.
+%
+% Cada sección vive en su propio archivo de secciones/ para que cada carril
+% edite solo lo suyo. Compilar desde esta carpeta:
+%     latexmk -pdf main.tex
+% Las figuras de LTspice y los esquemas se toman de las carpetas de la entrega
+% (rutas relativas en \graphicspath), no se copian.
+%
+% Convenciones (guía de redacción, informes de curso):
+%   - impersonal con "se"; pretérito para lo hecho, presente para el sistema;
+%   - "Figura" para figuras y "Cuadro" para tablas;
+%   - coma decimal, espacio duro entre número y unidad (5~V);
+%   - términos en inglés con \en{...}; sin guiones largos como recurso de estilo.
+% =============================================================================
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{icomma}           % coma decimal en modo matemático: $0,8$
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{xspace}
+\usepackage{textcomp}
+\usepackage[none]{hyphenat}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Respirador Mecánico de Emergencia en Modo Volumen Controlado},
+  pdfsubject={Obligatorio 2, Opción A. Fundamentos de Ingeniería Biomédica},
+  pdfkeywords={respirador, ventilación mecánica, volumen controlado, ventilación protectora, Arduino, RMVS001},
+}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\tolerance=2000
+\pretolerance=1000
+
+% Página: solo el número abajo a la derecha
+\setlength{\footskip}{1.5cm}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\pagestyle{fancy}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}}
+
+\onehalfspacing
+\setlength{\parskip}{12pt}
+\setlength{\parindent}{0pt}
+\titlespacing*{\section}{0pt}{12pt}{12pt}
+\titlespacing*{\subsection}{0pt}{12pt}{12pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{12pt}
+
+\graphicspath{{figuras/}{../../ltspice/graficas/}{../esquema_neumatico/}{../esquema_electrico/}}
+
+% --- Notación ------------------------------------------------------------------
+\newcommand{\en}[1]{\textit{#1}}                     % término en otro idioma
+\newcommand{\Ot}{O\textsubscript{2}\xspace}          % O2
+\newcommand{\FiO}{FiO\textsubscript{2}\xspace}       % FiO2
+\newcommand{\COt}{CO\textsubscript{2}\xspace}        % CO2
+\newcommand{\cmA}{cmH\textsubscript{2}O\xspace}      % cmH2O
+\newcommand{\Paw}{$P_{\mathrm{aw}}$\xspace}          % presión en la vía aérea
+\newcommand{\Vt}{$V_t$\xspace}                       % volumen corriente
+\newcommand{\Plim}{$P_{\text{lím}}$\xspace}          % límite de presión pico
+\newcommand{\cod}[1]{\texttt{#1}}                    % código, tramas, archivos
+
+% --- Marcas de trabajo (se quitan antes de entregar) -------------------------
+% \pendiente{...}: recuadro visible con lo que falta. Buscar "\pendiente" antes
+% de la entrega: no debe quedar ninguno.
+\newcommand{\pendiente}[1]{%
+  \par\noindent\fcolorbox{orange!70!black}{orange!8}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Pendiente:} #1}}\par}
+
+\begin{document}
+\input{portada}
+\setcounter{page}{2}
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+
+% --- Cuerpo ------------------------------------------------------------------
+% Responsable de cada archivo según el roadmap del grupo:
+%   01-05, 11-14 y 15: carril de diseño y documentación
+%   06, 07 y 10: carril de firmware
+%   08 y 09: carril de procesamiento
+\clearpage \input{secciones/01_introduccion}
+\clearpage \input{secciones/02_requisitos_clinicos}
+\clearpage \input{secciones/03_diseno_neumatico}
+\clearpage \input{secciones/04_acondicionamiento}
+\clearpage \input{secciones/05_esquema_electrico}
+\clearpage \input{secciones/06_firmware}
+\clearpage \input{secciones/07_alarmas}
+\clearpage \input{secciones/08_protocolo}
+\clearpage \input{secciones/09_procesamiento}
+\clearpage \input{secciones/10_calibraciones}
+\clearpage \input{secciones/11_resultados}
+\clearpage \input{secciones/12_rmvs}
+\clearpage \input{secciones/13_alcance}
+\clearpage \input{secciones/14_ia_futura}
+\clearpage \input{secciones/15_conclusiones}
+
+\clearpage
+\input{referencias}
+
+% --- Anexos ------------------------------------------------------------------
+\clearpage \input{anexos/a1_esquema_electrico}
+\clearpage \input{anexos/a2_lista_materiales}
+\clearpage \input{anexos/a3_limpieza_o2}
+\clearpage \input{anexos/a4_procedimientos_construccion}
+\clearpage \input{anexos/a5_matriz_rmvs}
+\clearpage \input{anexos/a6_uso_ia}
+
+\end{document}

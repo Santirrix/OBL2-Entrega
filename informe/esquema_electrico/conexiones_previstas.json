@@ -983,7 +983,7 @@
    "control.kicad_sch"
   ],
   [
-   "+13V8",
+   "+V_VALV",
    [
     [
      "U203",

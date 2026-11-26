@@ -1,0 +1,77 @@
+% Carril de diseño y documentación (fase 8).
+% Fuentes: Diseño/fase8_esquema_electrico.md; esquema en ../esquema_electrico/.
+\section{Esquema Eléctrico}
+\label{sec:electrico}
+
+El esquema se dibujó en KiCad~9, en una hoja raíz con los bloques y la asignación de pines, y cuatro hojas jerárquicas: potencia y respaldo, control y actuadores, sensores y acondicionamiento, y enlace con la Raspberry Pi. Las cinco hojas se reproducen en el Anexo~1.
+
+\subsection{Asignación de Pines}
+\label{sec:pines}
+
+En el siguiente cuadro se detalla la asignación de pines del Arduino Uno. En él, UART designa el puerto serie asíncrono (\en{Universal Asynchronous Receiver-Transmitter}), y PWM, la modulación por ancho de pulso (\en{Pulse Width Modulation}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{|c|>{\raggedright\arraybackslash}p{7.0cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+    \hline
+    \textbf{Pin} & \textbf{Uso} & \textbf{Periférico} \\
+    \hline
+    D0, D1 & UART hacia el banco (USB) & USART0 \\
+    \hline
+    D2 & Red presente (bajo = presente) & Entrada digital \\
+    \hline
+    D3 & Orden del piloto, PWM de 0 a 255 & Timer2, 31,37~kHz \\
+    \hline
+    D4, D5, D6 & Válvulas de oxígeno, de aire e inspiratoria & Salidas digitales \\
+    \hline
+    D7 & \en{Buzzer} de falla del sistema & Salida digital \\
+    \hline
+    D8, D9 & Recepción y transmisión hacia la Raspberry Pi & Timer1 (\cod{AltSoftSerial}) \\
+    \hline
+    D11, D12, D13 & Interruptor de encendido, 24~V presentes, retención de la alimentación & Entradas y salida digitales \\
+    \hline
+    A0, A1, A2 & Celda de oxígeno, presión en la vía aérea y del reservorio & ADC \\
+    \hline
+    A3 & Tensión de la batería (divisor de 100/33~k$\Omega$) & ADC \\
+    \hline
+    A4, A5 & Sensor de flujo SDP810 & I\textsuperscript{2}C \\
+    \hline
+  \end{tabular}
+  \caption{Asignación de pines del Arduino Uno.}
+  \label{tab:pines}
+\end{table}
+
+La asignación del Cuadro~\ref{tab:pines} sigue de cómo se repartieron los temporizadores. El Timer0 queda para \cod{millis()}. El Timer2 se dedica al PWM del piloto, por lo que el \en{buzzer} es activo y no usa \cod{tone()}. El Timer1 lo toma la biblioteca \cod{AltSoftSerial}, que usa D8 y D9. Se descartó \cod{SoftwareSerial} porque bloquea las interrupciones cerca de 1~ms por byte, y en ese tiempo llegan del banco hasta 25~bytes, mientras que la UART solo guarda dos.
+
+\subsection{Alimentación y Autonomía}
+\label{sec:alimentacion}
+
+Una fuente Mean Well PSC-100A-C de 13,8~V, con función de sistema de alimentación ininterrumpida (UPS), carga una batería de plomo-ácido de 12~V y 9~Ah y la conecta sin relés si falla la red~\cite{psc100}. Se descartó la batería de 7~Ah porque admite menos corriente de carga que los 2,5~A del cargador. Las válvulas de 24~V se alimentan con un convertidor aislado SD-25A-24~\cite{sd25}; con bobinas de 12~V, los 13,8~V del bus las habrían dejado un 15~\% por encima de su valor nominal. El mismo convertidor, ajustado a 23,5~V, alimenta el regulador E/P, que en su versión estándar admite de 15 a 24~V~\cite{md3100}. Así, la alimentación del regulador no depende de la carga de la batería y, si el convertidor falla, las válvulas quedan cerradas y el regulador ventea el piloto. Con las tres bobinas y el regulador, el convertidor trabaja al 73~\% de su corriente nominal, carga que su hoja de datos admite hasta unos 58~°C de ambiente. La Raspberry Pi tiene su propio convertidor aislado, así que la única unión de masa con el control pasa por el cable del enlace. El Arduino se alimenta por Vin con 9~V de un L7809, lo que desconecta el USB y hace que la referencia del ADC no dependa de él.
+
+La autonomía se calculó con la tabla de descarga del fabricante~\cite{rt1290}, dividiendo la potencia por 0,8 para una batería al fin de su vida y por 0,85 para temperatura baja, este último un supuesto del grupo. Con la carga media de 32,6~W, la autonomía es de 2,4~h con batería nueva y 88~min degradada. Con las tres válvulas siempre abiertas (48,8~W) baja a 51~min degradada. Todas superan los 20~min que exige RMVS001 (Elec.~2c).
+
+\subsection{Actuadores y Línea Piloto}
+\label{sec:actuadores}
+
+Cada válvula se acciona con un transistor de efecto de campo metal-óxido-semiconductor (MOSFET) IRLZ44N de nivel lógico, con 330~$\Omega$ de compuerta, un \en{pull-down} de 100~k$\Omega$ y un diodo UF4007 de rueda libre. Con 0,19~A, el transistor disipa unos 2~mW~\cite{irlz44n}. El piloto se comanda con el regulador E/P, que cierra el lazo de presión internamente; un solenoide proporcional cambiaría con la batería y la temperatura de la bobina. El PWM de D3 pasa por un filtro RC de dos polos y un LM358B de ganancia 1,5 hasta la entrada de 0 a 10~V del regulador. El Timer2 se configuró en fase correcta sin preescalador:
+\begin{equation}
+  f_{\mathrm{PWM}} = \frac{16~\mathrm{MHz}}{510} = 31{,}37~\mathrm{kHz}
+  \label{eq:pwm}
+\end{equation}
+Con los 490~Hz de fábrica, el mismo filtro dejaría 548~mV de rizado, unos 5,5~\cmA de PEEP. En LTspice, a 31,37~kHz el rizado fue de 0,16~mV y la salida se asentó en menos de un \en{tick}. La orden 255 dio 7,35~V con el bus en 13,8~V, en 10~V y en 9,5~V, el corte más bajo de la batería, y el error de ganancia lo corrige una calibración del piloto. Se eligió el LM358B porque su salida llega a 7,5~V aun con 9,5~V de alimentación y su \en{offset} equivale a 0,12~\cmA~\cite{lm358}.
+
+\subsection{Señales de Estado, Apagado Suave y Enlace}
+\label{sec:estado}
+\label{sec:enlace_fisico}
+
+La presencia de red se toma de un contacto de la fuente con \en{pull-up}, de modo que un cable cortado indica falla, que es el estado seguro. La presencia de los 24~V se lee en D12, porque sin ellos ninguna válvula abre. RMVS001 exige alarmar si la máquina se apaga ventilando (Mon.~1b). Por eso el interruptor es una señal: un MOSFET IRF4905 corta el bus, pero el Arduino lo retiene por D13 hasta que el operador confirma el fin de la ventilación, mientras suena el \en{buzzer}. Con un capacitor de 2,2~\textmu F en la compuerta, el pico de encendido simulado bajó de 143~A a 4,0~A.
+
+El ATmega328P necesita 3,0~V para leer un alto, la Raspberry Pi solo garantiza 2,9~V, y los 5~V del Arduino dañarían a la Raspberry Pi. Por eso se usó un conversor de nivel con dos BSS138, que en LTspice, con 100~pF de cable, subió en 0,98~\textmu s, poco frente a los 17~\textmu s o más de un bit. El \en{buzzer} de falla es activo, comandado por un BSS138 con \en{pull-up} en la compuerta, de modo que suena mientras el Arduino está en reinicio. El \en{firmware} lo apaga al arrancar, salvo después de un reinicio por \en{watchdog}. Las alarmas clínicas suenan en un parlante comandado por la Raspberry Pi, porque la norma IEC~60601-1-8~\cite{iec60601_1_8} exige pulsos con armónicos que un \en{buzzer} de frecuencia fija no genera.
+
+\subsection{Estado Seguro y Verificación}
+\label{sec:estado_seguro}
+\label{sec:verificacion_electrica}
+
+Durante un reinicio, los pines quedan en alta impedancia, y las resistencias de cada salida dejan las válvulas cerradas, el piloto en cero, con la espiración libre, y el \en{buzzer} sonando. Un circuito RC sostiene la retención de la alimentación entre 1,2 y 1,8~s, plazo dentro del cual el \en{firmware} debe volver a tomarla. Cabe destacar, sin embargo, que con un reinicio externo el cargador de arranque hace parpadear D13 y descarga esa retención, por lo que, si el interruptor está abierto en ese momento, el equipo se apaga. Este comportamiento del cargador es un supuesto que debe confirmarse en la placa. En modo clínico no hay USB conectado y el botón de reinicio queda dentro del gabinete, por lo que solo se llega a ese caso con el gabinete abierto. El control de reglas eléctricas (ERC) de KiCad no reportó errores. Además, el \en{script} \cod{verificar\_esquema.py} comparó el \en{netlist} red por red con las conexiones previstas, y no encontró diferencias. Ninguna corriente de pin supera los 15~mA. La compatibilidad electromagnética y la seguridad eléctrica según IEC~60601-1~\cite{iec60601_1} no se verificaron (sección~\ref{sec:alcance}).

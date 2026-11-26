@@ -1,0 +1,37 @@
+% =============================================================================
+% CARRIL DE PROCESAMIENTO (fase 6 del roadmap). Sección planificada, sin redactar.
+% La especificación completa es un entregable aparte; aquí va su resumen y la
+% justificación de las decisiones.
+%
+% Requisitos de la letra [consigna p. 9-10] y del manual [§4.6, §9.1]:
+%   - UART por GPIO, puerto serie por software en el Uno (AltSoftSerial, D8/D9,
+%     ver sección 5.1) y sus limitaciones de velocidad;
+%   - niveles distintos: conversor BSS138 (sección 5.6);
+%   - trama con encabezado, tipo, datos y checksum;
+%   - mensajes de configuración, telemetría y alarma;
+%   - confirmación de los parámetros recibidos;
+%   - heartbeat: sin respuesta, el control sigue con la última configuración
+%     válida y dispara COM_FALLA con el buzzer de falla en continuo;
+%   - el tick viaja en telemetría, alarmas y eventos (lo exige el log);
+%   - en modo ingeniería el control manda al banco la misma telemetría.
+% Dato para la velocidad: las T solas son ~800 B/s (25/s x ~32 B).
+% =============================================================================
+\section{Protocolo de Comunicación}
+\label{sec:protocolo}
+
+\pendiente{Sección a cargo del carril de procesamiento. Ver los comentarios del archivo \cod{secciones/08\_protocolo.tex} para el contenido previsto.}
+
+\subsection{Capa Física y Velocidad}
+% Velocidad elegida y por qué (presupuesto de bytes por segundo, límites de
+% AltSoftSerial, carga del lazo del Uno), configuración de la UART de la RPi.
+
+\subsection{Formato de Trama}
+% Encabezado, tipo, longitud, datos, checksum; ejemplo de trama.
+
+\subsection{Tipos de Mensaje}
+% Configuración, confirmación, telemetría, resumen por respiración, alarma,
+% evento técnico, heartbeat. Cuadro con campos y frecuencia de cada uno.
+
+\subsection{Confirmación de Parámetros y Heartbeat}
+% Secuencia de cambio de parámetro (con diagrama), plazos, reintentos,
+% comportamiento ante la pérdida del enlace en cada extremo.

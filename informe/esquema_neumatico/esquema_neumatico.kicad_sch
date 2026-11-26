@@ -5247,7 +5247,7 @@
 			)
 		)
 	)
-	(text "Termo inox. 1,0 L (D-008, D-015)\nbanda 0,6–0,8 bar (D-022)\nprueba hidrost. 1,6 bar (D-066)"
+	(text "Termo inox. 1,0 L (D-008, D-015)\nrepone bajo 0,8 bar (D-022)\nprueba hidrost. 1,6 bar (D-066)"
 		(exclude_from_sim no)
 		(at 185 107.5 0)
 		(effects

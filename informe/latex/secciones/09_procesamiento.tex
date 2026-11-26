@@ -1,0 +1,38 @@
+% =============================================================================
+% CARRIL DE PROCESAMIENTO (fases 6 y 7 del roadmap). Sección planificada.
+%
+% Requisitos de la letra [consigna p. 8-9] y del manual [§9]:
+%   - GUI con distribución fija: franja de alarmas arriba (rojo alta, amarillo
+%     media), valores medidos a la izquierda, curvas de presión, flujo y volumen
+%     apiladas en el centro, comandos a la derecha (iniciar, detener, silenciar,
+%     límites de alarma), parámetros abajo (tocar, modificar, confirmar);
+%   - alarmas clínicas con los patrones de IEC 60601-1-8 por el parlante (GPIO18);
+%   - log JSON Lines con fecha, tick, origen, tipo, codigo, estado, detalle y
+%     usuario; prueba de integración con comparar_logs.py.
+% Propuestas de diseño ya pasadas a este carril: peso predicho y Vt sugerido de
+% 6 mL/kg (sección 2.2), presión de distensión resaltada sobre 15 cmH2O sin
+% alarma, confirmación explícita de Plím > 35 cmH2O, consumo de O2 estimado
+% (D-031), apagado suave (sección 5.5).
+% Lo que la sección 14 (IA) necesita de esta app: registro estructurado de las
+% curvas con frecuencia de muestreo y unidades declaradas, y una API.
+% =============================================================================
+\section{Módulo de Procesamiento}
+\label{sec:procesamiento}
+
+\pendiente{Sección a cargo del carril de procesamiento. Ver los comentarios del archivo \cod{secciones/09\_procesamiento.tex} para el contenido previsto.}
+
+\subsection{Arquitectura de la Aplicación}
+% Lenguaje, bibliotecas, hilos o procesos, manejo del puerto serie.
+
+\subsection{Interfaz Gráfica}
+% Captura de pantalla con la distribución que exige la letra; flujo de cambio
+% de parámetros con confirmación; ayudas clínicas (peso predicho, Vt sugerido).
+
+\subsection{Alarmas Sonoras}
+% Patrones de IEC 60601-1-8 por prioridad, silencio y su duración.
+
+\subsection{Registro de Eventos}
+% Formato del log, eventos que se registran, ejemplo de líneas.
+
+\subsection{Prueba de Integración}
+% Montaje, corrida, salida de comparar_logs.py y su análisis.

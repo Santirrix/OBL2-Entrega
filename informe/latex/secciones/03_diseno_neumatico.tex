@@ -1,0 +1,151 @@
+% Carril de diseño y documentación (fases 1 y 8).
+% Fuentes: Diseño/fase1_diseno.md §2; Diseño/fase8_esquema_neumatico.md;
+% scripts dimensionado.py, verificacion_banco.py y neumatica_calculos.py.
+\section{Diseño Neumático}
+\label{sec:neumatica}
+
+En esta sección se presentan la arquitectura neumática, su dimensionado y su verificación. Todos los cálculos usan las ecuaciones y constantes del banco, que actúa como planta y es el mismo en la evaluación~\cite{manualbanco}.
+
+\subsection{Arquitectura}
+\label{sec:arquitectura_neumatica}
+
+El esquema completo, en simbología ISO~1219-1~\cite{iso1219}, se muestra en la Figura~\ref{fig:esquema_neumatico}, al final de esta sección. Cada gas pasa por una trampa de agua, un filtro coalescente, un regulador, un antirretorno, una restricción fija (oído) y una válvula \en{on-off}, y ambos descargan en un reservorio rígido con transductor y alivio. Del reservorio, el gas atraviesa la válvula inspiratoria, la celda de oxígeno y un filtro antibacteriano hacia un circuito de una rama. Junto al paciente se ubican la válvula espiratoria, comandada por la línea piloto, y el sensor de flujo proximal. La línea piloto se alimenta de ambos gases a través de una válvula selectora y un regulador electroneumático.
+
+La \FiO se fija por proporción de tiempos. Cuando el reservorio baja de 0,8~bar, el control abre la válvula de oxígeno o la de aire, nunca ambas, en la proporción que corresponde a la \FiO, y la celda corrige esa proporción en lazo cerrado. Para que la proporción de tiempos sea también de volúmenes, el caudal de cada línea debe ser independiente de la presión del reservorio. Esto se logra con flujo estrangulado (\en{choked}) en los oídos, que ocurre cuando se cumple la condición de la izquierda, y en ese régimen el caudal másico vale:
+\begin{equation}
+  \frac{p_2}{p_1} \leq \left(\frac{2}{\gamma + 1}\right)^{\frac{\gamma}{\gamma - 1}} \approx 0{,}528
+  \qquad\qquad
+  \dot{m} = C_d \, A \, p_1 \sqrt{\frac{\gamma}{R_g T}} \left(\frac{2}{\gamma + 1}\right)^{\frac{\gamma + 1}{2(\gamma - 1)}}
+  \label{eq:orificio}
+\end{equation}
+Donde $p_1$ y $p_2$ son las presiones absolutas antes y después del orificio, $\gamma = 1{,}4$, $C_d = 0{,}8$ es el coeficiente de descarga del banco, $A$ el área, $R_g$ la constante del gas y $T = 293{,}15$~K. El caudal resulta proporcional a la presión de entrada y no depende del reservorio.
+
+\subsection{Demandas Extremas y Dimensionado}
+\label{sec:demandas}
+\label{sec:dimensionado}
+
+La combinación de los extremos del Cuadro~\ref{tab:parametros} fija las demandas. El volumen minuto máximo es de 22,3~L/min, contando lo que comprime el circuito, que cada línea debe superar sola. El tiempo inspiratorio mínimo es de 0,5~s (30~rpm con I:E 1:3), por lo que 600~mL exigen unos 80~L/min de flujo medio. El pico de flujo admisible es de 100,0~L/min con oxígeno y 103,9~L/min con aire, el 84~\% de la saturación del sensor de flujo en el peor juego de sensores; el 16~\% restante es un margen supuesto para el error de cero y el ruido. Como las válvulas solo cambian al comienzo de cada \en{tick} de 10~ms, cada \en{tick} de apertura de la válvula inspiratoria entrega entre 13 y 16~mL, lo que limita la resolución del volumen.
+
+Los ocho parámetros de \cod{equipo.json} se obtuvieron con el \en{script} \cod{dimensionado.py}, que reimplementa las ecuaciones del banco sobre la envolvente de la sección~\ref{sec:envolvente}. Se resumen en el Cuadro~\ref{tab:equipo}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{5.1cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{7.9cm}|}
+    \hline
+    \textbf{Parámetro} & \textbf{Valor} & \textbf{Criterio} \\
+    \hline
+    \cod{regulador\_aire\_bar}, \cod{regulador\_o2\_bar} & 2,5 & Flujo estrangulado hasta el tope del reservorio: al menos 2,42~bar manométricos \\
+    \hline
+    \cod{oido\_aire\_mm}, \cod{oido\_o2\_mm} & 1,70 & 75,0~L/min de aire y 71,4~L/min de \Ot, para reponer el reservorio durante la inspiración \\
+    \hline
+    \cod{volumen\_reservorio\_l} & 1,0 & Termo de acero inoxidable de 1~L, el más común en plaza \\
+    \hline
+    \cod{alivio\_reservorio\_bar} & 0,865 & Encima de la presión máxima en servicio (0,817~bar) y debajo de la saturación del transductor con una línea trabada abierta \\
+    \hline
+    \cod{orificio\_inspiratorio\_mm} & 2,75 & Menor diámetro que deja una pausa de al menos 50~ms en la esquina \\
+    \hline
+    \cod{presion\_max\_piloto\_cmh2o} & 75 & \Plim máximo más 5~\cmA; 0,29~\cmA por cuenta \\
+    \hline
+    \cod{alivio\_circuito\_cmh2o} & 76 & Con $\pm$5~\% de tolerancia, abre entre 72,2 y 79,8~\cmA \\
+    \hline
+  \end{tabular}
+  \caption{Valores de \cod{equipo.json} y criterio con el que se obtuvo cada uno.}
+  \label{tab:equipo}
+\end{table}
+
+Con 2,5~bar, los reguladores mantienen el flujo estrangulado hasta 0,8~bar en el reservorio, según la Ecuación~\ref{eq:orificio}, y quedan por debajo de la red hospitalaria de oxígeno (Gas~1b). Si la red baja de ese valor, el caudal cae en forma gradual, y el control lo detecta por la velocidad de llenado. Los oídos se dimensionaron para 75~L/min, porque con un reservorio de 1~L la línea debe reponer durante la inspiración: con 45~L/min, la esquina solo se cumplía con márgenes nulos. Ambos oídos tienen el mismo diámetro, y el control usa el caudal calibrado de cada línea, no el calculado.
+
+Con un reservorio de 1~L, la \FiO se renueva en unos 12~s, la mitad que con uno de 2~L. Su alivio no debe abrir en servicio, porque eso falsearía la calibración por llenado, y con una línea trabada abierta debe estabilizar la presión debajo de la saturación del transductor: con $\pm$5~\% de tolerancia, el peor caso es 1,033~bar, frente a 1,039~bar de saturación. Para el orificio inspiratorio se recorrieron diámetros de 2,50 a 3,20~mm. Se eligió 2,75~mm, el menor que deja una pausa de al menos 50~ms en la esquina (58~ms), con un pico de 97,1~L/min. Ese pico se da con aire, cuyo límite es de 103,9~L/min, ya que el oxígeno, más denso, da un caudal un 5~\% menor. Se trató el pico como límite duro, porque un sensor saturado mide mal el volumen, y la pausa como límite blando.
+
+El piloto máximo, de 75~\cmA, mantiene cerrada la válvula espiratoria durante la inspiración y da una resolución de 0,29~\cmA por cuenta. El límite de presión no lo garantiza este margen, porque la presión puede subir 11,1~\cmA en un \en{tick}. Lo garantiza el corte predictivo del control. RMVS001 exige una válvula mecánica de seguridad que abra a 80~\cmA (Vent~3d, requisito obligatorio). Con la tolerancia de $\pm$5~\% de una válvula comercial, eso exige ajustarla en 76~\cmA, de modo que abra entre 72,2 y 79,8~\cmA, siempre por encima del \Plim máximo de 70~\cmA.
+
+\subsection{Componentes}
+\label{sec:componentes_neumaticos}
+
+Cada pieza se buscó primero en plaza, después un equivalente de plaza, y solo como último recurso en el exterior. La lista completa está en el Anexo~2.
+
+\subsubsection{Líneas de Gas}
+
+Cada línea tiene una trampa de 5~\textmu m y un filtro coalescente de 0,3~\textmu m, reguladores de oxígeno para soldadura según ISO~2503~\cite{iso2503}, que vienen limpios para oxígeno, y antirretornos de soplete según ISO~5175-2~\cite{iso5175}. Estos impiden que el oxígeno del reservorio pase a la red de aire si una válvula se traba abierta. El caudal varía un 1~\% cada 0,035~bar en la entrada del oído, por lo que el regulador se ajusta mirando un manómetro en esa entrada, con un tramo de cobre de 3/8'' de hasta 1~m. Las válvulas son SMC VX214 de 3~mm, de latón y fluoroelastómero (FKM), con bobina de 24~V, que reducen el caudal de la línea como máximo un 0,1~\%~\cite{smcvx}.
+
+\subsubsection{Reservorio}
+
+Es un termo de acero inoxidable con el tapón reemplazado por un disco mecanizado con pasamuros. Como no es un recipiente certificado, se especificó una prueba hidrostática a 1,6~bar. Como alivio se eligió una Generant VRV preajustada a 0,865~bar y limpia para oxígeno. Se descartó la Swagelok RL3, cuya repetibilidad de $\pm$0,20~bar excede la ventana admisible.
+
+\subsubsection{Válvula Inspiratoria y Circuito}
+
+El orificio de 2,75~mm del banco se reproduce con una VX214 de 5~mm en serie con un orificio fijo OR3. Si la válvula estuviera sola, pasarían 226~L/min y el sensor saturaría. Con un OR3 de 2,85~mm, calculado en toda la banda de servicio, el conjunto entrega entre $-1{,}4$ y $+3{,}9$~\% respecto del banco, con pausa mínima de 53~ms y pico de 100,7~L/min con aire, debajo de los 103,9~L/min admisibles. En una construcción, el OR3 se ajusta midiendo el conjunto (Anexo~4). El sensor de flujo es el Hamilton 281637, de 0 a 180~L/min y menos de 11~mL de espacio muerto~\cite{hamilton}, con las tomas por tubo hasta la placa. El alivio del circuito es una Circle Seal D500-2M preajustada a 76~\cmA (1,08~psig), que abre entre 72,2 y 79,8~\cmA. Por lo tanto, cumple Vent~3d tal como está redactado. En el ensayo de alivio de RMVS001, con el límite en 70~\cmA y el extremo del paciente ocluido, la presión queda limitada por el corte predictivo del control, que además activa la alarma, por lo que no alcanza los 80~\cmA.
+
+Adicionalmente, se analizó una falla que RMVS001 no exige: la válvula inspiratoria trabada abierta con el paciente ocluido. En ese caso, una válvula de resorte casi no descarga cerca de su apertura, y la presión la fija la válvula espiratoria con el piloto alto, en unos 82,3~\cmA. Esa presión se mantiene solo hasta que actúa la protección eléctrica. Si la presión supera \Plim más 2~\cmA con la válvula inspiratoria mandada a cerrar, el control lleva el piloto a cero y la presión baja a 8,6~\cmA, y si el control está colgado, el \en{watchdog} reinicia el Arduino, que deja la válvula cerrada y el piloto en cero (sección~\ref{sec:estado_seguro}). Esta limitación se declara en la sección~\ref{sec:alcance}.
+
+Cabe destacar, sin embargo, que el catálogo de Circle Seal advierte que la tolerancia supera el $\pm$5~\% con ajustes de 1~psi o menos, y 1,08~psig está a solo un 8~\% de ese umbral. Además, la primera apertura después de mucho tiempo sin actuar puede ser más alta. Por esto, en una construcción, la válvula se acepta solo si en el ensayo de primera apertura del Anexo~4 abre a 80~\cmA o menos.
+
+\subsubsection{Línea Piloto}
+
+Un regulador electroneumático (E/P) Marsh Bellofram MD3100, de 0 a 10~V y 0 a 101,6~\cmA, fija la presión piloto. Al principio, este regulador tomaba gas solo de la línea de aire, y una falla del aire dejaba el piloto en cero: la válvula espiratoria se abría y el paciente dejaba de ser ventilado. El banco no muestra esta falla. Por eso se agregó una selectora alimentada desde el aire a 1,2~bar y desde el oxígeno a 0,6~bar, que solo deja pasar oxígeno si cae el aire.
+
+\subsection{Materiales y Compatibilidad con Oxígeno}
+\label{sec:materiales_o2}
+
+Según la norma AIGA~012/19 de la \en{Asia Industrial Gases Association}~\cite{aiga012}, toda superficie que vea más de 23,5~\% de oxígeno debe estar limpia para ese servicio, lo que alcanza a todo lo que está aguas abajo de los antirretornos y a la línea de oxígeno. Siguiendo AIGA~021/20~\cite{aiga021}, se usaron cobre, latón y acero inoxidable de pared fina, y se excluyó el aluminio. Entre los no metálicos se prefirieron el politetrafluoroetileno (PTFE) y el FKM, que tienen las temperaturas de autoignición más altas~\cite{smith2009}. Se aceptaron tres excepciones, declaradas en la matriz de cumplimiento: el aluminio y el nitrilo del regulador E/P y de la selectora, que solo reciben oxígeno si falla el aire; las válvulas SMC, cuyo catálogo no lista el oxígeno; y los tubos de policloruro de vinilo (PVC) del sensor Hamilton, que no conducen gas al paciente. La limpieza se detalla en el Anexo~3.
+
+\subsection{Verificación con el Simulador del Banco}
+\label{sec:verificacion_neumatica}
+
+Los valores del Cuadro~\ref{tab:equipo} se probaron sin modificar el simulador del banco (\cod{verificacion\_banco.py}), sobre la envolvente completa. Como el \en{firmware} todavía no existía, se usó un controlador mínimo en Python. Ese controlador lee los valores reales del simulador, por lo que sirve para ejercitar la neumática, pero no reemplaza la verificación del \en{firmware}. Los resultados se presentan en el Cuadro~\ref{tab:verificacion_neumatica}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\centering\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{5.0cm}|>{\centering\arraybackslash}p{2.3cm}|}
+    \hline
+    \textbf{Verificación} & \textbf{Predicción} & \textbf{Simulador del banco} & \textbf{Criterio} \\
+    \hline
+    Presión máxima del reservorio & $\leq$ 0,813~bar & 0,817~bar; el alivio no abrió & $<$ 0,822~bar \\
+    \hline
+    Pausa en la esquina & 58~ms & 60~ms & $\geq$ 50~ms \\
+    \hline
+    Pico de flujo inspiratorio & 97,1~L/min & 96,9~L/min & $\leq$ 103,9~L/min \\
+    \hline
+    Presión máxima en la vía aérea & -- & 69,6~\cmA & $\leq$ 70~\cmA \\
+    \hline
+    Fallas de gas (total, 1,5 y 1,0~bar) & -- & 90 de 90 detectadas en 0,2 a 10,5~s & $\leq$ 60~s \\
+    \hline
+    Desconexión en 8 fases del ciclo & -- & 480 de 480 detectadas en 0,5 a 2,0~s & $\leq$ 3~s \\
+    \hline
+    Alarmas falsas sin evento & -- & 0 en 378 corridas & 0 \\
+    \hline
+  \end{tabular}
+  \caption{Verificación del diseño neumático con el simulador del banco y el controlador mínimo.}
+  \label{tab:verificacion_neumatica}
+\end{table}
+
+Todos los valores cumplen su criterio. Además, las predicciones coinciden con el simulador dentro de 5~mbar y 2~ms. La estrategia de reposición resultó determinante: con una histéresis de 0,6 a 0,8~bar, la pausa en la esquina cae a 30~ms. La auto-PEEP máxima en los pacientes forzados a 6~rpm fue de 2,16~\cmA. En la prueba de aspiración cerrada de RMVS001, la presión caía a entre $-66$ y $-98$~\cmA sin compensar, y no bajó de 6,72~\cmA con la compensación de PEEP. Con un \Vt de 400~mL, el 91~\% de los ciclos quedó dentro de $\pm$10~mL (Vent~7a), con un error mediano de 4,2~mL. El resultado que cuenta es el del \en{firmware} (sección~\ref{sec:resultados}).
+
+\subsection{Requisitos que el Diseño Impone al Control}
+\label{sec:requisitos_control}
+
+El dimensionado solo funciona si el control cumple lo siguiente. Los umbrales son supuestos del grupo:
+
+\begin{itemize}
+  \item \textbf{Reposición:} El reservorio se repone siempre que esté por debajo de 0,8~bar, también durante la inspiración.
+  \item \textbf{Entrega pulsada:} Con resistencias altas, la válvula inspiratoria se pulsa y el volumen se reparte en el tiempo inspiratorio menos 150~ms. Esto es necesario porque un orificio fijo no cubre desde 27 hasta 80~L/min.
+  \item \textbf{Corte predictivo:} La válvula no se abre si la presión actual más la subida del último \en{tick} alcanza \Plim. Durante la entrega, nunca queda cerrada 25 \en{ticks} seguidos, porque el banco cuenta una respiración nueva a los 30.
+  \item \textbf{Rampa del piloto:} En la espiración, el piloto vale $\max(\mathrm{PEEP},\ P_{\mathrm{aw}} - 7{,}5~\mathrm{cmH_2O})$, lo que limita el flujo a unos 90~L/min. Sin la rampa, el flujo llegaba a unos 150~L/min y saturaba el sensor.
+  \item \textbf{Falla de gas:} La velocidad de llenado del reservorio se compara con la calibrada. Por debajo del 70~\% se activa la alarma, por debajo del 30~\% la línea se bloquea, y desde el 90~\% se normaliza.
+  \item \textbf{Compensación de PEEP:} Si la presión cae rápido por debajo de la PEEP, la válvula inspiratoria se abre de a un \en{tick}, nunca dos seguidos.
+\end{itemize}
+
+% El esquema apaisado fuerza un salto de página; al final de la sección el
+% salto coincide con el \clearpage de la sección siguiente.
+\begin{landscape}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{esquema_neumatico.pdf}
+  \caption{Esquema neumático del respirador, en simbología ISO~1219-1. Las líneas llenas son de trabajo y las de trazos, de pilotaje o medición. El recuadro a trazos encierra lo que el banco no modela.}
+  \label{fig:esquema_neumatico}
+\end{figure}
+\end{landscape}

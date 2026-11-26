@@ -1,0 +1,34 @@
+% =============================================================================
+% CARRIL DE FIRMWARE (fase 5 del roadmap). Sección planificada, sin redactar.
+%
+% El roadmap pide que la tabla de alarmas (condición, umbral, persistencia,
+% resolución, prioridad y respuesta) "va tal cual al informe".
+% Alarmas mínimas de la letra [consigna p. 5-6] y códigos del banco [manual §4.7]:
+%   PAW_ALTA, PAW_BAJA, PEEP_BAJA, APNEA, VT_ALTO, VT_BAJO, FIO2_ALTA, FIO2_BAJA,
+%   GAS_FALLA, ALIM_FALLA, COM_FALLA.
+% El grupo define y justifica la prioridad (A/M/B) de cada una [manual §4.7].
+% Decisiones ya registradas que deben reflejarse: D-028 (falla de gas),
+% D-029 (PAW_ALTA), D-067 (desconexión y supresiones), D-068 (detector de
+% desconexión), D-069 (compensación de PEEP).
+% Patrones sonoros por prioridad: IEC 60601-1-8 (los emite el procesamiento);
+% buzzer del control reservado a fallas del sistema.
+% =============================================================================
+\section{Alarmas}
+\label{sec:alarmas}
+
+\pendiente{Sección a cargo del carril de \en{firmware}. Ver los comentarios del archivo \cod{secciones/07\_alarmas.tex} para el contenido previsto.}
+
+\subsection{Criterio de Prioridades}
+% Justificación clínica de la prioridad alta, media o baja de cada alarma.
+
+\subsection{Condiciones de Activación y Resolución}
+% Cuadro: código, condición, umbral, persistencia, resolución, prioridad y
+% respuesta del equipo. Justificación de cada umbral.
+
+\subsection{Supresiones entre Alarmas}
+% PAW_BAJA suprime VT_* y PEEP_BAJA; PAW_ALTA suprime VT_BAJO; GAS_FALLA
+% suprime FIO2_*. Por qué, y relación con ALARMAS_ESPERADAS del banco.
+
+\subsection{Alarmas del Sistema y Buzzer del Control}
+% COM_FALLA, watchdog, falla de la alimentación de las válvulas, apagado en
+% ventilación: qué suena dónde y cómo se silencia.
