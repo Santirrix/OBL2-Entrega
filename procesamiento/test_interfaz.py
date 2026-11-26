@@ -49,6 +49,7 @@ def snapshot(
 
 
 R = trama("R", 364, 148, 79, 78, 397, 390, 200, 24)
+T = trama("T", 360, 52, 310, 120, "I")
 
 
 @pytest.fixture(scope="module")
@@ -87,6 +88,7 @@ def test_arranca_sin_datos_y_sin_poder_cambiar_parametros(ventana: Ventana) -> N
 
 def test_muestra_los_parametros_que_informa_el_control(ventana: Ventana) -> None:
     ventana.recibir(*P)
+    ventana.recibir(*T)
     ventana._vigilar()
     assert "Recibiendo" in ventana.estado_enlace.text()
     assert ventana.botones["vt_ml"].text() == "Vt\n400 mL"
@@ -133,10 +135,12 @@ def test_alarma_del_control(ventana: Ventana) -> None:
 
 def test_sin_datos_no_muestra_valores_viejos(ventana: Ventana) -> None:
     ventana.recibir(*P)
+    ventana.recibir(*T)
     ventana._vigilar()
     ventana.recibir(*R)
     assert ventana.valores["Ppico"].text() == "14,8"
     ventana.ultima_trama -= 5  # 5 s sin tramas
+    ventana.ultima_t -= 5
     ventana._vigilar()
     assert "SIN DATOS" in ventana.estado_enlace.text()
     assert all(v.text() == "—" for v in ventana.valores.values())
@@ -387,3 +391,19 @@ def test_muestra_y_registra_el_estado_del_equipo(ventana: Ventana) -> None:
     assert "VINSP" not in ventana.aviso.text()
     filas = [f["detalle"] for f in log(ventana) if f["codigo"] == "ESTADO_EQUIPO"]
     assert filas == [{"bits": 2, "activos": ["VINSP trabada"]}, {"bits": 0, "activos": []}]
+
+
+def test_con_s_pero_sin_t_hay_enlace_pero_no_medidas(ventana: Ventana) -> None:
+    """El S llega cada 500 ms aunque no haya curvas (por ejemplo, después del fin de la ventilación)."""
+    ventana.recibir(*snapshot())
+    ventana.recibir(*T)
+    ventana._vigilar()
+    ventana.recibir(*R)
+    assert "Recibiendo" in ventana.estado_enlace.text() and ventana.valores["Ppico"].text() == "14,8"
+    ventana.ultima_t -= 2  # 2 s sin T, pero los S siguen llegando
+    ventana.recibir(*snapshot(id_=2))
+    ventana._vigilar()
+    assert "sin medidas" in ventana.estado_enlace.text()
+    assert all(v.text() == "—" for v in ventana.valores.values()) and not ventana.x
+    assert ventana.botones["vt_ml"].isEnabled()  # con enlace se pueden cambiar parámetros: hay S para la C
+    assert [f["codigo"] for f in log(ventana) if f["tipo"] == "sistema"][-2:] == ["DATOS_OK", "SIN_MEDIDAS"]

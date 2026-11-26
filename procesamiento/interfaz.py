@@ -50,6 +50,9 @@ from uart3 import EQUIPO
 
 VENTANA_S = 10  # un ciclo dura hasta 10 s (f = 6 rpm): las curvas muestran 10 s
 SIN_DATOS_S = 1.0  # sin tramas por más de 1 s: la pantalla deja de mostrar valores
+# Qué llega del control: T (medidas), solo S y otras tramas (enlace) o nada. Cada cambio queda en el log.
+MEDIDAS, ENLACE, NADA = "medidas", "enlace", "nada"
+CODIGO_DATOS = {MEDIDAS: "DATOS_OK", ENLACE: "SIN_MEDIDAS", NADA: "SIN_DATOS"}
 AVISO_CAMBIO = {
     enlace.RECHAZADO: "El control rechazó el cambio: siguen los parámetros que se ven en pantalla.",
     enlace.DESCONOCIDO: "El control no confirmó el cambio en 3 s. Puede haberse aplicado o no: revisá los "
@@ -242,8 +245,9 @@ class Ventana(QMainWindow):
         self.alarmas = Alarmas()
         self.parametros: dict[str, int] = {}  # los aplicados, según el último S, K, N o P del control
         self.ultimo_tick: int | None = None
-        self.ultima_trama = 0.0
-        self.con_datos: bool | None = None
+        self.ultima_trama = 0.0  # cualquier trama: hay enlace
+        self.ultima_t = 0.0  # una T: hay medidas
+        self.datos: str | None = None  # MEDIDAS, ENLACE o NADA
         self.firmware = "—"
         self.evento = ""
         self.equipo = 0  # bits del estado del equipo del último S
@@ -344,6 +348,7 @@ class Ventana(QMainWindow):
         if isinstance(c.get("tick"), int):
             self.ultimo_tick = c["tick"]
         if tipo == "T":
+            self.ultima_t = self.ultima_trama
             self._curvas(c)
         elif tipo == "R":
             self._medidos(c)
@@ -416,7 +421,7 @@ class Ventana(QMainWindow):
 
     # ---------------------------------------------------------------- pintar
     def _pintar_parametros(self) -> None:
-        habilitar = bool(self.parametros) and bool(self.con_datos) and self.pendiente is None
+        habilitar = bool(self.parametros) and self.datos in (MEDIDAS, ENLACE) and self.pendiente is None
         for campo, boton in self.botones.items():
             valor = self.parametros.get(campo)
             boton.setText(f"{NOMBRE_PARAMETRO[campo]}\n{'—' if valor is None else a_pantalla(campo, valor)}")
@@ -434,7 +439,7 @@ class Ventana(QMainWindow):
         avisos = [aviso_plim(self.alarmas.activas())]
         if self.pendiente is not None:
             avisos.append("Esperando que el control confirme el cambio…")
-        if self.equipo and self.con_datos:
+        if self.equipo and self.datos in (MEDIDAS, ENLACE):
             avisos.append("⚠ Equipo: " + ", ".join(n for b, n in enumerate(EQUIPO) if self.equipo >> b & 1))
         if not self.hay_sonido:  # que nunca pase desapercibido: las alarmas no van a sonar
             avisos.append("⚠ Sin sonido de alarma: no hay PWM (¿fuera de la RPi o falta el overlay?)")
@@ -462,9 +467,12 @@ class Ventana(QMainWindow):
             self.banner.setStyleSheet(f"color: {fondo}; font-size: 20px; font-weight: 500;")
 
     def _pintar_enlace(self) -> None:
-        if self.con_datos:
+        if self.datos == MEDIDAS:
             self.estado_enlace.setText("● Recibiendo datos")
             self.estado_enlace.setStyleSheet(f"color: {CURVAS['vol'][1]};")
+        elif self.datos == ENLACE:
+            self.estado_enlace.setText("● Enlace, sin medidas")
+            self.estado_enlace.setStyleSheet(f"color: {RESALTE};")
         else:
             self.estado_enlace.setText("✕ SIN DATOS DEL CONTROL")
             self.estado_enlace.setStyleSheet(f"background: {ALARMA['A'][0]}; color: #ffffff; font-weight: 500;")
@@ -473,12 +481,17 @@ class Ventana(QMainWindow):
         self.estado.setText(f"{self.puerto}  ·  fw {self.firmware}  ·  tick {tick}{evento}")
 
     def _vigilar(self) -> None:
-        """Cada 250 ms. Sin tramas por más de 1 s: no se muestran datos viejos (pantalla segura)."""
-        con_datos = time.monotonic() - self.ultima_trama < SIN_DATOS_S
-        if con_datos != self.con_datos:
-            self.con_datos = con_datos
-            self.registro.escribir(self.ultimo_tick, "procesamiento", "sistema", "DATOS_OK" if con_datos else "SIN_DATOS")  # fmt: skip
-            if not con_datos:
+        """Cada 250 ms. Sin T por más de 1 s no se muestran medidas viejas (pantalla segura), aunque sigan
+        llegando S: el S dice que hay enlace, no que haya curvas ni resúmenes nuevos."""
+        ahora = time.monotonic()
+        if ahora - self.ultima_trama >= SIN_DATOS_S:
+            datos = NADA
+        else:
+            datos = MEDIDAS if ahora - self.ultima_t < SIN_DATOS_S else ENLACE
+        if datos != self.datos:
+            self.datos = datos
+            self.registro.escribir(self.ultimo_tick, "procesamiento", "sistema", CODIGO_DATOS[datos])
+            if datos != MEDIDAS:
                 self._vaciar_curvas()
                 for valor in self.valores.values():
                     valor.setText("—")
