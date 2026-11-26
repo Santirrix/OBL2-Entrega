@@ -20,7 +20,7 @@ from dataclasses import dataclass
 import serial
 
 from parametros import PARAMETROS
-from uart3 import Decodificador, armar_cambio, armar_latido
+from uart3 import APAGADO_SOLICITADO, ESPERA_FIN, Decodificador, armar_cambio, armar_latido
 
 BAUDIOS = 38400  # UART3: D8/D9 del Uno, 8N1
 PLAZO_CAMBIO_S = 3.0  # el plazo del contrato para que el control conteste un cambio
@@ -116,18 +116,53 @@ class Cambios:
         self.al_resolver(Resultado(estado, pedidos, aplicados))
 
 
+class Apagado:
+    """Las confirmaciones del apagado suave (F y Q), que la pantalla pide y el enlace manda.
+
+    Se abre el interruptor: el S trae el bit 3 (apagado solicitado) y, si se estaba ventilando, el 4 (espera el fin
+    de la ventilación). La F confirma el fin y solo vale con el bit 4; la Q confirma que la RPi ya cerró su registro
+    y solo vale con el 3 sin el 4: después, el control corta la alimentación. Las dos se repiten con cada S que
+    corresponda, porque el control solo toma la que contesta a su último S. Si un S llega sin el bit 3 (volvieron a
+    cerrar el interruptor), se cancela todo. pedir_*() se llaman desde la pantalla; al_recibir_s(), desde el enlace.
+    """
+
+    def __init__(self) -> None:
+        self._fin = threading.Event()
+        self._apagado = threading.Event()
+
+    def pedir_fin(self) -> None:
+        """El operador confirmó el fin de la ventilación."""
+        self._fin.set()
+
+    def pedir_apagado(self) -> None:
+        """La RPi ya cerró su registro: el control puede cortar la alimentación."""
+        self._apagado.set()
+
+    def al_recibir_s(self, snapshot: dict[str, object]) -> bytes:
+        """Lo que hay que mandar después del latido de este S: la F, la Q o nada."""
+        equipo = int(snapshot["equipo"])
+        if not equipo & APAGADO_SOLICITADO:
+            self._fin.clear()
+            self._apagado.clear()
+            return b""
+        if equipo & ESPERA_FIN:
+            return armar_latido("F", snapshot) if self._fin.is_set() else b""
+        return armar_latido("Q", snapshot) if self._apagado.is_set() else b""
+
+
 def tramas(
     puerto: str,
     baudios: int = BAUDIOS,
     al_descartar: Callable[[str, str], None] | None = None,
     parar: threading.Event | None = None,
     cambios: Cambios | None = None,
+    apagado: Apagado | None = None,
 ) -> Iterator[tuple[str, dict[str, object]]]:
     """Devuelve (tipo, campos) por cada trama válida, en orden de llegada, y contesta cada S con su latido.
 
     Sin latidos por 1,5 s, el control da COM_FALLA y no acepta cambios de parámetros: por eso el latido sale
     acá, apenas llega el S, y no depende de la pantalla. Si se pasa cambios, después del latido sale la C de
-    la orden en curso, y las K/N la resuelven.
+    la orden en curso, y las K/N la resuelven. Si se pasa apagado, después del latido salen la F o la Q.
 
     Lo que no forma una trama válida se descarta y el enlace sigue; si se pasa al_descartar, se llama con
     (datos, motivo) por cada descarte, para registrarlo. Si el puerto no se puede abrir, lanza
@@ -144,7 +179,8 @@ def tramas(
                 for tipo, campos in decodificador.alimentar(datos):
                     if tipo == "S":
                         orden = cambios.al_recibir_s(campos) if cambios else None
-                        s.write(armar_latido("B", campos) + (orden or b""))
+                        confirmacion = apagado.al_recibir_s(campos) if apagado else b""
+                        s.write(armar_latido("B", campos) + (orden or b"") + confirmacion)
                     elif tipo in ("K", "N") and cambios:
                         cambios.al_recibir_respuesta(tipo, campos)
                     yield tipo, campos

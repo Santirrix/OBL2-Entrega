@@ -7,9 +7,19 @@ import time
 import pytest
 
 from arduino_falso import CORRIDA, Control, Corrida, cuerpo, leer_corrida, servir, tramas_de_corrida
-from enlace import ACEPTADO, DESCONOCIDO, NO_ENVIADO, RECHAZADO, Cambios, Resultado, tramas
+from enlace import ACEPTADO, DESCONOCIDO, NO_ENVIADO, RECHAZADO, Apagado, Cambios, Resultado, tramas
 from parametros import PARAMETROS
-from uart3 import DE_LA_RPI, Decodificador, armar_cambio, armar_d, armar_estado, armar_latido
+from uart3 import (
+    ALIMENTACION_LIBERADA,
+    APAGADO_SOLICITADO,
+    DE_LA_RPI,
+    ESPERA_FIN,
+    Decodificador,
+    armar_cambio,
+    armar_d,
+    armar_estado,
+    armar_latido,
+)
 
 # Registros con la forma de los JSONL del banco.
 REGISTROS = [
@@ -405,3 +415,73 @@ def test_corrida_real_de_agustina_completa_es_valida() -> None:
     vueltas = d.alimentar(b"".join(armar_d(cuerpo(tipo, campos)) for _, tipo, campos in corrida))
     assert descartadas == [] and vueltas == [(tipo, campos) for _, tipo, campos in corrida]
     assert len(corrida) > 1000 and {"P", "T", "R"} <= {tipo for _, tipo, _ in corrida}
+
+
+# ---------------------------------------------------------------- apagado (F y Q)
+def con_equipo(id_: int, equipo: int) -> dict[str, object]:
+    base = {c: v for c, v in ESPERADAS[0][1].items() if c != "tick"}
+    return Decodificador().alimentar(armar_estado("S", id_, 0, base, 0, equipo))[0][1]
+
+
+def test_la_f_sale_solo_si_el_operador_la_confirmo_y_el_control_espera_el_fin() -> None:
+    apagado = Apagado()
+    s = con_equipo(1, APAGADO_SOLICITADO | ESPERA_FIN)
+    assert apagado.al_recibir_s(s) == b""  # el control la espera, pero el operador no confirmó
+    apagado.pedir_fin()
+    assert apagado.al_recibir_s(s) == armar_latido("F", s)
+    s = con_equipo(2, APAGADO_SOLICITADO | ESPERA_FIN)
+    assert apagado.al_recibir_s(s) == armar_latido("F", s)  # se repite con cada S hasta que el control la toma
+    assert apagado.al_recibir_s(con_equipo(3, APAGADO_SOLICITADO)) == b""  # ya no espera el fin
+
+
+def test_la_q_sale_solo_con_el_apagado_pedido_y_sin_fin_pendiente() -> None:
+    apagado = Apagado()
+    apagado.pedir_apagado()
+    assert apagado.al_recibir_s(con_equipo(2, APAGADO_SOLICITADO | ESPERA_FIN)) == b""  # falta el fin
+    s = con_equipo(3, APAGADO_SOLICITADO)
+    assert apagado.al_recibir_s(s) == armar_latido("Q", s)
+
+
+def test_si_cierran_el_interruptor_el_apagado_se_cancela() -> None:
+    apagado = Apagado()
+    apagado.pedir_fin()
+    apagado.pedir_apagado()
+    apagado.al_recibir_s(con_equipo(1, 0))  # el S sin el bit 3: se cerró el interruptor
+    assert apagado.al_recibir_s(con_equipo(2, APAGADO_SOLICITADO | ESPERA_FIN)) == b""
+    assert apagado.al_recibir_s(con_equipo(3, APAGADO_SOLICITADO)) == b""
+
+
+def test_con_el_arduino_falso_el_apagado_termina_con_f_q_y_el_corte() -> None:
+    """Abren el interruptor ventilando: el operador confirma el fin (F), la RPi cierra el log (Q) y el Uno corta."""
+    apagado = Apagado()
+    de_la_rpi: list[tuple[str, dict[str, object]]] = []
+    with socket.create_server(("127.0.0.1", 0)) as servidor:
+        falso = threading.Thread(
+            target=servir,
+            args=(corrida_larga(4.0), servidor, 1),
+            kwargs={"de_la_rpi": de_la_rpi, "interruptor_en": 0.6, "ventilando": True},
+            daemon=True,
+        )
+        falso.start()
+        recibidas: list[tuple[str, dict[str, object]]] = []
+        url = f"socket://127.0.0.1:{servidor.getsockname()[1]}"
+
+        def como_la_pantalla() -> None:
+            """Pide la F o la Q recién cuando el S muestra el apagado, como hace la interfaz."""
+            for tipo, campos in tramas(url, apagado=apagado):
+                recibidas.append((tipo, campos))
+                if tipo == "S" and int(campos["equipo"]) & ESPERA_FIN:
+                    apagado.pedir_fin()
+                elif tipo == "S" and int(campos["equipo"]) & APAGADO_SOLICITADO:
+                    apagado.pedir_apagado()
+
+        lector = threading.Thread(target=como_la_pantalla, daemon=True)
+        lector.start()
+        lector.join(timeout=5)  # termina solo cuando el Uno corta la alimentación y se cierra el enlace
+        assert not lector.is_alive(), "el Arduino falso no cortó la alimentación en 5 s"
+        falso.join(timeout=5)
+    assert not falso.is_alive()
+    ordenes = [tipo for tipo, _ in de_la_rpi if tipo in "FQ"]
+    assert ordenes[0] == "F" and "Q" in ordenes and ordenes.index("Q") > ordenes.index("F")
+    equipos = [c["equipo"] for tipo, c in recibidas if tipo == "S"]
+    assert APAGADO_SOLICITADO | ESPERA_FIN in equipos and equipos[-1] & ALIMENTACION_LIBERADA

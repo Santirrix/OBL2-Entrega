@@ -8,6 +8,7 @@ Como el firmware (protocolo-procesamiento-v3.txt), manda las T, R, L, E y P dent
     python arduino_falso.py                      # corrida "sano" de la fase 4, puerto 7000
     python arduino_falso.py --corrida RUTA       # otro JSONL: archivo local o rama:ruta de git
     python arduino_falso.py --velocidad 5        # 5 veces más rápido que el tiempo real
+    python arduino_falso.py --interruptor-abierto-en 20   # a los 20 s abren el interruptor (apagado suave)
 """
 
 import argparse
@@ -21,7 +22,16 @@ from pathlib import Path
 
 from parametros import PARAMETROS, es_valido
 from protocolo import armar
-from uart3 import ALARMAS, DE_LA_RPI, Decodificador, armar_d, armar_estado
+from uart3 import (
+    ALARMAS,
+    ALIMENTACION_LIBERADA,
+    APAGADO_SOLICITADO,
+    DE_LA_RPI,
+    ESPERA_FIN,
+    Decodificador,
+    armar_d,
+    armar_estado,
+)
 
 CORRIDA = "origin/firmware/fase4-control:resultados/wokwi09_ajuste4_sano_300s/banco_2026-11-20_102450_sano.jsonl"
 PUERTO = 7000
@@ -61,6 +71,8 @@ class Control:
 
     Contesta las C como enlace_procesamiento.cpp: pide 3 latidos seguidos (a menos de 750 ms uno de otro), solo
     acepta contra el último S, y una C repetida recibe la misma respuesta sin volver a aplicarse. No da COM_FALLA.
+    El apagado sigue a protecciones_equipo.cpp: al abrir el interruptor ventilando hay que confirmar el fin (F) y
+    después la Q libera la alimentación; no simula el plazo de 30 s sin Q.
     """
 
     def __init__(self) -> None:
@@ -73,6 +85,20 @@ class Control:
         self.aceptada = False
         self.latidos = 0
         self._ultimo_latido: tuple[int, float] | None = None  # id del S que contestó y cuándo
+        self.equipo = 0  # bits del estado del equipo que van en el S
+
+    def abrir_interruptor(self, ventilando: bool) -> None:
+        self.equipo |= APAGADO_SOLICITADO | (ESPERA_FIN if ventilando else 0)
+
+    def confirmar(self, tipo: str, orden: dict[str, object]) -> bool:
+        """Una F o una Q contra el último S. True si con eso se libera la alimentación (hay que cortar)."""
+        if orden["id"] != self.id or not self.equipo & APAGADO_SOLICITADO:
+            return False
+        if tipo == "F" and self.equipo & ESPERA_FIN:
+            self.equipo &= ~ESPERA_FIN
+        elif tipo == "Q" and not self.equipo & ESPERA_FIN:
+            self.equipo |= ALIMENTACION_LIBERADA
+        return bool(self.equipo & ALIMENTACION_LIBERADA)
 
     def latido(self, b: dict[str, object], ahora: float) -> None:
         """Un B: cuenta si contesta al último S y es el primero para ese S."""
@@ -111,7 +137,7 @@ class Control:
         return respuesta + (armar_d(cuerpo("P", {"tick": self.tick, **self.parametros})) if aplicar else b"")
 
     def _estado(self, tipo: str, id_: int) -> bytes:
-        return armar_estado(tipo, id_, self.revision, self.parametros, self.alarmas, equipo=0)
+        return armar_estado(tipo, id_, self.revision, self.parametros, self.alarmas, self.equipo)
 
 
 def servir(
@@ -120,14 +146,29 @@ def servir(
     velocidad: float = 1.0,
     repetir: bool = False,
     de_la_rpi: list[tuple[str, dict[str, object]]] | None = None,
+    interruptor_en: float | None = None,
+    ventilando: bool = True,
 ) -> None:
     """Espera una conexión y manda la corrida respetando los ticks, con un S cada 500 ms.
 
     Lo que contesta la RPi se agrega a de_la_rpi, si se pasa. Con repetir, al terminar la corrida vuelve a
-    empezar (como si el control se reiniciara: tick 0, P y REINICIO).
+    empezar (como si el control se reiniciara: tick 0, P y REINICIO). Con interruptor_en, a esos segundos de la
+    corrida abren el interruptor; cuando una Q libera la alimentación, manda un último S y corta el enlace.
     """
     cliente, _ = servidor.accept()
     control, lector = Control(), Decodificador(largos=DE_LA_RPI)
+
+    def cortar() -> None:
+        """Corta después del último S, sin que se pierda: pyserial descarta lo que leyó en una lectura que termina
+        en desconexión, y Windows manda un RST (que descarta lo pendiente) si se cierra con bytes sin leer."""
+        time.sleep(0.1)
+        cliente.shutdown(socket.SHUT_WR)
+        cliente.settimeout(0.5)
+        try:
+            while cliente.recv(1024):
+                pass
+        except OSError:
+            pass
 
     def esperar(hasta: float) -> None:
         """Espera hasta ese instante leyendo lo que mande la RPi. ConnectionError si se desconectó."""
@@ -142,6 +183,10 @@ def servir(
                         de_la_rpi.append((tipo, campos))
                     if tipo == "B":
                         control.latido(campos, time.monotonic())
+                    elif tipo in ("F", "Q") and control.confirmar(tipo, campos):
+                        cliente.sendall(control.snapshot())
+                        cortar()
+                        raise ConnectionError("el control cortó la alimentación")
                     elif tipo == "C":
                         cliente.sendall(control.ordenar(campos))
             if falta <= 0:
@@ -156,6 +201,9 @@ def servir(
                 for k, tipo, campos in corrida:
                     while control.parametros and proximo_s <= k:
                         esperar(t0 + (proximo_s - k0) * TICK_S / velocidad)
+                        abrir = interruptor_en is not None and (proximo_s - k0) * TICK_S >= interruptor_en
+                        if abrir and not control.equipo & APAGADO_SOLICITADO:
+                            control.abrir_interruptor(ventilando)
                         cliente.sendall(control.snapshot())
                         proximo_s += TICKS_ENTRE_S
                     esperar(t0 + (k - k0) * TICK_S / velocidad)
@@ -175,6 +223,8 @@ if __name__ == "__main__":
     ap.add_argument("--puerto", type=int, default=PUERTO)
     ap.add_argument("--velocidad", type=float, default=1.0)
     ap.add_argument("--una-vez", action="store_true", help="no repetir la corrida al terminar")
+    ap.add_argument("--interruptor-abierto-en", type=float, metavar="S", help="segundos hasta abrir el interruptor")
+    ap.add_argument("--sin-ventilar", action="store_true", help="al abrir el interruptor no estaba ventilando")
     args = ap.parse_args()
 
     tramas = tramas_de_corrida(leer_corrida(args.corrida))
@@ -183,4 +233,11 @@ if __name__ == "__main__":
         repite = "una vez" if args.una_vez else "en bucle"
         print(f"Arduino falso en socket://127.0.0.1:{args.puerto}: {len(tramas)} tramas, {duracion:.0f} s, {repite}")
         while True:  # como un Uno real: si la interfaz se desconecta, la vuelve a esperar (Ctrl+C para terminar)
-            servir(tramas, servidor, args.velocidad, repetir=not args.una_vez)
+            servir(
+                tramas,
+                servidor,
+                args.velocidad,
+                repetir=not args.una_vez,
+                interruptor_en=args.interruptor_abierto_en,
+                ventilando=not args.sin_ventilar,
+            )
