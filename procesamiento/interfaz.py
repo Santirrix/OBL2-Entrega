@@ -7,6 +7,8 @@ Lo único que se configura es el puerto:
 
 import argparse
 import math
+import os
+import subprocess
 import sys
 import threading
 import time
@@ -47,7 +49,7 @@ from calculos import (
 from parametros import PARAMETROS, FaltaConfirmacion, a_pantalla, aviso_plim, validar_cambio
 from registro import Registro
 from sonido import PwmSysfs, Sonido, prioridad_sonora
-from uart3 import EQUIPO
+from uart3 import ALIMENTACION_LIBERADA, APAGADO_SOLICITADO, EQUIPO, ESPERA_FIN
 
 VENTANA_S = 10  # un ciclo dura hasta 10 s (f = 6 rpm): las curvas muestran 10 s
 SIN_DATOS_S = 1.0  # sin tramas por más de 1 s: la pantalla deja de mostrar valores
@@ -61,6 +63,9 @@ AVISO_CAMBIO = {
     enlace.NO_ENVIADO: "El cambio no se mandó: no llegaron datos del control en 3 s. Siguen los parámetros "
     "que se ven en pantalla.",
 }
+# Bits del estado del equipo que tienen su propio panel (el del apagado) y no van en el aviso "⚠ Equipo".
+BITS_APAGADO = APAGADO_SOLICITADO | ESPERA_FIN | ALIMENTACION_LIBERADA
+ESPERA_CORTE_MS = 5000  # después de la Q, si el control no cortó la alimentación en 5 s, la RPi se apaga sola
 VERSION_CLINICA = "CLINICO_10MS "  # el firmware clínico avisa su versión al arrancar: E OTRO "CLINICO_10MS 0.12.1-twi"
 
 # Paleta por roles. Fondo oscuro: encandila menos en una sala de internación.
@@ -117,6 +122,7 @@ class Lector(QObject):
         super().__init__()
         self.puerto = puerto
         self.cambios = enlace.Cambios(self.resultado.emit)  # sobrevive a las reconexiones: una orden no se pierde
+        self.apagado = enlace.Apagado()  # la F y la Q del apagado suave, que pide la pantalla
         self._parar = threading.Event()
         self._hilo = threading.Thread(target=self._correr, daemon=True)
 
@@ -141,7 +147,11 @@ class Lector(QObject):
         while not self._parar.is_set():  # si el puerto no abre o el enlace se corta, reintenta cada 1 s
             try:
                 for tipo, campos in enlace.tramas(
-                    self.puerto, al_descartar=self.descartada.emit, parar=self._parar, cambios=self.cambios
+                    self.puerto,
+                    al_descartar=self.descartada.emit,
+                    parar=self._parar,
+                    cambios=self.cambios,
+                    apagado=self.apagado,
                 ):
                     self.trama.emit(tipo, campos)
             except serial.SerialException:
@@ -237,11 +247,19 @@ class Ventana(QMainWindow):
         hay_sonido: bool = True,
         *,
         enviar_cambio: Callable[[dict[str, int]], None],
+        apagado: enlace.Apagado,
+        apagar_sistema: Callable[[], None] = lambda: None,
     ) -> None:
-        """enviar_cambio: Lector.pedir_cambio. El resultado vuelve por resultado_cambio()."""
+        """enviar_cambio: Lector.pedir_cambio; el resultado vuelve por resultado_cambio(). apagado: Lector.apagado.
+
+        apagar_sistema apaga la RPi si el control no corta la alimentación. Por defecto no hace nada (las pruebas
+        nunca apagan la máquina): main() pasa apagar_sistema_operativo.
+        """
         super().__init__()
         self.registro, self.sonido, self.puerto, self.hay_sonido = registro, sonido, puerto, hay_sonido
         self.enviar_cambio = enviar_cambio
+        self.apagado, self.apagar_sistema = apagado, apagar_sistema
+        self.apagando = False  # el control pidió apagar (bit 3 del estado del equipo)
         self.pendiente: dict[str, object] | None = None  # el detalle del cambio que espera respuesta del control
         self.alarmas = Alarmas()
         self.parametros: dict[str, int] = {}  # los aplicados, según el último S, K, N o P del control
@@ -273,6 +291,18 @@ class Ventana(QMainWindow):
         arriba.addWidget(self.estado_enlace)
         self.aviso = QLabel(wordWrap=True)
         self.aviso.setStyleSheet(f"color: {RESALTE};")
+        # Apagado suave: aparece cuando abren el interruptor y explica qué falta para apagar.
+        self.texto_apagado = QLabel(wordWrap=True)
+        self.boton_fin = QPushButton("Confirmar fin de la ventilación")
+        self.boton_fin.clicked.connect(self._confirmar_fin)
+        fila_apagado = QHBoxLayout()
+        fila_apagado.setContentsMargins(0, 0, 0, 0)  # es una fila más de la ventana, sin marco propio
+        fila_apagado.addWidget(self.texto_apagado, 1)
+        fila_apagado.addWidget(self.boton_fin)
+        self.panel_apagado = QWidget()
+        self.panel_apagado.setLayout(fila_apagado)
+        self.panel_apagado.setStyleSheet(f"color: {RESALTE}; font-weight: 500;")
+        self.panel_apagado.hide()
 
         # Centro: curvas a la izquierda, valores medidos a la derecha.
         pg.setConfigOptions(background=FONDO, foreground=TENUE, antialias=False)
@@ -336,6 +366,7 @@ class Ventana(QMainWindow):
         layout = QVBoxLayout()
         layout.addLayout(arriba)
         layout.addWidget(self.aviso)
+        layout.addWidget(self.panel_apagado)
         layout.addLayout(centro, 1)
         layout.addLayout(fila_parametros)
         layout.addWidget(self.estado)
@@ -343,6 +374,8 @@ class Ventana(QMainWindow):
         cuerpo.setLayout(layout)
         self.setCentralWidget(cuerpo)
 
+        self._corte = QTimer(self, singleShot=True, interval=ESPERA_CORTE_MS)
+        self._corte.timeout.connect(self._sin_corte)
         self.reloj = QTimer(self, interval=250)  # vigila el enlace y hace titilar las alarmas
         self.reloj.timeout.connect(self._vigilar)
         self.reloj.start()
@@ -386,10 +419,63 @@ class Ventana(QMainWindow):
         if corregidas:
             self.sonido.actualizar(prioridad_sonora(self.alarmas))
             self._pintar_alarmas()
+        self._seguir_apagado(int(s["equipo"]))
         if int(s["equipo"]) != self.equipo:
             self.equipo = int(s["equipo"])
             detalle = {"bits": self.equipo, "activos": [n for b, n in enumerate(EQUIPO) if self.equipo >> b & 1]}
             self.registro.escribir(self.ultimo_tick, "control", "evento", "ESTADO_EQUIPO", detalle=detalle)
+
+    def _seguir_apagado(self, equipo: int) -> None:
+        """El apagado suave, según los bits 3 y 4 del S (protecciones_equipo.cpp del firmware).
+
+        Con el 3 y el 4 (abrieron el interruptor ventilando) el operador tiene que confirmar el fin de la
+        ventilación: eso manda la F. Con el 3 sin el 4, la RPi cierra el registro, lo fuerza al disco y recién
+        después pide la Q, porque con la Q el control corta la alimentación. Sin el 3 (volvieron a cerrar el
+        interruptor) se cancela y el registro sigue en el mismo archivo.
+        """
+        if not equipo & APAGADO_SOLICITADO:
+            if self.apagando:
+                self.apagando = False
+                self._corte.stop()
+                self.registro.reabrir()
+                self.registro.escribir(self.ultimo_tick, "procesamiento", "sistema", "APAGADO_CANCELADO")
+                self.panel_apagado.hide()
+                self._pintar_parametros()
+            return
+        if not self.apagando:
+            self.apagando = True
+            self.boton_fin.setEnabled(True)
+            self.panel_apagado.show()
+            self._pintar_parametros()
+        if equipo & ESPERA_FIN:
+            self.boton_fin.show()
+            if self.boton_fin.isEnabled():
+                self.texto_apagado.setText("Interruptor abierto ventilando: para apagar, confirmá el fin.")
+            return
+        self.boton_fin.hide()
+        if not self.registro.cerrado:
+            self.registro.escribir(self.ultimo_tick, "procesamiento", "sistema", "APAGADO")
+            self.registro.cerrar()
+            getattr(os, "sync", lambda: None)()  # que el registro quede en la tarjeta antes del corte
+            self.apagado.pedir_apagado()
+            self._corte.start()
+            self.texto_apagado.setText("Apagando: registro cerrado, esperando el corte del control…")
+
+    def _confirmar_fin(self) -> None:
+        pregunta = (
+            "El respirador deja de ventilar al paciente y no vuelve a ventilar hasta que se reinicie el equipo. "
+            "¿Confirmás el fin de la ventilación?"
+        )
+        if QMessageBox.question(self, "Fin de la ventilación", pregunta) != QMessageBox.StandardButton.Yes:
+            return
+        self.registro.escribir(self.ultimo_tick, "pantalla", "usuario", "FIN_VENTILACION")
+        self.apagado.pedir_fin()
+        self.boton_fin.setEnabled(False)
+        self.texto_apagado.setText("Fin confirmado: esperando que el control lo tome…")
+
+    def _sin_corte(self) -> None:
+        """Pasaron 5 s desde la Q y la RPi sigue prendida: el control no cortó. Se apaga sola."""
+        self.apagar_sistema()
 
     def descartada(self, linea: str, motivo: str) -> None:
         self.registro.escribir(self.ultimo_tick, "control", "error", "TRAMA_INVALIDA", detalle={"linea": linea, "motivo": motivo})  # fmt: skip
@@ -428,7 +514,9 @@ class Ventana(QMainWindow):
 
     # ---------------------------------------------------------------- pintar
     def _pintar_parametros(self) -> None:
-        habilitar = bool(self.parametros) and self.datos in (MEDIDAS, ENLACE) and self.pendiente is None
+        habilitar = (
+            bool(self.parametros) and self.datos in (MEDIDAS, ENLACE) and self.pendiente is None and not self.apagando
+        )
         for campo, boton in self.botones.items():
             valor = self.parametros.get(campo)
             boton.setText(f"{NOMBRE_PARAMETRO[campo]}\n{'—' if valor is None else a_pantalla(campo, valor)}")
@@ -447,7 +535,9 @@ class Ventana(QMainWindow):
         if self.pendiente is not None:
             avisos.append("Esperando que el control confirme el cambio…")
         if self.equipo and self.datos in (MEDIDAS, ENLACE):
-            avisos.append("⚠ Equipo: " + ", ".join(n for b, n in enumerate(EQUIPO) if self.equipo >> b & 1))
+            fallas = [n for b, n in enumerate(EQUIPO) if (self.equipo & ~BITS_APAGADO) >> b & 1]
+            if fallas:
+                avisos.append("⚠ Equipo: " + ", ".join(fallas))
         if not self.hay_sonido:  # que nunca pase desapercibido: las alarmas no van a sonar
             avisos.append("⚠ Sin sonido de alarma: no hay PWM (¿fuera de la RPi o falta el overlay?)")
         self.aviso.setText("\n".join(a for a in avisos if a))
@@ -583,6 +673,12 @@ class Ventana(QMainWindow):
         super().closeEvent(evento)
 
 
+def apagar_sistema_operativo() -> None:
+    """Apaga Linux (systemd). Solo en la RPi: en otro sistema no hace nada."""
+    if sys.platform.startswith("linux"):
+        subprocess.run(["systemctl", "poweroff"], check=False)
+
+
 def silencio(_encendido: bool) -> None:
     """Salida de sonido fuera de la RPi (o sin el overlay de PWM)."""
 
@@ -604,7 +700,15 @@ def main() -> None:
         salida, hay_sonido = silencio, False
     lector = Lector(args.puerto)
     registro = Registro(args.registros, args.usuario)
-    ventana = Ventana(registro, Sonido(salida), args.puerto, hay_sonido, enviar_cambio=lector.pedir_cambio)
+    ventana = Ventana(
+        registro,
+        Sonido(salida),
+        args.puerto,
+        hay_sonido,
+        enviar_cambio=lector.pedir_cambio,
+        apagado=lector.apagado,
+        apagar_sistema=apagar_sistema_operativo,
+    )
     lector.trama.connect(ventana.recibir)
     lector.descartada.connect(ventana.descartada)
     lector.resultado.connect(ventana.resultado_cambio)

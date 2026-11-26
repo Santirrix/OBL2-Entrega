@@ -14,11 +14,11 @@ from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
 
 from alarmas import S_PARA_CORREGIR, SILENCIO_S
 from arduino_falso import CORRIDA, leer_corrida, servir, tramas_de_corrida
-from enlace import ACEPTADO, DESCONOCIDO, NO_ENVIADO, RECHAZADO, Resultado
+from enlace import ACEPTADO, DESCONOCIDO, NO_ENVIADO, RECHAZADO, Apagado, Resultado
 from interfaz import ESTILO, DialogoParametro, Lector, Ventana
 from protocolo import armar, parsear
 from registro import Registro
-from uart3 import ALARMAS, Decodificador, armar_estado
+from uart3 import ALARMAS, APAGADO_SOLICITADO, ESPERA_FIN, Decodificador, armar_estado, armar_latido
 
 FUENTES = ("DejaVu Sans", "Verdana", "Arial")  # en este orden: la primera que esté instalada
 
@@ -78,7 +78,9 @@ def destruir(*widgets: QWidget) -> None:
 
 @pytest.fixture
 def ventana(app: QApplication, tmp_path: Path) -> Iterator[Ventana]:
-    v = Ventana(Registro(tmp_path, "test"), SonidoFalso(), "socket://prueba", enviar_cambio=lambda _: None)
+    v = Ventana(
+        Registro(tmp_path, "test"), SonidoFalso(), "socket://prueba", enviar_cambio=lambda _: None, apagado=Apagado()
+    )
     yield v
     destruir(v)
 
@@ -316,7 +318,14 @@ def test_entra_en_800x480_sin_cortar_textos(app: QApplication, tmp_path: Path) -
 
     Si no entra, Qt corta los números o la ventana se ensancha más que la pantalla.
     """
-    v = Ventana(Registro(tmp_path, "test"), SonidoFalso(), "socket://prueba", False, enviar_cambio=lambda _: None)
+    v = Ventana(
+        Registro(tmp_path, "test"),
+        SonidoFalso(),
+        "socket://prueba",
+        False,
+        enviar_cambio=lambda _: None,
+        apagado=Apagado(),
+    )
     v.recibir(*P)
     v.recibir(*T)
     v.recibir(*trama("R", 400, 300, 250, 50, 400, 395, 200, 100))
@@ -444,3 +453,88 @@ def test_silenciar_calla_el_parlante_2_minutos_y_la_alarma_se_sigue_viendo(
     monkeypatch.setattr(time, "monotonic", lambda: ahora + SILENCIO_S + 1)
     ventana._vigilar()  # pasaron los 2 minutos: vuelve a sonar sin que llegue ninguna trama
     assert ventana.sonido.prioridades[-1] == "A"
+
+
+# ---------------------------------------------------------------- apagado suave
+def test_con_ventilacion_hay_que_confirmar_el_fin_antes_de_apagar(
+    ventana: Ventana, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    preguntas: list[str] = []
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: preguntas.append(a[2]) or QMessageBox.StandardButton.Yes)
+    _, s = snapshot(equipo=APAGADO_SOLICITADO | ESPERA_FIN)
+    ventana.recibir("S", s)
+    ventana._vigilar()
+    assert not ventana.panel_apagado.isHidden() and ventana.boton_fin.isEnabled()
+    assert not ventana.botones["vt_ml"].isEnabled()  # apagando no se cambian parámetros
+    assert ventana.apagado.al_recibir_s(s) == b""  # sin la confirmación del operador no sale la F
+    ventana.boton_fin.click()
+    assert len(preguntas) == 1 and "deja de ventilar" in preguntas[0]
+    assert ventana.apagado.al_recibir_s(s) == armar_latido("F", s)
+    assert "FIN_VENTILACION" in [f["codigo"] for f in log(ventana)] and not ventana.registro.cerrado
+    assert not ventana.boton_fin.isEnabled()
+
+
+def test_si_el_operador_no_confirma_el_fin_no_sale_la_f(ventana: Ventana, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.StandardButton.No)
+    _, s = snapshot(equipo=APAGADO_SOLICITADO | ESPERA_FIN)
+    ventana.recibir("S", s)
+    ventana.boton_fin.click()
+    assert ventana.apagado.al_recibir_s(s) == b"" and ventana.boton_fin.isEnabled()
+
+
+def test_sin_fin_pendiente_cierra_el_registro_y_recien_ahi_pide_la_q(ventana: Ventana) -> None:
+    apagados: list[bool] = []
+    ventana.apagar_sistema = lambda: apagados.append(True)
+    _, s = snapshot(equipo=APAGADO_SOLICITADO)
+    ventana.recibir("S", s)
+    assert ventana.registro.cerrado
+    assert [f["codigo"] for f in log(ventana)][-2:] == ["APAGADO", "FIN_SESION"]
+    assert ventana.apagado.al_recibir_s(s) == armar_latido("Q", s)
+    assert ventana._corte.isActive() and not apagados
+    ventana._corte.timeout.emit()  # a los 5 s la RPi sigue prendida: el control no cortó
+    assert apagados == [True]
+
+
+def test_si_cierran_el_interruptor_se_cancela_y_el_registro_sigue(ventana: Ventana) -> None:
+    ventana.recibir(*snapshot(equipo=APAGADO_SOLICITADO))
+    ventana.recibir(*snapshot(id_=2, equipo=0))
+    ventana._vigilar()
+    assert not ventana.registro.cerrado and ventana.panel_apagado.isHidden() and not ventana._corte.isActive()
+    apagado = ("APAGADO", "FIN_SESION", "REGISTRO_REABIERTO", "APAGADO_CANCELADO")
+    assert [f["codigo"] for f in log(ventana) if f["codigo"] in apagado] == list(apagado)
+    assert ventana.botones["vt_ml"].isEnabled()
+
+
+def test_los_bits_del_apagado_no_van_en_el_aviso_del_equipo(ventana: Ventana, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.StandardButton.No)
+    ventana.recibir(*snapshot(equipo=APAGADO_SOLICITADO | ESPERA_FIN | 0b10))
+    ventana._vigilar()
+    assert "VINSP trabada" in ventana.aviso.text() and "apagado" not in ventana.aviso.text()
+
+
+def test_de_punta_a_punta_el_apagado_sin_ventilar_cierra_el_registro_y_el_uno_corta(
+    ventana: Ventana, app: QApplication
+) -> None:
+    """Arduino falso con el interruptor abierto a los 0,6 s sin ventilar -> Q -> corte de la alimentación."""
+    t = trama("T", 0, 50, 100, 200, "I")[1]
+    corrida = [(0, *P), *((k, "T", {**t, "tick": k}) for k in range(4, 400, 4))]
+    with socket.create_server(("127.0.0.1", 0)) as servidor:
+        de_la_rpi: list[tuple[str, dict[str, object]]] = []
+        falso = threading.Thread(
+            target=servir,
+            args=(corrida, servidor),
+            kwargs={"de_la_rpi": de_la_rpi, "interruptor_en": 0.6, "ventilando": False},
+            daemon=True,
+        )
+        falso.start()
+        lector = Lector(f"socket://127.0.0.1:{servidor.getsockname()[1]}")
+        ventana.apagado = lector.apagado
+        lector.trama.connect(ventana.recibir)
+        lector.iniciar()
+        QTimer.singleShot(2500, app.quit)
+        app.exec()
+        assert lector.detener()
+        falso.join(timeout=3)
+    assert not falso.is_alive()  # el Uno cortó la alimentación
+    assert "Q" in [tipo for tipo, _ in de_la_rpi]
+    assert ventana.registro.cerrado and "APAGADO" in [f["codigo"] for f in log(ventana)]
