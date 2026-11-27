@@ -155,14 +155,15 @@ def test_sin_datos_no_muestra_valores_viejos(ventana: Ventana) -> None:
     assert "SIN DATOS" in ventana.estado_enlace.text()
     assert all(v.text() == "—" for v in ventana.valores.values())
     assert not ventana.botones["vt_ml"].isEnabled()
-    assert [f["codigo"] for f in log(ventana) if f["tipo"] == "sistema"][-2:] == ["DATOS_OK", "SIN_DATOS"]
+    assert [f["codigo"] for f in log(ventana) if f["tipo"] == "tecnico"][-2:] == ["DATOS_OK", "SIN_DATOS"]
 
 
 def test_trama_descartada_queda_en_el_log(ventana: Ventana) -> None:
     ventana.descartada("$T,0,-1*00", "checksum incorrecto")
     error = log(ventana)[-1]
-    assert (error["tipo"], error["codigo"], error["detalle"]["motivo"]) == (
-        "error",
+    assert (error["origen"], error["tipo"], error["codigo"], error["detalle"]["motivo"]) == (
+        "procesamiento",
+        "tecnico",
         "TRAMA_INVALIDA",
         "checksum incorrecto",
     )
@@ -450,7 +451,7 @@ def test_con_s_pero_sin_t_hay_enlace_pero_no_medidas(ventana: Ventana) -> None:
     assert "sin medidas" in ventana.estado_enlace.text()
     assert all(v.text() == "—" for v in ventana.valores.values()) and not ventana.x
     assert ventana.botones["vt_ml"].isEnabled()  # con enlace se pueden cambiar parámetros: hay S para la C
-    assert [f["codigo"] for f in log(ventana) if f["tipo"] == "sistema"][-2:] == ["DATOS_OK", "SIN_MEDIDAS"]
+    assert [f["codigo"] for f in log(ventana) if f["tipo"] == "tecnico"][-2:] == ["DATOS_OK", "SIN_MEDIDAS"]
 
 
 def test_silenciar_calla_el_parlante_2_minutos_y_la_alarma_se_sigue_viendo(
@@ -483,22 +484,22 @@ def test_con_ventilacion_hay_que_confirmar_el_fin_antes_de_apagar(
     _, s = snapshot(equipo=APAGADO_SOLICITADO | ESPERA_FIN)
     ventana.recibir("S", s)
     ventana._vigilar()
-    assert not ventana.panel_apagado.isHidden() and ventana.boton_fin.isEnabled()
+    assert not ventana.panel_apagado.isHidden() and ventana.boton_detener.isEnabled()
     assert not ventana.botones["vt_ml"].isEnabled()  # apagando no se cambian parámetros
     assert ventana.apagado.al_recibir_s(s) == b""  # sin la confirmación del operador no sale la F
-    ventana.boton_fin.click()
+    ventana.boton_detener.click()
     assert len(preguntas) == 1 and "deja de ventilar" in preguntas[0]
     assert ventana.apagado.al_recibir_s(s) == armar_latido("F", s)
     assert "FIN_VENTILACION" in [f["codigo"] for f in log(ventana)] and not ventana.registro.cerrado
-    assert not ventana.boton_fin.isEnabled()
+    assert not ventana.boton_detener.isEnabled()
 
 
 def test_si_el_operador_no_confirma_el_fin_no_sale_la_f(ventana: Ventana, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.StandardButton.No)
     _, s = snapshot(equipo=APAGADO_SOLICITADO | ESPERA_FIN)
     ventana.recibir("S", s)
-    ventana.boton_fin.click()
-    assert ventana.apagado.al_recibir_s(s) == b"" and ventana.boton_fin.isEnabled()
+    ventana.boton_detener.click()
+    assert ventana.apagado.al_recibir_s(s) == b"" and ventana.boton_detener.isEnabled()
 
 
 def test_sin_fin_pendiente_cierra_el_registro_y_recien_ahi_pide_la_q(ventana: Ventana) -> None:
@@ -578,3 +579,108 @@ def test_la_bateria_va_aparte_y_no_tapa_los_eventos(ventana: Ventana) -> None:
     ventana._vigilar()
     assert "REINICIO" in ventana.estado.text() and "batería 12,5 V" in ventana.estado.text()
     assert "VBAT_MV=12480" in [f["detalle"] for f in log(ventana) if f["codigo"] == "OTRO"]  # queda en el registro
+
+
+# ---------------------------------------------------------------- distribución y comandos del enunciado
+def test_distribucion_del_enunciado(ventana: Ventana, app: QApplication) -> None:
+    """Alarmas arriba, valores a la izquierda, curvas en el centro, comandos a la derecha y parámetros abajo."""
+    ventana.resize(800, 480)
+    ventana.show()
+    app.processEvents()
+    cuerpo = ventana.centralWidget()
+
+    def caja(w: QWidget) -> tuple[int, int, int, int]:
+        origen = w.mapTo(cuerpo, w.rect().topLeft())
+        return origen.x(), origen.y(), origen.x() + w.width(), origen.y() + w.height()
+
+    banner, valores, curvas = caja(ventana.banner), caja(ventana.columna_valores), caja(ventana.lienzo)
+    comandos, parametros = caja(ventana.columna_comandos), caja(ventana.botones["vt_ml"])
+    assert banner[3] <= min(valores[1], curvas[1], comandos[1])  # la franja de alarmas, arriba de todo
+    assert valores[2] <= curvas[0] and curvas[2] <= comandos[0]  # izquierda, centro, derecha
+    assert max(valores[3], curvas[3], comandos[3]) <= parametros[1]  # los parámetros, abajo
+    botones = [ventana.boton_iniciar, ventana.boton_detener, ventana.boton_silencio, ventana.boton_limites]
+    assert [b.text() for b in botones] == ["Iniciar", "Detener", "Silenciar 2 min", "Límites de alarma"]
+    assert all(b.parent() is ventana.columna_comandos for b in botones)
+
+
+def test_iniciar_y_detener_sin_espera_explican_y_no_mandan_nada(
+    ventana: Ventana, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """El contrato UART3 v3 no tiene órdenes de inicio ni de parada: los botones explican cómo se hace."""
+    avisos: list[str] = []
+    monkeypatch.setattr(QMessageBox, "information", lambda *a: avisos.append(a[2]))
+    _, s = snapshot()
+    ventana.recibir("S", s)
+    ventana.boton_iniciar.click()
+    ventana.boton_detener.click()
+    assert "al encender" in avisos[0] and "interruptor" in avisos[1]
+    assert ventana.apagado.al_recibir_s(s) == b""  # ni F ni Q
+    assert "FIN_VENTILACION" not in [f["codigo"] for f in log(ventana)]
+
+
+def test_limites_de_alarma_con_los_parametros_aplicados_y_la_ultima_l(
+    ventana: Ventana, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    textos: list[str] = []
+    monkeypatch.setattr(QMessageBox, "information", lambda *a: textos.append(a[2]))
+    ventana.recibir(*P)
+    ventana.recibir(*trama("L", 1200, "PAW_BAJA", "A", 1, 20, 120))
+    ventana.boton_limites.click()
+    (texto,) = textos
+    assert "no permite editarlos" in texto
+    assert "12 cmH2O (PEEP − 3)" in texto and "última L: valor 20, límite 120" in texto
+    assert "480 mL" in texto  # VT_ALTO: 120 % de 400 mL
+
+
+def test_sugerencia_se_muestra_y_se_registra_pero_no_cambia_nada(ventana: Ventana) -> None:
+    enviados: list[dict[str, int]] = []
+    ventana.enviar_cambio = enviados.append
+    ventana.recibir(*snapshot())
+    ventana.mostrar_sugerencia({"origen": "estimador", "texto": "Complacencia baja", "parametros": {"vt_ml": 350}})
+    assert "Sugerencia de estimador: Complacencia baja (Vt 350 mL)" in ventana.aviso.text()
+    assert enviados == [] and ventana.parametros["vt_ml"] == 400  # solo sugiere: el operador decide
+    fila = log(ventana)[-1]
+    assert (fila["origen"], fila["tipo"], fila["codigo"]) == ("procesamiento", "tecnico", "SUGERENCIA_ANALISIS")
+
+
+def test_curvas_y_ciclos_al_csv_y_a_la_api(app: QApplication, tmp_path: Path) -> None:
+    from api_analisis import EstadoAnalisis
+    from curvas import RegistroCurvas
+
+    curvas, analisis = RegistroCurvas(tmp_path, "s"), EstadoAnalisis()
+    v = Ventana(Registro(tmp_path, "test"), SonidoFalso(), "socket://prueba", enviar_cambio=lambda _: None,
+                apagado=Apagado(), curvas=curvas, analisis=analisis)  # fmt: skip
+    v.recibir(*P)
+    v.recibir(*T)
+    v.recibir(*R)
+    v.recibir(*trama("L", 400, "PAW_ALTA", "A", 1, 360, 350))
+    destruir(v)
+    QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    assert curvas.cerrado  # se cierra con la ventana
+    assert (tmp_path / "curvas_s.csv").read_text(encoding="utf-8").splitlines()[1].split(",")[1:] == [
+        "360", "3.6", "5.2", "31.0", "120", "I"]  # fmt: skip
+    estado = analisis.estado()
+    assert estado["parametros"]["vt_ml"] == 400 and estado["ultimo_ciclo"]["ppico_cmh2o"] == 14.8
+    assert [a["codigo"] for a in estado["alarmas"]] == ["PAW_ALTA"]
+    assert [m["tick"] for m in analisis.curvas()] == [360]
+
+
+def test_sugerencia_por_la_api_llega_a_la_pantalla(ventana: Ventana, app: QApplication) -> None:
+    """De punta a punta: POST a la API (otro hilo) -> señal de Qt -> aviso en pantalla."""
+    import urllib.request
+
+    from api_analisis import EstadoAnalisis, ServidorAnalisis
+
+    servidor = ServidorAnalisis(EstadoAnalisis(), ventana.sugerencia.emit, puerto=0)
+    servidor.iniciar()
+    try:
+        cuerpo = json.dumps({"origen": "auto-PEEP", "texto": "Flujo espiratorio no llega a cero"}).encode()
+        pedido = urllib.request.Request(f"http://127.0.0.1:{servidor.puerto}/v1/sugerencias", data=cuerpo)
+        with urllib.request.urlopen(pedido, timeout=5) as r:
+            assert r.status == 202
+        limite = time.monotonic() + 2
+        while "auto-PEEP" not in ventana.aviso.text() and time.monotonic() < limite:
+            app.processEvents()
+    finally:
+        servidor.detener()
+    assert "Sugerencia de auto-PEEP: Flujo espiratorio no llega a cero" in ventana.aviso.text()

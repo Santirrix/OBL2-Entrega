@@ -1,8 +1,12 @@
 """Interfaz de la RPi: curvas, valores medidos, parámetros y alarmas (PDF de procesamiento).
 
+Distribución del enunciado: franja de alarmas arriba, valores medidos a la izquierda, curvas apiladas en el centro,
+comandos (iniciar, detener, silenciar y límites de alarma) a la derecha y parámetros en la fila de abajo.
+
 Lo único que se configura es el puerto:
     python interfaz.py --puerto /dev/serial0                 # Uno real, en la RPi
     python interfaz.py --puerto socket://127.0.0.1:7000      # Arduino falso (antes: python arduino_falso.py)
+Además guarda las curvas en CSV (curvas.py) y abre la API local de análisis en 127.0.0.1:8765 (api_analisis.py).
 """
 
 import argparse
@@ -38,6 +42,8 @@ from PySide6.QtWidgets import (
 
 import enlace
 from alarmas import SILENCIADA, SILENCIO_S, Alarmas
+from api_analisis import PUERTO as PUERTO_API
+from api_analisis import EstadoAnalisis, ServidorAnalisis
 from calculos import (
     CONSUMO_RESALTAR_LMIN,
     DP_RESALTAR_CMH2O,
@@ -47,6 +53,8 @@ from calculos import (
     peso_predicho_kg,
     vt_sugerido_ml,
 )
+from curvas import RegistroCurvas
+from limites import reglas
 from parametros import PARAMETROS, FaltaConfirmacion, a_pantalla, aviso_plim, validar_cambio
 from registro import Registro
 from sonido import PwmSysfs, Sonido, prioridad_sonora
@@ -73,6 +81,17 @@ AVISO_RECHAZO_TARDE = (
 )
 BATERIA = "VBAT_MV="  # el firmware clínico manda E OTRO "VBAT_MV=<mV>" cada 1 s
 VERSION_CLINICA = "CLINICO_10MS "  # el firmware clínico avisa su versión al arrancar: E OTRO "CLINICO_10MS 0.12.1-twi"
+SUGERENCIA_S = 120  # una sugerencia del módulo de análisis se ve 2 minutos (o hasta la siguiente)
+# El contrato UART3 v3 no tiene órdenes de inicio ni de parada: el control ventila desde que se enciende, y para
+# detenerlo se abre el interruptor y la pantalla confirma el fin (la F). Estos textos se lo explican al operador.
+AYUDA_INICIAR = (
+    "El control empieza a ventilar solo al encender el equipo, con la última configuración válida: no hay una "
+    "orden de inicio desde la pantalla. Para detener la ventilación, abrí el interruptor del equipo y tocá Detener."
+)
+AYUDA_DETENER = (
+    "Para detener la ventilación, abrí el interruptor del equipo. El control sigue ventilando y pide la "
+    "confirmación del fin: entonces este botón la envía."
+)
 
 # Paleta por roles. Fondo oscuro: encandila menos en una sala de internación.
 FONDO, SUPERFICIE, TEXTO, TENUE, BORDE, RESALTE = "#101418", "#1b2128", "#e8eef3", "#9aa7b2", "#2c3540", "#ffb300"
@@ -105,6 +124,7 @@ QPushButton:disabled {{ color: {TENUE}; }}
 QLabel#nombre {{ color: {TENUE}; }}
 QLabel#unidad {{ color: {TENUE}; font-size: 14px; }}
 QLabel#valor {{ font-size: 28px; font-weight: 500; }}
+QLabel#medida {{ font-size: 22px; font-weight: 500; }}
 """
 
 
@@ -245,6 +265,8 @@ class DialogoParametro(QDialog):
 
 
 class Ventana(QMainWindow):
+    sugerencia = Signal(object)  # desde el hilo de la API de análisis: se muestra en el hilo de la pantalla
+
     def __init__(
         self,
         registro: Registro,
@@ -255,14 +277,22 @@ class Ventana(QMainWindow):
         enviar_cambio: Callable[[dict[str, int]], None],
         apagado: enlace.Apagado,
         apagar_sistema: Callable[[], None] = lambda: None,
+        curvas: RegistroCurvas | None = None,
+        analisis: EstadoAnalisis | None = None,
     ) -> None:
         """enviar_cambio: Lector.pedir_cambio; el resultado vuelve por resultado_cambio(). apagado: Lector.apagado.
 
         apagar_sistema apaga la RPi si el control no corta la alimentación. Por defecto no hace nada (las pruebas
-        nunca apagan la máquina): main() pasa apagar_sistema_operativo.
+        nunca apagan la máquina): main() pasa apagar_sistema_operativo. curvas guarda las T y R en CSV y analisis
+        es lo que ve la API de análisis; los dos son opcionales (main() los crea).
         """
         super().__init__()
         self.registro, self.sonido, self.puerto, self.hay_sonido = registro, sonido, puerto, hay_sonido
+        self.registro_curvas, self.analisis = curvas, analisis
+        self.ultimos_limites: dict[str, dict[str, object]] = {}  # código -> última L (valor y límite del control)
+        self.texto_sugerencia, self.sugerencia_hasta = "", 0.0
+        self.fin_confirmado = False  # el operador confirmó el fin de la ventilación (la F)
+        self.esperando_fin = False  # el control espera esa confirmación (bits 3 y 4 del S)
         self.enviar_cambio = enviar_cambio
         self.apagado, self.apagar_sistema = apagado, apagar_sistema
         self.apagando = False  # el control pidió apagar (bit 3 del estado del equipo)
@@ -283,41 +313,34 @@ class Ventana(QMainWindow):
         self.setWindowTitle("Respirador · procesamiento")
         self.setMinimumSize(800, 480)
 
-        # Fila de arriba: la alarma más importante, el silencio y el estado del enlace, siempre visibles.
+        # Arriba: la franja de alarmas (color según la prioridad) y el estado del enlace, siempre visibles.
         self.banner = QPushButton()
         self.banner.clicked.connect(self._lista_alarmas)
         # El texto se corta al final si no entra (lo importante va primero): nunca ensancha la ventana.
         self.banner.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
-        self.boton_silencio = QPushButton("Silenciar 2 min")
-        self.boton_silencio.setToolTip("Calla el parlante de la pantalla 2 minutos. Las alarmas se siguen viendo.")
-        self.boton_silencio.clicked.connect(self._silenciar)
         self.estado_enlace = QLabel(alignment=Qt.AlignmentFlag.AlignCenter)
         self.estado_enlace.setMinimumWidth(200)
         arriba = QHBoxLayout()
         arriba.addWidget(self.banner, 1)
-        arriba.addWidget(self.boton_silencio)
         arriba.addWidget(self.estado_enlace)
+        # Avisos y apagado suave: arriba de las curvas, para no quitarles alto a las columnas de los costados.
         self.aviso = QLabel(wordWrap=True)
         self.aviso.setStyleSheet(f"color: {RESALTE};")
-        # Apagado suave: aparece cuando abren el interruptor y explica qué falta para apagar.
         self.texto_apagado = QLabel(wordWrap=True)
-        self.boton_fin = QPushButton("Confirmar fin de la ventilación")
-        self.boton_fin.clicked.connect(self._confirmar_fin)
         fila_apagado = QHBoxLayout()
         fila_apagado.setContentsMargins(0, 0, 0, 0)  # es una fila más de la ventana, sin marco propio
         fila_apagado.addWidget(self.texto_apagado, 1)
-        fila_apagado.addWidget(self.boton_fin)
         self.panel_apagado = QWidget()
         self.panel_apagado.setLayout(fila_apagado)
         self.panel_apagado.setStyleSheet(f"color: {RESALTE}; font-weight: 500;")
         self.panel_apagado.hide()
 
-        # Centro: curvas a la izquierda, valores medidos a la derecha.
+        # Centro: las curvas de presión, flujo y volumen, apiladas.
         pg.setConfigOptions(background=FONDO, foreground=TENUE, antialias=False)
-        lienzo = pg.GraphicsLayoutWidget()
+        self.lienzo = pg.GraphicsLayoutWidget()
         self.graficos, self.curvas = {}, {}
         for fila, (clave, (titulo, color)) in enumerate(CURVAS.items()):
-            g = lienzo.addPlot(row=fila, col=0)
+            g = self.lienzo.addPlot(row=fila, col=0)
             g.setLabel("left", titulo)
             g.showGrid(x=True, y=True, alpha=0.15)
             g.setMouseEnabled(x=False, y=False)  # pantalla táctil: que un toque no mueva las curvas
@@ -330,11 +353,17 @@ class Ventana(QMainWindow):
         self.linea_plim = pg.InfiniteLine(angle=0, pen=pg.mkPen(RESALTE, style=Qt.PenStyle.DashLine))
         self.graficos["paw"].addItem(self.linea_plim)
         self.linea_plim.hide()
+        columna_curvas = QVBoxLayout()
+        columna_curvas.setContentsMargins(0, 0, 0, 0)
+        columna_curvas.addWidget(self.aviso)
+        columna_curvas.addWidget(self.panel_apagado)
+        columna_curvas.addWidget(self.lienzo, 1)
 
-        # 3 × 3: entra en 800×480 aunque aparezcan avisos (con 2 columnas faltaba alto y se cortaban los números).
+        # Izquierda: los valores medidos, uno por fila (nombre a la izquierda, número a la derecha).
         self.valores: dict[str, QLabel] = {}
         grilla = QGridLayout()
-        grilla.setVerticalSpacing(2)
+        grilla.setContentsMargins(0, 0, 0, 0)
+        grilla.setVerticalSpacing(0)
         medidas = {
             "Ppico": "Ppico (cmH2O)",
             "Meseta": "Meseta (cmH2O)",
@@ -349,17 +378,38 @@ class Ventana(QMainWindow):
         for i, (clave, texto) in enumerate(medidas.items()):
             etiqueta, valor = QLabel(texto), QLabel("—")
             etiqueta.setObjectName("unidad")
-            valor.setObjectName("valor")
-            grilla.addWidget(etiqueta, 2 * (i // 3), i % 3)
-            grilla.addWidget(valor, 2 * (i // 3) + 1, i % 3, alignment=Qt.AlignmentFlag.AlignTop)
+            valor.setObjectName("medida")
+            grilla.addWidget(etiqueta, i, 0)
+            grilla.addWidget(valor, i, 1, alignment=Qt.AlignmentFlag.AlignRight)
             self.valores[clave] = valor
-        for fila_de_valores in (1, 3, 5):  # el espacio que sobra va debajo de cada valor: nombre y número juntos
-            grilla.setRowStretch(fila_de_valores, 1)
-        centro = QHBoxLayout()
-        centro.addWidget(lienzo, 3)
-        centro.addLayout(grilla, 2)
+        grilla.setRowStretch(len(medidas), 1)  # lo que sobra va abajo: los valores quedan juntos arriba
+        self.columna_valores = QWidget()
+        self.columna_valores.setLayout(grilla)
 
-        # Abajo: los parámetros vigentes (tocar para cambiar) y la línea de estado.
+        # Derecha: los comandos de acción.
+        self.boton_iniciar = QPushButton("Iniciar")
+        self.boton_iniciar.clicked.connect(self._iniciar)
+        self.boton_detener = QPushButton("Detener")
+        self.boton_detener.clicked.connect(self._detener)
+        self.boton_silencio = QPushButton("Silenciar 2 min")
+        self.boton_silencio.setToolTip("Calla el parlante de la pantalla 2 minutos. Las alarmas se siguen viendo.")
+        self.boton_silencio.clicked.connect(self._silenciar)
+        self.boton_limites = QPushButton("Límites de alarma")
+        self.boton_limites.clicked.connect(self._lista_limites)
+        comandos = QVBoxLayout()
+        comandos.setContentsMargins(0, 0, 0, 0)
+        for boton in (self.boton_iniciar, self.boton_detener, self.boton_silencio, self.boton_limites):
+            comandos.addWidget(boton)
+        comandos.addStretch(1)
+        self.columna_comandos = QWidget()
+        self.columna_comandos.setLayout(comandos)
+
+        centro = QHBoxLayout()
+        centro.addWidget(self.columna_valores)
+        centro.addLayout(columna_curvas, 1)
+        centro.addWidget(self.columna_comandos)
+
+        # Abajo: los parámetros vigentes (tocar, cambiar y confirmar) y la línea de estado.
         self.botones: dict[str, QPushButton] = {}
         fila_parametros = QHBoxLayout()
         for campo in PARAMETROS:
@@ -373,14 +423,13 @@ class Ventana(QMainWindow):
 
         layout = QVBoxLayout()
         layout.addLayout(arriba)
-        layout.addWidget(self.aviso)
-        layout.addWidget(self.panel_apagado)
         layout.addLayout(centro, 1)
         layout.addLayout(fila_parametros)
         layout.addWidget(self.estado)
         cuerpo = QWidget()
         cuerpo.setLayout(layout)
         self.setCentralWidget(cuerpo)
+        self.sugerencia.connect(self.mostrar_sugerencia)
 
         self._corte = QTimer(self, singleShot=True, interval=ESPERA_CORTE_MS)
         self._corte.timeout.connect(self._sin_corte)
@@ -398,15 +447,26 @@ class Ventana(QMainWindow):
         if tipo == "T":
             self.ultima_t = self.ultima_trama
             self._curvas(c)
+            if self.registro_curvas is not None:
+                fila = self.registro_curvas.muestra(c)
+                if self.analisis is not None:
+                    self.analisis.agregar_muestra(fila)
         elif tipo == "R":
             self._medidos(c)
+            if self.registro_curvas is not None:
+                fila = self.registro_curvas.ciclo(c)
+                if self.analisis is not None:
+                    self.analisis.actualizar(ultimo_ciclo=fila)
         elif tipo in ("P", "S", "K", "N"):  # los parámetros que el control tiene aplicados
             self.parametros = {campo: c[campo] for campo in PARAMETROS}
             self._pintar_parametros()
+            if self.analisis is not None:
+                self.analisis.actualizar(parametros=dict(self.parametros))
             if tipo == "S":
                 self._estado_del_control(c)
         elif tipo == "L":
             self.alarmas.procesar(c)
+            self.ultimos_limites[str(c["codigo"])] = c
             self.registro.alarma(c)
             self.sonido.actualizar(prioridad_sonora(self.alarmas))
             self._pintar_alarmas()
@@ -419,6 +479,8 @@ class Ventana(QMainWindow):
             self.evento = f"{c['codigo']}: {c['texto']} (tick {c['tick']})"
             if c["codigo"] == "OTRO" and str(c["texto"]).startswith(VERSION_CLINICA):
                 self.firmware = str(c["texto"]).removeprefix(VERSION_CLINICA)
+                if self.analisis is not None:
+                    self.analisis.actualizar(firmware=self.firmware)
 
     def _estado_del_control(self, s: dict[str, object]) -> None:
         """Lo que el S cuenta además de los parámetros: las alarmas activas y el estado del equipo."""
@@ -426,7 +488,7 @@ class Ventana(QMainWindow):
         for codigo, estado in corregidas:
             detalle = {"codigo": codigo, "motivo": "la máscara del S no coincide con las tramas L recibidas"}
             self.registro.escribir(
-                self.ultimo_tick, "procesamiento", "sistema", "ALARMA_SIN_HISTORIAL", estado, detalle
+                self.ultimo_tick, "procesamiento", "tecnico", "ALARMA_SIN_HISTORIAL", estado, detalle
             )
         if corregidas:
             self.sonido.actualizar(prioridad_sonora(self.alarmas))
@@ -435,14 +497,14 @@ class Ventana(QMainWindow):
         if int(s["equipo"]) != self.equipo:
             self.equipo = int(s["equipo"])
             detalle = {"bits": self.equipo, "activos": [n for b, n in enumerate(EQUIPO) if self.equipo >> b & 1]}
-            self.registro.escribir(self.ultimo_tick, "control", "evento", "ESTADO_EQUIPO", detalle=detalle)
+            self.registro.escribir(self.ultimo_tick, "control", "tecnico", "ESTADO_EQUIPO", detalle=detalle)
 
     def _seguir_apagado(self, equipo: int) -> None:
         """El apagado suave, según los bits 3 y 4 del S (protecciones_equipo.cpp del firmware).
 
         Con el 3 y el 4 (abrieron el interruptor ventilando) el operador tiene que confirmar el fin de la
-        ventilación: eso manda la F. Con el 3 sin el 4, la RPi cierra el registro, lo fuerza al disco y recién
-        después pide la Q, porque con la Q el control corta la alimentación. Sin el 3 (volvieron a cerrar el
+        ventilación con Detener: eso manda la F. Con el 3 sin el 4, la RPi cierra el registro, lo fuerza al disco y
+        recién después pide la Q, porque con la Q el control corta la alimentación. Sin el 3 (volvieron a cerrar el
         interruptor) se cancela y el registro sigue en el mismo archivo.
         """
         if not equipo & APAGADO_SOLICITADO:
@@ -450,28 +512,50 @@ class Ventana(QMainWindow):
                 self.apagando = False
                 self._corte.stop()
                 self.registro.reabrir()
-                self.registro.escribir(self.ultimo_tick, "procesamiento", "sistema", "APAGADO_CANCELADO")
+                if self.registro_curvas is not None:
+                    self.registro_curvas.reabrir()
+                self.registro.escribir(self.ultimo_tick, "procesamiento", "tecnico", "APAGADO_CANCELADO")
                 self.panel_apagado.hide()
+                self.fin_confirmado = False
+                self._pintar_detener()
                 self._pintar_parametros()
             return
         if not self.apagando:
             self.apagando = True
-            self.boton_fin.setEnabled(True)
+            self.fin_confirmado = False
             self.panel_apagado.show()
             self._pintar_parametros()
         if equipo & ESPERA_FIN:
-            self.boton_fin.show()
-            if self.boton_fin.isEnabled():
-                self.texto_apagado.setText("Interruptor abierto ventilando: para apagar, confirmá el fin.")
+            self._pintar_detener(espera=True)
+            if not self.fin_confirmado:
+                self.texto_apagado.setText("Interruptor abierto ventilando: para apagar, tocá Detener y confirmá.")
             return
-        self.boton_fin.hide()
+        self._pintar_detener()
         if not self.registro.cerrado:
-            self.registro.escribir(self.ultimo_tick, "procesamiento", "sistema", "APAGADO")
+            self.registro.escribir(self.ultimo_tick, "procesamiento", "tecnico", "APAGADO")
             self.registro.cerrar()
+            if self.registro_curvas is not None:
+                self.registro_curvas.cerrar()
             getattr(os, "sync", lambda: None)()  # que el registro quede en la tarjeta antes del corte
             self.apagado.pedir_apagado()
             self._corte.start()
             self.texto_apagado.setText("Apagando: registro cerrado, esperando el corte del control…")
+
+    def _pintar_detener(self, espera: bool = False) -> None:
+        """Detener se resalta cuando el control espera la confirmación del fin, y se apaga una vez confirmado."""
+        self.esperando_fin = espera
+        self.boton_detener.setEnabled(not self.fin_confirmado)
+        self.boton_detener.setStyleSheet(f"border: 2px solid {RESALTE}; color: {RESALTE};" if espera else "")
+
+    def _iniciar(self) -> None:
+        QMessageBox.information(self, "Iniciar", AYUDA_INICIAR)
+
+    def _detener(self) -> None:
+        """Con el control esperando el fin (bits 3 y 4 del S), confirma y manda la F; si no, explica qué hacer."""
+        if not self.esperando_fin:
+            QMessageBox.information(self, "Detener", AYUDA_DETENER)
+            return
+        self._confirmar_fin()
 
     def _confirmar_fin(self) -> None:
         pregunta = (
@@ -480,9 +564,10 @@ class Ventana(QMainWindow):
         )
         if QMessageBox.question(self, "Fin de la ventilación", pregunta) != QMessageBox.StandardButton.Yes:
             return
-        self.registro.escribir(self.ultimo_tick, "pantalla", "usuario", "FIN_VENTILACION")
+        self.registro.escribir(self.ultimo_tick, "procesamiento", "usuario", "FIN_VENTILACION")
         self.apagado.pedir_fin()
-        self.boton_fin.setEnabled(False)
+        self.fin_confirmado = True
+        self.boton_detener.setEnabled(False)
         self.texto_apagado.setText("Fin confirmado: esperando que el control lo tome…")
 
     def _sin_corte(self) -> None:
@@ -490,7 +575,7 @@ class Ventana(QMainWindow):
         self.apagar_sistema()
 
     def descartada(self, linea: str, motivo: str) -> None:
-        self.registro.escribir(self.ultimo_tick, "control", "error", "TRAMA_INVALIDA", detalle={"linea": linea, "motivo": motivo})  # fmt: skip
+        self.registro.escribir(self.ultimo_tick, "procesamiento", "tecnico", "TRAMA_INVALIDA", detalle={"linea": linea, "motivo": motivo})  # fmt: skip
 
     def _curvas(self, c: dict[str, object]) -> None:
         x = c["tick"] / 100
@@ -543,6 +628,9 @@ class Ventana(QMainWindow):
 
     def _pintar_alarmas(self) -> None:
         lista = self.alarmas.por_prioridad()
+        if self.analisis is not None:
+            vigentes = [{"codigo": a["codigo"], "prioridad": a["prioridad"], "tick": a["tick"]} for a in lista]
+            self.analisis.actualizar(alarmas=vigentes, tick=self.ultimo_tick)
         avisos = [aviso_plim(self.alarmas.activas())]
         if self.pendiente is not None:
             avisos.append("Esperando que el control confirme el cambio…")
@@ -552,9 +640,11 @@ class Ventana(QMainWindow):
                 avisos.append("⚠ Equipo: " + ", ".join(fallas))
         if not self.hay_sonido:  # que nunca pase desapercibido: las alarmas no van a sonar
             avisos.append("⚠ Sin sonido de alarma: no hay PWM (¿fuera de la RPi o falta el overlay?)")
+        ahora = time.monotonic()
+        if self.texto_sugerencia and ahora < self.sugerencia_hasta:
+            avisos.append(self.texto_sugerencia)
         self.aviso.setText("\n".join(a for a in avisos if a))
         self.aviso.setVisible(bool(self.aviso.text()))
-        ahora = time.monotonic()
         self.boton_silencio.setEnabled(any(not self.alarmas.silenciada(c, ahora) for c in self.alarmas.vigentes))
         if not lista:
             self.banner.setText("Sin alarmas")
@@ -604,7 +694,7 @@ class Ventana(QMainWindow):
             datos = MEDIDAS if ahora - self.ultima_t < SIN_DATOS_S else ENLACE
         if datos != self.datos:
             self.datos = datos
-            self.registro.escribir(self.ultimo_tick, "procesamiento", "sistema", CODIGO_DATOS[datos])
+            self.registro.escribir(self.ultimo_tick, "procesamiento", "tecnico", CODIGO_DATOS[datos])
             if datos != MEDIDAS:
                 self._vaciar_curvas()
                 for valor in self.valores.values():
@@ -632,11 +722,32 @@ class Ventana(QMainWindow):
         ]
         QMessageBox.information(self, "Alarmas vigentes", "\n".join(lineas) or "Sin alarmas")
 
+    def _lista_limites(self) -> None:
+        """Cuándo dispara cada alarma con los parámetros aplicados, y el último límite que informó el control."""
+        filas = []
+        for codigo, regla in reglas(self.parametros).items():
+            ultima = self.ultimos_limites.get(codigo)
+            informado = "" if ultima is None else f"  [última L: valor {ultima['valor']}, límite {ultima['limite']}]"
+            filas.append(f"• {NOMBRE_ALARMA[codigo]}: {regla}{informado}")
+        texto = (
+            "Los límites los fija el control a partir de los parámetros aplicados; se mueven cambiando Plím, PEEP, "
+            "Vt o FiO2. El contrato con el control no permite editarlos desde la pantalla.\n\n" + "\n".join(filas)
+        )
+        QMessageBox.information(self, "Límites de alarma", texto)
+
+    def mostrar_sugerencia(self, s: dict[str, object]) -> None:
+        """Una sugerencia del módulo de análisis: se muestra y se registra. Nunca se aplica sola."""
+        cambios = ", ".join(f"{NOMBRE_PARAMETRO[c]} {a_pantalla(c, v)}" for c, v in dict(s["parametros"]).items())
+        self.texto_sugerencia = f"💡 Sugerencia de {s['origen']}: {s['texto']}" + (f" ({cambios})" if cambios else "")
+        self.sugerencia_hasta = time.monotonic() + SUGERENCIA_S
+        self.registro.escribir(self.ultimo_tick, "procesamiento", "tecnico", "SUGERENCIA_ANALISIS", detalle=s)
+        self._pintar_alarmas()
+
     def _silenciar(self) -> None:
         """Calla el parlante de la RPi 2 minutos para las alarmas que ya sonaban; no toca el buzzer del Uno."""
         codigos = self.alarmas.silenciar(time.monotonic())
         detalle = {"codigos": codigos, "duracion_s": SILENCIO_S}
-        self.registro.escribir(self.ultimo_tick, "pantalla", "usuario", "SILENCIO_ALARMA", detalle=detalle)
+        self.registro.escribir(self.ultimo_tick, "procesamiento", "usuario", "SILENCIO_ALARMA", detalle=detalle)
         self.sonido.actualizar(prioridad_sonora(self.alarmas))
         self._pintar_alarmas()
 
@@ -678,7 +789,7 @@ class Ventana(QMainWindow):
         if r.estado == enlace.ACEPTADO:
             self.registro.cambio_parametro(tick, detalle, fecha)
         else:
-            self.registro.escribir(tick, "pantalla", "usuario", "CAMBIO_NO_CONFIRMADO", r.estado, detalle, fecha)
+            self.registro.escribir(tick, "procesamiento", "usuario", "CAMBIO_NO_CONFIRMADO", r.estado, detalle, fecha)
             aviso = AVISO_RECHAZO_TARDE if r.estado == enlace.RECHAZADO and r.reenviada else AVISO_CAMBIO[r.estado]
             QMessageBox.warning(self, "Cambio no aplicado", aviso)
         self._pintar_parametros()
@@ -687,6 +798,8 @@ class Ventana(QMainWindow):
     def closeEvent(self, evento: object) -> None:
         self.sonido.cerrar()
         self.registro.cerrar()
+        if self.registro_curvas is not None:
+            self.registro_curvas.cerrar()
         super().closeEvent(evento)
 
 
@@ -706,6 +819,8 @@ def main() -> None:
     ap.add_argument("--usuario", default="operador", help="quién opera, para el log")
     ap.add_argument("--registros", type=Path, default=Path(__file__).parent / "registros")
     ap.add_argument("--pantalla-completa", action="store_true")
+    ap.add_argument("--puerto-api", type=int, default=PUERTO_API, help="API local de análisis (127.0.0.1)")
+    ap.add_argument("--sin-api", action="store_true", help="no abrir la API de análisis")
     args = ap.parse_args()
 
     app = QApplication(sys.argv)
@@ -717,6 +832,8 @@ def main() -> None:
         salida, hay_sonido = silencio, False
     lector = Lector(args.puerto)
     registro = Registro(args.registros, args.usuario)
+    curvas = RegistroCurvas(args.registros, registro.ruta.stem.removeprefix("log_procesamiento_"))
+    analisis = EstadoAnalisis()
     ventana = Ventana(
         registro,
         Sonido(salida),
@@ -725,7 +842,16 @@ def main() -> None:
         enviar_cambio=lector.pedir_cambio,
         apagado=lector.apagado,
         apagar_sistema=apagar_sistema_operativo,
+        curvas=curvas,
+        analisis=analisis,
     )
+    servidor = None
+    if not args.sin_api:
+        try:
+            servidor = ServidorAnalisis(analisis, ventana.sugerencia.emit, args.puerto_api)
+            servidor.iniciar()
+        except OSError as e:  # puerto ocupado: la pantalla sigue sin la API, y queda en el registro
+            registro.escribir(None, "procesamiento", "tecnico", "API_NO_DISPONIBLE", detalle=str(e))
     lector.trama.connect(ventana.recibir)
     lector.descartada.connect(ventana.descartada)
     lector.resultado.connect(ventana.resultado_cambio)
@@ -736,6 +862,8 @@ def main() -> None:
         ventana.show()
     codigo = app.exec()
     lector.detener()
+    if servidor is not None:
+        servidor.detener()
     sys.exit(codigo)
 
 

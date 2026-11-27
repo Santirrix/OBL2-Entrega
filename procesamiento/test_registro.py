@@ -54,7 +54,11 @@ def test_formato_de_cada_fila(tmp_path: Path) -> None:
     assert all(set(f) == comparar_logs.CAMPOS_OBLIGATORIOS for f in log)
     assert [f["codigo"] for f in log] == ["INICIO_SESION", "PAW_BAJA", "CAMBIO_PARAMETRO", "PAW_BAJA", "FIN_SESION"]
     assert [f["estado"] for f in log if f["tipo"] == "alarma"] == ["activa", "resuelta"]
-    assert log[1]["tick"] == 1200 and log[1]["usuario"] == "mateo"
+    assert log[1]["tick"] == 1200 and log[1]["usuario"] is None  # usuario solo en las acciones del usuario
+    cambio = log[2]
+    assert (cambio["origen"], cambio["tipo"], cambio["usuario"]) == ("procesamiento", "usuario", "mateo")
+    assert all(f["origen"] in ("control", "procesamiento") for f in log)  # manual del banco, sección 9.1
+    assert all(f["tipo"] in ("usuario", "alarma", "tecnico") for f in log)
 
 
 def test_pasa_la_prueba_de_integracion_del_banco(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -101,7 +105,7 @@ def test_evento_del_control(tmp_path: Path) -> None:
     reg.evento({"tick": 0, "codigo": "REINICIO", "texto": "inicio firmware"})
     reg.cerrar()
     evento = filas(reg.ruta)[1]
-    assert (evento["tipo"], evento["codigo"], evento["detalle"]) == ("evento", "REINICIO", "inicio firmware")
+    assert (evento["tipo"], evento["codigo"], evento["detalle"]) == ("tecnico", "REINICIO", "inicio firmware")
 
 
 def test_cerrar_dos_veces_deja_un_solo_fin_de_sesion(tmp_path: Path) -> None:
@@ -116,11 +120,21 @@ def test_cerrado_no_escribe_y_al_reabrir_sigue_en_el_mismo_archivo(tmp_path: Pat
     r = Registro(tmp_path, "ana")
     r.cerrar()
     assert r.cerrado
-    r.escribir(10, "control", "evento", "ESTADO_EQUIPO")  # una trama que llega con el registro cerrado: no falla
+    r.escribir(10, "control", "tecnico", "ESTADO_EQUIPO")  # una trama que llega con el registro cerrado: no falla
     r.reabrir()
     assert not r.cerrado
-    r.escribir(11, "procesamiento", "sistema", "APAGADO_CANCELADO")
+    r.escribir(11, "procesamiento", "tecnico", "APAGADO_CANCELADO")
     r.cerrar()
     filas = [json.loads(x)["codigo"] for x in r.ruta.read_text(encoding="utf-8").splitlines()]
     assert filas == ["INICIO_SESION", "FIN_SESION", "REGISTRO_REABIERTO", "APAGADO_CANCELADO", "FIN_SESION"]
     assert list(tmp_path.iterdir()) == [r.ruta]
+
+
+@pytest.mark.parametrize(
+    ("origen", "tipo"), [("pantalla", "usuario"), ("control", "evento"), ("procesamiento", "sistema")]
+)
+def test_rechaza_origen_o_tipo_fuera_del_manual(tmp_path: Path, origen: str, tipo: str) -> None:
+    reg = Registro(tmp_path, "mateo")
+    with pytest.raises(ValueError, match="manual"):
+        reg.escribir(1, origen, tipo, "CUALQUIERA")
+    reg.cerrar()

@@ -1,6 +1,6 @@
 # Plan del carril de procesamiento (Raspberry Pi)
 
-Responsable: Mateo · 24/11/2026 (estado al 26/11/2026)
+Responsable: Mateo · 24/11/2026 (estado al 26/11/2026, revisado contra el enunciado)
 
 Fuentes:
 - `Fase1_para_carril_procesamiento.pdf` (Santiago, 23/11).
@@ -13,13 +13,14 @@ Fuentes:
 |---|---|---|
 | F1 Protocolo | ✅ UART3 con CRC16; los cuerpos D usan el parser del banco | `uart3.py`, `protocolo.py` |
 | F2 Datos simulados (Arduino falso A) | ✅ Habla UART3: D, S cada 500 ms y respuestas K/N | `enlace.py`, `arduino_falso.py` |
-| F3 Log | ✅ Pasa `comparar_logs.py` | `registro.py` |
+| F3 Log | ✅ Pasa `comparar_logs.py`. Origen y tipo con los valores del manual (§9.1); usuario solo en acciones del usuario; los cambios llevan la fecha del pedido | `registro.py` |
 | F4 Lógica de pantalla (PDF, secciones 1–5) | ✅ | `parametros.py`, `calculos.py`, `alarmas.py` |
-| F5 Interfaz | ✅ 800×480; enlace y medidas por separado; estado del equipo; alarmas recuperadas del S; silencio local de 2 min | `interfaz.py`, `alarmas.py` |
+| F5 Interfaz | ✅ 800×480 con la distribución del enunciado: alarmas arriba, valores a la izquierda, curvas al centro, comandos a la derecha (Iniciar, Detener, Silenciar 2 min, Límites de alarma) y parámetros abajo | `interfaz.py`, `alarmas.py`, `limites.py` |
 | F6 Enlace real y envío de cambios | ✅ Latido B y cambios C/K/N. Falta probarlo con el Uno | `enlace.py`, `PROTOCOLO_RPI.md` |
 | F7 Sonido | ✅ Patrones IEC (confirmar con la norma) | `sonido.py` |
 | F7 Apagado suave | ✅ F con la confirmación del operador; Q después de cerrar el registro. Falta probarlo con el Uno | `enlace.py`, `interfaz.py` |
 | Arduino falso B (firmware real) | ⏳ Probado a mano contra el firmware 0.12.4 compilado para PC (20 de 20 chequeos); falta sumarlo al repo | — |
+| Previsión para IA | ✅ Curvas y ciclos en CSV a 25 Hz con su descripción, y API local de solo lectura que recibe sugerencias (nunca comanda el control) | `curvas.py`, `api_analisis.py`, `PREVISION_IA.md` |
 | Puesta en marcha en la RPi | 📝 Escrita, sin probar en la placa | `RASPBERRY.md` |
 
 ## 0. ¿Qué depende de Agustina y qué no?
@@ -34,6 +35,8 @@ Fuentes:
 | Qué tramas reenvía el control a la RPi | **Acordado (UART3)** | T, R, L, E y P dentro de D, más S, K y N. La H va solo por USB |
 | Tramas de la RPi al control (pedido de cambio de parámetros, confirmación o rechazo, heartbeat, FIN_VENTILACION, apagado) | **Acordado (UART3)** | B (latido), C (cambio, contestado con K o N), Q (apagado seguro) y F (FIN_VENTILACION) |
 | COM_FALLA: cuándo la declara el control | **Acordado (UART3)** | A los 1,5 s sin un B válido; se resuelve con 3 S/B seguidos |
+
+**Límites del contrato UART3 v3 para la pantalla:** no hay órdenes de inicio ni de parada de la ventilación ni para cambiar límites de alarma. Iniciar explica que el control ventila desde que se enciende; Detener manda la F cuando el control la espera (interruptor abierto) y, si no, explica que hay que abrir el interruptor; Límites de alarma muestra las reglas del firmware 0.12.4 con los parámetros aplicados (`limites.py`). Si se quieren órdenes reales, hay que agregarlas al contrato con Agustina.
 
 **Conclusión:** el contenido de los datos lo define el banco, y el transporte, el contrato UART3 de Agustina. De lo que había que acordar, falta el silencio del buzzer del Uno (la RPi ya tiene el suyo), la gracia de COM_FALLA al arrancar y que la versión se repita al reconectar (ver `PROTOCOLO_RPI.md`).
 
