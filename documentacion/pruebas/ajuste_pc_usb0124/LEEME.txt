@@ -1,0 +1,105 @@
+AJUSTE PC/USB r1 PARA 0.12.4 — 26/11/2026
+
+Objetivo
+Reducir el retraso de esta PC en el banco con el Uno físico. Los picos de SDRA y
+EPOC anteriores coincidieron con A vencida y VINSP anterior abierta; los tiempos
+medidos también muestran demoras de envío/espera en la PC. Esa correlación no
+demuestra que todos los problemas tengan una sola causa.
+
+Qué contiene
+Un ejecutor independiente que importa el banco existente sin editarlo. Cambia
+su transporte PC y el momento de escritura de archivos. No trae firmware,
+constantes ni HEX; el Uno mantiene 0.12.4-vol con sus protecciones actuales.
+
+Cambios concretos
+1. Una apertura USB a 250000,8N1. Espera 2.5s para el reset de apertura;
+   conserva lo leído antes de sesión en arranque_descartado.bin y purga una vez,
+   antes de esperar una H nueva. No purga bytes durante H/K/P/S/A ni reintenta S.
+2. RX bloqueante en un hilo dedicado, con captura cruda y marca perf_counter
+   de lectura completa de cada A válida. No filtra CRC ni fragmentos en sesión.
+3. Evento RX y temporizador privado de alta resolución de Windows. Mantiene
+   el límite absoluto original de cada tick; no agrega una espera de100ms.
+4. Escritura de JSONL/CSV en un hilo. Conserva todas las filas y falla si no
+   puede cerrar/grabar evidencias. No se trasladan los resultados a OneDrive.
+5. Prioridad AboveNormal para este proceso Python y suspensión temporal de
+   GC cíclico durante el ensayo. Se restauran al terminar, también al abortar.
+   No cambia el plan de energía, la seguridad ni la resolución global del reloj.
+
+Invariantes y comprobaciones
+- Núcleo, modelo del paciente, sensores, equipo, protocolo y generador de
+  informes son los del repo; se comprueban SHA256 del banco antes de abrir COM.
+- Tick10ms, Plim35cmH2O, VT objetivo+/-10mL tras cinco ciclos, telemetría24Hz
+  y porcentaje oficial de vencidos<=5% se conservan. No existe --rapido.
+- Si falta A, se conserva el comportamiento original del banco: mantener la
+  orden anterior. No se inventa una respuesta ni se cambia el modelo.
+- El transporte no entrega bytes al vencer la espera absoluta. Además, si el
+  banco aplicó una A con marca de RX posterior a su límite, el verificador falla.
+- Se exigen H 0.12.4-vol/protocolo1/grupo correcto y P de este escenario. Sin P
+  no se envía S. Una discrepancia con el sketch cargado produce fallo.
+- Se guardan hashes del equipo y de las fuentes MCU antes/después del ensayo.
+- COM_FALLA es esperable por --sin-procesamiento y no se silencia. GAS_FALLA u
+  otra alarma no programada bloquean la evaluación. PAW_BAJA de arranque en sano
+  se mantiene como observación O01 por justificar, aunque el transporte pase.
+
+Alcance
+Este es un ensayo con transporte PC adaptado: no equivale a ejecutar sin cambios
+el transporte del banco de referencia. Los informes originales se conservan.
+La consigna y sus criterios se mantienen como referencia de aceptación; esta
+comparación debe documentarse al cerrar el ensayo físico con el equipo/docente.
+No se mide llegada eléctrica de bytes ni tiempo interno del MCU: todas las marcas
+de este paquete son del mismo reloj de la PC. Windows no ofrece una garantía
+de tiempo real; la mejora se debe demostrar en COM4, no asumir por los mocks.
+
+Preparación
+- Windows10 v1803 o posterior, Python3 y pyserial. No hace falta g++, Node,
+  Wokwi ni compilar/cargar otro firmware para repetir EPOC ya cargado.
+- Usar solo Uno por USB como hasta ahora. Cerrar Monitor Serie, Wokwi y otros
+  programas que abran COM4. Evitar suspensión de la PC durante la corrida.
+- Desconectar el USB5s, reconectar, comprobar que sigue en COM4 y esperar3s.
+  No pulsar Reset ni abrir el Monitor Serie mientras se ejecuta el banco.
+- El estado comprobado del repo al preparar este ZIP es banco normal/EPOC:
+  400mL,12rpm,I:E1:3,PEEP5,Plim35,FiO2 40%,sensores prueba02,semilla3.
+  Si el ejecutor indica perfil distinto, no cambiar límites para hacerlo pasar.
+
+Orden de verificación
+1. Ejecutar test_banco_pc_ajustado.py:17 pruebas, unos13s, ningún COM físico.
+2. EPOC30s en COM4, en carpeta nueva. Objetivo de esta corrida corta: cero
+   órdenes retenidas, cero tramas inválidas y cero reinicios inesperados.
+   Este objetivo es más estricto que el límite oficial de5%; no lo reemplaza.
+3. Solo si sale código0, repetir EPOC300s con el mismo firmware para comprobar
+   VT y presión por ciclo. La corrida corta no alcanza para cerrar volumen.
+4. Después repetir SDRA y sano300s con sus parámetros anteriores, preparando,
+   compilando y cargando cada perfil como hasta ahora. No ampliar escenarios
+   antes de comprobar los tres casos que tenían incidencias.
+
+Resultados y decisiones
+Código0 / VERIFICACION CORTA LIMPIA: cumple los criterios evaluados de la
+  corrida corta; los pendientes generales siguen abiertos.
+Código0 / BLOQUE EVALUADO CUMPLE: cumplió los criterios implementados para
+  esa corrida larga; no aprueba por sí solo UART, buzzer o alarmas pendientes.
+Código2 / CON INCIDENCIAS: terminó pero hay criterios incumplidos. Conservar
+  evidencia y revisar antes de continuar; no repetir hasta que salga por azar.
+Código1 / INCOMPLETO/FALLIDO: problema de perfil, comunicación, disco, etc.
+  Tampoco permite cerrar la prueba.
+
+Leer primero LEER_RESULTADO.txt. Para compartir resultados basta ese texto y
+el nombre de la carpeta; no hace falta enviar los archivos grandes. Si hay un
+fallo, las trazas permiten ubicar S, A, límite y orden aplicada sin repetir todo.
+
+Archivos conservados por corrida
+- informe_*, banco_*.jsonl, muestras_*.csv, ciclos_*.csv: banco original.
+- verificacion_ajuste_pc.json: estado, hashes, arranque, tiempos y criterios.
+- ticks_pc.csv: envío/plazo/aplicación por tick; lecturas_pc.csv: esperas RX.
+- a_llegadas_pc.jsonl: A válidas y lectura completa en reloj PC.
+- rx_usb.bin: todos los bytes RX en sesión, incluidos los inválidos.
+- arranque_descartado.bin: bytes leídos durante la limpieza previa.
+- LEER_RESULTADO.txt: resumen pequeño para revisar/compartir.
+
+Los registros F01-F06 y O01 NO se cierran al instalar este ZIP ni al pasar los
+tests de escritorio. Requieren nuevas capturas físicas con sus propios criterios.
+No se elimina ni sobreescribe ninguna evidencia anterior.
+
+Referencias de las APIs empleadas
+https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createwaitabletimerexw
+https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setpriorityclass
+https://pyserial.readthedocs.io/en/latest/pyserial_api.html

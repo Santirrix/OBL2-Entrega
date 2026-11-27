@@ -1,0 +1,22 @@
+test_bytes_ordenados_sin_filtrar (__main__.BuzonTests.test_bytes_ordenados_sin_filtrar) ... ok
+test_dato_recibido_al_despertar_tarde_queda_para_siguiente_tick (__main__.BuzonTests.test_dato_recibido_al_despertar_tarde_queda_para_siguiente_tick) ... ok
+test_error_rx_se_propaga (__main__.BuzonTests.test_error_rx_se_propaga) ... ok
+test_limite_absoluto_no_se_reinicia_con_cada_lectura (__main__.BuzonTests.test_limite_absoluto_no_se_reinicia_con_cada_lectura) ... ok
+test_timeout_no_inventa_respuesta (__main__.BuzonTests.test_timeout_no_inventa_respuesta) ... ok
+test_a_recibida_tarde_no_aprueba_aunque_banco_la_aplique (__main__.CriteriosTests.test_a_recibida_tarde_no_aprueba_aunque_banco_la_aplique) ... ok
+test_invalidez_reinicio_gas_y_rechazo_firmware_bloquean (__main__.CriteriosTests.test_invalidez_reinicio_gas_y_rechazo_firmware_bloquean) ... ok
+test_limpio_y_limites_inclusivos (__main__.CriteriosTests.test_limpio_y_limites_inclusivos) ... ok
+test_presion_y_vt_no_relajados (__main__.CriteriosTests.test_presion_y_vt_no_relajados) ... ok
+test_banco_real_500_ticks_con_serial_simulado (__main__.IntegracionTests.test_banco_real_500_ticks_con_serial_simulado) ... ok
+test_sin_p_no_inicia_s_y_restaura_prioridad_y_gc (__main__.IntegracionTests.test_sin_p_no_inicia_s_y_restaura_prioridad_y_gc) ... ok
+test_archivos_completos_y_ordenados (__main__.RegistroTests.test_archivos_completos_y_ordenados) ... ok
+test_error_escritura_no_puede_aprobar (__main__.RegistroTests.test_error_escritura_no_puede_aprobar) ... ok
+test_arranque_purga_una_vez_y_bytes_invalidos_no_ocultos (__main__.TransporteTests.test_arranque_purga_una_vez_y_bytes_invalidos_no_ocultos) ... ok
+test_escritura_parcial_no_reintenta (__main__.TransporteTests.test_escritura_parcial_no_reintenta) ... ok
+test_prioridad_restaurada_tras_excepcion (__main__.WindowsTests.test_prioridad_restaurada_tras_excepcion) ... ok
+test_timer_y_evento_privados (__main__.WindowsTests.test_timer_y_evento_privados) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 12.436s
+
+OK

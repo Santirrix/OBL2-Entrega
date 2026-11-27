@@ -1,0 +1,29 @@
+DIAGNÓSTICO CORTO DE PC — COM4, EPOC, 30 SEGUNDOS
+Usar el mismo sketch EPOC ya cargado. No recompilar ni cambiar perfiles.
+Cerrar Monitor Serie y otros programas que ocupen COM4.
+
+$repoFis = "C:\Users\agust\OneDrive\Documents\ORT\Ingenieria Biomedica\OBL2-Entrega"
+$zipDiag = "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs\diagnostico-pc-0124.zip"
+Expand-Archive -LiteralPath "$zipDiag" -DestinationPath "$repoFis" -Force
+$toolsFis = Join-Path "$repoFis" "herramientas\uno_fisico"
+
+python "$toolsFis\test_diagnostico_pc.py"
+if ($LASTEXITCODE -ne 0) { throw "El observador no pasó sus 10 pruebas; no continuar." }
+
+$rFis = "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs\uno0124_jornada01"
+$salidaDiag = Join-Path "$rFis" ("diag_pc_epoc30_" + (Get-Date -Format "yyyyMMdd_HHmmss_fff"))
+
+python "$toolsFis\diagnostico_pc_banco.py" --repo "$repoFis" --puerto COM4 --escenario epoc --duracion 30 --semilla 3 --salida "$salidaDiag"
+$codigoDiag = $LASTEXITCODE
+Write-Host "Código diagnóstico: $codigoDiag"
+Write-Host "Evidencias: $salidaDiag"
+if (Test-Path -LiteralPath "$salidaDiag\LEER_DIAGNOSTICO.txt") { Get-Content -LiteralPath "$salidaDiag\LEER_DIAGNOSTICO.txt" -Encoding UTF8 }
+
+Esperado: DIAGNOSTICO COMPLETO y código 0. Significa captura completa y conteos
+coherentes con el banco, no aprobación de volumen/presión. Se conservan todos
+los plazos de 10 ms y el informe original de esta ejecución instrumentada.
+La FR12 de EPOC puede dejar cero ciclos evaluables tras descartar cinco en 30 s;
+esta prueba mide 3000 intercambios S/A, no la precisión clínica del volumen.
+
+Enviar LEER_DIAGNOSTICO.txt y la ruta; conservar diagnostico_pc.json,
+ticks_pc.csv, lecturas_pc.csv, a_recibidas_pc.jsonl y los archivos del banco.

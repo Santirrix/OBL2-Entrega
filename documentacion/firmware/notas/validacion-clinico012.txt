@@ -1,0 +1,32 @@
+VALIDACION 0.12-CLINICO — 25/11/2026
+
+APROBADO EN ESCRITORIO
+- 5 casos del sketch real con HAL: normal, SDP ausente, omision temporal,
+  adquisicion lenta, COM perdida/recuperacion manteniendo ventilacion.
+- Planificador:10ms, omisiones y rollover uint32 de micros.
+- Maestro TWI:0x3615/9bytes, ACK/NACK, plazo TOTAL1500us, STOP/reset.
+- Enlace clinico: C rechazada con fallo temporal(bit6); sin fallo se acepta.
+- Fixture WASM real: ABI, DAC/I2C, CRC, espera20ms y fallas programadas.
+- Verificador VCD: caso valido, CRC corrupto y salida insegura.
+- Regresion ingenieria: codec9/9, parametros8/8, negativo del observador,
+  14/14 casos de alarmas y R2/R6.
+- Salida USB de ingenieria IDENTICA byte a byte a0.11,1700muestras:
+  49598bytes, SHA256 bde6f53a88fa4016ddd60e1b2f77273267277b862eac9533ce3223c8c886c01b.
+
+COMPILACION AVR CONFIRMADA Y CAPTURADA
+Arduino Uno (OBL2 compacto), FQBN obl2:avr:uno.
+Flash31274/32256:982bytes libres.
+Globales1069/2048:979bytes para pila/locales.
+El total se comprobo tambien leyendo las secciones del ELF.
+HEX de ese build incluido. Fuentes del directorio de compilacion cotejadas
+con esta entrega, retirando las directivas #line y prototipos del IDE.
+El JSON junto al HEX registra fuentes normalizadas y calibraciones.
+El instalador rechaza cambios de fuentes/constantes frente a ese HEX.
+
+PENDIENTE
+- Ejecutar y aprobar el VCD del fixture en Wokwi con este HEX.
+- Integrar la aplicacion real de procesamiento.
+- Calibrar y ensayar sensores/actuadores fisicos, PWM/E/P y plazo oficial
+  en el Uno. Esta entrega no acredita esas verificaciones.
+
+Los JSON anexos son pruebas de escritorio; no son resultados de Wokwi.

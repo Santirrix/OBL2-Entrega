@@ -1,0 +1,68 @@
+CONGELAMIENTO 0.12.4 - POWERSHELL - 26/11/2026
+
+El ZIP agrega el acta, estado actualizado, verificador y evidencia compacta.
+El firmware0.12.4 ya esta en el repo; no reinstalar parches preliminares.
+Los comandos usan tu rama actual. No hacen merge ni modifican procesamiento.
+El commit y la etiqueta se crean desde tu terminal; este paquete no los crea.
+
+1. Detener Wokwi y cerrar Arduino IDE. Extraer y restaurar el perfil normal:
+
+$repoVol = "C:\Users\agust\OneDrive\Documents\ORT\Ingenieria Biomedica\OBL2-Entrega"
+Set-Location "$repoVol"
+Expand-Archive -LiteralPath "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs\congelamiento-firmware-0124-2026-11-26.zip" -DestinationPath "$repoVol" -Force
+python .\calibracion\preparar_volumen.py --repo "$repoVol" --perfil clinico
+if ($LASTEXITCODE -ne 0) { throw "No se restauro el perfil; detener aqui." }
+python .\calibracion\verificar_congelamiento0124.py --repo "$repoVol"
+if ($LASTEXITCODE -ne 0) { throw "Las fuentes no coinciden; no hacer commit ni sobrescribir cambios." }
+
+Esperado: OK70/70, MODO_INGENIERIA=0 y400/200/20/150/350/100.
+No hace falta repetir las matrices por restaurar los parametros del perfil.
+Cambiar las fuentes no cambia el HEX que ya estaba cargado en Wokwi.
+
+2. Revisar rama y estado. Si hay cambios staged de otro trabajo, separarlos
+antes del commit: git diff --cached --name-only permite verlos.
+
+git branch --show-current
+git status --short
+git diff --cached --name-only
+
+3. Preparar firmware, constantes, contrato, acta y evidencias:
+
+git add -- .gitignore equipo.json protocolo-procesamiento-v3.txt calibracion docs/firmware docs/evidencias docs/estado-firmware.txt docs/avances/congelamiento-firmware-0124-2026-11-26.md
+if ($LASTEXITCODE -ne 0) { throw "No se prepararon todos los archivos; revisar antes de continuar." }
+git add -- firmware ':!firmware/simulacion/diagram.json' ':!firmware/simulacion/wokwi.toml' ':!firmware/simulacion/precompilado'
+if ($LASTEXITCODE -ne 0) { throw "No se preparo el firmware; revisar antes de continuar." }
+git diff --cached --check
+if ($LASTEXITCODE -ne 0) { throw "Corregir los errores de formato antes de continuar." }
+git diff --cached --stat
+git diff --cached --name-only
+
+No usar git add . ni git add resultados/ u outputs/ completos.
+Los binarios y VCD estan ignorados. Se excluyen ademas el diagrama local, el
+wokwi.toml y los precompilados historicos; el diagrama normal ya esta en Git.
+El perfil de rendimiento local no forma parte del congelamiento del MCU.
+Los modelos/WASM del receptor y sensores siguen siendo recursos del simulador.
+Los indices y cinco ZIP de capturas del acta estan en docs/evidencias.
+Es normal que queden archivos locales/preliminares sin incluir en este commit.
+
+4. SOLO despues de revisar la lista y que diff --check de0:
+
+git commit -m "Congelar firmware 0.12.4 y registrar validaciones y pendientes"
+if ($LASTEXITCODE -ne 0) { throw "El commit no se completo; no crear la etiqueta ni hacer push." }
+git tag -a firmware-0.12.4 -m "0.12.4 congelado para integracion; escritorio 68/68; validacion fisica pendiente"
+if ($LASTEXITCODE -ne 0) { throw "No se creo la etiqueta; no forzar ni reemplazar una existente." }
+git push -u origin HEAD
+if ($LASTEXITCODE -ne 0) { throw "El push de la rama no termino; no darlo por subido." }
+git push origin refs/tags/firmware-0.12.4
+if ($LASTEXITCODE -ne 0) { throw "Falta subir la etiqueta; conservar el commit y reintentar ese push." }
+
+5. Comprobar:
+
+git log -1 --oneline
+git show --no-patch --format=fuller firmware-0.12.4
+git status --short
+
+La etiqueta fija el commit del congelamiento. La aceptacion fisica y la
+integracion con la aplicacion real siguen pendientes, como declara el acta.
+No se eliminaron las68capturas originales de outputs:el indice guarda sus
+SHA-256 y ubicaciones. El ZIP de este cierre no es el paquete final de evaluacion.

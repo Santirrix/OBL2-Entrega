@@ -1,0 +1,14 @@
+{
+  "sha256": {
+    "docs/pruebas/ajuste_pc_usb0124/COMANDOS_POWERSHELL.txt": "5f8b8578d4c32b31915e82dd24c9725c8e8d3b5e09598ce2931f5e830a7781b3",
+    "docs/pruebas/ajuste_pc_usb0124/LEEME.txt": "0b6c36a7fec9b3c1be26cc10526725501298fb9f8159c7f8509bfe715e9b1c69",
+    "docs/pruebas/ajuste_pc_usb0124/PENDIENTES_ANTES_DEL_AJUSTE.txt": "7e09a78a0254c9c4d784b5d168bb2ab92e114e70a752233ec243f14e1cb1a67d",
+    "docs/pruebas/ajuste_pc_usb0124/pruebas_desarrollo.txt": "2e36cb05896ccae19544f5d638924c286f6fc25919a22b59376728febc3c4e61",
+    "docs/pruebas/ajuste_pc_usb0124/validacion_previa.json": "1155623867460968612bcf94c0a692a7067fb6bb75590f1144316333c90bc2b4",
+    "herramientas/uno_fisico/banco_pc_ajustado.py": "000d82afe356debd8c8bea1bcfaf00b7a91e3c6ad953e149a2dbeec3e03f8e1d",
+    "herramientas/uno_fisico/pc_banco_fuentes.json": "36272fee78015c77287345c9265bd568ffb0b81aa2eb10d9f945c042173d7b45",
+    "herramientas/uno_fisico/pc_tiempos_base.py": "d180c113e75aa712e83b6a91f421df6501b7d1fe70dc2fc22dd82b8504c74f35",
+    "herramientas/uno_fisico/pc_usb_runtime.py": "f3bf4586833c2c06739fcb5671bf0f169f70f7e90d68b8c02433357613d64b7e",
+    "herramientas/uno_fisico/test_banco_pc_ajustado.py": "4f220bb726209be2e5ef19094a23261f548bfc3540f562812d854b3252197cff"
+  }
+}

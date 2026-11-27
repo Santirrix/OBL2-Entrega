@@ -1,0 +1,109 @@
+COMANDOS POWERSHELL — UNO FÍSICO 0.12.4
+Ejecutar cada bloque en la etapa indicada, no pegar todo para ejecutar de corrido.
+La carga desde Arduino IDE se hace entre los bloques. Las salidas no se reutilizan.
+
+A) AHORA: EXTRAER Y COMPROBAR SIN ARDUINO
+
+$repoFis = "C:\Users\agust\OneDrive\Documents\ORT\Ingenieria Biomedica\OBL2-Entrega"
+$zipFis = "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs\uno-fisico-0124-herramientas.zip"
+Expand-Archive -LiteralPath "$zipFis" -DestinationPath "$repoFis" -Force
+$toolsFis = Join-Path "$repoFis" "herramientas\uno_fisico"
+python "$toolsFis\verificar_paquete.py"
+if ($LASTEXITCODE -ne 0) { throw "Paquete incompleto o alterado; revisar antes de seguir." }
+python "$toolsFis\test_herramientas.py" --repo "$repoFis"
+if ($LASTEXITCODE -ne 0) { throw "Las pruebas sin placa no pasaron; conservar la salida." }
+python -c "import serial; print('pyserial', serial.__version__)"
+
+Se esperan 26 pruebas OK. Si falta serial, instalar y volver a comprobar:
+python -m pip install pyserial
+
+B) ANTES DE CONECTAR: CREAR EL PERFIL NORMAL DE BANCO
+
+Usar una ruta local fuera de OneDrive. Mantener ESTA misma ruta en la otra terminal.
+Cambiar jornada01 por jornada02 si corresponde a otra jornada. El respaldo se conserva.
+
+$rFis = "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs\uno0124_jornada01"
+python "$toolsFis\preparar_uno.py" --repo "$repoFis" --respaldo "$rFis\respaldo_config" --perfil banco --escenario sano
+if ($LASTEXITCODE -ne 0) { throw "Perfil no preparado; revisar el mensaje." }
+
+Abrir el sketch indicado en Arduino IDE, seleccionar Arduino Uno (OBL2 compacto),
+compilar, guardar flash/SRAM y cargar. Cerrar Monitor Serie y otros lectores de COM.
+
+C) TERMINAL A: RECEPTOR UART (D8/D9)
+
+Conectar los dos puertos. Listarlos e identificar Uno USB y adaptador UART:
+python -m serial.tools.list_ports -v
+
+REEMPLAZAR COM5 y COM6 por los puertos reales, distintos entre sí:
+$comUno = "COM5"
+$comUart = "COM6"
+python "$toolsFis\receptor_pc.py" --puerto "$comUart" --salida "$rFis\receptor_normal"
+
+Dejar esta terminal abierta. Esperar S/B crecientes e invalidas=0.
+Al finalizar el banco, Ctrl+C guarda el resumen y libera el adaptador.
+
+D) TERMINAL B: BANCO ORIGINAL, SANO 30 S
+
+Las variables no se comparten entre terminales; definirlas también aquí:
+$repoFis = "C:\Users\agust\OneDrive\Documents\ORT\Ingenieria Biomedica\OBL2-Entrega"
+$rFis = "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs\uno0124_jornada01"
+$comUno = "COM5"
+python "$repoFis\banco_pruebas_estudiantes\banco_pruebas\banco.py" --puerto "$comUno" --equipo "$repoFis\equipo.json" --escenario sano --modo prueba --sensores prueba02 --semilla 3 --duracion 30 --salida "$rFis\banco_sano30"
+Write-Host "Código del banco: $LASTEXITCODE. Revisar también FIN, plazos y telemetría."
+
+Esperado: FIN, inválidas=0, reinicios inesperados=0, plazos vencidos <=5 %, T>=24 Hz.
+Aquí no se usa --rapido ni --sin-procesamiento: el receptor está conectado.
+
+E) OPCIONAL, PRUEBA DE COM_FALLA: PAUSA DEL HEARTBEAT
+
+Después de terminar la corrida anterior, Ctrl+C en receptor normal. En terminal A:
+python "$toolsFis\receptor_pc.py" --puerto "$comUart" --pausa-hb 10:4 --salida "$rFis\receptor_pausa_hb"
+
+En terminal B, repetir el comando del banco cambiando SOLO salida a:
+--salida "$rFis\banco_pausa_hb30"
+
+Durante esta corrida se espera COM_FALLA activa/resuelta; revisar registros y buzzer.
+Al acabar, Ctrl+C en receptor. No mantener el receptor abierto para el watchdog.
+
+F) WATCHDOG: PREPARAR, COMPILAR Y CARGAR LA VARIANTE DE BLOQUEO
+
+En terminal A, con banco y receptor terminados:
+python "$toolsFis\preparar_uno.py" --repo "$repoFis" --respaldo "$rFis\respaldo_config" --perfil watchdog
+if ($LASTEXITCODE -ne 0) { throw "Perfil watchdog no preparado." }
+
+Compilar/cargar en Arduino IDE. Guardar memoria y cerrar Monitor Serie.
+Desconectar/reconectar USB una vez ANTES de iniciar el ensayo, para un encendido limpio.
+Revisar si cambió el COM. Confirmar buzzer conectado. No tocar RESET durante la prueba.
+
+python "$toolsFis\watchdog_fisico.py" --repo "$repoFis" --puerto "$comUno" --uart "$comUart" --salida "$rFis\watchdog01"
+Write-Host "Código watchdog: $LASTEXITCODE"
+Get-Content -LiteralPath "$rFis\watchdog01\LEER_RESULTADO.txt"
+
+Esperado: APROBADO AUTOMATICO, código 0, un WATCHDOG, dos sesiones buzzer persistente,
+51 A con buzzer=0 antes y 20 A con buzzer=1 después. Observar sonido real y anotarlo.
+Conservar cualquier resultado fallido. Para repetir usar --salida "$rFis\watchdog02".
+La ventana por defecto es 12 s. No pulsar RESET para intentar completar el reinicio.
+
+G) RETIRAR EL BLOQUEO DE LA PLACA
+
+python "$toolsFis\preparar_uno.py" --repo "$repoFis" --respaldo "$rFis\respaldo_config" --perfil banco --escenario sano
+if ($LASTEXITCODE -ne 0) { throw "Falta restaurar el perfil sin bloqueo." }
+
+COMPILAR Y CARGAR de nuevo. No basta con cambiar el archivo de la PC.
+Repetir C y D con carpetas receptor_post_watchdog y banco_post_watchdog30.
+El perfil banco normal queda preparado para la jornada de aceptación.
+
+H) AL CERRAR LA JORNADA: RESTAURAR LA COPIA DE TRABAJO
+
+Con banco y receptor cerrados:
+python "$toolsFis\preparar_uno.py" --repo "$repoFis" --respaldo "$rFis\respaldo_config" --perfil restaurar
+if ($LASTEXITCODE -ne 0) { throw "Revisar el respaldo; no descartar ediciones manuales." }
+python "$repoFis\calibracion\verificar_congelamiento0124.py" --repo "$repoFis"
+
+Esperado 70/70 si se inició con el congelamiento. Esto restaura archivos, no vuelve
+a cargar el Uno. Anotar que quedó cargado el banco normal sin bloqueo.
+
+Qué traer para revisión: código de salida y LEER_RESULTADO de watchdog/receptor,
+plazos %, T/Hz, reinicios del informe original y observación del buzzer. Enviar
+logs completos solamente si aparece un error. No hace falta repetir la matriz
+de escritorio para instalar estas herramientas.

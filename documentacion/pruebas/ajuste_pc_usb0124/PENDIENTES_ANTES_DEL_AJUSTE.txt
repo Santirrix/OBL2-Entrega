@@ -1,0 +1,46 @@
+REGISTRO DE PENDIENTES FISICOS 0.12.4 — 26/11/2026
+Estado: validacion fisica abierta. Otra PC aplazada por el usuario.
+FIN/codigo0 no equivale a aprobacion de todos los criterios.
+
+F01 | ABIERTO_NO_CORREGIDO | Picos de presion por encima de Plim
+SDRA: 3 ciclos, maximo35.683; EPOC: 3 ciclos, maximo36.126 cmH2O; Plim35
+Cierre: Repetir las corridas normales afectadas y comprobar pico<=Plim, sin relajar limite ni sustituir por modo rapido
+
+F02 | ABIERTO_NO_CORREGIDO | Volumen fuera de tolerancia por ciclo
+Tras descartar5 ciclos: sano19/94, SDRA6/94, EPOC2/54 fuera de +/-10mL
+Cierre: Sano/SDRA/EPOC300s normales nuevamente dentro de los criterios de VT por ciclo; conservar registros y verificadores
+
+F03 | ABIERTO_NO_CORREGIDO | GAS_FALLA sin falla de gas programada
+18 activaciones: sano2, SDRA8, EPOC8; todas resolvieron
+Cierre: Verificar la condicion de cada activacion y ensayos normales sin activaciones injustificadas, manteniendo los ensayos previos de falla real y recuperacion
+
+F04 | ABIERTO_NO_CORREGIDO | Trama de entrada rechazada por firmware
+Sano300s: evento TRAMA_INVALIDA cantidad1 en tick11218; el contador0 de invalidas del banco mide otra direccion
+Cierre: Identificar la causa y repetir ensayo normal sin rechazos de entrada ni errores de protocolo recibidos por el banco
+
+F05 | ABIERTO_NO_CORREGIDO | Arranque USB no limpio
+EPOC60s rapido: 2 fragmentos invalidos al inicio, H en tick1 contada como reinicio, ticks0/1 sinA
+Cierre: Arranque y sincronizacion con H/P correctas y cero errores/reinicios inesperados; no filtrar errores en regimen para aprobar
+
+F06 | CAUSA_PARCIALMENTE_ACOTADA_NO_RESUELTA | Cadena temporal PC/USB/Uno
+Diagnostico3000ticks: 9 vencidos; 6 con S iniciada mas1ms tarde; envio hasta7.957ms tarde y margen restante1.859ms; A1707 pedia cerrar pero el banco mantuvo abierto
+Cierre: Demostrar y corregir el origen medido; cumplir simultaneamente plazos oficiales y criterios de presion/VT/alarmas en el banco normal
+
+O01 | OBSERVACION_POR_JUSTIFICAR | PAW_BAJA de arranque en sano
+Activacion4.16s y resolucion10.16s; tambien estaba en la referencia de escritorio
+Cierre: Contrastar condicion, persistencia e inhibiciones acordadas con las muestras; justificar si corresponde o corregir y repetir si es indebida
+
+APROBADO SOLO EN SU ALCANCE
+Watchdog USB; FiO2 estable; porcentaje de plazos y telemetria de las3 corridas normales.
+
+TODAVIA NO COMPROBADO
+Sonido fisico del buzzer y nivel D7; causalidad exclusiva watchdog frente a COM_FALLA
+UART fisica bidireccional D8/D9, niveles electricos, heartbeat y recuperacion
+Integracion con la aplicacion real de Raspberry Pi
+
+ORDEN DE TRABAJO
+Usar este registro como lista de cierre, antes de ampliar escenarios
+Resolver cadena temporal y arranque controlado; priorizar efecto sobre presion y volumen
+Repetir primero el caso sensible SDRA y luego los otros casos normales afectados
+Revisar GAS y PAW con condiciones temporales documentadas; corregir solo causas demostradas y mantener protecciones
+Cerrar cada item solo con evidencia nueva del ensayo correspondiente; mantener visibles los pendientes de hardware

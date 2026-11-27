@@ -1,0 +1,83 @@
+POWERSHELL — WATCHDOG SOLO POR USB
+Ejecutar cada bloque cuando corresponda. No pegar todo para ejecutar de corrido.
+
+A) INSTALAR Y VERIFICAR AHORA, SIN PLACA
+
+$repoFis = "C:\Users\agust\OneDrive\Documents\ORT\Ingenieria Biomedica\OBL2-Entrega"
+$zipFis = "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs\uno-fisico-0124-usb.zip"
+Expand-Archive -LiteralPath "$zipFis" -DestinationPath "$repoFis" -Force
+$toolsFis = Join-Path "$repoFis" "herramientas\uno_fisico"
+python "$toolsFis\verificar_paquete.py"
+if ($LASTEXITCODE -ne 0) { throw "Paquete incompleto o alterado; revisar antes de seguir." }
+python -c "import serial; print('pyserial', serial.__version__)"
+
+Si falta serial, instalar antes de la prueba:
+python -m pip install pyserial
+
+python "$toolsFis\test_herramientas.py" --repo "$repoFis"
+if ($LASTEXITCODE -ne 0) { throw "Las pruebas de PC no pasaron; conservar la salida." }
+
+Esperado: 39 tests, OK, código 0. No se requiere Arduino para este bloque.
+
+B) PREPARAR LA VARIANTE WATCHDOG
+
+Reutilizar la misma ruta de respaldo si ya se creó con el paquete anterior.
+Si se abre otra terminal, volver a definir repoFis/toolsFis/rFis.
+
+$rFis = "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs\uno0124_jornada01"
+python "$toolsFis\preparar_uno.py" --repo "$repoFis" --respaldo "$rFis\respaldo_config" --perfil watchdog
+if ($LASTEXITCODE -ne 0) { throw "Perfil watchdog no preparado; revisar el mensaje." }
+
+COMPILAR y CARGAR para Arduino Uno (OBL2 compacto), guardar flash/SRAM y cerrar
+Monitor Serie. No cambiar constantes. Hacer un encendido limpio ANTES del ensayo.
+
+C) IDENTIFICAR EL ÚNICO PUERTO Y EJECUTAR
+
+python -m serial.tools.list_ports -v
+
+REEMPLAZAR COM5 por el USB real del Uno:
+$comUno = "COM5"
+$salidaUsb = Join-Path "$rFis" ("watchdog_usb_" + (Get-Date -Format "yyyyMMdd_HHmmss_fff"))
+python "$toolsFis\watchdog_usb.py" --repo "$repoFis" --puerto "$comUno" --salida "$salidaUsb"
+$codigoUsb = $LASTEXITCODE
+Write-Host "Código del ensayo: $codigoUsb"
+Write-Host "Evidencias: $salidaUsb"
+if (Test-Path -LiteralPath "$salidaUsb\LEER_RESULTADO.txt") { Get-Content -LiteralPath "$salidaUsb\LEER_RESULTADO.txt" -Encoding UTF8 }
+
+Después de A50 no tocar RESET, USB ni alimentación. No hay --uart ni receptor.
+Esperado APROBADO USB (PARCIAL), código 0, ok_usb=true, un evento WATCHDOG,
+dos sesiones con buzzer=1 (20 A) y errores=[]. COM_FALLA es esperable.
+El sonido físico y el enlace UART siguen pendientes; el resultado lo detalla.
+Para repetir, volver a ejecutar C: genera otra salida y conserva los intentos.
+
+D) RETIRAR EL BLOQUEO, TAMBIÉN SI LA PRUEBA FALLÓ
+
+python "$toolsFis\preparar_uno.py" --repo "$repoFis" --respaldo "$rFis\respaldo_config" --perfil banco --escenario sano
+if ($LASTEXITCODE -ne 0) { throw "No quedó preparado el perfil sin bloqueo." }
+
+COMPILAR y CARGAR de nuevo. No basta con cambiar el archivo en la PC.
+Cerrar Monitor Serie después de cargar.
+
+E) CORRIDA CORTA DEL BANCO ORIGINAL SIN PROCESAMIENTO
+
+$salidaBanco = Join-Path "$rFis" ("banco_usb30_" + (Get-Date -Format "yyyyMMdd_HHmmss_fff"))
+python "$repoFis\banco_pruebas_estudiantes\banco_pruebas\banco.py" --puerto "$comUno" --equipo "$repoFis\equipo.json" --escenario sano --modo prueba --sensores prueba02 --semilla 3 --duracion 30 --sin-procesamiento --salida "$salidaBanco"
+Write-Host "Código del banco: $LASTEXITCODE"
+Write-Host "Evidencias: $salidaBanco"
+
+Verificar FIN, inválidas=0, reinicios inesperados=0, plazos <=5 % y T>=24 Hz.
+COM_FALLA/buzzer por ausencia de receptor son esperables. No usar --rapido.
+Código 0 solo acredita FIN; revisar también el informe original.
+
+F) OPCIONAL AL CERRAR LA JORNADA: RESTAURAR ARCHIVOS DE TRABAJO
+
+python "$toolsFis\preparar_uno.py" --repo "$repoFis" --respaldo "$rFis\respaldo_config" --perfil restaurar
+if ($LASTEXITCODE -ne 0) { throw "Revisar respaldo; no descartar ediciones manuales." }
+
+Esto devuelve los archivos previos al primer preparador, no carga la placa.
+Si se partió del perfil congelado original, comprobar:
+python "$repoFis\calibracion\verificar_congelamiento0124.py" --repo "$repoFis"
+
+Para revisar juntos: enviar el resultado breve de watchdog, observación del
+buzzer y las líneas de comunicación del informe de 30 s. Logs completos solo
+si hay un error. Todas las evidencias quedan en disco local, fuera de OneDrive.

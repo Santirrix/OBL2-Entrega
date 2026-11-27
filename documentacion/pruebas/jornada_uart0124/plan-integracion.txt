@@ -1,0 +1,189 @@
+NOTA DE ARCHIVO: plan previo basado en procesamiento39d2cbf.
+Se conserva como antecedente, no como auditoria de la version actual.
+La referencia actual preparada es c9ca114; consultar
+docs/avances/integracion-uart-0124-2026-11-26.txt para el estado posterior.
+
+REVISION Y PLAN DE INTEGRACION ARDUINO / RASPBERRY PI
+26/11/2026
+
+REFERENCIAS REVISADAS
+
+Firmware congelado: etiqueta firmware-0.12.4, commit
+5446d5cad6b6ccf401b5f140d227d8a293f95376.
+Procesamiento: origin/procesamiento/base, actualizado mediante el fetch del
+usuario; commit39d2cbffa123dea2037c77133aa6621dcc4574a9.
+Main:54b098829e8466c7da7a355cd0b42427d8a4ae49.
+La aplicacion real esta en procesamiento/base; main todavia tiene .gitkeep
+en procesamiento. Integrar solo main no incorpora la aplicacion.
+
+Se leyeron las fuentes de ambos extremos y se ejecutaron comprobaciones en
+copias aisladas. No se modificaron ramas, indice, firmware ni la aplicacion
+del repositorio del usuario. La etiqueta congelada se conserva.
+
+CONCLUSION
+
+El protocolo de transporte YA ES COMPATIBLE. El companero migro a UART3 y
+descarto la propuesta ASCII anterior. No hace falta redisenar ese protocolo
+ni cambiar el Arduino para acomodar la propuesta vieja.
+La integracion funcional completa todavia esta pendiente: hay puntos de
+estado, reconexion, silencio y apagado por cerrar en procesamiento.
+
+COMPATIBILIDAD COMPROBADA
+
+- 38400 baudios,8N1; UnoD8 RX/D9 TX. USB del banco separado,250000 baudios.
+- Cabecera A6 03 TIPO, enteros little-endian y CRC16 CCITT-FALSE.
+- S/K/N de28bytes; B/Q/F de11; C de23; D de6+N, N<=63.
+- Los mismos seis parametros, orden, rangos y pasos.
+- T/R/L/E/P encapsulados en D. Campos vacios conservados como None.
+- B con id yCRC del S. Cambios C, confirmaciones K/N, repeticion identica
+  y resultado desconocido despues de3s implementados en el backend.
+- Heartbeat independiente del hilo grafico. Confirmacion extra de Plim>35
+  implementada en la interfaz.
+- Formato de Registro alineado con los campos del comparador del banco.
+
+Pasaron21 comprobaciones de codec contra la biblioteca del tag congelado:
+S/K/N con distintas secuencias/mascaras, D deT/R/L/E/P, B/Q/F, C, CRC conocido,
+fragmentacion, campos vacios y recuperacion tras CRC incorrecto.
+Esto prueba el formato; no prueba aun la app conectada al MCU real.
+
+HALLAZGOS QUE HAY QUE CERRAR
+
+1. ESTADO DE ALARMAS AL RECONECTAR (prioridad alta, procesamiento)
+   Ventana.recibir usa S para actualizar parametros, pero no aplica la mascara
+   de alarmas. Una app que conecta con una alarma ya activa puede mostrar
+   inicialmente una lista vacia, porque el Uno envia L solo en transiciones.
+   Reproducido ejecutando ese metodo real con dobles de widgets.
+   Aceptacion: recuperar activas desde S; identificar que provienen de un
+   snapshot; no inventar tick, valor ni transiciones L perdidas. Registrar la
+   discontinuidad como evento de procesamiento, sin fabricar L para el banco.
+
+2. ENLACE VIVO Y MEDIDAS VIGENTES (prioridad alta, procesamiento)
+   ultima_trama se actualiza con cualquier mensaje, incluido S. S llega cada
+   500ms: mantiene con_datos=True aunque dejen de llegar T/R y puede conservar
+   valores medidos viejos. Reproducido con los metodos de estado reales.
+   Aceptacion: distinguir enlace de datos clinicos; T y R tienen cadencias
+   diferentes. No exigir un R cada segundo cuando el ciclo puede durar10s.
+   Marcar medidas ausentes/vencidas sin transformarlas en cero.
+
+3. LATIDOS CON SNAPSHOT DUPLICADO (robustez, procesamiento)
+   Cambios.al_recibir_s cuenta tres S identicos como tres latidos distintos.
+   El firmware exige snapshots validos distintos y rechaza la C prematura.
+   Reproducido con el backend real. En recepcion normal no debe haber duplicados,
+   pero la prueba de reconexion/replay debe cubrirlo.
+   Aceptacion: contar id/token nuevos y reiniciar la sincronizacion cuando
+   corresponda; las retransmisiones de una C pendiente siguen siendo identicas.
+
+4. ESTADO DEL EQUIPO (procesamiento)
+   La GUI aun no interpreta los bits de equipo de S: watchdog, VINSP trabada,
+   riel ausente, apagado, retencion, perdida de cola y fallo temporal.
+   Bit6 en clinico significa fallo temporal enclavado; en ingenieria es un
+   indicador de ensayo. Usar el significado del modo correspondiente.
+   La proteccion del firmware rechaza las ordenes inhibidas; la GUI debe
+   explicar el estado y reflejar las inhibiciones del contrato.
+
+5. SILENCIO Y APAGADO (pendientes declarados por el propio carril)
+   Los codificadores Q/F existen, pero falta el flujo de operador, cierre
+   de registros y apagado del OS. No confundir cerrar la ventana con apagado
+   seguro del sistema.
+   El firmware envia L en estados0/1. El estado2 que reconoce la GUI no es
+   una orden de silencio disponible en el Uno.
+   Acuerdo propuesto: silencio local del audio RPi, manteniendo la alarma
+   clinica activa y el buzzer tecnico independiente del Uno. Registrar la
+   accion de usuario; definir duracion/reactivacion con el responsable del
+   diseno. No inventar una nueva trama para este primer enlace.
+   Para Q/F, respetar snapshot vigente y bits de apagado/espera FIN. Probar
+   primero con la accion de shutdown simulada, no apagando la PC del ensayo.
+
+REGISTROS
+
+Registro guarda los campos requeridos y los ticks exactos de L. Falta una
+prueba real banco+app con comparar_logs.py. Revisar ademas la asociacion de
+CAMBIO_PARAMETRO con P: la GUI registra al recibir K y el comparador busca
+una P posterior a la fecha del cambio. Verificar esa convencion con datos
+reales; no falsear fechas ni modificar el banco para forzar una aprobacion.
+El codigo de salida0 del comparador, por si solo, no garantiza coincidencia
+de todos los cambios de parametros: tambien hay que revisar esa seccion.
+Usar relojes y zonas horarias coherentes para interpretar demoras.
+
+PLAN ACOTADO, CON PUERTAS DE ACEPTACION
+
+PASO1 - RAMA DE INTEGRACION Y CONTRATO FIJO (ambos)
+Crear una rama de trabajo a partir del tag firmware-0.12.4 e incorporar
+origin/procesamiento/base. Conservar el tag y verificar las70 fuentes del MCU.
+La prevision de merge en modo lectura no mostro marcadores de conflicto;
+equipo.json es el unico archivo modificado por ambos lados. Eso no sustituye
+la revision del merge real ni sus pruebas.
+Fijar tests de referencia al tag0.12.4, en lugar de una rama remota mutable.
+Actualizar las menciones historicas0.11/0.12.1 en los documentos, sin cambiar
+por eso el encuadre UART3.
+Salida: app y firmware en la misma rama; fuentes MCU iguales a las congeladas.
+
+PASO2 - PRIMER ENLACE CON FIRMWARE REAL EN PC (integracion)
+Conectar el backend enlace.py al ejecutable del sketch real, con el banco
+docente y un puente dedicado para la UART. La fuente arduino_falso.py actual
+es util para pantalla, pero no acredita COM_FALLA ni la logica real del Uno.
+El host ya ofrece @H,0 para quitar el peer automatico, @U para observar la
+UART y @R para inyectar sus bytes: aprovecharlo, sin instrumentar el AVR.
+Pautar el banco a10ms para las primeras pruebas de plazos de la app; su reloj
+PC no debe competir con miles de ticks acelerados del host.
+Primera corrida30s: recibir S/T/R/P, conservar vacios, mantener B sin COM_FALLA,
+pedir VT410, recibir K y observar revision/parametros aplicados; restaurar400.
+Salida: evidencia del backend verdadero hablando con el sketch verdadero.
+
+PASO3 - CORRECCIONES ACOTADAS DEL CLIENTE (responsable de procesamiento)
+Resolver hallazgos1-4 y completar pruebas de estado. Se puede hacer en
+paralelo al paso2. Mantener separados estado clinico, silencio local e historial.
+Probar que3 S duplicados no habilitan una orden nueva, que un S con alarma
+activa se refleja y que S sin T no deja valores clinicos viejos como vigentes.
+Salida: fixes con tests; sin cambios en algoritmo, calibracion o UART del Uno.
+
+PASO4 - GUI Y MATRIZ CORTA DE INTEGRACION (ambos)
+Con la app real, no solo el backend, probar:
+A. Curvas/valores de30-60s y campos vacios.
+B. Cambio valido K; paso invalido N desde el ensayo; Plim>35 con confirmacion.
+C. Perdida de K: repetir la misma C sin reaplicar; timeout=desconocido.
+D. Perdida del enlace: el Uno sigue con la ultima configuracion y activa
+   COM_FALLA; recuperar con3 S/B validos distintos.
+E. Reconexion con una alarma activa e historial faltante.
+F. Dejar de mandar T/R manteniendo S: distinguir datos ausentes de enlace caido.
+Comparar logs; conservar respuestas, revisiones y aplicados, no solo mensajes GUI.
+Salida: seis resultados explicitos y logs comparables. No repetir las68corridas
+de control por cambios exclusivos del cliente.
+
+PASO5 - SILENCIO Y APAGADO (procesamiento + responsable de diseno)
+Implementar lo pendiente del hallazgo5. Comprobar Q/F con condiciones validas,
+cancelacion y conservacion de ventilacion/retencion mientras se espera FIN.
+Validar cierre del registro y estrategia de apagado real en la RPi; invocar
+shutdown no equivale por si solo a demostrar que ya se puede cortar energia.
+Salida: secuencia registrada, sin confundir B con permiso de apagado.
+
+PASO6 - UNO + RPi Y ACEPTACION FINAL (ambos)
+Banco PC por USB al Uno,250000 baudios; app por D8/D9 a38400,8N1, con
+adaptacion de niveles y masa comun segun el esquema. No conectar TX5V directo
+a RX de la RPi. No hacen falta valvulas/sensores fisicos para el banco de ingenieria.
+Repetir primero el enlace corto. Despues seleccionar las corridas finales
+que cubran pacientes/eventos y los casos pendientes de0.12.4, reutilizando
+una misma corrida para control, interfaz y logs. Adicional2 necesita300s por
+el defecto tardio observado; encadenados necesita observar la recuperacion.
+Comprobar plazos oficiales con carga, watchdog/buzzer y comportamiento ante
+desconexion/reinicio. Conservar ambos logs y la comparacion.
+Salida: evidencia de integracion fisica, limites documentados y version de
+app/firmware identificada. Las pruebas Wokwi pueden ser apoyo; no son una
+etapa obligatoria antes de la placa real.
+
+DOS CANALES DISTINTOS
+
+El RFC2217 localhost:4000 usado hasta ahora por Wokwi es el USB del banco.
+No es automaticamente la UART D8/D9. No apuntar la app de procesamiento a
+ese puerto como si fuera la UART3: se requiere un puente independiente o el
+enlace fisico. La prueba anterior con chip receptor de Wokwi no es todavia
+la prueba con la aplicacion real.
+
+ALCANCE DE ESTA REVISION
+
+Se ejecutaron21 checks de codec y tres reproducciones de logica de estado.
+Las reproducciones de interfaz usaron sus metodos reales con dobles de widgets,
+sin ejecutar Qt. No se instalo software ni se ejecuto la suite pytest/Qt:
+pytest,PySide6 ypyqtgraph no estaban disponibles en el entorno de revision.
+No se realizo aun la conexion app-MCU ni una prueba fisica. No se cambiaron
+archivos del repo del usuario ni se inicio el merge de integracion.
