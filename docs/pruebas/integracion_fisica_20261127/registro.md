@@ -100,6 +100,25 @@ Es una decisión de diseño, no una falla. Con el mezclador sin poder cumplir, e
 consecuencia de una alarma que ya está activa. El banco acepta GAS_FALLA o FIO2_BAJA para
 `caida_o2`. Solo era un problema combinado con las GAS_FALLA espurias, que la cegaban sin motivo.
 
+## Revisión contra el carril de diseño (firmware 0.12.7)
+
+Se comparó el firmware 0.12.6 y el procesamiento con la última versión del carril de diseño y
+documentación: `main` (`93f1707`), los PDF de traspaso del 23/11 y `Diseño/fase8_esquema_electrico.md`
+del 26/11. Coinciden:
+- los pines del netlist, con sus polaridades, en el firmware y en `procesamiento/PINOUT.md`;
+- las transferencias de la capa de sensores, los rangos y pasos de los parámetros, las reglas R1 a R7;
+- las alarmas, las protecciones del equipo y los cálculos de la pantalla.
+
+Las diferencias encontradas y lo que se hizo con cada una:
+
+| Diferencia | Acción |
+|---|---|
+| Valores por defecto con el perfil EPOC de la jornada (FR 12, I:E 1:3, PEEP 5, FiO2 40) desde `a726708`; el diseño pide 400 / 20 / 1:2 / 15 / 35 / 100, también en modo clínico | Vueltos a los del diseño en `configuracion.cpp`; firmware 0.12.7 |
+| UART temporizada propia (Timer1 y PCINT0) en lugar de AltSoftSerial (D-061) | Aceptada a 19200 baudios: D-061 revisada, informe y PDF de traspaso actualizados en `main` |
+| `PINOUT.md` con el E/P alimentado desde +13V8 | Corregido: el E/P va en +V_VALV (PS103 a 23,5 V) desde el 26/11 |
+| La batería en A3 no se lee (`adcBateria()` sin uso) | Declarada como limitación en el informe; no se implementó |
+| `calibracion_piloto.h` con los nominales 0/255 | Declarada como pendiente del equipo real en el informe |
+
 ## Pendientes para decidir
 
 1. **H acumuladas en el puerto (sin corregir).** Mientras nadie tiene abierto COM3, las H que el Uno
@@ -124,11 +143,12 @@ consecuencia de una alarma que ya está activa. El banco acepta GAS_FALLA o FIO2
 
 ## Pruebas
 
-Las pruebas vigentes están en `firmware/README.md`. Con 0.12.6:
+Las pruebas vigentes están en `firmware/README.md`. Con 0.12.6, y repetidas con 0.12.7 donde se indica:
 
 | Prueba | Resultado |
 |---|---|
-| `bateria_final.py` (completa) | 0 criterios incumplidos (14 unitarias, clínico, UART3, 37 casos del banco) |
+| `bateria_final.py` (completa), 0.12.6 y 0.12.7 | 0 criterios incumplidos. Con 0.12.7: banco 34/34, unidades 13/13, clínico 5/5, enlace 8/8, regresiones 14/14 |
+| pytest `firmware/tests`, `probar_clinico.py` y `test_presion_conservada.py`, 0.12.7 | 143 (1 omitida), 5/5 y 66 fuentes conservadas |
 | `bateria_final.py --grupo gases` | 1 caso incumplido, el pendiente 2 (anterior a 0.12.6) |
 | `probar_clinico.py`, `probar_procesamiento.py`, `probar_diagnostico_usb.py` | aprobadas |
 | pytest `firmware/tests` y `procesamiento` | 143 (1 omitida) y 196 |

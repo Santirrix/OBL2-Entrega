@@ -32,14 +32,15 @@ flowchart LR
     UPS --> Q101["Q101 IRF4905<br/>encendido suave"]
     Q101 --> BUS["+13V8"]
     BUS --> REG["U101 L7809<br/>+9 V"] --> UNO["A201 Arduino Uno"]
-    BUS --> PS103["PS103 SD-25A-24<br/>24 V válvulas"]
+    BUS --> PS103["PS103 SD-25A-24<br/>23,5 V válvulas y E/P"]
     BUS --> PS102["PS102 SD-25A-5<br/>5 V RPi"] --> RPI["J402 Raspberry Pi 4"]
-    BUS --> EP["U202 LM358 + U203<br/>E/P MD3100 (piloto)"]
+    BUS --> LM["U202 LM358<br/>orden del piloto 0–10 V"] --> EP["U203 E/P MD3100<br/>(piloto)"]
+    PS103 --> EP
 
     SENS["O2, Paw, reservorio,<br/>flujo SDP810"] --> UNO
     UNO --> MOS["Q201–Q203 IRLZ44N"] --> VALV["Y201–Y203<br/>solenoides 24 V"]
     PS103 --> VALV
-    UNO --> EP
+    UNO --> LM
     UNO --> BZ["BZ201 buzzer de falla"]
     UNO <--> LVL["Q401/Q402 BSS138<br/>conversor 5 V ↔ 3,3 V"] <--> J401["J401 cable 4 hilos"] <--> RPI
     RPI --> SPK["Q403 AO3400A<br/>parlante de alarma"]
@@ -71,10 +72,10 @@ flowchart LR
 
 | Riel | Origen | Alimenta | Protección |
 |---|---|---|---|
-| +13V8 | PS101 (UPS 13,8 V, con BT101) a través de Q101 | L7809, PS102, PS103, LM358, regulador E/P | F101 T 2 A en la red, F102 7,5 A en la batería |
+| +13V8 | PS101 (UPS 13,8 V, con BT101) a través de Q101 | L7809, PS102, PS103, LM358 | F101 T 2 A en la red, F102 7,5 A en la batería |
 | +9V | U101 L7809 | VIN del Uno | — |
 | +5V | Regulador del Uno | Sensores (con ferrita FB301/FB302), buzzer, pull-ups, lado 5 V del conversor | — |
-| +V_VALV (24 V) | PS103 SD-25A-24, aislado | Solenoides Y201–Y203 | F103 3,15 A lento |
+| +V_VALV (23,5 V) | PS103 SD-25A-24 ajustada a 23,5 V, aislado | Solenoides Y201–Y203 y regulador E/P U203 (versión estándar de 15–24 V, desde el 26/11) | F103 3,15 A lento |
 | +5V_SD25 | PS102 SD-25A-5, aislado | RPi por USB-C (J102) | F104 4 A lento |
 | +3V3 | Pin 1 de la RPi | Lado 3,3 V del conversor, por J401 | — |
 
@@ -95,7 +96,7 @@ flowchart LR
 | A0 | ADC_O2 | Celda de O2 | Amplificador AD8628 junto a la celda, cable apantallado, filtro R305 470 Ω + R307 10 kΩ / C305 4,7 µF (τ = 49,2 ms) | Ganancia 63,76 (PDF). Esperable en aire: 117–170 cuentas, y SENSOR_FALLA fuera de 104–183 |
 | A1 | ADC_PAW | Paw, MPX5010DP | R308 1 kΩ / C309 100 nF | `cuentas = 1023 × paw_mv / 5000`. Ratiométrico: `analogReference(DEFAULT)` |
 | A2 | ADC_RES | Reservorio, MPX5100DP | R309 10 kΩ / C313 1 µF | `cuentas = 1023 × pres_mv / 5000` |
-| A3 | ADC_BAT | Tensión de batería | Divisor R2171 100 kΩ / R2172 33 kΩ, C205 100 nF | `V_bat = cuentas × 5 / 1023 × 4,03` |
+| A3 | ADC_BAT | Tensión de batería | Divisor R2171 100 kΩ / R2172 33 kΩ, C205 100 nF | `V_bat = cuentas × 5 / 1023 × 4,03`. El firmware 0.12.7 no la usa (`adcBateria()` existe, pero nadie la llama): la batería no se vigila |
 
 ### I2C
 

@@ -78,7 +78,7 @@ La regresión de ingeniería usa firmware/tests/probar_procesamiento.py.
 PATH: poner C:\msys64\ucrt64\bin delante. Desde Git Bash, con las DLL de Git
 mingw64 primero, ld de msys64 termina con código 1 o 5 sin ningún mensaje.
 
-### Qué pruebas están vigentes (0.12.6)
+### Qué pruebas están vigentes (0.12.7)
 
 | Prueba | Cubre |
 |---|---|

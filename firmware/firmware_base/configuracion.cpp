@@ -1,16 +1,19 @@
 #include "configuracion.h"
 
+// Valores por defecto del diseno (Cuadro de parametros del informe, RMVS001 Apendice B):
+// 400 mL, 20 rpm, 1:2, PEEP 15, Plim 35, FiO2 100. Para otro perfil de ensayo, cambiarlos aca
+// y volver a estos al terminar.
 int vt_ml    = 400;    // volumen corriente (mL)
 
-int fr_x10   = 120;    // frecuencia (rpm x 10)
+int fr_x10   = 200;    // frecuencia (rpm x 10)
 
-int ie_x10   = 30;     // relación I:E, parte espiratoria x 10 (20 = 1:2,0)
+int ie_x10   = 20;     // relación I:E, parte espiratoria x 10 (20 = 1:2,0)
 
-int peep_x10 = 50;     // PEEP (cmH2O x 10)
+int peep_x10 = 150;    // PEEP (cmH2O x 10)
 
 int plim_x10 = 350;    // límite de presión (cmH2O x 10)
 
-int fio2_pct = 40;     // FiO2 (%)
+int fio2_pct = 100;    // FiO2 (%)
 
 
 static uint32_t revision = 0;
