@@ -4,8 +4,8 @@
 % justificación de las decisiones.
 %
 % Requisitos de la letra [consigna p. 9-10] y del manual [§4.6, §9.1]:
-%   - UART por GPIO, puerto serie por software en el Uno (AltSoftSerial, D8/D9,
-%     ver sección 5.1) y sus limitaciones de velocidad;
+%   - UART por GPIO, puerto serie por software en el Uno (UART temporizada del firmware
+%     en D8/D9, con Timer1 y PCINT0, en lugar de AltSoftSerial; ver sección 5.1) y sus limitaciones de velocidad;
 %   - niveles distintos: conversor BSS138 (sección 5.6);
 %   - trama con encabezado, tipo, datos y checksum;
 %   - mensajes de configuración, telemetría y alarma;
@@ -23,7 +23,8 @@
 
 \subsection{Capa Física y Velocidad}
 % Velocidad elegida y por qué (presupuesto de bytes por segundo, límites de
-% AltSoftSerial, carga del lazo del Uno), configuración de la UART de la RPi.
+% la UART temporizada: 19200 baudios desde el firmware 0.12.5, porque a 38400
+% perdía bytes con el USB cargado; carga del lazo del Uno), configuración de la UART de la RPi.
 
 \subsection{Formato de Trama}
 % Encabezado, tipo, longitud, datos, checksum; ejemplo de trama.

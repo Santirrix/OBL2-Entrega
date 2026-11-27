@@ -16,7 +16,8 @@
 % 0,8 bar, entrega pulsada, corte predictivo, rampa del piloto, falla de gas por
 % velocidad de llenado, compensación de PEEP, réplica del RC de la celda sobre
 % Paw, transferencias del Cuadro de transferencias, D2 invertido, Timer2 a
-% 31,37 kHz, AltSoftSerial en D8/D9, buzzer después del watchdog, apagado suave
+% 31,37 kHz, UART temporizada en D8/D9 (Timer1 y PCINT0, en lugar de
+% AltSoftSerial; D-061), buzzer después del watchdog, apagado suave
 % (D11/D13), V_INSP trabada abierta -> piloto en 0.
 %
 % Cada subsección: diseño -> implementación -> verificación en el banco, con la

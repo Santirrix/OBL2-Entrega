@@ -28,7 +28,7 @@ En el siguiente cuadro se detalla la asignación de pines del Arduino Uno. En é
     \hline
     D7 & \en{Buzzer} de falla del sistema & Salida digital \\
     \hline
-    D8, D9 & Recepción y transmisión hacia la Raspberry Pi & Timer1 (\cod{AltSoftSerial}) \\
+    D8, D9 & Recepción y transmisión hacia la Raspberry Pi & Timer1 y PCINT0 (UART temporizada) \\
     \hline
     D11, D12, D13 & Interruptor de encendido, 24~V presentes, retención de la alimentación & Entradas y salida digitales \\
     \hline
@@ -43,7 +43,7 @@ En el siguiente cuadro se detalla la asignación de pines del Arduino Uno. En é
   \label{tab:pines}
 \end{table}
 
-La asignación del Cuadro~\ref{tab:pines} sigue de cómo se repartieron los temporizadores. El Timer0 queda para \cod{millis()}. El Timer2 se dedica al PWM del piloto, por lo que el \en{buzzer} es activo y no usa \cod{tone()}. El Timer1 lo toma la biblioteca \cod{AltSoftSerial}, que usa D8 y D9. Se descartó \cod{SoftwareSerial} porque bloquea las interrupciones cerca de 1~ms por byte, y en ese tiempo llegan del banco hasta 25~bytes, mientras que la UART solo guarda dos.
+La asignación del Cuadro~\ref{tab:pines} sigue de cómo se repartieron los temporizadores. El Timer0 queda para \cod{millis()}. El Timer2 se dedica al PWM del piloto, por lo que el \en{buzzer} es activo y no usa \cod{tone()}. El Timer1 lo usa la UART temporizada del \en{firmware}, que recibe por D8, donde detecta el bit de arranque con la interrupción de cambio de pin PCINT0, y transmite por D9. Se descartó \cod{SoftwareSerial} porque bloquea las interrupciones cerca de 1~ms por byte, y en ese tiempo llegan del banco hasta 25~bytes, mientras que la UART solo guarda dos. El diseño preveía la biblioteca \cod{AltSoftSerial}, que usa los mismos pines y el mismo temporizador, pero toma el bit de arranque por captura de entrada. La UART propia sigue el mismo principio y tampoco bloquea las interrupciones. En la integración física, a 38400~baudios perdía bytes del latido de la Raspberry Pi cuando el USB del banco estaba cargado, y a 19200~baudios, con 52~\textmu s por bit, no perdió ninguno en el resto de la jornada. Por eso el enlace quedó en 19200~baudios, con una ocupación medida de unos 290~B/s, menos del 45~\% de los 1920~B/s disponibles.
 
 \subsection{Alimentación y Autonomía}
 \label{sec:alimentacion}
@@ -68,7 +68,7 @@ Con los 490~Hz de fábrica, el mismo filtro dejaría 548~mV de rizado, unos 5,5~
 
 La presencia de red se toma de un contacto de la fuente con \en{pull-up}, de modo que un cable cortado indica falla, que es el estado seguro. La presencia de los 24~V se lee en D12, porque sin ellos ninguna válvula abre. RMVS001 exige alarmar si la máquina se apaga ventilando (Mon.~1b). Por eso el interruptor es una señal: un MOSFET IRF4905 corta el bus, pero el Arduino lo retiene por D13 hasta que el operador confirma el fin de la ventilación, mientras suena el \en{buzzer}. Con un capacitor de 2,2~\textmu F en la compuerta, el pico de encendido simulado bajó de 143~A a 4,0~A.
 
-El ATmega328P necesita 3,0~V para leer un alto, la Raspberry Pi solo garantiza 2,9~V, y los 5~V del Arduino dañarían a la Raspberry Pi. Por eso se usó un conversor de nivel con dos BSS138, que en LTspice, con 100~pF de cable, subió en 0,98~\textmu s, poco frente a los 17~\textmu s o más de un bit. El \en{buzzer} de falla es activo, comandado por un BSS138 con \en{pull-up} en la compuerta, de modo que suena mientras el Arduino está en reinicio. El \en{firmware} lo apaga al arrancar, salvo después de un reinicio por \en{watchdog}. Las alarmas clínicas suenan en un parlante comandado por la Raspberry Pi, porque la norma IEC~60601-1-8~\cite{iec60601_1_8} exige pulsos con armónicos que un \en{buzzer} de frecuencia fija no genera.
+El ATmega328P necesita 3,0~V para leer un alto, la Raspberry Pi solo garantiza 2,9~V, y los 5~V del Arduino dañarían a la Raspberry Pi. Por eso se usó un conversor de nivel con dos BSS138, que en LTspice, con 100~pF de cable, subió en 0,98~\textmu s, poco frente a los 52~\textmu s de un bit a 19200~baudios. El \en{buzzer} de falla es activo, comandado por un BSS138 con \en{pull-up} en la compuerta, de modo que suena mientras el Arduino está en reinicio. El \en{firmware} lo apaga al arrancar, salvo después de un reinicio por \en{watchdog}. Las alarmas clínicas suenan en un parlante comandado por la Raspberry Pi, porque la norma IEC~60601-1-8~\cite{iec60601_1_8} exige pulsos con armónicos que un \en{buzzer} de frecuencia fija no genera.
 
 \subsection{Estado Seguro y Verificación}
 \label{sec:estado_seguro}

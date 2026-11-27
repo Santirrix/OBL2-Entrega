@@ -19,12 +19,14 @@
 %     únicos de falla, sin alarma de pérdida total de energía, apagado suave
 %     dependiente del firmware, con V_INSP trabada y paciente ocluido la presión
 %     llega a 82,3 cmH2O hasta que actúan D-065 o el watchdog (RV2 sola no la
-%     limita; sección 3.3.3), sin humidificación, temperatura y Patm no
+%     limita; sección 3.3.3), el firmware 0.12.7 no lee la batería en A3 (el
+%     divisor está, pero no avisa la batería baja cerca de 11 V), sin humidificación, temperatura y Patm no
 %     medidas, retardo de los tubos no modelado, sin ensayos EMC ni IEC 60601-1;
 %   - supuestos del control: los aporta el carril de firmware;
 %   - qué falta para el pulmón de prueba: construcción, limpieza PL-O2-01,
 %     ajuste de OR3, alivios y reguladores, calibraciones reales con corrección
-%     de temperatura, caracterización de la válvula espiratoria y del E/P.
+%     de temperatura, caracterización de la válvula espiratoria y del E/P, y calibración del piloto en dos
+%     puntos (calibracion_piloto.h sigue con los nominales 0/255).
 % Fuentes: Diseño/fase1_diseno.md §3, fase8_diseno.md §8,
 % fase8_esquema_neumatico.md §7, fase8_esquema_electrico.md §11.
 % =============================================================================
