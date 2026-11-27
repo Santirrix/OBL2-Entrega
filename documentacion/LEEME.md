@@ -20,6 +20,7 @@ No se copiaron:
 |---|---|---|
 | `diseno/` | Diseño y documentación (Santiago) | `Diseño/`, fuera de git |
 | `diseno/notas/` | Diseño y documentación | `notas_diseno_documentacion/`, fuera de git |
+| `materiales/` | Diseño y documentación | Lista de materiales: sección 12 de `Diseño/fase8_esquema_electrico.md` (electrónica, válvulas, regulador E/P y sensores), sección 8 de `Diseño/fase8_esquema_neumatico.md` (neumática) y el anexo 2 del informe, que todavía está vacío |
 | `firmware/` | Firmware (Agustina) | rama `integracion/fw0124-procesamiento`: `firmware/*.md`, `docs/*.md`, `docs/estado-firmware.txt` |
 | `firmware/avances/` | Firmware | `docs/avances/` |
 | `firmware/notas/` | Firmware | `docs/firmware/*.txt` |
@@ -45,6 +46,7 @@ No se copiaron:
 | 11 Resultados | `firmware/avances/fase4-*.md`, `firmware/avances/cierre-validacion-prueba02-2026-11-19.md`, `firmware/notas/bateria-final-0121*.txt`, `pruebas/integracion_fisica_20261127/registro.md`, `diseno/notas/05_fase9_resultados_rmvs.md` |
 | 12 RMVS001 | `diseno/notas/07_rmvs001.md`, `diseno/revision_final.md` |
 | 13 Alcance y limitaciones | `diseno/revision_final.md`, `pruebas/integracion_fisica_20261127/registro.md` (pendientes), `firmware/avances/pruebas-fisicas-0124-2026-11-26.txt` |
+| Anexo 2 Lista de materiales | `materiales/lista_materiales_electrica.md`, `materiales/lista_materiales_neumatica.md`. Falta la parte del módulo de procesamiento (Raspberry Pi 4, pantalla táctil y parlante), que le toca a Mateo: ningún documento de su carril la tiene |
 | 14 IA y trabajo futuro | `procesamiento/PREVISION_IA.md` (el registro de uso de IA queda aparte) |
 | Interfaces entre carriles | `diseno/notas/06_interfaces_otros_carriles.md`, `firmware/notas/revision-procesamiento-2026-11-25.txt`, `procesamiento/ANALISIS_GIT.md` |
 

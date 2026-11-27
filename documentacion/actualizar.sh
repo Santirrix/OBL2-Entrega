@@ -35,6 +35,22 @@ for f in "$NOTAS"/*.md; do
   copiar "$f" "diseno/notas/$(basename "$f")"
 done
 
+# 1b. Lista de materiales: sale de dos secciones de las notas de la fase 8
+extraer() {  # extraer <archivo> <título inicial> <título siguiente> <destino> <descripción>
+  mkdir -p "$DEST/materiales"
+  {
+    echo "<!-- Extraído por documentacion/actualizar.sh de $5. No editar acá. -->"
+    echo
+    awk -v ini="$2" -v fin="$3" 'index($0, ini) == 1 {p = 1} index($0, fin) == 1 {p = 0} p' "$1"
+  } > "$DEST/materiales/$4"
+  grep -q . <(sed -n '3p' "$DEST/materiales/$4") || { echo "sin sección '$2' en $1" >&2; exit 1; }
+}
+extraer "$DISENO/fase8_esquema_electrico.md" "## 12. " "## 13. " \
+  lista_materiales_electrica.md "Diseño/fase8_esquema_electrico.md, sección 12"
+extraer "$DISENO/fase8_esquema_neumatico.md" "## 8. Lista de materiales" "## 9. " \
+  lista_materiales_neumatica.md "Diseño/fase8_esquema_neumatico.md, sección 8"
+cp -p "$REPO/informe/latex/anexos/a2_lista_materiales.tex" "$DEST/materiales/a2_lista_materiales.tex"
+
 # 2. Carril de firmware (rama de integración)
 de_rama firmware/README.md             firmware/README.md
 de_rama firmware/ENSAYO_UART.md        firmware/ENSAYO_UART.md
