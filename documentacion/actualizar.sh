@@ -14,7 +14,7 @@ REPO="$(cd "$DEST/.." && pwd)"
 RAIZ="$(cd "$REPO/.." && pwd)"          # C:/OBL2 - Biomed
 DISENO="$RAIZ/Diseño"
 NOTAS="$RAIZ/notas_diseno_documentacion"
-RAMA="integracion/fw0124-procesamiento"   # firmware + procesamiento + pruebas
+RAMA="main"   # firmware, procesamiento y pruebas, integrados en main el 27/11
 
 copiar() {  # copiar <origen> <destino relativo a documentacion/>
   mkdir -p "$DEST/$(dirname "$2")"

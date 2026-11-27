@@ -6,7 +6,7 @@ Esta carpeta junta los informes y documentos de los tres carriles, para escribir
 bash documentacion/actualizar.sh
 ```
 
-`ORIGEN.txt` dice cuándo se hizo la copia y de qué commit de la rama de integración salió.
+`ORIGEN.txt` dice cuándo se hizo la copia y de qué commit de `main` salió.
 
 No se copiaron:
 
@@ -21,7 +21,7 @@ No se copiaron:
 | `diseno/` | Diseño y documentación (Santiago) | `Diseño/`, fuera de git |
 | `diseno/notas/` | Diseño y documentación | `notas_diseno_documentacion/`, fuera de git |
 | `materiales/` | Diseño y documentación | Lista de materiales: sección 12 de `Diseño/fase8_esquema_electrico.md` (electrónica, válvulas, regulador E/P y sensores), sección 8 de `Diseño/fase8_esquema_neumatico.md` (neumática) y el anexo 2 del informe, que todavía está vacío |
-| `firmware/` | Firmware (Agustina) | rama `integracion/fw0124-procesamiento`: `firmware/*.md`, `docs/*.md`, `docs/estado-firmware.txt` |
+| `firmware/` | Firmware (Agustina) | `firmware/*.md`, `docs/*.md`, `docs/estado-firmware.txt` |
 | `firmware/avances/` | Firmware | `docs/avances/` |
 | `firmware/notas/` | Firmware | `docs/firmware/*.txt` |
 | `firmware/instrucciones/` | Firmware | `LEEME-*.txt` y `COMANDOS-*.txt` de la raíz |

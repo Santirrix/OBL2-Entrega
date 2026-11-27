@@ -1,3 +1,3 @@
-Copia hecha el 27/11/2026 12:43.
-Rama integracion/fw0124-procesamiento en 4869cdf.
+Copia hecha el 27/11/2026 12:47.
+Rama main en f2d63ea.
 Diseño/ y notas_diseno_documentacion/: copia de los archivos con su fecha de modificación.
