@@ -1,0 +1,53 @@
+* Conversor de nivel bidireccional con BSS138 (hoja "Enlace" del esquema: Q401/Q402, R401..R404 de 4k7).
+* No hay modelo del BSS138 en la biblioteca de LTspice: VDMOS armado con la hoja de onsemi
+*   VGS(th) 0,8 / 1,3 / 1,5 V; RDS(on) <= 6 ohm con VGS = 4,5 V; Ciss 27 pF, Coss 13 pF, Crss 6 pF.
+*   Se simula con VGS(th) = 1,5 V (peor caso: canal más resistivo con la compuerta a 3,3 V).
+* Cable de 4 hilos del lado de 3,3 V: 100 pF por hilo (supuesto, ~1 m). Entrada de la RPi 5 pF (hoja Pi 4, tabla 3).
+* Pines: ATmega con ~25 ohm de salida; GPIO de la RPi con 8 mA de fuerza (~40 ohm, supuesto).
+* Señal de prueba: onda cuadrada de 20 us de período; no representa ninguna velocidad elegida del puerto.
+.model BSS138 VDMOS(Vto=1.5 Kp=0.16 Rd=0.3 Rs=0.2 Cgs=21p Cgdmax=6p Cgdmin=1p Cjo=13p Is=1p Rb=0.1 mfg=modelo_hoja_onsemi)
+V33 v33 0 3.3
+V5  v5  0 5
+* --- canal 1: D9 del Uno (TX) -> GPIO15 de la RPi (RXD)
+Vd9 d9i 0 PULSE(0 5 2u 5n 5n 10u 20u)
+Rd9 d9i TX_RPI 25
+CUno1 TX_RPI 0 10p
+R402 v5 TX_RPI 4.7k
+MQ401 TX_RPI v33 RPI_RXD RPI_RXD BSS138
+R401 v33 RPI_RXD 4.7k
+Ccab1 RPI_RXD 0 100p
+CRpi1 RPI_RXD 0 5p
+* --- canal 2: GPIO14 de la RPi (TXD) -> D8 del Uno (RX)
+Vg14 g14i 0 PULSE(0 3.3 2u 5n 5n 10u 20u)
+Rg14 g14i RPI_TXD 40
+Ccab2 RPI_TXD 0 100p
+R403 v33 RPI_TXD 4.7k
+MQ402 RX_RPI v33 RPI_TXD RPI_TXD BSS138
+R404 v5 RX_RPI 4.7k
+CUno2 RX_RPI 0 10p
+.tran 0 44u 0 2n
+* niveles: alto y bajo en el receptor, y corriente que hunde el GPIO de la RPi en bajo
+.meas TRAN rxd_alto  AVG V(RPI_RXD) FROM 9u TO 12u
+.meas TRAN rxd_bajo  AVG V(RPI_RXD) FROM 19u TO 22u
+.meas TRAN d8_alto   AVG V(RX_RPI) FROM 9u TO 12u
+.meas TRAN d8_bajo   AVG V(RX_RPI) FROM 19u TO 22u
+.meas TRAN i_gpio_bajo AVG I(Rg14) FROM 19u TO 22u
+* tiempos 10-90 %: canal 1 en la RPi (0,33 a 2,97 V), canal 2 en el Uno (0,5 a 4,5 V)
+.meas TRAN t1r10 WHEN V(RPI_RXD)=0.33 RISE=1
+.meas TRAN t1r90 WHEN V(RPI_RXD)=2.97 RISE=1
+.meas TRAN subida_rpi PARAM t1r90-t1r10
+.meas TRAN t1f90 WHEN V(RPI_RXD)=2.97 FALL=1
+.meas TRAN t1f10 WHEN V(RPI_RXD)=0.33 FALL=1
+.meas TRAN bajada_rpi PARAM t1f10-t1f90
+.meas TRAN t2r10 WHEN V(RX_RPI)=0.5 RISE=1
+.meas TRAN t2r90 WHEN V(RX_RPI)=4.5 RISE=1
+.meas TRAN subida_uno PARAM t2r90-t2r10
+.meas TRAN t2f90 WHEN V(RX_RPI)=4.5 FALL=1
+.meas TRAN t2f10 WHEN V(RX_RPI)=0.5 FALL=1
+.meas TRAN bajada_uno PARAM t2f10-t2f90
+* umbrales lógicos: RPi VIH 2,0 V; ATmega VIH 0,6 VCC = 3,0 V
+.meas TRAN rpi_vih WHEN V(RPI_RXD)=2.0 RISE=1
+.meas TRAN retardo_rpi PARAM rpi_vih-2u
+.meas TRAN uno_vih WHEN V(RX_RPI)=3.0 RISE=1
+.meas TRAN retardo_uno PARAM uno_vih-2u
+.end

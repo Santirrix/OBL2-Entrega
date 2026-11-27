@@ -1,0 +1,19 @@
+* Apagado suave: CORTE POR RESET. SW101 abierto y la retención por D13 sosteniendo el equipo.
+* En t = 50 ms el Uno entra en reset: D13 queda en alta impedancia y C104 se descarga por R104.
+* Cgd = 1p es el circuito actual. Vq2: Vgs(th) del BSS138, mínimo y máximo de la hoja.
+.include apagado_suave_comun.lib
+.param Pc=44.8 Vb=13.8
+.step param Cgd list 1p 1u 2.2u 4.7u
+.step param Vq2 list 0.8 1.5
+Vsw csw 0 0
+Vd13 d13drv 0 5
+Vc13 c13 0 PWL(0 1 50m 1 50.001m 0)
+.tran 0 3 0 200u
+.meas TRAN v_antes FIND V(bus) AT 49m
+.meas TRAN t_90 WHEN V(bus)={0.9*Vb} FALL=1
+.meas TRAN t_uvlo WHEN V(bus)=8.5 FALL=1
+.meas TRAN retencion PARAM t_90-50m
+.meas TRAN caida PARAM t_uvlo-t_90
+.meas TRAN p_max MAX (V(psc)-V(bus))*I(Rsrc) FROM 50m TO 3
+.meas TRAN energia INTEG (V(psc)-V(bus))*I(Rsrc) FROM 50m TO 3
+.end

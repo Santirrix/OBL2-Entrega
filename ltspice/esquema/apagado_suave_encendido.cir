@@ -1,0 +1,20 @@
+* Apagado suave: ENCENDIDO. SW101 se cierra en t = 5 ms con el bus descargado; D13 en alta impedancia.
+* Cgd = 1p es el circuito actual; 1u, 2.2u y 4.7u, el capacitor compuerta-drenador propuesto.
+* Pc = 16 W: carga de arranque (RPi arrancando, Arduino, E/P en reposo; supuesto). 44,8 W: cota alta.
+.include apagado_suave_comun.lib
+.param Vq2=1.5
+.step param Cgd list 1p 1u 2.2u 4.7u
+.step param Vb list 13.8 10.5
+.step param Pc list 16 44.8
+Vsw csw 0 PWL(0 0 5m 0 5.001m 1)
+Vd13 d13drv 0 0
+Vc13 c13 0 0
+.tran 0 300m 0 20u
+.meas TRAN i_pico MAX I(Rsrc) FROM 5m TO 300m
+.meas TRAN t90 WHEN V(bus)={0.9*Vb} RISE=1
+.meas TRAN subida PARAM t90-5m
+.meas TRAN p_max MAX (V(psc)-V(bus))*I(Rsrc) FROM 5m TO 300m
+.meas TRAN energia INTEG (V(psc)-V(bus))*I(Rsrc) FROM 5m TO 300m
+.meas TRAN vgs_min MIN V(g)-V(psc)
+.meas TRAN vgs_fin FIND V(g)-V(psc) AT 299m
+.end

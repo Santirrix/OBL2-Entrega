@@ -83,7 +83,10 @@ GRILLA_C = (10, 15, 20, 30, 40, 50, 60, 80, 100)
 GRILLA_PEEP = (5, 10, 20)
 
 BANDA_BAJA_BAR, BANDA_ALTA_BAR = 0.6, 0.8   # banda del reservorio en el firmware, D-015
-MARGEN_ALIVIO_RES_BAR = 0.05                # tope de banda -> alivio, D-015 (supuesto)
+MARGEN_ALIVIO_RES_BAR = 0.065               # tope de banda -> alivio: 0,05 en D-015; 0,065 desde el 20/11 (D-063)
+TOL_ALIVIO = 0.05                           # tolerancia de apertura de los alivios comerciales, ±5 % (D-063, D-064):
+                                            # Generant VRV (2–150 psig) y Circle Seal serie 500 (> 1 psi)
+P_RES_MAX_SIM_BAR = 0.818                   # máximo normal del reservorio, verificacion_banco.py (D-052)
 MARGEN_RED_BAR = 1.0                        # regulador por debajo de la red, D-019 (supuesto)
 PASO_REGULADOR_BAR = 0.1                    # graduación del regulador (supuesto)
 VOLUMEN_NOMINAL_L = 1.0                     # termo de 1 L, D-015 (reemplazar por el medido)
@@ -97,6 +100,7 @@ MARGEN_PILOTO = 5                           # cmH2O sobre Plím máx., D-020
 Q_RAMPA_LMIN = 90.0                         # rampa del piloto en la espiración, D-025 (supuesto)
 VOLUMEN_MIN_L = 1.0                         # reservorio: la consigna sugiere al menos 1 L (C p. 7)
 LIMITE_ALIVIO_CIRC = 80                     # cmH2O, RMVS Vent 3d y App. B
+PLIM_MARGEN_ALIVIO = 2.0                    # cmH2O: apertura mínima del alivio sobre Plím máx. (supuesto, D-064)
 MARGEN_PRUEBA_ALIVIO = 1.0                  # cmH2O bajo 80 en la prueba ocluida, D-021 (supuesto)
 RESOL_PEEP_MAX = 0.5                        # cmH2O por cuenta del piloto (supuesto)
 
@@ -375,6 +379,12 @@ def main(argv=None):
     p_sat = pres_saturacion_bar()
     chequear("Alivio del reservorio por encima de la banda", alivio_res > BANDA_ALTA_BAR,
              f"{alivio_res} > {BANDA_ALTA_BAR} bar", "construcción")
+    # Tolerancia de la válvula real (D-052, D-063): ni abre en servicio normal ni deja saturar.
+    res_baja, res_alta = alivio_res * (1 - TOL_ALIVIO), alivio_res * (1 + TOL_ALIVIO)
+    chequear("Alivio del reservorio con −5 %: no abre en servicio normal (D-052, D-063)",
+             res_baja > P_RES_MAX_SIM_BAR, f"{res_baja:.3f} > {P_RES_MAX_SIM_BAR} bar (máximo en el simulador)")
+    chequear("Alivio del reservorio con +5 %, línea trabada: el MPX5100DP no satura (D-052, D-063)",
+             res_alta + sobre < p_sat, f"{res_alta:.3f} + {sobre:.3f} = {res_alta + sobre:.3f} < {p_sat:.3f} bar")
     chequear("Reservorio de al menos 1 L (sugerencia de la consigna, C p. 7; D-015)",
              vol_l >= VOLUMEN_MIN_L, f"{vol_l:g} L >= {VOLUMEN_MIN_L:g} L")
     chequear("Línea trabada abierta: el MPX5100DP no satura",
@@ -433,9 +443,11 @@ def main(argv=None):
     informativo.append(f"Pico espiratorio sin rampa, estimado en la grilla como (Vt/C)/(R + R_esp): "
                        f"hasta {sin_rampa:.0f} L/min (límite {lim_esp:.1f}); con rampa, verificacion_banco.py")
 
-    # --- Alivio del circuito (D-021): el mayor entero cuya prueba ocluida cumple
+    # --- Alivio del circuito (D-021, D-064): el mayor entero que, con +5 % de tolerancia, abre
+    # a 80 cmH2O o menos (Vent 3d) y cuya prueba ocluida cumple
     alivio_circ, paw_ocl = None, None
-    for cand in range(LIMITE_ALIVIO_CIRC, piloto, -1):
+    tope_tol = math.floor(LIMITE_ALIVIO_CIRC / (1 + TOL_ALIVIO))
+    for cand in range(tope_tol, piloto, -1):
         p = paw_ocluido(orif, p_trabada, cand, piloto)
         if p <= LIMITE_ALIVIO_CIRC - MARGEN_PRUEBA_ALIVIO:
             alivio_circ, paw_ocl = cand, p
@@ -448,6 +460,12 @@ def main(argv=None):
              paw_ocl <= LIMITE_ALIVIO_CIRC, f"{paw_ocl:.2f} cmH2O (con alivio a 80 daría {p80:.2f})")
     chequear("Cadena Plím máx. < piloto < alivio del circuito",
              PLIM_MAX < piloto < alivio_circ, f"{PLIM_MAX} < {piloto} < {alivio_circ}", "construcción")
+    chequear("Alivio del circuito con +5 %: abre a 80 cmH2O o menos (Vent 3d, D-064)",
+             alivio_circ * (1 + TOL_ALIVIO) <= LIMITE_ALIVIO_CIRC,
+             f"{alivio_circ} × 1,05 = {alivio_circ * (1 + TOL_ALIVIO):.1f} <= {LIMITE_ALIVIO_CIRC}", "construcción")
+    chequear("Alivio del circuito con −5 %: no abre por debajo de Plím máx. + 2 (D-064)",
+             alivio_circ * (1 - TOL_ALIVIO) >= PLIM_MAX + PLIM_MARGEN_ALIVIO,
+             f"{alivio_circ} × 0,95 = {alivio_circ * (1 - TOL_ALIVIO):.1f} >= {PLIM_MAX + PLIM_MARGEN_ALIVIO:g}")
     chequear("El MPX5010DP ve la sobrepresión", paw_saturacion_cmh2o() > paw_ocl,
              f"satura en {paw_saturacion_cmh2o():.0f} > {paw_ocl:.1f} cmH2O")
 
@@ -466,14 +484,14 @@ def main(argv=None):
         ("volumen_reservorio_l", f"{vol_l:g}",
          "medido" if a.volumen_medido else "nominal del termo, reemplazar por el medido (D-015)"),
         ("alivio_reservorio_bar", f"{alivio_res:g}",
-         f"tope de banda {BANDA_ALTA_BAR} + {MARGEN_ALIVIO_RES_BAR} (D-015)"),
+         f"tope de banda {BANDA_ALTA_BAR} + {MARGEN_ALIVIO_RES_BAR}: ±5 % entre {P_RES_MAX_SIM_BAR} y la saturación (D-063)"),
         ("orificio_inspiratorio_mm", f"{orif:g}",
          ("dado por --orificio" if a.orificio else
           "el menor de la grilla con pausa >= 50 ms en la esquina") + " (D-017)"),
         ("presion_max_piloto_cmh2o", f"{piloto:g}",
          f"Plím máx. {PLIM_MAX} + {MARGEN_PILOTO}; {resol:.2f} cmH2O/cuenta (D-020)"),
         ("alivio_circuito_cmh2o", f"{alivio_circ:g}",
-         f"mayor entero con prueba ocluida <= {LIMITE_ALIVIO_CIRC - MARGEN_PRUEBA_ALIVIO:g} (D-021)"),
+         f"mayor entero que con +5 % abre a <= {LIMITE_ALIVIO_CIRC} y ocluida <= {LIMITE_ALIVIO_CIRC - MARGEN_PRUEBA_ALIVIO:g} (D-064)"),
     ]
 
     print()

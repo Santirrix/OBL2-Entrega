@@ -1,0 +1,47 @@
+* Línea de la válvula piloto: D3 (PWM timer2) -> filtro RC de 2 polos -> no inversor G = 1,50 -> regulador E/P
+* Valores iguales a la hoja "Control" del esquema (R2091..R2096, C201, C202, U202A).
+* Amplificador: LT1013 (misma topología que el LM358B del esquema: entradas PNP, alimentación simple, salida
+* hasta masa). No hay modelo del LM358B en la biblioteca; su peor caso (Ib 35 nA, Vos 4 mV, salida hasta
+* V+ - 1,61 V) se calcula aparte en Diseño/fase8_esquema_electrico.md.
+* Regulador E/P: entrada de mando modelada como 10 kOhm (supuesto: no hay hoja de datos del modelo).
+*
+* PWM de fase correcta: el pin está alto mientras el triángulo (0..1) está por debajo de OCR2B/255.
+* Perfil de OCR2B: 0 hasta 5 ms, 51 (15 cmH2O) hasta 35 ms, 255 (75 cmH2O) hasta 65 ms, 17 (5 cmH2O) hasta 95 ms.
+.param fpwm=31372.5
+.param vcc=13.8
+Vtri tri 0 PULSE(0 1 0 {0.5/fpwm} {0.5/fpwm} 0 {1/fpwm})
+Vocr ocr 0 PWL(0 0 5m 0 5.0001m 51 35m 51 35.0001m 255 65m 255 65.0001m 17 95m 17)
+* salida del pin: 0 / 4,95 V con ~25 ohm de resistencia de salida (ATmega328P, VOH a baja corriente)
+Bpin pin_i 0 V=4.95*(V(ocr)/255 > V(tri) ? 1 : 0)
+Rpin pin_i PILOTO_PWM 25
+R2092 PILOTO_PWM 0 100k
+R2091 PILOTO_PWM n1 10k
+C201 n1 0 100n
+R2093 n1 nplus 100k
+C202 nplus 0 10n
+XU202A nplus nminus vplus 0 aout LT1013
+R2094 nminus aout 4.99k
+R2095 nminus 0 10k
+R2096 aout CMD 100
+Rep CMD 0 10k
+Vcc vplus 0 {vcc}
+.lib LT1013.sub
+.step param fpwm list 31372.5 490.196
+.step param vcc list 13.8 10
+.tran 0 95m 0 0.2u
+* valores finales (promedio en los últimos 3 ms de cada tramo) y rizado pico a pico
+.meas TRAN v51  AVG V(CMD) FROM 32m TO 35m
+.meas TRAN r51  PP  V(CMD) FROM 32m TO 35m
+.meas TRAN v255 AVG V(CMD) FROM 62m TO 65m
+.meas TRAN r255 PP  V(CMD) FROM 62m TO 65m
+.meas TRAN v17  AVG V(CMD) FROM 92m TO 95m
+.meas TRAN r17  PP  V(CMD) FROM 92m TO 95m
+.meas TRAN v0   AVG V(CMD) FROM 2m TO 5m
+* asentamiento a +-1 cuenta (75/255 cmH2O = 29 mV a la salida, con 0-10 V = 0-100 cmH2O)
+.meas TRAN c51  WHEN V(CMD)=v51-0.029 RISE=1 TD=5m
+.meas TRAN ts51 PARAM c51-5m
+.meas TRAN c255 WHEN V(CMD)=v255-0.029 RISE=1 TD=35m
+.meas TRAN ts255 PARAM c255-35m
+.meas TRAN c17  WHEN V(CMD)=v17+0.029 FALL=1 TD=65m
+.meas TRAN ts17 PARAM c17-65m
+.end

@@ -12,6 +12,8 @@ Arduino, con un controlador mínimo en Python.
     python verificacion_banco.py --integ rect       # integración por rectángulos
     python verificacion_banco.py --histeresis       # compara el control del reservorio (D-022)
     python verificacion_banco.py --vt400            # error de Vt con 400 mL (RMVS Vent 7a)
+    python verificacion_banco.py --desconexion      # demora de PAW_BAJA (RMVS App. B, ≤ 3 s)
+    python verificacion_banco.py --aspiracion       # aspiración cerrada de RMVS App. B con la compensación (D-069)
     python verificacion_banco.py --equipo otro.json
 
 Qué es y qué no es
@@ -30,7 +32,12 @@ Qué es y qué no es
     - corte predictivo en Plím; vinsp nunca queda 25 ticks cerrada en la entrega (D-026);
     - rampa del piloto al empezar la espiración (D-025);
     - mezclador que repone bajo el tope (D-022) y gestión de falla de gas por velocidad
-      de llenado, con sondeo de la línea inactiva y paso a la línea sana (D-028).
+      de llenado, con sondeo de la línea inactiva y paso a la línea sana (D-028);
+    - detección de desconexión y fuga con `PAW_BAJA` en cualquier fase del ciclo (D-068);
+    - `PEEP_BAJA` (suprimida con `PAW_BAJA` activa) y `APNEA`, que la consigna pide y el banco no espera
+      en ningún evento (D-067);
+    - compensación de PEEP con pulsos de vinsp en la espiración, para la aspiración cerrada de RMVS App. B
+      (D-069).
 * Pacientes: la grilla genérica de D-009 (R 5–50, C 10–100, PEEP 5/10/20, Vt y f elegidos
   por la estrategia protectora) y, en `--eventos`, cinco pacientes genéricos. **No usa**
   sano, sdra, epoc ni lote01.
@@ -46,9 +53,12 @@ import sys
 import time
 from pathlib import Path
 
+TOL_ALIVIO = 0.05   # tolerancia de apertura de los alivios comerciales, ±5 % (D-063, D-064)
+
+
 def _buscar_banco():
     """Sube desde la carpeta del script hasta encontrar banco_pruebas_estudiantes/banco_pruebas
-    (funciona desde Diseño/ y desde OBL2 - Entrega/calibracion/)."""
+    (funciona desde Diseño/ y desde OBL2 - Entrega/dimensionado/; el banco tiene que estar en una carpeta superior)."""
     for d in Path(__file__).resolve().parents:
         cand = d / "banco_pruebas_estudiantes" / "banco_pruebas"
         if (cand / "banco_lib").is_dir():
@@ -81,6 +91,20 @@ FRAC_NORMAL = 0.90        # llenado >= 90 % -> la línea vuelve a normal (histé
 CONFIRMAR = 2             # mediciones seguidas para cambiar de estado (D-028)
 PERIODO_SONDA = 3000      # ticks = 30 s: sondeo de una línea que no se usó (D-028)
 LIMITE_ALIVIO_CIRC = 80.0 # RMVS Vent 3d / App. B
+X_DESC = 3.0              # cmH2O: PAW_BAJA si paw < PEEP − 3 con vinsp cerrada, o pico < PEEP + 3 (D-068, supuesto)
+N_DESC = 50               # ticks (0,5 s) seguidos con vinsp cerrada bajo PEEP − 3 (D-068, supuesto)
+RESOL_DESC = 2            # respiraciones seguidas sin la condición para resolver PAW_BAJA (D-068, supuesto)
+X_PEEP = 3.0              # cmH2O: PEEP_BAJA si la PEEP medida queda < PEEP − 3 (D-067, supuesto)
+N_PEEP = 2                # respiraciones seguidas para activar o resolver PEEP_BAJA (D-067, supuesto)
+APNEA_ML = 50.0           # mL: APNEA si el volumen inspirado medido queda por debajo (D-067, supuesto)
+N_APNEA = 2               # respiraciones seguidas para activar o resolver APNEA (D-067, supuesto)
+X_COMP_ON = 2.0           # cmH2O bajo la PEEP para activar la compensación en la espiración (D-069, supuesto)
+D_COMP = 0.5              # cmH2O de caída en 5 ticks (10 cmH2O/s) para activarla (D-069, supuesto)
+X_COMP = 1.0              # pulso de vinsp si paw < PEEP − 1 (D-069, supuesto)
+N_COMP_ALARMA = 3         # respiraciones seguidas con compensación -> PAW_BAJA, fuga sostenida (D-069, supuesto)
+P_VAC = 200.0             # cmH2O: vacío máximo de la aspiración de RMVS App. B
+Q_ASP = 30.0              # L/min: flujo libre de la aspiración de RMVS App. B
+DEMORA_DESC = 3.0         # s: RMVS App. B, "Disconnect alarm will sound within 3 seconds"
 VT_MIN, VT_MAX = 100, 600 # D-024, D-002
 F_MIN, F_MAX = 6, 30      # D-004, D-007
 GASES = (1.0, X_O2_AIRE)
@@ -135,10 +159,14 @@ def otra(linea):
 
 
 def ventilar(eq, r, c, peep, vt, f, fio2, ie=3, ciclos=10, dur=None, eventos=(), plim=PLIM,
-             histeresis=False, integ="trap", ganancia=1.0, ref=None, subida0=None):
+             histeresis=False, integ="trap", ganancia=1.0, ref=None, subida0=None,
+             compensar=True, aspiracion=()):
     """Ventila con I:E 1:ie. `eventos`: lista de (t_aplica_s, Evento, t_revierte_s | None).
     Devuelve dict(ciclos=[...], log=[...], x_res=[...]): una entrada por respiración,
-    el registro de cambios de estado del gas y la fracción de O2 del reservorio por tick."""
+    el registro de cambios de estado del gas y la fracción de O2 del reservorio por tick.
+    `aspiracion`: lista de (t_ini_s, t_fin_s) con la sonda de RMVS App. B emulada (30 L/min libres,
+    vacío de −200 cmH2O) recalculando la resistencia de fuga del banco en cada subpaso; no cambia el banco.
+    `compensar`: compensación de PEEP en la espiración (D-069)."""
     sim = Simulador(eq, Paciente("grilla", "M", 175, r, c))
     prellenar(sim, fio2)
     sim.e.paw = peep * CMH2O
@@ -161,12 +189,22 @@ def ventilar(eq, r, c, peep, vt, f, fio2, ie=3, ciclos=10, dur=None, eventos=(),
     sonda = None
     gas_falla = False
     log = []
+    paw_baja = False            # D-068
+    baja_seg = 0                # ticks seguidos con vinsp cerrada y paw < PEEP − X_DESC
+    sin_baja = 0                # respiraciones seguidas sin la condición
+    peep_baja = apnea = False   # D-067
+    peep_mal = peep_bien = apnea_mal = apnea_bien = 0
+    comp_seg = 0                # respiraciones seguidas con compensación (D-069)
+    bajo_ant = False            # la respiración anterior no sostuvo la presión (D-068): no compensar
+    r_asp = P_VAC * CMH2O / (Q_ASP / 60 * L)        # Pa·s/m3: resistencia equivalente de la sonda
+    asp = [(round(a / TICK), round(b / TICK)) for a, b in aspiracion]
     previo = None               # (p_res, línea abierta, vinsp abierta) del tick anterior
     linea_hist = False
     corr = 0.0
     pulsar = False
     salida = []
     x_res = []
+    paw_min_tick = []           # paw mínima de cada tick, sobre los subpasos (cmH2O)
     k_glob = 0
     while k_glob < n_ticks:
         v0 = sim.e.v_pulmon
@@ -181,8 +219,14 @@ def ventilar(eq, r, c, peep, vt, f, fio2, ie=3, ciclos=10, dur=None, eventos=(),
         abierta_ant = False
         cerrada_seg = 0
         meseta = vol_insp = vt_real = None
+        pico_insp = 0.0
+        ciclo_bajo = False
+        presion_no_sostenida = False
+        comp = False            # compensación activa en esta espiración (D-069)
+        n_comp = 0
+        hist = []
         k_ini = k_glob
-        reg = dict(qmax=0.0, qmin=0.0, pawmax=0.0, presmax=0.0, presmin=9e9, sat=False)
+        reg = dict(qmax=0.0, qmin=0.0, pawmax=0.0, pawmin=9e9, presmax=0.0, presmin=9e9, sat=False)
         for k in range(t_ciclo):
             if k_glob >= n_ticks:
                 break
@@ -197,6 +241,7 @@ def ventilar(eq, r, c, peep, vt, f, fio2, ie=3, ciclos=10, dur=None, eventos=(),
             q = sim.e.q_sensor / L * 60            # L/min
             paw = sim.e.paw / CMH2O
             p = sim.p_res
+            hist.append(paw)
             if 0 < k <= t_insp:
                 vol += ((qprev + q) / 2 if integ == "trap" else qprev) / 60 * TICK * 1000
             qprev = q
@@ -206,6 +251,19 @@ def ventilar(eq, r, c, peep, vt, f, fio2, ie=3, ciclos=10, dur=None, eventos=(),
                     subida_ini = max(subida, 0.0)  # la próxima respiración arranca con esta
                     primera = False
             paw_ant = paw
+
+            # --- PAW_BAJA (D-068): presión no alcanzada en la inspiración o perdida en la espiración
+            if k < t_insp:
+                pico_insp = max(pico_insp, paw)
+            if not abierta_ant:
+                baja_seg = baja_seg + 1 if paw < peep - X_DESC else 0
+            if baja_seg >= N_DESC:
+                ciclo_bajo = presion_no_sostenida = True
+            if k == t_insp and cerro is not None and pico_insp < peep + X_DESC:
+                ciclo_bajo = presion_no_sostenida = True
+            if ciclo_bajo and not paw_baja:
+                paw_baja = True
+                log.append((k_glob, "PAW_BAJA", 1))
 
             # --- Gas (D-028): velocidad de llenado del tick anterior (vinsp cerrada, una línea).
             if previo is not None and previo[1] is not None and not previo[2] and not histeresis:
@@ -269,6 +327,17 @@ def ventilar(eq, r, c, peep, vt, f, fio2, ie=3, ciclos=10, dur=None, eventos=(),
                 act.vinsp = 0
                 act.piloto = max(piloto_peep, cuentas(paw - DP_RAMPA))   # D-025: rampa del piloto
 
+            # --- Compensación de PEEP (D-069), en la pausa y en la espiración (fuera de la entrega del Vt):
+            # pulsos de 1 tick, nunca dos ticks seguidos abierta (≤ 50 %). No se compensa si la respiración
+            # anterior no sostuvo la presión (desconexión, D-068).
+            fuera_entrega = k >= t_insp or cerro is not None
+            if compensar and not bajo_ant and fuera_entrega and not act.vinsp:
+                if not comp and paw < peep - X_COMP_ON and len(hist) >= 6 and hist[-6] - paw > D_COMP:
+                    comp = True
+                if comp and paw < peep - X_COMP and not abierta_ant:
+                    act.vinsp = 1
+                    n_comp += 1
+
             # --- Mezclador (D-022, D-028); el sondeo va en ticks con vinsp cerrada
             if histeresis:
                 linea_hist = True if p < BAJA else (False if p >= TOPE else linea_hist)
@@ -298,12 +367,21 @@ def ventilar(eq, r, c, peep, vt, f, fio2, ie=3, ciclos=10, dur=None, eventos=(),
             previo = (sim.p_res, "o2" if act.vo2 else ("aire" if act.vaire else None), bool(act.vinsp))
             pasos = max(1, int(round(TICK / PASO_INTERNO)))
             h = TICK / pasos
+            en_asp = any(a <= k_glob < b for a, b in asp)
+            pm = 9e9
             for _ in range(pasos):
+                if en_asp:      # sonda de aspiración: q = (paw + P_VAC) / r_asp, a través de r_fuga del banco
+                    q_s = (sim.e.paw + P_VAC * CMH2O) / r_asp
+                    sim.r_fuga = sim.e.paw / q_s if abs(sim.e.paw) > 1e-3 else 1e-3 / q_s
+                elif asp:
+                    sim.r_fuga = None
                 sim._paso(act, h)
                 qs = sim.e.q_sensor / L * 60
                 reg["qmax"] = max(reg["qmax"], qs)
                 reg["qmin"] = min(reg["qmin"], qs)
                 reg["pawmax"] = max(reg["pawmax"], sim.e.paw / CMH2O)
+                reg["pawmin"] = min(reg["pawmin"], sim.e.paw / CMH2O)
+                pm = min(pm, sim.e.paw / CMH2O)
                 reg["presmax"] = max(reg["presmax"], sim.p_res)
                 reg["presmin"] = min(reg["presmin"], sim.p_res)
             sim.t += TICK
@@ -311,8 +389,42 @@ def ventilar(eq, r, c, peep, vt, f, fio2, ie=3, ciclos=10, dur=None, eventos=(),
             if abs(sim.e.q_sensor / L * 60) >= q_sat_sdp(sim.e.x_linea):   # lo que ve el firmware
                 reg["sat"] = True
             x_res.append(sim.x_res)
+            paw_min_tick.append(pm)
         if vol_insp is None:
             break               # respiración incompleta al final de la corrida
+        comp_seg = comp_seg + 1 if comp else 0
+        if comp_seg >= N_COMP_ALARMA:          # fuga sostenida que se compensa (D-069): PAW_BAJA
+            ciclo_bajo = True
+            if not paw_baja:
+                paw_baja = True
+                log.append((k_glob, "PAW_BAJA", 1))
+        bajo_ant = presion_no_sostenida
+        sin_baja = 0 if ciclo_bajo else sin_baja + 1
+        if paw_baja and sin_baja >= RESOL_DESC:
+            paw_baja = False
+            log.append((k_glob, "PAW_BAJA", 0))
+        # --- PEEP_BAJA (D-067): PEEP medida (paw al final de la respiración) < PEEP − 3 en 2 respiraciones
+        # seguidas. Suprimida mientras PAW_BAJA está activa: la desconexión ya explica la PEEP perdida.
+        baja_peep = sim.e.paw / CMH2O < peep - X_PEEP
+        peep_mal = peep_mal + 1 if baja_peep else 0
+        peep_bien = 0 if baja_peep else peep_bien + 1
+        if not peep_baja and not paw_baja and peep_mal >= N_PEEP:
+            peep_baja = True
+            log.append((k_glob, "PEEP_BAJA", 1))
+        if peep_baja and peep_bien >= N_PEEP:
+            peep_baja = False
+            log.append((k_glob, "PEEP_BAJA", 0))
+        # --- APNEA (D-067): sin esfuerzo del paciente, es una respiración mandatoria que no pasó por el sensor
+        # (volumen inspirado medido < 50 mL) en 2 respiraciones seguidas: falla de entrega, no desconexión.
+        sin_vol = vol_insp < APNEA_ML
+        apnea_mal = apnea_mal + 1 if sin_vol else 0
+        apnea_bien = 0 if sin_vol else apnea_bien + 1
+        if not apnea and apnea_mal >= N_APNEA:
+            apnea = True
+            log.append((k_glob, "APNEA", 1))
+        if apnea and apnea_bien >= N_APNEA:
+            apnea = False
+            log.append((k_glob, "APNEA", 0))
         entregado = cerro is not None and not limitado
         if (not entregado or llego_plim) and not pulsar:
             pulsar = True
@@ -325,8 +437,11 @@ def ventilar(eq, r, c, peep, vt, f, fio2, ie=3, ciclos=10, dur=None, eventos=(),
                            meseta=meseta, peep=sim.e.paw / CMH2O, palv=sim.p_alveolar / CMH2O,
                            qmax=reg["qmax"], qmin=reg["qmin"], sat=reg["sat"],
                            pawmax=reg["pawmax"], presmax=reg["presmax"] / BAR, presmin=reg["presmin"] / BAR,
-                           alivio_res=sim.e.n_alivio_res_total))
-    return dict(ciclos=salida, log=log, x_res=x_res)
+                           alivio_res=sim.e.n_alivio_res_total, pawmin=reg["pawmin"],
+                           comp=comp, n_comp=n_comp))
+    if asp:
+        sim.r_fuga = None
+    return dict(ciclos=salida, log=log, x_res=x_res, paw_min=paw_min_tick)
 
 
 def pacientes():
@@ -397,6 +512,9 @@ def modo_grilla(eq, a):
     pulsados = {p for p, g, ev, _ in corridas if any(b["pulsado"] for b in ev)}
     con_alivio = [p for p, g, ev, o in corridas if o["ciclos"][-1]["alivio_res"] > 0]
     falsas = [(p, g) for p, g, ev, o in corridas if any(z[1] == "GAS_FALLA" for z in o["log"])]
+    falsas_baja = [(p, g) for p, g, ev, o in corridas if any(z[1] == "PAW_BAJA" for z in o["log"])]
+    falsas_pa = [(p, g) for p, g, ev, o in corridas if any(z[1] in ("PEEP_BAJA", "APNEA") for z in o["log"])]
+    con_comp = [(p, g) for p, g, ev, o in corridas if any(z["n_comp"] for z in o["ciclos"])]
     errs = sorted(abs(z[2]["err"]) for z in ciclos)
     oc = [(x, t, *ocluido(eq, t, x)) for x in GASES for t in (False, True)]
     oc_peor = max(oc, key=lambda z: z[2])
@@ -412,6 +530,9 @@ def modo_grilla(eq, a):
         ("Reservorio bajo el alivio (D-015, D-022)",
          pres[2]["presmax"] < eq.alivio_reservorio_bar and not con_alivio,
          f"p máx {pres[2]['presmax']:.3f} < {eq.alivio_reservorio_bar} bar; corridas con alivio: {len(con_alivio)}"),
+        ("Reservorio bajo el alivio con −5 % de tolerancia (D-052, D-063)",
+         pres[2]["presmax"] < eq.alivio_reservorio_bar * (1 - TOL_ALIVIO),
+         f"p máx {pres[2]['presmax']:.3f} < {eq.alivio_reservorio_bar * (1 - TOL_ALIVIO):.3f} bar"),
         ("Pausa ≥ 50 ms con entrega continua (D-013, D-017)", pausa[2]["pausa_ms"] >= PAUSA_MIN * 10,
          f"mínima {pausa[2]['pausa_ms']} ms ({d(pausa)})"),
         ("Pico inspiratorio ≤ 84 % de la saturación del SDP810 (D-014)", pico[2]["qmax"] <= lim[pico[1]],
@@ -421,7 +542,7 @@ def modo_grilla(eq, a):
          f"{pico_esp[2]['qmin']:.1f} L/min, límite −{lim[pico_esp[1]]:.1f} ({d(pico_esp)})"),
         ("El SDP810 no satura en ningún tick (vte_ml válido, D-025)", not saturados,
          f"{len(saturados)} ciclos con saturación"),
-        ("Prueba ocluida ≤ 80 cmH2O, peor gas (D-021, RMVS App. B)", oc_peor[2] <= LIMITE_ALIVIO_CIRC,
+        ("Prueba ocluida ≤ 80 cmH2O, peor gas, con el alivio ideal del banco (D-064, RMVS App. B; no representa a RV2 real, RF-08)", oc_peor[2] <= LIMITE_ALIVIO_CIRC,
          "; ".join(f"{gas(x)} {'trabada' if t else 'regulada'} {pw:.2f}" for x, t, pw, _ in oc) + " cmH2O"),
         ("R alta: todos los ciclos completan el Vt (D-018, D-027)", not no_entregados,
          f"{len(pulsados)} pacientes pulsados, {len(no_entregados)} ciclos sin completar"),
@@ -429,6 +550,12 @@ def modo_grilla(eq, a):
          f"máx {paw[2]['pawmax']:.1f} cmH2O ({d(paw)})"),
         ("Sin GAS_FALLA en funcionamiento normal (D-028)", not falsas,
          f"{len(falsas)} corridas con GAS_FALLA"),
+        ("Sin PAW_BAJA en funcionamiento normal (D-068)", not falsas_baja,
+         f"{len(falsas_baja)} corridas con PAW_BAJA"),
+        ("Sin PEEP_BAJA ni APNEA en funcionamiento normal (D-067)", not falsas_pa,
+         f"{len(falsas_pa)} corridas con PEEP_BAJA o APNEA"),
+        ("Sin pulsos de compensación de PEEP en funcionamiento normal: el banco no junta respiraciones (D-069)",
+         not con_comp, f"{len(con_comp)} corridas con pulsos de compensación"),
     ]
     print("Chequeos neumáticos y de requisitos al firmware")
     fallas = imprimir(chequeos)
@@ -445,7 +572,8 @@ def modo_grilla(eq, a):
     chicos = sorted((abs(b["err"]) for p, g, ev, _ in corridas if p[3] < 200 for b in ev), reverse=True)
     if chicos:
         print(f"  Vt < 200 mL (D-024): {len(chicos)} ciclos, error máx {chicos[0]:.1f} mL "
-              f"(RMVS App. B admite ±(4 + 15 %) mL)")
+              f"(criterio propio, supuesto: ±(4 + 15 %) mL; RMVS App. B fija esa tolerancia para la "
+              f"medición del volumen espirado, no para la entrega)")
     return fallas
 
 
@@ -465,7 +593,8 @@ def modo_eventos(eq, a):
     sub0 = subida_max_tick(eq)
     evs_gas = [("caida_o2", None), ("caida_o2", 1.5), ("caida_o2", 1.0), ("caida_o2", 2.0),
                ("caida_aire", None), ("caida_aire", 1.5), ("caida_aire", 1.0), ("caida_aire", 2.0)]
-    evs_otros = [("desconexion", None), ("fuga", None), ("aumento_r", None), ("aumento_r", 5.0), (None, None)]
+    evs_otros = [("desconexion", None), ("fuga", None), ("fuga", 20.0), ("aumento_r", None), ("aumento_r", 5.0),
+                 (None, None)]
     t0 = time.time()
     filas = []
     for r, c in PAC_EVENTOS:
@@ -477,9 +606,14 @@ def modo_eventos(eq, a):
                 gf = [(k * TICK, v) for k, tipo, *v in o["log"] if tipo == "GAS_FALLA"]
                 on = [t for t, v in gf if v[0] == 1]
                 off = [t for t, v in gf if v[0] == 0]
+                baja = [k * TICK for k, tipo, *v in o["log"] if tipo == "PAW_BAJA" and v[0] == 1]
+                baja_off = [k * TICK for k, tipo, *v in o["log"] if tipo == "PAW_BAJA" and v[0] == 0]
+                pa = [tipo for k, tipo, *v in o["log"] if tipo in ("PEEP_BAJA", "APNEA") and v[0] == 1]
+                n_comp = sum(1 for z in o["ciclos"] if z["comp"])
                 durante = [z for z in o["ciclos"] if 30 <= z["t_ini"] and z["t_fin"] <= T_FIN]
                 antes = o["x_res"][round(5 / TICK):round(T_EV / TICK)]
                 filas.append(dict(r=r, c=c, vt=vt, f=f, fio2=fio2, ev=nombre, par=par, on=on, off=off,
+                                  baja=baja, baja_off=baja_off, pa=pa, n_comp=n_comp,
                                   vt_ev=sum(z["vt_real"] for z in durante) / len(durante),
                                   pawmax=max(z["pawmax"] for z in o["ciclos"] if z["t_ini"] >= T_EV),
                                   dx_antes=max(abs(x - (fio2 if fio2 > 0.3 else X_O2_AIRE)) for x in antes)))
@@ -515,6 +649,27 @@ def modo_eventos(eq, a):
          not any(z["on"] for z in otros), f"{sum(bool(z['on']) for z in otros)} de {len(otros)}"),
         ("El sondeo no saca la FiO2 de ±3 % (criterio del banco)",
          max(z["dx_antes"] for z in filas) <= 0.03, f"desvío máx {max(z['dx_antes'] for z in filas):.3f}"),
+        ("PAW_BAJA solo en desconexión o fuga, los eventos en que la acepta el banco (D-067, D-068)",
+         not any(z["baja"] for z in filas if z["ev"] not in ("desconexion", "fuga")),
+         f"{sum(bool(z['baja']) for z in filas if z['ev'] not in ('desconexion', 'fuga'))} corridas con PAW_BAJA "
+         f"fuera de desconexión y fuga"),
+        ("PEEP_BAJA y APNEA en ningún evento: el banco no las espera en ninguno (D-067)",
+         not any(z["pa"] for z in filas),
+         f"{sum(bool(z['pa']) for z in filas)} corridas con PEEP_BAJA o APNEA"),
+        ("Desconexión: PAW_BAJA en ≤ 3 s y resuelta dentro de 60 s de fin_evento (RMVS App. B; D-068)",
+         all(z["baja"] and z["baja"][0] - T_EV <= DEMORA_DESC and z["baja_off"] and z["baja_off"][-1] - T_FIN <= 60
+             for z in filas if z["ev"] == "desconexion"),
+         "demora máx " + (f"{max(z['baja'][0] - T_EV for z in filas if z['ev'] == 'desconexion' and z['baja']):.2f} s"
+                          if any(z["baja"] for z in filas if z["ev"] == "desconexion") else "sin detección")),
+        ("Fuga grande (R 20): PAW_BAJA dentro de 60 s y resuelta dentro de 60 s de fin_evento (D-068, D-069)",
+         all(z["baja"] and z["baja"][0] - T_EV <= 60 and z["baja_off"] and z["baja_off"][-1] - T_FIN <= 60
+             for z in filas if z["ev"] == "fuga" and z["par"] == 20.0),
+         "demora máx " + (f"{max(z['baja'][0] - T_EV for z in filas if z['ev'] == 'fuga' and z['par'] == 20.0 and z['baja']):.1f} s"
+                          if any(z["baja"] for z in filas if z["ev"] == "fuga" and z["par"] == 20.0) else "sin detección")),
+        ("Compensación de PEEP solo en desconexión o fuga (D-069)",
+         not any(z["n_comp"] for z in filas if z["ev"] not in ("desconexion", "fuga")),
+         f"{sum(bool(z['n_comp']) for z in filas if z['ev'] not in ('desconexion', 'fuga'))} corridas con compensación "
+         f"fuera de desconexión y fuga"),
         ("Aumento de R: paw ≤ Plím + 0,5 cmH2O con corte predictivo (D-026)",
          paw_aum["pawmax"] <= PLIM + 0.5,
          f"máx {paw_aum['pawmax']:.1f} cmH2O (R{paw_aum['r']}×{paw_aum['par'] or 3:g} C{paw_aum['c']})"),
@@ -525,6 +680,14 @@ def modo_eventos(eq, a):
     print(f"  Red a 2,0 bar (la línea entrega ~85 %): GAS_FALLA en {sum(bool(z['on']) for z in a2)} de {len(a2)}; "
           f"Vt durante el evento {min(z['vt_ev'] / z['vt'] for z in a2) * 100:.0f}–"
           f"{max(z['vt_ev'] / z['vt'] for z in a2) * 100:.0f} % del ajustado (D-028: no se alarma)")
+    fug = [z for z in filas if z["ev"] == "fuga" and z["par"] is None]
+    print(f"  Fuga por defecto del banco (80 cmH2O/(L/s)): PAW_BAJA en {sum(bool(z['baja']) for z in fug)} de "
+          f"{len(fug)} corridas (el banco acepta PAW_BAJA o VT_BAJO; VT_BAJO es del firmware)")
+    for nombre, par, txt in (("desconexion", None, "desconexión"), ("fuga", None, "fuga por defecto"),
+                             ("fuga", 20.0, "fuga de R 20")):
+        zz = [z for z in filas if z["ev"] == nombre and z["par"] == par]
+        print(f"  Respiraciones con compensación de PEEP en {txt}: {sum(z['n_comp'] for z in zz)} en {len(zz)} corridas "
+              f"(en esas el banco puede juntar respiraciones: cuenta una nueva tras 30 ticks con vinsp cerrada)")
     return fallas
 
 
@@ -532,7 +695,12 @@ def modo_rmvs(eq, a):
     """Ensayos de ventilación por volumen de RMVS App. B (pp. 17–19): pulmones C/R
     50/5, 20/5, 10/5, 20/20 y 10/50; Vt 500 y 300; f 20 y 12; I:E 1:2; PEEP 5/10/15;
     O2 50–60 % y 90–100 % (se simulan con aire y con O2, que acotan la densidad).
-    Plím en 70, el máximo del equipo."""
+    Plím en 70, el máximo del equipo.
+
+    Tolerancia: App. B fija ±(4 + 15 %) para la *medición* del volumen espirado, no para
+    el volumen entregado. La única exactitud de entrega de RMVS es Vent 7a (400 ± 10 mL,
+    ver --vt400). Acá ±(4 + 15 %) se usa como criterio propio (supuesto) para el volumen
+    entregado; la exactitud de la medición (`vte_ml` contra el real) es del firmware."""
     ref = calibrar_lineas(eq)
     sub0 = subida_max_tick(eq)
     filas = []
@@ -557,15 +725,145 @@ def modo_rmvs(eq, a):
     fuera = 0
     for c, r, vt, f, peep, pred, z in filas:
         esperado = "VT_BAJO (Plím)" if pred > PLIM or peep + vt / c > PLIM else "dentro"
-        ok = abs(z["vt_m"] - vt) <= 4 + 0.15 * vt
+        ok = abs(z["vt_m"] - vt) <= 4 + 0.15 * vt   # criterio propio (supuesto), ver el docstring
         if esperado == "dentro" and not ok:
             fuera += 1
         print(f"  {c:3} {r:3} {vt:4} {f:3} {peep:4} | {pred:12.1f}  | {z['vt_m']:8.0f}     {z['pawmax']:6.1f}  "
               f"{z['meseta']:6.1f} | {esperado}{'' if ok else ' (Vt fuera de ±(4+15 %))'}")
-    chequeos = [("Ensayos de App. B dentro del rango del equipo: Vt dentro de ±(4 + 15 %)", fuera == 0,
+    chequeos = [("Ensayos de App. B dentro del rango del equipo: Vt entregado dentro de ±(4 + 15 %) "
+                 "(criterio propio, supuesto)", fuera == 0,
                  f"{fuera} fuera de tolerancia entre los que el equipo puede cumplir")]
     print()
     return imprimir(chequeos)
+
+
+def modo_desconexion(eq, a):
+    """Demora de PAW_BAJA ante una desconexión en distintos momentos del ciclo (RMVS App. B:
+    "Disconnect alarm will sound within 3 seconds"), con la compensación de PEEP de D-069 activa."""
+    ref = calibrar_lineas(eq)
+    sub0 = subida_max_tick(eq)
+    t0 = time.time()
+    filas = []
+    for r, c in PAC_EVENTOS:
+        vt, _ = ajustes_eventos(r, c)
+        for f in (6, 12, 20, 30):
+            for ie in (1, 2, 3):
+                t_c = 60 / f
+                for fase in range(8):           # 8 momentos del ciclo
+                    t_ev = 3 * t_c + fase / 8 * t_c
+                    t_fin = t_ev + 10.0
+                    o = ventilar(eq, r, c, 5, vt, f, 1.0, ie=ie, dur=t_fin + 4 * t_c + 1,
+                                 eventos=[(t_ev, Evento("desconexion", t_ev, None), t_fin)], ref=ref, subida0=sub0)
+                    on = [k * TICK for k, tipo, *v in o["log"] if tipo == "PAW_BAJA" and v[0] == 1]
+                    off = [k * TICK for k, tipo, *v in o["log"] if tipo == "PAW_BAJA" and v[0] == 0]
+                    antes = [t for t in on if t < t_ev]
+                    pa = [tipo for k, tipo, *v in o["log"] if tipo in ("PEEP_BAJA", "APNEA") and v[0] == 1]
+                    filas.append(dict(r=r, c=c, f=f, ie=ie, fase=fase, antes=antes, pa=pa,
+                                      dem=(min(t for t in on if t >= t_ev) - t_ev) if any(t >= t_ev for t in on) else None,
+                                      res=(off[-1] - t_fin) if off and off[-1] >= t_fin else None))
+    print(f"{len(filas)} corridas con desconexión (5 pacientes genéricos × f 6/12/20/30 × I:E 1:1/1:2/1:3 × "
+          f"8 momentos del ciclo; PEEP 5, la más difícil de distinguir) en {time.time() - t0:.0f} s\n")
+    det = [z["dem"] for z in filas if z["dem"] is not None]
+    peor = max((z for z in filas if z["dem"] is not None), key=lambda z: z["dem"])
+    res = [z["res"] for z in filas if z["res"] is not None]
+    chequeos = [
+        ("PAW_BAJA en todas las desconexiones", len(det) == len(filas), f"{len(det)}/{len(filas)}"),
+        ("Demora ≤ 3 s (RMVS App. B)", det and max(det) <= DEMORA_DESC,
+         f"entre {min(det):.2f} y {max(det):.2f} s (peor: R{peor['r']} C{peor['c']} f {peor['f']} "
+         f"I:E 1:{peor['ie']} momento {peor['fase']}/8)"),
+        ("Se resuelve dentro de 60 s de fin_evento (banco)", len(res) == len(filas) and max(res) <= 60,
+         f"{len(res)}/{len(filas)}, hasta {max(res) if res else float('nan'):.1f} s"),
+        ("Sin PAW_BAJA antes de la desconexión", not any(z["antes"] for z in filas),
+         f"{sum(bool(z['antes']) for z in filas)} corridas"),
+        ("Sin PEEP_BAJA ni APNEA (el banco no las espera en la desconexión; D-067)", not any(z["pa"] for z in filas),
+         f"{sum(bool(z['pa']) for z in filas)} corridas"),
+    ]
+    print("Chequeos de la detección de desconexión (D-068)")
+    fallas = imprimir(chequeos)
+
+    return fallas
+
+
+def modo_aspiracion(eq, a):
+    """Aspiración cerrada de RMVS App. B (S p. 24) con la compensación de PEEP de D-069.
+
+    Ensayo: Vt 250–300 mL, PEEP 10, f 10 (I:E 1:2, el valor por defecto), pulmón de C 10 ± 10 %;
+    aspiración de 30 L/min libres (vacío de −200 cmH2O) durante 3 s, 5 veces: "Confirm PEEP does not
+    drop below 5 cmH2O". Después, 30 s de aspiración ("PEEP will be lost, and alarms may sound") y
+    "Confirm ventilator returns to default settings when suction is stopped".
+    La sonda se emula con la resistencia de fuga del banco recalculada en cada subpaso (sin tocar el
+    banco). La R del pulmón de prueba no la fija RMVS: se usan 5 y 20 cmH2O/(L/s) (supuesto)."""
+    ref = calibrar_lineas(eq)
+    sub0 = subida_max_tick(eq)
+    t0 = time.time()
+    f, peep, t_c = 10, 10, 6.0
+    filas = []
+    for c in (9, 10, 11):
+        for r_p in (5, 20):
+            for vt in (250, 300):
+                for fase in range(8):
+                    ventanas = [(3 * t_c + fase / 8 * t_c + j * 2 * t_c,) for j in range(5)]
+                    ventanas = [(v[0], v[0] + 3.0) for v in ventanas]
+                    dur = ventanas[-1][1] + 3 * t_c
+                    o = ventilar(eq, r_p, c, peep, vt, f, 1.0, ie=2, dur=dur, ref=ref, subida0=sub0,
+                                 aspiracion=ventanas)
+                    pmin = min(min(o["paw_min"][round(a_ / TICK):round(b_ / TICK)]) for a_, b_ in ventanas)
+                    alarmas = sorted({tipo for k, tipo, *v in o["log"] if tipo in ("PAW_BAJA", "PEEP_BAJA", "APNEA")
+                                      and v[0] == 1})
+                    sin = ventilar(eq, r_p, c, peep, vt, f, 1.0, ie=2, dur=ventanas[0][1] + t_c, ref=ref,
+                                   subida0=sub0, aspiracion=ventanas[:1], compensar=False)
+                    pmin_sin = min(sin["paw_min"][round(ventanas[0][0] / TICK):round(ventanas[0][1] / TICK)])
+                    filas.append(dict(c=c, r=r_p, vt=vt, fase=fase, pmin=pmin, pmin_sin=pmin_sin, alarmas=alarmas,
+                                      n_comp=sum(z["n_comp"] for z in o["ciclos"]),
+                                      resp_comp=sum(1 for z in o["ciclos"] if z["comp"])))
+    print(f"{len(filas)} corridas de aspiración cerrada (C 9/10/11 × R 5/20 × Vt 250/300 × 8 momentos del ciclo; "
+          f"5 aspiraciones de 3 s cada una; PEEP 10, f 10, I:E 1:2) en {time.time() - t0:.0f} s\n")
+    peor = min(filas, key=lambda z: z["pmin"])
+
+    # Variante de 30 s: la PEEP puede perderse y pueden sonar alarmas; al terminar, el equipo vuelve a lo ajustado.
+    largas = []
+    for c in (9, 11):
+        for r_p in (5, 20):
+            t_a = 3 * t_c
+            o = ventilar(eq, r_p, c, peep, 300, f, 1.0, ie=2, dur=t_a + 30 + 8 * t_c, ref=ref, subida0=sub0,
+                         aspiracion=[(t_a, t_a + 30.0)])
+            despues = [z for z in o["ciclos"] if z["t_ini"] >= t_a + 30 + 2 * t_c]
+            antes = [z for z in o["ciclos"] if 2 * t_c <= z["t_ini"] and z["t_fin"] <= t_a]
+            pmin30 = min(o["paw_min"][round(t_a / TICK):round((t_a + 30) / TICK)])
+            alarmas = sorted({tipo for k, tipo, *v in o["log"] if tipo in ("PAW_BAJA", "PEEP_BAJA", "APNEA")
+                              and v[0] == 1})
+            abiertas = [tipo for tipo in alarmas
+                        if [v for k, t2, *v in o["log"] if t2 == tipo][-1][0] == 1]
+            largas.append(dict(c=c, r=r_p, pmin=pmin30, alarmas=alarmas, abiertas=abiertas,
+                               vt_antes=sum(z["vt_real"] for z in antes) / len(antes),
+                               vt_desp=sum(z["vt_real"] for z in despues) / len(despues),
+                               peep_desp=min(z["peep"] for z in despues)))
+    chequeos = [
+        ("PEEP ≥ 5 cmH2O durante las aspiraciones de 3 s (RMVS App. B; D-069)", peor["pmin"] >= 5.0,
+         f"paw mínima {peor['pmin']:.2f} cmH2O, en cualquier tick de la aspiración (peor: C {peor['c']} R {peor['r']} "
+         f"Vt {peor['vt']} momento {peor['fase']}/8)"),
+        ("Aspiración de 30 s: al terminar vuelve a lo ajustado (Vt ± 10 %, PEEP ≥ ajustada − 1)",
+         all(abs(z["vt_desp"] - 300) <= 30 and z["peep_desp"] >= peep - 1 for z in largas),
+         "Vt " + ", ".join(f"{z['vt_desp']:.0f}" for z in largas) + " mL; PEEP mín. "
+         + ", ".join(f"{z['peep_desp']:.1f}" for z in largas) + " cmH2O"),
+        ("Aspiración de 30 s: las alarmas que sonaron se resuelven al terminar", not any(z["abiertas"] for z in largas),
+         f"{sum(bool(z['abiertas']) for z in largas)} corridas con alarmas abiertas"),
+    ]
+    print("Chequeos de la aspiración cerrada (RMVS App. B, D-069)")
+    fallas = imprimir(chequeos)
+    print("\nInformativo")
+    print(f"  Sin compensación (misma aspiración de 3 s): paw mínima {min(z['pmin_sin'] for z in filas):.2f} a "
+          f"{max(z['pmin_sin'] for z in filas):.2f} cmH2O")
+    print(f"  Alarmas en las aspiraciones de 3 s: "
+          f"{sum(bool(z['alarmas']) for z in filas)} de {len(filas)} corridas "
+          f"({', '.join(sorted({x for z in filas for x in z['alarmas']})) or 'ninguna'})")
+    print(f"  Pulsos de compensación por corrida: {min(z['n_comp'] for z in filas)} a {max(z['n_comp'] for z in filas)}; "
+          f"respiraciones con compensación: {min(z['resp_comp'] for z in filas)} a {max(z['resp_comp'] for z in filas)} "
+          f"(el banco no tiene aspiración; en esas respiraciones juntaría respiraciones)")
+    for z in largas:
+        print(f"  30 s, C {z['c']} R {z['r']}: paw mínima {z['pmin']:.2f} cmH2O; alarmas: {', '.join(z['alarmas']) or 'ninguna'}; "
+              f"Vt antes {z['vt_antes']:.0f} y después {z['vt_desp']:.0f} mL")
+    return fallas
 
 
 def main(argv=None):
@@ -578,6 +876,10 @@ def main(argv=None):
     ap.add_argument("--rmvs", action="store_true", help="ensayos de volumen de RMVS App. B")
     ap.add_argument("--histeresis", action="store_true", help="comparar el control del reservorio en la esquina")
     ap.add_argument("--vt400", action="store_true", help="error de Vt con 400 mL en la grilla R × C")
+    ap.add_argument("--desconexion", action="store_true",
+                    help="demora de PAW_BAJA ante desconexión (RMVS App. B)")
+    ap.add_argument("--aspiracion", action="store_true",
+                    help="aspiración cerrada de RMVS App. B con la compensación de PEEP (D-069)")
     a = ap.parse_args(argv)
     for flujo in (sys.stdout, sys.stderr):
         try:
@@ -618,7 +920,11 @@ def main(argv=None):
         print(f"  dentro de ±10 mL: {dentro:.0f} % de {len(filas)} ciclos")
         return 0
 
-    if a.eventos:
+    if a.aspiracion:
+        fallas = modo_aspiracion(eq, a)
+    elif a.desconexion:
+        fallas = modo_desconexion(eq, a)
+    elif a.eventos:
         fallas = modo_eventos(eq, a)
     elif a.rmvs:
         fallas = modo_rmvs(eq, a)
