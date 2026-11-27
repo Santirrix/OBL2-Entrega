@@ -5,7 +5,7 @@ from pathlib import Path
 from verificar_uart_vcd import transiciones, decodificar, verificar
 
 def senal(datos):
-    bit = 1 / 38400
+    bit = 1 / 19200
     t = 0.001
     cambios = [(0, 1)]
     nivel = 1
@@ -31,7 +31,7 @@ class ReceptorTest(unittest.TestCase):
             texto += "".join(f"#{round(t * 1e9)}\n{v}!\n" for t, v in cambios)
             texto += f"#{round(fin * 1e9)}\n"
             p.write_text(texto)
-            recibidos = decodificar(*transiciones(p, "SOFT_TX"), 38400)
+            recibidos = decodificar(*transiciones(p, "SOFT_TX"), 19200)
             self.assertEqual(recibidos, datos)
             verificar(recibidos, 300)
 
@@ -42,7 +42,7 @@ class ReceptorTest(unittest.TestCase):
     def test_captura_incompleta(self):
         cambios, fin = senal([0xa5])
         with self.assertRaises(ValueError):
-            decodificar(cambios, fin - 5 / 38400, 38400)
+            decodificar(cambios, fin - 5 / 19200, 19200)
 
     def test_bytes_faltantes(self):
         with self.assertRaises(ValueError):

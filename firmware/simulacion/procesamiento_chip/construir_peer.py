@@ -127,7 +127,7 @@ def construir(ensayo=False):
         repeat(5,sub(get(3),k(1)),put(4,band(xor(mul(get(4),k(33)),load(add(k(1537),get(5)),1)),k(0x7fffffff)))),
         store(addr(736,get(6)),band(xor(mul(get(4),k(33)),k(10)),k(0x7fffffff))))
 
-    init=cat(store(k(68),call(0,k(16),k(0))),store(k(72),call(0,k(19),k(2))),store(k(76),k(38400)),store(k(80),k(1)),
+    init=cat(store(k(68),call(0,k(16),k(0))),store(k(72),call(0,k(19),k(2))),store(k(76),k(19200)),store(k(80),k(1)),
              setg(0,call(2,k(64))),store(k(132),k(2)),setg(1,call(4,k(128))),call(5,glob(1),k(25000),k(1)))
     if ensayo:
         init+=cat(store(k(164),call(0,k(22),k(0))),store(k(168),call(0,k(26),k(2))),

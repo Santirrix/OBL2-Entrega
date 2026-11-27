@@ -31,7 +31,7 @@ Fuentes:
 | Campos de las tramas T, R, L, E, P, D y H | **Manual del banco** | Fijo: T, R, L, E y P tienen 5, 8, 6, 3 y 7 campos. Un campo vacío significa «no disponible» |
 | 11 códigos de alarma; prioridad A/M/B; estado 0 = resuelta, 1 = activa, 2 = silenciada | **Manual del banco** | Fijo |
 | Formato del log de procesamiento (§9.1) | **`comparar_logs.py`** | Fijo. Cada fila es un JSONL con `fecha`, `tick`, `origen`, `tipo`, `codigo`, `estado`, `detalle` y `usuario` |
-| Velocidad, biblioteca serie y pines | **Acordado (UART3)** | 38400 baudios 8N1 en D8/D9, con la UART temporizada del firmware (Timer1 y PCINT0) en lugar de AltSoftSerial |
+| Velocidad, biblioteca serie y pines | **Acordado (UART3)** | 19200 baudios 8N1 en D8/D9 (38400 hasta el firmware 0.12.4), con la UART temporizada del firmware (Timer1 y PCINT0) en lugar de AltSoftSerial |
 | Qué tramas reenvía el control a la RPi | **Acordado (UART3)** | T, R, L, E y P dentro de D, más S, K y N. La H va solo por USB |
 | Tramas de la RPi al control (pedido de cambio de parámetros, confirmación o rechazo, heartbeat, FIN_VENTILACION, apagado) | **Acordado (UART3)** | B (latido), C (cambio, contestado con K o N), Q (apagado seguro) y F (FIN_VENTILACION) |
 | COM_FALLA: cuándo la declara el control | **Acordado (UART3)** | A los 1,5 s sin un B válido; se resuelve con 3 S/B seguidos |

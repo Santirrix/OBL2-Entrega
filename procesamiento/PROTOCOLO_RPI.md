@@ -8,7 +8,7 @@ La propuesta anterior de este archivo (texto `$...*XOR` y tramas V, Q, C, Z y F)
 
 | Qué | Contrato | En procesamiento |
 |---|---|---|
-| Transporte | D8/D9 del Uno ↔ GPIO14/15 de la RPi, 38400 baudios 8N1, conversor BSS138 | `enlace.BAUDIOS`; puerto `/dev/serial0` |
+| Transporte | D8/D9 del Uno ↔ GPIO14/15 de la RPi, 19200 baudios 8N1, conversor BSS138 | `enlace.BAUDIOS`; puerto `/dev/serial0` |
 | Formato | `A6 03 TIPO`, enteros little endian, CRC16 CCITT-FALSE de todo lo anterior | `uart3.py`. Da los mismos bytes que `protocolo_procesamiento.py` de Agustina: `test_uart3.py` lo compara contra su rama |
 | Telemetría | T, R, L, E y P del banco dentro de tramas D, con cuerpos de hasta 63 bytes | Se validan como en el banco (mismos campos; vacío = no disponible), pero sin su límite de 64 caracteres |
 | Estado | S cada 500 ms: id, revisión, alarmas, los seis parámetros y estado del equipo | La pantalla toma los parámetros aplicados del S, de K/N y de P |

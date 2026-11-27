@@ -22,7 +22,7 @@ import serial
 from parametros import PARAMETROS
 from uart3 import APAGADO_SOLICITADO, ESPERA_FIN, Decodificador, armar_cambio, armar_latido
 
-BAUDIOS = 38400  # UART3: D8/D9 del Uno, 8N1
+BAUDIOS = 19200  # contrato UART3 desde el firmware 0.12.5 (antes 38400)
 PLAZO_CAMBIO_S = 3.0  # el plazo del contrato para que el control conteste un cambio
 # El control solo acepta una C después de 3 latidos válidos seguidos; si pasan más de 750 ms entre dos, vuelve a
 # contar desde cero (enlace_procesamiento.cpp). Antes de eso contesta N, así que la C espera.

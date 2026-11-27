@@ -2,7 +2,7 @@
 #ifndef MODO_INGENIERIA
 #define MODO_INGENIERIA 1
 #endif
-#define VERSION_CLINICA "0.12.4-vol"
+#define VERSION_CLINICA "0.12.5-vol"
 
 const int  VERSION_PROTOCOLO = 1;
 
@@ -27,7 +27,9 @@ const bool ENSAYO_BLOQUEO_WATCHDOG = false;
 #ifndef ENSAYO_UART_SOFTWARE
 #define ENSAYO_UART_SOFTWARE 1
 #endif
-const unsigned long BAUDIOS_UART_SOFTWARE = 38400;
+// 19200 desde 0.12.5: a 38400 la deteccion del bit de arranque por PCINT0 perdia bytes con el USB del banco
+// cargado (ensayo fisico del 27/11). Ocupacion medida < 45 %.
+const unsigned long BAUDIOS_UART_SOFTWARE = 19200;
 const unsigned char PIN_RX_PROCESAMIENTO = 8;
 const unsigned char PIN_TX_PROCESAMIENTO = 9;
 #ifndef ENSAYO_COM_PROCESAMIENTO

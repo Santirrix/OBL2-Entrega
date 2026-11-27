@@ -187,6 +187,6 @@ Uno D8 (RX, 5 V) ── Q402 BSS138 ── J401.2 ── RPi pin 8  GPIO14 (TXD,
 |---|---|
 | Niveles | Uno a 5 V, RPi a 3,3 V. Conversor bidireccional con BSS138, simulado en LTspice en el peor caso (VGS(th) = 1,5 V) |
 | Biblioteca en el Uno | UART temporizada del firmware (Timer1 y PCINT0). El PDF y el esquema decían AltSoftSerial |
-| Velocidad | 38400 baudios 8N1 (contrato UART3, `protocolo-procesamiento-v3.txt`) |
-| Carga | Unos 650 B/s de T (25/s × ~26 B, dentro de D), más 56 B/s de S y las R, L, E y P. Con 38400 baudios entran ~3840 B/s |
+| Velocidad | 19200 baudios 8N1 (contrato UART3, `protocolo-procesamiento-v3.txt`; 38400 hasta el firmware 0.12.4) |
+| Carga | Unos 650 B/s de T (25/s × ~26 B, dentro de D), más 56 B/s de S y las R, L, E y P. Con 19200 baudios entran ~1920 B/s: ocupación menor al 45 % |
 | En la RPi | `enlace.tramas("/dev/serial0")` en `procesamiento/enlace.py` |

@@ -1,4 +1,4 @@
-"""Decodifica SOFT_TX de Wokwi y verifica la carga UART a 38400 baudios."""
+"""Decodifica SOFT_TX de Wokwi y verifica la carga UART a 19200 baudios."""
 import argparse
 from bisect import bisect_right
 from pathlib import Path
@@ -77,7 +77,7 @@ def main():
     parser.add_argument("vcd", type=Path)
     parser.add_argument("--ticks", type=int, required=True)
     parser.add_argument("--canal", default="SOFT_TX")
-    parser.add_argument("--baudios", type=int, default=38400)
+    parser.add_argument("--baudios", type=int, default=19200)
     args = parser.parse_args()
     if args.ticks <= 0 or args.baudios <= 0:
         parser.error("--ticks y --baudios deben ser positivos.")

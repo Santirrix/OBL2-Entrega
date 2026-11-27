@@ -8,7 +8,7 @@ tiene dos backends seleccionados al compilar:
 
 La versión clínica es 0.12.1-twi. Ingeniería conserva el identificador
 0.11-proto de las pruebas anteriores: registrar también el commit y el perfil.
-El enlace D8/D9 usa UART3 a 38400 baudios, 8N1 y CRC16.
+El enlace D8/D9 usa UART3 a 19200 baudios, 8N1 y CRC16 (38400 hasta la 0.12.4).
 La aplicación real de procesamiento está pendiente de integración.
 
 ## Estado validado

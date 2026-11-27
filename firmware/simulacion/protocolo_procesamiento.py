@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import time
 
 VERSION=3
-BAUDIOS=38400
+BAUDIOS=19200
 ALARMAS=('PAW_ALTA','PAW_BAJA','PEEP_BAJA','APNEA','VT_ALTO','VT_BAJO',
          'FIO2_ALTA','FIO2_BAJA','GAS_FALLA','ALIM_FALLA','COM_FALLA')
 PARAMETROS=('vt_ml','fr_x10','ie_x10','peep_x10','plim_x10','fio2_pct')

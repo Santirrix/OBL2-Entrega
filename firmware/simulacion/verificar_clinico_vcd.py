@@ -6,7 +6,7 @@ from pathlib import Path
 from verificar_uart_vcd import transiciones
 from protocolo_procesamiento import Decodificador
 
-def bytes_uart(cambios,fin,baud=38400):
+def bytes_uart(cambios,fin,baud=19200):
  tiempos=[t for t,_ in cambios];valores=[v for _,v in cambios];bit=1/baud;limite=0;prev=None;datos=[];cola=False
  def nivel(t):
   i=bisect_right(tiempos,t)-1;return valores[i] if i>=0 else None

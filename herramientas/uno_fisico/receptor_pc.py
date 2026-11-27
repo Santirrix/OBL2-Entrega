@@ -35,7 +35,7 @@ class Receptor:
                          (("rx.bin", "wb"), ("tx.bin", "wb"), ("tramas.jsonl", "w"))]
         self.rx, self.tx, self.log = self.archivos
         self._registro("inicio", puerto=getattr(serie, "port", None),
-                       baudios=38400, utc=datetime.now(timezone.utc).isoformat(),
+                       baudios=19200, utc=datetime.now(timezone.utc).isoformat(),
                        pausas_hb=pausas)
 
     def _registro(self, accion, **campos):
@@ -157,7 +157,7 @@ def abrir_uart(puerto):
     if "://" in puerto:
         raise ValueError("Indicar COM físico o /dev/tty..., no una URL de Wokwi")
     import serial
-    ser = serial.Serial(port=None, baudrate=38400, timeout=.02, write_timeout=.3)
+    ser = serial.Serial(port=None, baudrate=19200, timeout=.02, write_timeout=.3)
     ser.dtr = False
     ser.rts = False
     ser.port = puerto

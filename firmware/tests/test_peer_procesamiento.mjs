@@ -12,7 +12,7 @@ const env={pinInit(){return 1;},pinRead(){return 0;},uartInit(p){uartConfig.push
  uartWrite(u,p,n){pending.push(Buffer.from(mem().slice(p,p+n)));return 1;},timerInit(p){assert.equal(view().getUint32(p+4,true),2);return 1;},
  timerStart(t,us,repeat){assert.equal(us,25000);assert.equal(repeat,1);}};
 instance=(await WebAssembly.instantiate(readFileSync(new URL('../simulacion/procesamiento_chip/procesamiento_ensayo.chip.wasm',import.meta.url)),{env})).instance;
-instance.exports.chipInit();assert.deepEqual(uartConfig,[38400,250000]);
+instance.exports.chipInit();assert.deepEqual(uartConfig,[19200,250000]);
 const child=spawn(exe,[],{stdio:['pipe','pipe','pipe']});
 let buffer=[],resolveBatch,rejectBatch,stderr='',closed=false;
 child.stderr.on('data',b=>stderr+=b);

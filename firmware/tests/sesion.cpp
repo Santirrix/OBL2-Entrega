@@ -66,7 +66,7 @@ int main(int argc, char **) {
   assert(Serial.baudios == 250000);
 
   assert(supervisionIniciada);
-  assert(baudiosSoftware == (ENSAYO_UART_SOFTWARE ? 38400 : 0));
+  assert(baudiosSoftware == (ENSAYO_UART_SOFTWARE ? 19200 : 0));
   assert(!recepcionSoftware);
 
   if (argc > 1) {

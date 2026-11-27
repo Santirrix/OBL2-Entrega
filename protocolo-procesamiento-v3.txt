@@ -8,7 +8,8 @@ El protocolo USB1 del banco conserva sus tipos y XOR. No se requieren cambios en
 equipo.json, modelos del banco ni constantes ADC.
 
 TRANSPORTE
-Uno RX=D8, TX=D9, Timer1/PCINT0. UART38400,8N1, GND comun. En montaje con RPi,
+Uno RX=D8, TX=D9, Timer1/PCINT0. UART 19200,8N1, GND comun (38400 hasta firmware 0.12.4; se bajo
+por perdida de bytes en el ensayo fisico del 27/11). En montaje con RPi,
 respetar adaptacion5V/3.3V indicada por el PDF. No conectar TX5V directo a RPi.
 Version3 reemplaza los snapshots/heartbeat binarios de version2.
 
@@ -86,7 +87,7 @@ PERDIDA/RESINCRONIZACION
 
 REFERENCIA PARA PROCESAMIENTO
   firmware/simulacion/protocolo_procesamiento.py: CRC, codec incremental, Cliente.
-  Conectar la UART real a38400, alimentar Decodificador.recibir con bloques recibidos.
+  Conectar la UART real a 19200, alimentar Decodificador.recibir con bloques recibidos.
   Para Cliente.observar, entregar tramas completas (S/K/N o D encapsulado).
   Escribir los B que devuelve, registrar las T/R/L/E/P y confirmar cambios con K/N.
   No bloquear recepcion/graficos esperando una confirmacion: procesar todo el flujo.
@@ -94,7 +95,7 @@ REFERENCIA PARA PROCESAMIENTO
 
 ENSAYO EXTERNO, SIN CODIGO DE INSTRUMENTACION EN EL UNO
   Se usa el MISMO firmware/HEX para uso normal y ensayo. El observador de Wokwi
-  tiene dos entradas: RX desde UnoD9 a38400 y USB desde UnoD1 a250000.
+  tiene dos entradas: RX desde UnoD9 a 19200 y USB desde UnoD1 a250000.
   USB es una entrada de solo lectura; no interfiere con el puerto del banco.
   procesamiento_ensayo.chip.wasm prueba8 transacciones: cambio, repeticion,
   conflicto, paso invalido, cambio de seis valores, restauracion, CRC malo y replay.

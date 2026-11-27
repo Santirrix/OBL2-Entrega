@@ -25,8 +25,8 @@ def captura(ruta,corrupta=False,insegura=False):
  for t,raw in sorted(paquetes):
   t=max(t,fin)
   for b in raw:
-   for j,v in enumerate([0]+[(b>>i)&1 for i in range(8)]+[1]):valor(t+j/38400,'SOFT_TX',v)
-   t+=10/38400
+   for j,v in enumerate([0]+[(b>>i)&1 for i in range(8)]+[1]):valor(t+j/19200,'SOFT_TX',v)
+   t+=10/19200
   fin=t
  # Byte incompleto al detener la captura, despues de todas las ventanas.
  valor(20.1999,'SOFT_TX',0)
