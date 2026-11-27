@@ -30,8 +30,10 @@ void capturarReinicio() {
 
 void iniciarSupervision() {
 
-  // Interrupcion a1s (marca .noinit); reset al siguiente vencimiento.
-  wdt_enable(WDTO_1S);
+  // Interrupcion a0,5s (marca .noinit); reset al siguiente vencimiento: ~1s tras un cuelgue.
+  // Con WDTO_1S eran ~2s, lo mismo que el banco espera antes de abortar (SIN_RESPUESTA), y el
+  // reinicio no llegaba a verse (PF-06, 27/11). El lazo no bloquea y el arranque espera <0,1s.
+  wdt_enable(WDTO_500MS);
   WDTCSR|=_BV(WDIE);
 
 }

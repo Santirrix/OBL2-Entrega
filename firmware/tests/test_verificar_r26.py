@@ -6,6 +6,9 @@ import tempfile
 import unittest
 from verificar_r26 import verificar_banco
 
+if len(sys.argv)<2 or not Path(sys.argv[1]).is_file():
+    # Necesita la captura Wokwi de aspiracion que le pasa probar_r2_r6.py; bajo pytest sin captura se omite.
+    raise unittest.SkipTest('uso: python test_verificar_r26.py <captura aspiracion .jsonl>')
 fixture=Path(sys.argv.pop(1))
 original=[json.loads(l) for l in fixture.read_text(encoding='utf-8-sig').splitlines()]
 

@@ -68,7 +68,9 @@ def main():
    es=[x.campos for x in tramas if x.tipo=='E'];ls=[x.campos for x in tramas if x.tipo=='L'];ss=[x.campos for x in tramas if x.tipo=='S']
    assert any('CLINICO_10MS' in e['texto'] for e in es),'Inicio autonomo'
    assert any(g[3] for g in gpio[50:100]),'Control sin K/S'
-   if caso in ('normal','com'):assert sum(x.tipo=='R' for x in tramas)>=3,'Resumenes R'
+   # Ciclos completos segun la FR compilada (el perfil de configuracion.cpp cambia: sano FR20, EPOC FR12).
+   fr=int(re.search(r'int fr_x10\s*=\s*(\d+)',(fw/'firmware_base/configuracion.cpp').read_text(encoding='utf-8'))[1])
+   if caso in ('normal','com'):assert sum(x.tipo=='R' for x in tramas)>=max(1,(n-50)*fr//60000),'Resumenes R'
    if caso in ('hueco','lento'):
     assert all(g[1:6]==[0,0,0,0,1] for g in gpio[100:]),'Fallo enclavado: valvulas/piloto/buzzer'
     assert sum('TICK_10MS' in e['texto'] for e in es)==1,'Evento unico de tiempo'
@@ -81,7 +83,8 @@ def main():
     assert any('VBAT_MV' in e['texto'] for e in es),'Bateria A3'
    elif caso=='com':
     com=[l for l in ls if l['codigo']=='COM_FALLA'];assert len(com)==2 and [l['estado'] for l in com]==[1,0],com
-    assert any(g[3] for g in gpio[350:450]),'Ventilacion continua sin procesamiento'
+    # Durante toda la COM_FALLA (no una ventana fija: el ciclo depende del perfil compilado).
+    assert any(g[3] for g in gpio[com[0]['tick']:com[1]['tick']]),'Ventilacion continua sin procesamiento'
     assert all(g[5] for g in gpio[305:500]),'Buzzer COM'
    elif caso=='sin_sdp':
     assert all(g[1:5]==[0,0,0,0] and g[5] for g in gpio[100:110]),'I2C ausente'

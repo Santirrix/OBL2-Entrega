@@ -57,6 +57,11 @@ https://docs.wokwi.com/guides/logic-analyzer
 
 ## Pruebas PC
 
+> Desde la 0.12.6, `tests/sesion.cpp` ya no existe: probaba la trama de ensayo SoftwareSerial de esta fase,
+> que el firmware actual no tiene. Sus casos de parser y sesión USB están en `tests/test_sesion_usb.py`
+> (`python -m pytest firmware/tests/test_sesion_usb.py`) y el enlace UART3 en `tests/probar_procesamiento.py`.
+> Los comandos de abajo quedan como registro de la fase 2.
+
 Desde firmware/:
 
 ~~~powershell

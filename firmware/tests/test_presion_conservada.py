@@ -36,6 +36,24 @@ def main():
             getter='  uint32_t ultimoCambioTick() const { return cambio.tick; }\n'
             if contenido.count(getter)!=1:raise ValueError('Marca de tiempo GAS ausente/ambigua')
             contenido=contenido.replace(getter,'')
+        # 0.12.6 (integracion fisica 27/11): cambios deliberados; el resto del archivo sigue protegido.
+        revertir={
+            'protocolo_sesion.cpp':{
+                '\n\n    // Sin muestras no se recalcula: no dejar D7 con el valor del ultimo tick. Watchdog y COM_FALLA\n'
+                '    // siguen activando el buzzer por sus propias vias (protecciones y aplicarHardwareEquipo).\n'
+                '    buzzerBaseEquipo(false);':'',
+            },
+            'supervision.cpp':{
+                '  // Interrupcion a0,5s (marca .noinit); reset al siguiente vencimiento: ~1s tras un cuelgue.\n'
+                '  // Con WDTO_1S eran ~2s, lo mismo que el banco espera antes de abortar (SIN_RESPUESTA), y el\n'
+                '  // reinicio no llegaba a verse (PF-06, 27/11). El lazo no bloquea y el arranque espera <0,1s.\n'
+                '  wdt_enable(WDTO_500MS);':
+                '  // Interrupcion a1s (marca .noinit); reset al siguiente vencimiento.\n  wdt_enable(WDTO_1S);',
+            },
+        }.get(nombre,{})
+        for nuevo,anterior in revertir.items():
+            if contenido.count(nuevo)!=1:raise ValueError('Cambio 0.12.6 ausente/ambiguo: '+nombre)
+            contenido=contenido.replace(nuevo,anterior)
         if hashlib.sha256(contenido.encode()).hexdigest()!=h:
             raise ValueError('Fuente protegida distinta de la referencia: '+nombre)
     print('OK: predictor, R6, watchdog, ADC/I2C, UART y protecciones conservados; '+str(len(refs['fuentes']))+' fuentes comparadas')

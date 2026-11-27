@@ -60,7 +60,7 @@ def main():
             for nombre in ('kernel','gpio','normal','formato'):
                 exe=paso('compilar_'+nombre,lambda d,n=nombre:compilar(d,n))
                 paso(nombre,lambda d,e=exe:run([e],d/'resultado.txt'))
-            paso('peer_v2',lambda d:run(['node',fw/'tests/test_peer_equipo.mjs'],d/'resultado.txt'))
+            paso('peer_equipo_v3',lambda d:run(['node',fw/'tests/test_peer_equipo.mjs'],d/'resultado.txt'))
             exe=paso('compilar_host',lambda d:compilar(d,'control'))
             from protocolo_arranque_usb import probar as arranque_usb
             paso('arranque_usb',lambda d:arranque_usb(repo,fw,d,exe))

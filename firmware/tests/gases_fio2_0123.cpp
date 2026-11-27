@@ -73,6 +73,45 @@ static void confirmacion_fresca() {
   forzar(.70f+2*SUBIDA_O2_BAR_TICK);assert(d.gas.estado(2)==GAS_NORMAL);
 }
 
+// 0.12.6: banco que mantiene la A anterior en CADA tick de cierre de VINSP (A atrasada por USB, como en
+// placa el 27/11). Ese tick el reservorio sigue descargando hacia el paciente mientras el firmware cree
+// haber abierto el relleno: la medida es negativa. No debe producir GAS_FALLA; una linea O2 realmente
+// bloqueada si, antes de 60 s.
+static unsigned ciclos_con_a_atrasada(unsigned ticks,unsigned bloqueoO2Desde,unsigned &tickActiva,
+                                      unsigned bloqueoO2Hasta=~0u,unsigned *tickResuelta=nullptr) {
+  GestionGases gas;gas.reiniciar(10);
+  float p=.75f;Actuadores enviado{},aplicado{};unsigned activas=0,fase=0;tickActiva=0;
+  for(unsigned tick=0;tick<ticks;tick++) {
+    const float o2=tick>=bloqueoO2Desde && tick<bloqueoO2Hasta ? 0.0f : 1.0f;
+    if(aplicado.vinsp)p-=.0045f; // ~20 mV por tick, como en los registros del banco
+    p+=(aplicado.vaire ? SUBIDA_AIRE_BAR_TICK : 0)+(aplicado.vo2 ? SUBIDA_O2_BAR_TICK*o2 : 0);
+    Actuadores a{};
+    if(fase<20)a.vinsp=1;              // inspiracion de 200 ms
+    else if(p<.75f)(fase&1 ? a.vaire : a.vo2)=1;  // relleno alternando lineas, como el mezclador
+    fase=(fase+1)%300;
+    gas.paso(tick,std::lround(PRES_CERO_MV+p*4500),a);
+    const bool cierre=enviado.vinsp && !a.vinsp;
+    enviado=a;
+    if(!cierre)aplicado=a;             // en el cierre el banco aplica otra vez la A anterior
+    CambioGas c;
+    if(gas.extraerCambio(c)) {
+      if(c.activa){if(!activas)tickActiva=tick;++activas;}
+      else if(tickResuelta)*tickResuelta=tick;
+    }
+  }
+  return activas;
+}
+
+static void a_atrasada_en_cierre() {
+  unsigned t;
+  assert(ciclos_con_a_atrasada(30000,~0u,t)==0);
+  const unsigned bloqueo=10000;
+  assert(ciclos_con_a_atrasada(16000,bloqueo,t)==1 && t>bloqueo && t-bloqueo<6000);
+  // Restituida la linea, resuelve antes de 60 s aunque cada cierre siga con la A atrasada.
+  unsigned resuelta=0;
+  assert(ciclos_con_a_atrasada(30000,bloqueo,t,16000,&resuelta)==1 && resuelta>16000 && resuelta-16000<6000);
+}
+
 static void fio2_rearme() {
   AlarmasFio2 f;ResultadoFio2 r{};
   // Desvio genuino tras GAS: la ventana de estabilizacion tiene limite60s,
@@ -119,4 +158,4 @@ static void fio2_rearme() {
   f.actualizar(767,60,true,50,false,17,r);assert(f.altaActiva());
 }
 
-int main(){sondeo_recupera();confirmacion_fresca();fio2_rearme();puts("OK: GAS sondeo fresco/2medidas/ambas lineas; FiO2 rearme3s/60s, alarma real10s, activas y recuperacion2s");}
+int main(){sondeo_recupera();confirmacion_fresca();a_atrasada_en_cierre();fio2_rearme();puts("OK: GAS sondeo fresco/2medidas/ambas lineas, A atrasada en cierre VINSP sin falsa alarma; FiO2 rearme3s/60s, alarma real10s, activas y recuperacion2s");}

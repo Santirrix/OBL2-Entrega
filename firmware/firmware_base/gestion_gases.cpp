@@ -36,6 +36,8 @@ void __attribute__((noinline)) GestionGases::paso(uint32_t tick,long pres,Actuad
  if(hayAnterior && (!continua || !valida || anteriorPres<=0 || anteriorPres>=4900)) {
   cuentas[0]=cuentas[1]=0;hayPendiente[0]=hayPendiente[1]=false;
  }
+ // Una pendiente negativa NO se descarta: con el regulador caido el gas vuelve del reservorio a la
+ // linea y la presion baja (caida_aire:0 del banco). Es la evidencia de la falla.
  if(continua && valida && anteriorPres>0 && anteriorPres<4900 && !anterior.vinsp &&
     (bool(anterior.vaire)!=bool(anterior.vo2))) {
   const uint8_t i=anterior.vo2 ? 1 : 0;
@@ -53,9 +55,14 @@ void __attribute__((noinline)) GestionGases::paso(uint32_t tick,long pres,Actuad
 #if GASES_DIAGNOSTICO
    ratios[i]=(int)lroundf(fmaxf(-1.0f,fminf(2.0f,ratio))*1000);
 #endif
+   // Falla solo si tambien la medida cruda de ESTE tick es baja. Si una A llega tarde el banco mantiene
+   // la anterior (VINSP abierta un tick mas): el reservorio baja y esa unica muestra hunde el filtro, que
+   // la siguiente muestra normal no alcanza a levantar (GAS_FALLA espuria en placa, 27/11). Una linea
+   // degradada o bloqueada da muestras crudas bajas seguidas, asi que su deteccion no cambia.
+   const float cruda=fmaxf(ratio,medida);
    uint8_t destino=0;
-   if(ratio<.30f)destino=GAS_BLOQUEADA;
-   else if(ratio<.70f)destino=GAS_DEGRADADA;
+   if(cruda<.30f)destino=GAS_BLOQUEADA;
+   else if(cruda<.70f)destino=GAS_DEGRADADA;
    else if(ratio>=.90f)destino=GAS_NORMAL;
    if(!destino || destino==estados[i])cuentas[i]=0;
    else {

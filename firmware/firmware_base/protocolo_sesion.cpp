@@ -480,6 +480,10 @@ static void procesarLinea(char *l) {
 
     dt_ms = escala_dp = 0;
 
+    // Sin muestras no se recalcula: no dejar D7 con el valor del ultimo tick. Watchdog y COM_FALLA
+    // siguen activando el buzzer por sus propias vias (protecciones y aplicarHardwareEquipo).
+    buzzerBaseEquipo(false);
+
     ultimaPresentacion = millis();
 
   }

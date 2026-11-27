@@ -2,7 +2,7 @@
 #ifndef MODO_INGENIERIA
 #define MODO_INGENIERIA 1
 #endif
-#define VERSION_CLINICA "0.12.5-vol"
+#define VERSION_CLINICA "0.12.6-vol"
 
 const int  VERSION_PROTOCOLO = 1;
 
