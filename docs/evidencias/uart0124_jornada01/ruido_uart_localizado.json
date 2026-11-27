@@ -1,0 +1,17 @@
+[
+  {
+    "offset": 3167,
+    "bytes": 21,
+    "hex": "4c03440f542c3236342c2d312c2d332c302c4578bb",
+    "anterior": {
+      "tipo": "S",
+      "tick": null,
+      "id": 51
+    },
+    "siguiente": {
+      "tipo": "T",
+      "tick": 268,
+      "id": null
+    }
+  }
+]

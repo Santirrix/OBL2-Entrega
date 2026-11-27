@@ -1,6 +1,6 @@
 #pragma once
 #ifndef MODO_INGENIERIA
-#define MODO_INGENIERIA 0
+#define MODO_INGENIERIA 1
 #endif
 #define VERSION_CLINICA "0.12.4-vol"
 

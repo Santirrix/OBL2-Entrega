@@ -1,0 +1,20 @@
+{
+  "consigna": {
+    "path": "C:\\Users\\agust\\Downloads\\Obligatorio 2 - 2026-11  - Fundamentos de Ingeniería Biomedica.pdf",
+    "paginas": 18,
+    "sha256": "ffd4ce15881f632d5153b4e3c67d40fd643429d0693825e9b9baf8f1b53fbc7c",
+    "ruta_paquete": "docs/referencias/consigna.pdf"
+  },
+  "manual": {
+    "path": "C:\\Users\\agust\\Downloads\\manual_diseno_banco_pruebas.pdf",
+    "paginas": 16,
+    "sha256": "f5ab8a6fbdcffb55232a3d74136ce7be224e46dfd4a207b6d3df7a6a87841717",
+    "ruta_paquete": "docs/referencias/manual.pdf"
+  },
+  "firmware": {
+    "path": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\Fase1_para_carril_firmware.pdf",
+    "paginas": 3,
+    "sha256": "1568750414cafb51bd9242458a6167198e0d5b3c31958e9507ff9db4103a6a78",
+    "ruta_paquete": "docs/referencias/firmware.pdf"
+  }
+}

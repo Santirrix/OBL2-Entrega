@@ -1,0 +1,110 @@
+{
+  "fecha_ensayos": "2026-11-26",
+  "estado": "PARCIAL_CON_INCIDENCIAS",
+  "zip": "capturas_originales.zip",
+  "sha256_zip": "05d319fe337384782b01284abc622447f71fc3f7b97bea4094891554c42829be",
+  "integridad": "CRC y SHA256 verificados para todas las entradas",
+  "numero_archivos": 24,
+  "archivos": {
+    "epoc_uart30_20261126_224358_078/comando_ejecutado.json": {
+      "bytes": 1053,
+      "sha256": "43e86cf3162ad11b93d002e47abe13144e06b8859d2d28db4f087c0b75b1a2b4"
+    },
+    "epoc_uart30_20261126_224404_553/comando_ejecutado.json": {
+      "bytes": 1053,
+      "sha256": "6d71d9bdf085c84d04f73ac0e8b57a3302512f536d08a3016a6ba13ae97e1bac"
+    },
+    "epoc_uart30_20261126_224550_505/banco_2026-11-26_224550_epoc.jsonl": {
+      "bytes": 1192145,
+      "sha256": "98ec117bc8d00bc8840810ab23cdaf5ee462e21ce5b001f475e4c325bf07ca36"
+    },
+    "epoc_uart30_20261126_224550_505/ciclos_2026-11-26_224550_epoc.csv": {
+      "bytes": 603,
+      "sha256": "136f9a805c0dabfeb06b734c776c2245e8ac3e1b6357d3bf4dde30abe8540423"
+    },
+    "epoc_uart30_20261126_224550_505/comando_ejecutado.json": {
+      "bytes": 1057,
+      "sha256": "215927d56a1c3138ceaafd0d4c5772f1c568dc3530e61afeb36f63c4ef2aabe9"
+    },
+    "epoc_uart30_20261126_224550_505/informe_2026-11-26_224550_epoc.txt": {
+      "bytes": 1672,
+      "sha256": "282c0972040bed265968b429466cb1766db1a8cde280dcd3bbcd7005079e967c"
+    },
+    "epoc_uart30_20261126_224550_505/LEER_UART_PARCIAL.txt": {
+      "bytes": 1064,
+      "sha256": "9548e8f976304887c8a779cc76794c17dd58a506b783430a581fef7a5ed8cb6f"
+    },
+    "epoc_uart30_20261126_224550_505/muestras_2026-11-26_224550_epoc.csv": {
+      "bytes": 351948,
+      "sha256": "b3396ce71503ac52d82d6eb75277025fbb7094fca69b18d41465069cd3b9530d"
+    },
+    "epoc_uart30_20261126_224550_505/resultado_proceso.json": {
+      "bytes": 91,
+      "sha256": "832a62a7c9570b1651eddf2bba20e0763785d8c1a5b3e3636cc023d9a0ff33cc"
+    },
+    "epoc_uart30_20261126_224550_505/verificacion_uart_parcial.json": {
+      "bytes": 3264,
+      "sha256": "a2fd1f613b1fbf141a791f8eba7f21012046cd2d9dea3984d7383317db854868"
+    },
+    "uart_local_com4_com5_01/acta_preparacion.json": {
+      "bytes": 3364,
+      "sha256": "026f5e8d49b7e02fd8af42f1374d92b80d2e8280fb5d3506d73c6baa2a43caa8"
+    },
+    "uart_local_com4_com5_01/banco/banco_2026-11-26_230521_epoc.jsonl": {
+      "bytes": 1188875,
+      "sha256": "40130ab1d8d17afc95151c0997b19d4b6ee44bd568d189f39ec9682e6c640681"
+    },
+    "uart_local_com4_com5_01/banco/ciclos_2026-11-26_230521_epoc.csv": {
+      "bytes": 603,
+      "sha256": "958cd0b1854abcd365874aa6c4bdabd18c567f1998ba23ef1b4bceb22d70109a"
+    },
+    "uart_local_com4_com5_01/banco/informe_2026-11-26_230521_epoc.txt": {
+      "bytes": 1603,
+      "sha256": "bcf6fe6146da5b1950d1c3342aace9b0d1ac56b68e198442b1c1d4e9a854b844"
+    },
+    "uart_local_com4_com5_01/banco/muestras_2026-11-26_230521_epoc.csv": {
+      "bytes": 350628,
+      "sha256": "7be10a23b6552a7d46a7685fae7b5aca204f4a0b5b80f6e27b390adcb7b49549"
+    },
+    "uart_local_com4_com5_01/comparacion_tramas_uart_banco.json": {
+      "bytes": 632,
+      "sha256": "6a0a51aedf434a1b39270b9cdb854e3db5a9f42180247d3c429645cfa2d51caf"
+    },
+    "uart_local_com4_com5_01/LEER_VERIFICACION_UART_LOCAL.txt": {
+      "bytes": 454,
+      "sha256": "80bbc6db6aed9e2002f0b9626e0a2c7fb0f386049b462f7e8cb1d3c0fdf84614"
+    },
+    "uart_local_com4_com5_01/ruido_uart_localizado.json": {
+      "bytes": 282,
+      "sha256": "bb6fb4074e127af5bf86895bb836c364c5711c19d8f4048ec8e85b57f10824dc"
+    },
+    "uart_local_com4_com5_01/uart/LEER_RESULTADO.txt": {
+      "bytes": 240,
+      "sha256": "ef4eeda93890371857f803173c87fc7725980c0e05c8f277e38b06f766339d61"
+    },
+    "uart_local_com4_com5_01/uart/resumen_receptor.json": {
+      "bytes": 10363,
+      "sha256": "40d2bef4691071190611405ede28dcce6d24ba8c5aa25676594f302329823d74"
+    },
+    "uart_local_com4_com5_01/uart/rx.bin": {
+      "bytes": 22849,
+      "sha256": "d4d4eac6b11365a6dc9930082bc83c36cc52a8e8ac8a3536347e6a6f07756c05"
+    },
+    "uart_local_com4_com5_01/uart/tramas.jsonl": {
+      "bytes": 174520,
+      "sha256": "014e18bb9ab250e9c0107dc5e2bddf9cb747dc5b94dd48fdf470ebc3e2ef3c3f"
+    },
+    "uart_local_com4_com5_01/uart/tx.bin": {
+      "bytes": 1760,
+      "sha256": "b01cfb08b58147cc59353a015a7cb73ad24ff92c4014fbc48ad5ad9637f83160"
+    },
+    "uart_local_com4_com5_01/verificacion_uart_local.json": {
+      "bytes": 3333,
+      "sha256": "fe0b2c67408633c3f1a92da89f6f40e138fe902856796dac67f1e0d1dbb15a3f"
+    }
+  },
+  "exclusiones": [
+    "Registros de GUI potencialmente abiertos: no constituyen una corrida finalizada.",
+    "Entorno virtual, dependencias instaladas y paquete binario del driver."
+  ]
+}

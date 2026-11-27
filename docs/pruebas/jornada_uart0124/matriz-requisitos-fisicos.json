@@ -1,0 +1,58 @@
+[
+  {
+    "id": "HIL-01",
+    "fuente": "Consigna p10; manual seccion4",
+    "requisito": "Uno real con paciente virtual; modos separados; mismo control",
+    "evidencia": "Version, perfil, P, comando, JSONL/CSV/informe y hashes",
+    "estado": "Ejecutado PC1 con incidencias; comparacion PC2 pendiente"
+  },
+  {
+    "id": "HIL-02",
+    "fuente": "Consigna pp10-11",
+    "requisito": "Sano, SDRA y EPOC: ajustar ventilacion y analizar curvas/alarmas",
+    "evidencia": "Tres carpetas de escenario con curvas, analisis y propuesta justificada",
+    "estado": "Capturas PC1 existentes; cierre funcional pendiente"
+  },
+  {
+    "id": "HIL-03",
+    "fuente": "Consigna p11",
+    "requisito": "Fuga, desconexion, aumento de R, caida O2, caida aire, alimentacion",
+    "evidencia": "Evento/reversion, alarmas con tick/causa/demora y continuidad del control",
+    "estado": "Fisico pendiente; preservar pruebas previas de escritorio/Wokwi"
+  },
+  {
+    "id": "HIL-04",
+    "fuente": "Consigna pp9-10",
+    "requisito": "UART software, configuracion/ACK, telemetria, alarmas y heartbeat",
+    "evidencia": "RX/TX crudo, CRC, snapshot, COM_FALLA, parametros y log comparable",
+    "estado": "USB-UART CP2102 disponible; aplicacion Raspberry Pi aun pendiente"
+  },
+  {
+    "id": "HIL-05",
+    "fuente": "Consigna p8",
+    "requisito": "Buzzer propio continuo ante falla del sistema; independencia de procesamiento",
+    "evidencia": "Watchdog/COM, bit, nivel y sonido fisico, recuperacion",
+    "estado": "Watchdog USB parcial aprobado; sonido y UART fisicos pendientes"
+  },
+  {
+    "id": "DOC-01",
+    "fuente": "Consigna p11; manual seccion8",
+    "requisito": "Analizar por escenario y proponer al menos una modificacion justificada",
+    "evidencia": "Acta, curvas con unidades, causas respaldadas, propuesta y estado real",
+    "estado": "Plantilla preparada; completar con resultados reales"
+  },
+  {
+    "id": "DOC-02",
+    "fuente": "Consigna pp11-12; manual seccion9",
+    "requisito": "Alcance/limitaciones, matriz RMVS y logs de banco/procesamiento",
+    "evidencia": "Informe PDF, matriz justificada y comparar_logs.py con aplicacion real",
+    "estado": "No sustituir integracion Raspberry Pi por receptor de ensayo"
+  },
+  {
+    "id": "DOC-03",
+    "fuente": "Consigna pp1,4; PDF firmware p3",
+    "requisito": "Entrega digital PDF/ZIP/RAR <=40MB; comando, semilla, version y uso de IA",
+    "evidencia": "PDF finales, codigo, logs seleccionados trazables y registro IA",
+    "estado": "Paquete actual es preparacion de ensayo, no entrega final completa"
+  }
+]

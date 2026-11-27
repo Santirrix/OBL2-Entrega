@@ -10,3 +10,4 @@ COMANDOS-diagnostico-pc0124.txt -text whitespace=cr-at-eol
 LEEME-uno-fisico0124.txt -text whitespace=cr-at-eol
 LEEME-watchdog-usb0124.txt -text whitespace=cr-at-eol
 LEEME-diagnostico-pc0124.txt -text whitespace=cr-at-eol
+docs/evidencias/uart0124_jornada01/** -text whitespace=cr-at-eol

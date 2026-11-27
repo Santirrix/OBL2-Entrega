@@ -1,0 +1,102 @@
+{
+  "id": "PF-02-integracion-UART-EPOC30",
+  "fecha_ensayo": "2026-11-26T22:45:50.681",
+  "estado": "PARCIAL_CON_INCIDENCIAS_NO_CIERRA_UART_NI_CONTROL",
+  "descripcion": "Uno real por USB COM4 al banco y UART software por CP2102 a la aplicacion del companero.",
+  "firmware_observado": "0.12.4-vol",
+  "escenario": "epoc",
+  "sensores": "prueba02",
+  "semilla_declarada": 3,
+  "parametros_observados": [
+    {
+      "tick": 0,
+      "vt_ml": 400,
+      "fr_x10": 120,
+      "ie_x10": 30,
+      "peep_x10": 50,
+      "plim_x10": 350,
+      "fio2_pct": 40
+    }
+  ],
+  "comunicacion_banco": {
+    "fin": "FIN",
+    "ticks": 3000,
+    "plazos_vencidos": 18,
+    "porcentaje_vencidos": 0.6,
+    "invalidas": 0,
+    "a_atrasadas": 18,
+    "reinicios": 0,
+    "T": 750,
+    "frecuencia_T_hz": 25.0,
+    "R": 5
+  },
+  "interfaz": {
+    "medidas_visibles": "Informado por el usuario",
+    "captura_recibida": false,
+    "log_recibido": false,
+    "version_ejecutada": null,
+    "COM_CP2102": null,
+    "CRC_UART": "No verificado en receptor",
+    "limitacion": "La telemetria del banco no demuestra por si sola que llego identica a la aplicacion."
+  },
+  "alarmas": [
+    {
+      "tick": 514,
+      "codigo": "COM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 1500,
+      "limite": 1500
+    },
+    {
+      "tick": 806,
+      "codigo": "COM_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 0,
+      "limite": 1500
+    },
+    {
+      "tick": 1205,
+      "codigo": "COM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 1500,
+      "limite": 1500
+    },
+    {
+      "tick": 1410,
+      "codigo": "COM_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 0,
+      "limite": 1500
+    },
+    {
+      "tick": 2691,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 1,
+      "limite": null
+    }
+  ],
+  "pico_real_cmh2o": 35.827,
+  "plim_cmh2o": 35,
+  "pendientes": [
+    "Recibir log JSONL completo de procesamiento de esta sesion y cruzar L/E/P por tick",
+    "Confirmar comando, puerto y version real de la aplicacion; indicar cambios locales",
+    "Revisar dos activaciones COM_FALLA y su recuperacion; no atribuir causa sin trazas",
+    "Revisar GAS_FALLA activa al final y sobrepresion",
+    "Conservar curvas/observacion de interfaz; duracion corta no cierra VT ni estabilidad FiO2",
+    "Pruebas de parametros, perdida dirigida de enlace, watchdog/buzzer e integracion final pendientes"
+  ],
+  "archivos_originales_sha256": {
+    "banco_2026-11-26_224550_epoc.jsonl": "98ec117bc8d00bc8840810ab23cdaf5ee462e21ce5b001f475e4c325bf07ca36",
+    "ciclos_2026-11-26_224550_epoc.csv": "136f9a805c0dabfeb06b734c776c2245e8ac3e1b6357d3bf4dde30abe8540423",
+    "comando_ejecutado.json": "215927d56a1c3138ceaafd0d4c5772f1c568dc3530e61afeb36f63c4ef2aabe9",
+    "informe_2026-11-26_224550_epoc.txt": "282c0972040bed265968b429466cb1766db1a8cde280dcd3bbcd7005079e967c",
+    "muestras_2026-11-26_224550_epoc.csv": "b3396ce71503ac52d82d6eb75277025fbb7094fca69b18d41465069cd3b9530d",
+    "resultado_proceso.json": "832a62a7c9570b1651eddf2bba20e0763785d8c1a5b3e3636cc023d9a0ff33cc"
+  }
+}

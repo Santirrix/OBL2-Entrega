@@ -1,0 +1,32 @@
+{
+  "origen": "Microsoft Update Catalog",
+  "update_id": "32293688-4758-4334-98c0-7d634cf3c59e",
+  "url": "https://catalog.s.download.windowsupdate.com/c/msdownload/update/driver/drvs/2026/02/3bc68c22-eb83-4383-b451-4c581d06d3fb_6092f1062939e09f524b5d8e9108530f7f516f13.cab",
+  "version": "11.5.0.417",
+  "arquitectura": "AMD64",
+  "hardware_id": "USB\\VID_10C4&PID_EA60",
+  "sha256": "7ea8a03769a05c7bb78718c360b5079be354ed6437623408d51b9c1e8f5a122a",
+  "estado": "INSTALADO_VERIFICADO",
+  "firma_catalogo": "Valid",
+  "firmante": "Microsoft Windows Hardware Compatibility Publisher",
+  "elevacion_desde_entorno": "Access is denied al ejecutar Start-Process -Verb RunAs",
+  "comando_instalacion": [
+    "pnputil",
+    "/add-driver",
+    "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\driver-cp2102\\paquete\\silabser.inf",
+    "/install"
+  ],
+  "archivos_sha256": {
+    "paquete/silabser.cat": "d493d2e286e9b4da229a118f85a22e62e644abb97863e44d99d07aacab60028f",
+    "paquete/silabser.inf": "6177a9288df60af71ffed532c05d69ce545bf7a60e83517117dbdc3f7b75e7b3",
+    "paquete/arm/silabser.sys": "cc9d70a062d030ceb7bbb0e11bb015a01b78f85af0bb6fdadb3018a4dbdb7dd6",
+    "paquete/arm64/silabser.sys": "9bf72c70ac5e25e646bbf6ce78f25732096bc6bd9bd2158ba7b54e66b9a74abc",
+    "paquete/x64/silabser.sys": "ca644642c189a216d67e4073f099a8768811d93a0257efd48dc3fc687a9390af",
+    "paquete/x86/silabser.sys": "fb375d9d7a454ee25217c3d36d9e992fce9a70eacb49f0bcb6906c3bbc7d9220"
+  },
+  "inf_publicado": "oem4.inf",
+  "COM": "COM5",
+  "estado_pnp": "Started",
+  "confirmacion_usuario": "Driver package installed on device USB\\VID_10C4&PID_EA60\\0001",
+  "comprobacion_local": "pnputil enum-devices y pyserial: CP2102 COM5; Uno COM4"
+}

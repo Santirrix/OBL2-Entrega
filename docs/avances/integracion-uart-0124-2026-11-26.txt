@@ -1,0 +1,56 @@
+INTEGRACION UART FISICA DEL FIRMWARE 0.12.4 - 26/11/2026
+
+ESTADO: PARCIAL CON INCIDENCIAS; NO ES EL CIERRE DE LAS PRUEBAS FISICAS.
+
+Configuracion guardada
+- Modo ingenieria habilitado; el banco original entrega las muestras por USB.
+- EPOC: VT400mL, frecuencia12rpm, I:E1:3, PEEP5cmH2O, Plim35cmH2O, FiO2 40%.
+- Uno USB COM4; CP2102 COM5; UART3 a38400baud. Driver CP2102 instalado y verificado.
+- Estos cambios seleccionan el perfil de ensayo. No modifican el algoritmo ni sus protecciones.
+
+Resultados conservados
+1. Aplicacion del companero, banco EPOC30s, 22:45:50:
+   El usuario observo medidas. FIN3000ticks;18 plazos vencidos(0,6%);0 invalidas;
+   0 reinicios;T750,R5. Pico35,827cmH2O superior a Plim35. Dos episodios
+   COM_FALLA resueltos; GAS_FALLA activa al final. Falta el log de procesamiento
+   de esa misma corrida; no permite verificar la interfaz completa.
+2. Receptor de consola local, banco EPOC30s, 23:05:21:
+   UART S160/B160/T745/R5/L4/E1/P1. R/L/E/P coinciden con el banco.
+   Falta T264: su primer byte A6 llego como4C;21bytes quedaron como ruido.
+   El contador CRC0 no acredita ausencia de perdidas. Causa no determinada.
+   Banco FIN3000ticks;46 plazos vencidos(1,53%);1 invalida y1 reinicio contado
+   al arranque. Pico34,356cmH2O. COM_FALLA114->1115;GAS_FALLA1347->1376.
+   El fragmento H inicial es compatible con reset al abrir USB; no prueba la causa.
+3. Dos intentos previos sin puerto contienen solo el comando: no fueron ensayos.
+
+Interfaz grafica
+Se preparo una copia aislada de origin/procesamiento/base en el commit
+c9ca11487a4e86c81bf82850dc53fd2016b4c624, con sus dependencias y banco_lib.
+No se mezclo esa rama con el firmware. El receptor de consola no muestra GUI.
+El ensayo final de esta interfaz con el banco y el cruce de sus logs estan pendientes.
+Los registros abiertos de preparacion no se presentan como evidencia de aprobacion.
+
+Pendientes
+- Investigar los episodios COM_FALLA/GAS_FALLA y la perdida de T264.
+- Repetir la integracion real con logs completos; curvas, alarmas, cambios de
+  parametros, perdida/recuperacion dirigida del enlace y registros comparables.
+- Resolver las incidencias fisicas previas de presion y volumen; no quedan
+  corregidas porque esta corrida corta termine con FIN.
+- Completar duraciones, eventos, watchdog/buzzer y conexion final con Raspberry Pi
+  que sigan pendientes en la matriz. Estas corridas cortas no cierran VT/FiO2 estable.
+- Completar analisis, curvas y propuesta justificada por escenario segun la consigna.
+
+Documentacion y evidencia
+- docs/evidencias/uart0124_jornada01/: capturas originales ZIP, SHA256,
+  verificaciones, referencia de procesamiento y registro del driver.
+- docs/pruebas/jornada_uart0124/: guia PDF, matriz y fuentes de la preparacion,
+  mas el plan previo de integracion39d2cbf, identificado como antecedente.
+  La matriz de preparacion no sustituye los resultados posteriores de este registro.
+- La guia exige Uno real con paciente virtual para el banco, sin sensores ni
+  valvulas fisicos. Es preparacion de pruebas; no certifica ensayos no realizados.
+
+Comprobaciones de este guardado
+Se verificaron los hashes de15 originales ya analizados y todas las entradas del
+ZIP. No se ejecuto una nueva corrida fisica ni se recompilo el firmware al guardar.
+Los cambios antiguos del banco anidado, documentos borrados y diagrama Wokwi
+quedan fuera de este commit. Tampoco se incluye el entorno virtual de la GUI.
