@@ -1,0 +1,18 @@
+DIAGNOSTICO COMPLETO
+No es una aprobación de presión, volumen ni UART.
+{
+  "ticks_con_traza": 3000,
+  "plazos_vencidos_observados": 9,
+  "s_solicitadas_con_plazo_ya_vencido": 0,
+  "s_escritas_con_plazo_ya_vencido": 0,
+  "plazos_vencidos_sin_margen_al_esperar": 0,
+  "s_hasta_procesar_a_pc_ms": {
+    "n": 3000,
+    "minimo": 3.5334000131115317,
+    "mediana": 7.383899996057153,
+    "p95": 9.29099996574223,
+    "maximo": 11.143299983814359
+  },
+  "llamadas_lectura_sobre_espera_mas_1ms": 34,
+  "errores": []
+}

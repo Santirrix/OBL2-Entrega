@@ -1,0 +1,138 @@
+UNO FÍSICO 0.12.4 — RECEPTOR DE PC Y WATCHDOG
+26/11/2026. Ensayo físico pendiente: las comprobaciones sin placa no lo sustituyen.
+
+1. CONTENIDO
+
+Este ZIP añade herramientas de Python y esta guía. No incluye fuentes MCU,
+constantes, HEX, cambios del banco original ni cambios de la app del compañero.
+Solo preparar_uno.py modifica deliberadamente configuracion.h/configuracion.cpp
+cuando lo ejecutás; los respalda y conserva las demás fuentes congeladas.
+
+receptor_pc.py: UART3 a 38400 8N1, registra RX crudo y tramas T/R/L/E/P/S/K/N,
+recupera alarmas activas desde S y envía una B por identificador de S distinto.
+No envía órdenes C, Q ni F. Los campos vacíos se conservan como null.
+watchdog_fisico.py: abre una sola vez el USB del Uno a 250000 y simultáneamente
+el adaptador UART. Confirma A50, espera el reset sin reabrir USB, exige WATCHDOG,
+bit de watchdog, ausencia de COM_FALLA y buzzer=1 en dos sesiones.
+uart3.py es una copia exacta del codec de referencia de la 0.12.4.
+
+2. CONEXIONES Y REQUISITOS
+
+Python 3.9+ y pyserial. No se necesita compilar ejecutables de escritorio.
+Uno R3/ATmega328P, cable USB de datos, adaptador USB–UART TTL, cables y módulo
+buzzer activo con etapa de manejo apropiada y entrada activa HIGH en D7.
+Usar niveles compatibles: adaptar la señal de 5 V del Uno si el receptor es de
+3,3 V no tolerante. No usar un adaptador RS232 como si fuese TTL.
+
+  USB Uno -> PC, COM del banco.
+  D9 Uno TX -> RX del adaptador (con adaptación si corresponde).
+  D8 Uno RX <- TX del adaptador (nivel de entrada adecuado al Uno).
+  GND Uno <-> GND adaptador.
+  D7 -> entrada del módulo buzzer. Alimentación según su especificación.
+
+El Uno se alimenta por USB; no conectar VCC del adaptador en este montaje.
+No conectar DTR/RTS del adaptador al Uno. El COM del adaptador y el COM USB del
+Uno son distintos. D0/D1 quedan para el USB del banco. La UART y el buzzer no
+requieren sensores, válvulas ni montaje neumático.
+
+3. PREPARAR AHORA, SIN PLACA
+
+Extraer el ZIP en la raíz del repo. Los comandos completos están en
+COMANDOS-uno-fisico0124.txt. Primero ejecutar verificar_paquete.py y
+test_herramientas.py --repo ... . Se esperan 26 pruebas OK y código 0.
+Los tests usan UART, USB y reloj simulados; prueban fallos que deben rechazarse.
+
+preparar_uno.py requiere el manifiesto del congelamiento en
+docs/evidencias/congelamiento0124/fuentes_mcu.json. Si faltase, incorporar los
+documentos del cierre que ya subiste. Si encuentra fuentes diferentes, detener
+y revisar la integración; no forzar una sobreescritura.
+
+El respaldo se crea una vez por jornada. Reutilizar esa misma ruta al cambiar
+entre banco/watchdog/restaurar. No borrarlo ni pasar otro repo con esa ruta.
+Si editaste las dos configuraciones después de prepararlas, el programa se
+detiene para no descartar ese trabajo; conservarlas y revisar antes de continuar.
+
+4. DÍA DEL ENSAYO: BANCO Y RECEPTOR
+
+a) Elegir los dos COM con --listar-puertos o serial.tools.list_ports.
+b) Ejecutar preparar_uno.py --perfil banco --escenario sano. Selecciona ingeniería,
+   WOKWI_TX_USB=0, UART=1, protecciones normales y bloqueo watchdog=false.
+   Usa las constantes congeladas de prueba02. Conserva la versión 0.12.4-vol.
+c) Abrir el sketch que imprime; seleccionar Arduino Uno (OBL2 compacto).
+   Compilar y anotar flash/SRAM; cargarlo en la placa. Cerrar Monitor Serie.
+d) En terminal A iniciar receptor_pc.py con el COM DEL ADAPTADOR. Esperar
+   S/B crecientes, invalidas=0 y edad S pequeña. T puede estar ausente hasta
+   que empiece el banco: eso no es un error en esta etapa.
+e) En terminal B ejecutar banco.py con el COM USB DEL UNO. Hacer sano 30 s
+   con sensores prueba02. Sin --rapido y sin --sin-procesamiento, porque ahora
+   sí hay receptor. No apuntar el receptor al puerto USB del banco.
+f) Verificar FIN, versión/P correctas, inválidas=0, reinicios inesperados=0,
+   plazos vencidos <=5 %, T>=24 Hz y métricas del control. Código 0 de banco.py
+   significa FIN y no aprueba por sí solo todos los criterios.
+g) Al terminar, Ctrl+C en terminal A guarda resumen y cierra el adaptador.
+
+Para probar pérdida/retorno del heartbeat conservando el registro, usar una
+carpeta nueva y añadir --pausa-hb 10:4 al receptor. Omite B durante cuatro
+segundos desde el segundo 10 contado desde la primera S válida recibida.
+Registrar COM_FALLA activa/resuelta y el buzzer; el banco y el USB permanecen
+conectados. Esa es una prueba de falla deliberada, separada de la corrida normal.
+
+El receptor escribe rx.bin, tx.bin, tramas.jsonl, resumen_receptor.json y
+LEER_RESULTADO.txt. tx.bin contiene bytes cuya escritura confirmó la API; cada
+intento completo de B queda además en JSONL, incluso si una escritura falla.
+RECEPCION OPERATIVA acredita marcos válidos y B emitidas; no demuestra sola que
+el MCU las aceptó ni aprueba latencias. Revisar también el bit COM de S y el banco.
+Un fragmento al parar puede quedar en rx.bin: el resumen informa sus bytes sin
+inventar una trama completa. La antigüedad de T se informa por separado de S.
+
+5. WATCHDOG FÍSICO, SEPARADO DEL BANCO
+
+a) Terminar el banco y el receptor de terminal A. Cerrar Monitor Serie.
+   El ensayo watchdog abre por sí mismo AMBOS puertos: ningún otro programa
+   puede tenerlos abiertos.
+b) Ejecutar preparar_uno.py --perfil watchdog con el MISMO respaldo. Selecciona
+   sano y bloqueo de prueba=true. Compilar y cargar; anotar flash/SRAM.
+   Si no entra en el Uno, detenerse: no quitar protecciones ni cambiar el límite.
+c) Empezar con un encendido limpio del Uno para que el bit watchdog inicial sea 0.
+   Tras cargar, desconectar y reconectar la alimentación USB; identificar el COM
+   si cambió. Esto ocurre ANTES del ensayo, nunca después de A50.
+d) Ejecutar watchdog_fisico.py con --puerto COM_USB_UNO y --uart COM_ADAPTADOR.
+   Su primera apertura USB puede producir un reset por DTR. Después mantiene
+   esa conexión; no usa DTR/RTS ni reconecta para provocar el reset del ensayo.
+e) Tras «A50 confirmada», no tocar RESET, cable ni alimentación. Esperar.
+   El bloqueo usa el watchdog real; la interrupción y el reset son dos etapas.
+   El registro PC incluye además USB/bootloader/K/P y no es un reloj exacto del MCU.
+f) Resultado esperado: APROBADO AUTOMATICO, código 0, reinicio_automatico=true,
+   eventos_watchdog=1, watchdog_uart_persistente=true, muestras_buzzer0=51,
+   muestras_buzzer1=20, sesiones_buzzer_persistente=2, errores=[].
+   También debe conservar los cuatro H y tres P previstos sin A extra.
+g) Vos debés comprobar el buzzer físico: inicialmente apagado y después del
+   reset encendido continuo, incluso al abrir la segunda sesión. Grabar una
+   evidencia breve y anotar la observación. El script mide el campo A y el bit
+   de estado, no el sonido ni el nivel real de D7: ese punto queda explícitamente
+   pendiente hasta observarlo. No convertir APROBADO AUTOMATICO en aprobación
+   completa del buzzer sin esa comprobación.
+
+La espera de reset por defecto es 12 s. Si vence o entra en bucle de reinicios,
+conservar el intento: eso es precisamente lo que se busca comprobar con el
+bootloader real. No darlo por aprobado pulsando RESET para que aparezca H.
+Solo se toleran hasta ocho bytes de ruido anteriores a una H con XOR válido
+en las ventanas de encendido/reset, guardándolos en el resultado. CRC/XOR malos
+en marcha y errores del receptor hacen fallar el ensayo; no se reparan tramas.
+
+6. RESTAURAR Y CERRAR
+
+Inmediatamente después del watchdog ejecutar preparar_uno.py --perfil banco
+--escenario sano, compilar/cargar y repetir sano 30 s con receptor. Esto retira
+el bloqueo de prueba de la placa. No dejarlo activado para las corridas de 300 s.
+
+Al cerrar la jornada, preparar_uno.py --perfil restaurar devuelve los dos
+archivos previos byte por byte. Ejecutar verificar_congelamiento0124.py: en el
+estado inicial congelado se espera 70/70. Restaurar archivos NO carga otro
+firmware: registrar que la placa quedó con banco físico normal, sin bloqueo.
+El perfil clínico restaurado en el repo se carga más adelante con su montaje.
+
+Conservar carpetas de cada intento; no usar --continuar ni sobrescribir salidas.
+Para repetir un ensayo, elegir otra carpeta. El banco y sus plazos oficiales
+siguen intactos. Esta entrega prepara la jornada; la evidencia física se genera
+con la placa, los dos puertos y el buzzer conectados.

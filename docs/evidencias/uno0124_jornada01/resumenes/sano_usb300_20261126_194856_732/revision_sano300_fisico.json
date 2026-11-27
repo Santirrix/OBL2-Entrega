@@ -1,0 +1,226 @@
+{
+  "estado": "NO_APROBADO_COMPLETO",
+  "firmware": "0.12.4-vol",
+  "puerto": "COM4",
+  "juego": "prueba02",
+  "semilla": 3,
+  "fin": "FIN",
+  "duracion_s": 300,
+  "alcance": "Revision de informe y CSV, mas transiciones L/E del registro; no certifica todos los criterios del proyecto",
+  "fio2": {
+    "estable_segun_banco_s": 35,
+    "media_informe_pct": 99.2,
+    "ultimos30s_min_pct": 99.45,
+    "ultimos30s_media_pct": 99.77535333333333,
+    "ultimos30s_max_pct": 99.94
+  },
+  "comunicacion": {
+    "plazos_vencidos": 168,
+    "ticks": 30000,
+    "porcentaje_calculado": 0.56,
+    "umbral_porcentaje": 5,
+    "a_atrasadas": 167,
+    "invalidas_recibidas_por_banco": 0,
+    "reinicios_durante_corrida": 0,
+    "telemetria_hz": 25,
+    "eventos_firmware_entrada_invalida": [
+      {
+        "tick": 11218,
+        "codigo": "TRAMA_INVALIDA",
+        "texto": "cantidad=1"
+      }
+    ]
+  },
+  "volumen": {
+    "criterio_ml": 10,
+    "ciclos_iniciales_descartados": 5,
+    "evaluados": 94,
+    "fuera_tolerancia": 19,
+    "detalle": [
+      {
+        "ciclo": 12,
+        "inicio_s": 34.17,
+        "vt_ml": 386.5,
+        "error_ml": -13.5
+      },
+      {
+        "ciclo": 17,
+        "inicio_s": 49.18,
+        "vt_ml": 385.1,
+        "error_ml": -14.9
+      },
+      {
+        "ciclo": 20,
+        "inicio_s": 58.18,
+        "vt_ml": 384.9,
+        "error_ml": -15.1
+      },
+      {
+        "ciclo": 31,
+        "inicio_s": 91.18,
+        "vt_ml": 385.0,
+        "error_ml": -15.0
+      },
+      {
+        "ciclo": 33,
+        "inicio_s": 97.17,
+        "vt_ml": 384.9,
+        "error_ml": -15.1
+      },
+      {
+        "ciclo": 34,
+        "inicio_s": 100.18,
+        "vt_ml": 385.7,
+        "error_ml": -14.3
+      },
+      {
+        "ciclo": 37,
+        "inicio_s": 109.18,
+        "vt_ml": 385.4,
+        "error_ml": -14.6
+      },
+      {
+        "ciclo": 41,
+        "inicio_s": 121.19,
+        "vt_ml": 385.3,
+        "error_ml": -14.7
+      },
+      {
+        "ciclo": 44,
+        "inicio_s": 130.19,
+        "vt_ml": 385.0,
+        "error_ml": -15.0
+      },
+      {
+        "ciclo": 47,
+        "inicio_s": 139.18,
+        "vt_ml": 385.0,
+        "error_ml": -15.0
+      },
+      {
+        "ciclo": 53,
+        "inicio_s": 157.18,
+        "vt_ml": 371.5,
+        "error_ml": -28.5
+      },
+      {
+        "ciclo": 69,
+        "inicio_s": 205.18,
+        "vt_ml": 385.3,
+        "error_ml": -14.7
+      },
+      {
+        "ciclo": 74,
+        "inicio_s": 220.18,
+        "vt_ml": 369.8,
+        "error_ml": -30.2
+      },
+      {
+        "ciclo": 75,
+        "inicio_s": 223.19,
+        "vt_ml": 386.1,
+        "error_ml": -13.9
+      },
+      {
+        "ciclo": 77,
+        "inicio_s": 229.18,
+        "vt_ml": 386.1,
+        "error_ml": -13.9
+      },
+      {
+        "ciclo": 85,
+        "inicio_s": 253.18,
+        "vt_ml": 384.9,
+        "error_ml": -15.1
+      },
+      {
+        "ciclo": 90,
+        "inicio_s": 268.18,
+        "vt_ml": 386.7,
+        "error_ml": -13.3
+      },
+      {
+        "ciclo": 94,
+        "inicio_s": 280.18,
+        "vt_ml": 386.7,
+        "error_ml": -13.3
+      },
+      {
+        "ciclo": 98,
+        "inicio_s": 292.18,
+        "vt_ml": 386.0,
+        "error_ml": -14.0
+      }
+    ]
+  },
+  "presion_pico_max_csv_cmh2o": 30.52,
+  "limite_presion_cmh2o": 35,
+  "alarmas": [
+    {
+      "tick": 98,
+      "codigo": "COM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 1500,
+      "limite": 1500
+    },
+    {
+      "tick": 416,
+      "codigo": "PAW_BAJA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 159,
+      "limite": 120
+    },
+    {
+      "tick": 1016,
+      "codigo": "PAW_BAJA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 294,
+      "limite": 120
+    },
+    {
+      "tick": 13623,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 2,
+      "limite": null
+    },
+    {
+      "tick": 13626,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 2,
+      "limite": null
+    },
+    {
+      "tick": 28923,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 2,
+      "limite": null
+    },
+    {
+      "tick": 28936,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 2,
+      "limite": null
+    }
+  ],
+  "pendientes": [
+    "Volumen fuera de tolerancia en 19 ciclos",
+    "GAS_FALLA a 136.23 y 289.23 s sin falla programada",
+    "TRAMA_INVALIDA de entrada a 112.18 s",
+    "PAW_BAJA de arranque, resuelta a 10.16 s; no validar reglas solo con ausencia de evento de escenario",
+    "UART bidireccional y sonido/causalidad exclusiva de buzzer siguen fuera de este ensayo"
+  ],
+  "informe": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\sano_usb300_20261126_194856_732\\informe_2026-11-26_194856_sano.txt",
+  "informe_sha256": "bea66874afaed0c93b13c702ff0e3e2d4f92c42e2fc99926b93b74a2b2339fc1",
+  "proxima_corrida": "SDRA 300 s, mismos firmware y constantes, consignas 300/200/20/100/350/60, sin procesamiento"
+}

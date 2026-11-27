@@ -1,0 +1,12 @@
+# Preservar bytes de capturas y archivos con manifiestos SHA256.
+herramientas/uno_fisico/** -text whitespace=cr-at-eol
+docs/pruebas/ajuste_pc_usb0124/** -text whitespace=cr-at-eol
+docs/evidencias/uno0124_jornada01/** -text whitespace=cr-at-eol
+validacion/uno_fisico0124_usb/** -text whitespace=cr-at-eol
+validacion/diagnostico_pc0124/** -text whitespace=cr-at-eol
+COMANDOS-uno-fisico0124.txt -text whitespace=cr-at-eol
+COMANDOS-watchdog-usb0124.txt -text whitespace=cr-at-eol
+COMANDOS-diagnostico-pc0124.txt -text whitespace=cr-at-eol
+LEEME-uno-fisico0124.txt -text whitespace=cr-at-eol
+LEEME-watchdog-usb0124.txt -text whitespace=cr-at-eol
+LEEME-diagnostico-pc0124.txt -text whitespace=cr-at-eol

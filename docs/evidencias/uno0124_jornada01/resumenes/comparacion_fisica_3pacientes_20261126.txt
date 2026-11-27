@@ -1,0 +1,20 @@
+COMPARACIÓN FÍSICA 0.12.4 — 26/11/2026
+Paciente virtual; Uno en COM4; semilla 3; prueba02.
+Estado: aceptación funcional pendiente.
+
+sano: VT 369.8..403.1 mL; fuera +/-10: 19/94; pico 30.52 cmH2O; plazos 0.560%; GAS 2; FiO2 estable a 35 s.
+sdra: VT 277.6..308.5 mL; fuera +/-10: 6/94; pico 35.68 cmH2O; plazos 0.503%; GAS 8; FiO2 estable a 32 s.
+epoc: VT 377.0..424.1 mL; fuera +/-10: 2/54; pico 36.13 cmH2O; plazos 0.360%; GAS 8; FiO2 estable a 23 s.
+
+6/6 picos >35 coinciden con A ausente dentro del plazo y VINSP previa todavía abierta.
+18/18 activaciones GAS están precedidas por un plazo vencido dos o tres ticks antes.
+Las 18 resolvieron. COM_FALLA es esperable sin receptor.
+EPOC: FiO2 final 39.92..41.16%; 2/54 ciclos VT fuera de +/-10 mL; pico 36.126 cmH2O.
+Sano registró además un evento TRAMA_INVALIDA de entrada en tick11218.
+
+Confirmado en el banco: ante A ausente conserva actuadores previos; los picos se producen con VINSP todavía abierta en ese tick
+Correlación fuerte entre atraso e indicación de gas sin falla programada; una hipótesis es el desfase entre la orden emitida por MCU y la aplicada por el banco, que el detector no confirma directamente
+No todos los desvíos de volumen se atribuyen causalmente con esta comparación; los ciclos y los atrasos cercanos deben revisarse individualmente
+Los JSONL originales no guardan marcas PC de S enviada ni de A recibida, ni el contenido de A atrasadas; no permiten separar origen PC, USB y MCU
+Plazos por debajo de 5 % y código 0 no certifican presión/VT por ciclo
+Siguiente paso acotado: EPOC 30 s con observador de PC, sin recompilar, sin cambiar banco en disco ni su plazo; no repetir la matriz completa todavía

@@ -1,0 +1,25 @@
+INCOMPLETA/FALLIDA
+{
+  "ok_usb": false,
+  "firmware": "0.12.4-vol",
+  "alcance": "Watchdog USB sin receptor UART",
+  "pendientes": [
+    "Sonido real y nivel el\u00e9ctrico de D7: observaci\u00f3n del operador",
+    "Aislar el buzzer de COM_FALLA sin receptor de heartbeat",
+    "Bit watchdog de estado UART y enlace el\u00e9ctrico RX/TX D8/D9",
+    "Recepci\u00f3n UART simult\u00e1nea, heartbeat y recuperaci\u00f3n del enlace",
+    "Plazos oficiales y control: ejecutar despu\u00e9s el banco original"
+  ],
+  "errores": [
+    "could not open port 'COM4': FileNotFoundError(2, 'The system cannot find the file specified.', None, 2)"
+  ],
+  "configuracion_sha256": {
+    "configuracion.h": "84ebba861605477cd994788c4532885052d6cba00e9111e17f75516136677359",
+    "configuracion.cpp": "3db2b5b38d20b83099a38b96b6c0abdb00b6ce42d9176aded857e987d5bf38bc",
+    "calibracion_sensores.h": "16f8529f7d85d3ea008f27eabcc95d83fffa1430b7930ebc1e8a26eb140176ef",
+    "calibracion_o2_adc.h": "c304ea9829fb2ce138696a66594acae656cdc0be8b0c49f14cdab04d2430e434"
+  }
+}
+COM_FALLA es esperable sin receptor. No se desactivó ninguna protección.
+Observar el sonido de D7; el campo A no demuestra sonido ni causa exclusiva.
+Retirar el bloqueo: preparar perfil banco, COMPILAR y CARGAR nuevamente.

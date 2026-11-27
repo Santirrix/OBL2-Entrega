@@ -43,7 +43,7 @@ const unsigned char PIN_TX_PROCESAMIENTO = 9;
 #endif
 // Compatibilidad temporal de TX para Wokwi; usar0 en la placa fisica.
 #ifndef ENSAYO_WOKWI_TX_USB
-#define ENSAYO_WOKWI_TX_USB 1
+#define ENSAYO_WOKWI_TX_USB 0
 #endif
 // Habilitar la medicion calibrada de flujo y volumen.
 #ifndef ENSAYO_CALIBRACION_FLUJO

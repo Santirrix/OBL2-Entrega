@@ -1,0 +1,67 @@
+DIAGNÓSTICO DE ATRASOS — PC Y BANCO ORIGINAL / 0.12.4
+26/11/2026. Alcance: medición de tiempos del PC. No es aprobación del control.
+
+Motivo: en las tres capturas físicas, los seis picos virtuales >35 cmH2O
+coinciden con a_recibida=0 y VINSP todavía abierta. Las 18 activaciones de gas
+están precedidas por un plazo vencido a dos o tres ticks. Hay que separar el
+instante de envío desde PC de la espera de USB/MCU/recepción en PC.
+
+El observador ejecuta banco.py y las clases originales con envolturas de
+registro. No edita el banco ni el firmware. Conserva el plazo de 10 ms, el
+modelo, las órdenes y el tratamiento original de las respuestas. No añade
+heartbeat ni desactiva COM_FALLA. No usa --rapido ni espera ampliada.
+Acumula trazas en RAM y las guarda al terminar para evitar escritura extra
+en disco por cada tick. La observación añade overhead: conservar esta corrida
+diagnóstica separada de las de aceptación originales.
+
+AHORA: descomprimir en el repo y ejecutar test_diagnostico_pc.py. Esperado 10
+tests OK. También se verificó la integración con el banco original durante
+500 ticks con un puerto simulado: no prueba el Arduino ni la ventilación.
+
+El Uno debe conservar la compilación EPOC que se acaba de probar:
+0.12.4-vol, ingeniería, WOKWI_TX_USB=0, UART=1, bloqueo watchdog=false;
+400/120/30/50/350/40, constantes prueba02. No hace falta recompilar ni cargar.
+Cerrar Monitor Serie y otros programas que ocupen COM4. Ejecutar:
+
+python .\herramientas\uno_fisico\diagnostico_pc_banco.py --repo . --puerto COM4 --escenario epoc --duracion 30 --semilla 3 --salida RUTA_NUEVA
+
+Usar las rutas completas del bloque PowerShell entregado en el chat. Si los
+archivos de configuración no coinciden, el observador se detiene en vez de
+suponer que el Uno tiene el perfil correcto. El archivo y el binario cargado
+deben seguir coincidiendo; el programa no puede leer el HEX de la placa.
+
+RESULTADOS
+- Informe/CSV/JSONL habituales del banco, sin reemplazar capturas anteriores.
+- diagnostico_pc.json y LEER_DIAGNOSTICO.txt: contadores y resumen de tiempos.
+- ticks_pc.csv: un registro por S, con margen de plazo y recepción de A.
+- lecturas_pc.csv: tiempo solicitado/consumido por cada lectura de PC.
+- a_recibidas_pc.jsonl: cada A observada, con su línea original, tick en PC,
+  momento de observación y si el banco la aceptó. Incluye A atrasadas/inválidas.
+
+DIAGNOSTICO COMPLETO / código 0 solo indica FIN, todos los ticks registrados
+y coincidencia de los contadores con el banco; no aprueba VT, presión o alarmas.
+Con FR12 y 30 s, puede no quedar ningún ciclo evaluable después de descartar
+los primeros cinco. Eso no impide medir los 3000 intercambios S/A de este ensayo.
+
+CÓMO INTERPRETAR
+* s_solicitadas_con_plazo_ya_vencido: la solicitud de S al puerto empezó cuando
+  la ventana del tick ya había terminado. El MCU no recibió una ventana nueva
+  de 10 ms por esa llamada; no atribuir ese caso únicamente a cálculo lento del Uno.
+* s_escritas_con_plazo_ya_vencido / plazos_vencidos_sin_margen_al_esperar:
+  el PC terminó la llamada write o empezó la espera cuando el plazo ya venció.
+* s_hasta_procesar_a_pc_ms suma solicitud de escritura, colas USB, MCU, retorno
+  USB, lectura y procesamiento en PC. No es tiempo de CPU del Arduino.
+* llamadas_lectura_sobre_espera_mas_1ms señala llamadas de lectura que retornaron
+  después de la espera solicitada; incluye esperas sin datos entre ticks.
+  Este contador aislado no demuestra que esas llamadas provocaron una A vencida.
+* a_aceptadas_observadas_mas_1ms_tras_marca informa otra observación de PC:
+  el banco mantuvo su decisión original. No se cambia su criterio ni su informe.
+
+El registro usa un único perf_counter del PC. No mide cuándo salió el primer
+bit por USB ni cuándo llegó al micro, ni cuándo entró un byte al driver.
+Si S salió puntualmente pero A se observó tarde, el origen sigue pudiendo estar
+en USB/MCU/lectura/planificación del PC. Para separar esos tramos después haría
+falta otra medida. No restar tiempos de PC y MCU como si fueran el mismo reloj.
+
+Enviar únicamente LEER_DIAGNOSTICO.txt y la ruta de la carpeta nueva. Mantener
+los demás archivos para comparar con los picos y las órdenes de cierre.

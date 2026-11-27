@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-11-26",
+  "tests_unitarios": 10,
+  "resultado": "OK",
+  "integracion_banco_original": {
+    "transporte": "Serial sustituido; sin MCU",
+    "ticks": 500,
+    "fuentes_sin_cambios": true,
+    "captura_a": 500,
+    "aperturas_cierres": "1/1"
+  },
+  "prueba_fisica": "PENDIENTE",
+  "banco_y_firmware_modificados": false
+}

@@ -1,0 +1,79 @@
+PRUEBAS FISICAS 0.12.4 — PUNTO DE GUARDADO DEL 26/11/2026
+
+Estado: jornada incompleta. Aceptacion funcional fisica ABIERTA.
+La investigacion y las nuevas corridas quedan detenidas por pedido del usuario.
+Este guardado conserva lo logrado y las incidencias; no declara una correccion.
+
+Firmware y herramientas
+- Base: firmware-0.12.4, commit5446d5c.
+- Unico cambio del firmware para esta jornada: ENSAYO_WOKWI_TX_USB=0,
+  seleccionando TX serie normal por interrupciones para el Uno fisico.
+- Perfil actual: EPOC,400mL,12rpm,I:E1:3,PEEP5,Plim35,FiO2 40%;prueba02.
+- Watchdog de ensayo desactivado en el perfil normal. Se conservan predictor,
+  protecciones, umbrales, persistencias y contrato con procesamiento.
+- Se agregan preparador de perfiles, receptor UART3 de PC, ensayo watchdog USB,
+  observador de tiempos PC y transporte PC ajustado r1 con sus tests y guias.
+- El transporte r1 es EXPERIMENTAL/NO VALIDADO FISICAMENTE. Pasar sus tests
+  de software no demuestra que solucione los atrasos del equipo real.
+
+Resultados comprobados y alcance
+- Watchdog USB: APROBADO USB (PARCIAL). Reinicio automatico y evento WATCHDOG,
+  con bit de buzzer persistente en dos sesiones. No prueba sonido/nivel D7,
+  UART electrica ni causalidad exclusiva del buzzer frente a COM_FALLA.
+- Las corridas normales300s completaron FIN: sano,SDRA,EPOC; semilla3,COM4.
+  En las tres: telemetria25Hz, cero reinicios y cero invalidas recibidas por el
+  banco. FiO2 estable dentro del rango analizado. Esto NO aprueba todo el control.
+- Vencidos: sano168/30000(0.56%),SDRA151/30000(0.503%),EPOC108/30000(0.36%).
+  Cumplen el porcentaje maximo5%, pero hay consecuencias funcionales pendientes.
+- VT fuera de +/-10mL tras excluir cinco ciclos: sano19/94,SDRA6/94,EPOC2/54.
+- Sobrepresion: tres muestras en SDRA(hasta35.683cmH2O) y tres en EPOC
+  (hasta36.126cmH2O), con Plim35. Todas coinciden con A vencida y VINSP anterior
+  abierta. Hay evidencia de correlacion; la causa completa no esta demostrada.
+- GAS_FALLA sin falla programada: sano2,SDRA8,EPOC8; todas resolvieron.
+- En sano, el firmware informo TRAMA_INVALIDA cantidad1 en tick11218. Es otra
+  direccion de comunicacion que el contador de tramas invalidas del banco.
+- PAW_BAJA de arranque en sano sigue por justificar (O01).
+
+Diagnosticos conservados
+- EPOC30s observado con banco original:9 vencidos; demoras de envio/espera
+  medidas en el reloj de PC. No permite atribuir todo exclusivamente a la PC.
+- EPOC60s --rapido: solo diagnostico. Tuvo fragmentos/reinicio de arranque;
+  no reemplaza la prueba con plazos originales10ms.
+- Dos intentos del ajuste PC r1(EPOC30s): CON INCIDENCIAS.88 y75 vencidos;
+  picos35.245 y35.953cmH2O; tres y dos activaciones GAS_FALLA respectivamente.
+  Ambos:3000A finalmente observadas,cero invalidas y cero reinicios; sin A
+  aplicada con marca de recepcion posterior a su plazo. Arranque limpio en esos
+  intentos, pero la cadena temporal y las consecuencias funcionales no resueltas.
+- En el ultimo pico,tick1665,la A del firmware pedia VINSP=0 y el banco mantuvo
+  VINSP=1 al no disponer de A a tiempo. Conservar este caso para retomar.
+
+Pendientes que siguen abiertos
+F01: sobrepresion. F02: volumen. F03: GAS_FALLA sin falla programada.
+F04: rechazo de trama de entrada. F05: verificar arranque limpio de forma
+reproducible en el ensayo de referencia. F06: resolver la cadena temporal.
+O01: justificar/corregir PAW_BAJA de arranque.
+Tambien quedan sonido/nivel fisico del buzzer, UART bidireccional/niveles,
+heartbeat/resincronizacion e integracion con la aplicacion real Raspberry Pi.
+Otra PC fue aplazada; no se ha realizado ese ensayo comparativo.
+
+Validacion de las herramientas
+- Preparador/receptor/watchdog:39/39 tests de software OK en esta jornada.
+- Observador PC:10/10 tests OK.
+- Transporte PC r1:17/17 tests OK; incluye banco real con Serial simulado.
+  Ninguno de estos resultados se presenta como aprobacion fisica del transporte.
+- El banco y los modelos originales no se modifican en este guardado.
+
+Evidencias guardadas en el repo
+docs/evidencias/uno0124_jornada01/capturas_completas.zip conserva todos los
+archivos de outputs/uno0124_jornada01 al momento de este guardado: informes,
+CSV,JSONL,bytes USB,diagnosticos,configuraciones y los intentos fallidos.
+integridad_evidencias.json contiene SHA256 por archivo y del ZIP; CRC y hashes
+verificados. resumenes/ deja informes y verificaciones pequenos visibles.
+fuentes_actuales.json registra la configuracion y las huellas de fuentes actuales.
+Los originales locales se conservan. No se versiona un nuevo HEX ni una nueva
+version del firmware; no se mueve la etiqueta firmware-0.12.4.
+
+Para retomar
+Leer primero este estado y el registro de pendientes; no repetir300s ni ampliar
+escenarios solo para obtener un resultado favorable. Separar causas medidas,
+mantener limites/protecciones y cerrar cada incidencia con evidencia nueva.
