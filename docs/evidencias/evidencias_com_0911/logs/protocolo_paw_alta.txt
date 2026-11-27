@@ -1,0 +1,1 @@
+OK: sketch real, L activa/resuelta, XOR, A primero, nueva sesion; max bytes/tick 150

@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "com": [
+    {
+      "tick": 0,
+      "codigo": "COM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 2000,
+      "limite": 1500
+    },
+    {
+      "tick": 0,
+      "codigo": "COM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 2010,
+      "limite": 1500
+    }
+  ]
+}

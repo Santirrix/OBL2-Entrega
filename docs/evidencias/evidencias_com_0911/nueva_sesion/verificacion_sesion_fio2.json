@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "eventos": [
+    {
+      "tick": 1500,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 60,
+      "limite": 55
+    },
+    {
+      "tick": 1500,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 60,
+      "limite": 55
+    }
+  ]
+}

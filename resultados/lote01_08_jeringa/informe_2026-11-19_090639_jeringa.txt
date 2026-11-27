@@ -1,0 +1,39 @@
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.8-medicion
+Modo: jeringa   Juego de sensores: lote01   Fin: FIN
+Simulado: 72.0 s de 72 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 400 mL, f 20 rpm, I:E 1:2, PEEP 15 cmH2O, límite 35 cmH2O, FiO2 100 %
+
+JERINGA VIRTUAL (emboladas de 1,000 L)
+  N°  Sentido      Duración  ΔP máx [Pa]  Variación de vol_ml informada por el firmware
+   1  inspiración   3.0 s       66.2      +999 mL   (real: +1000 mL)
+   2  espiración    3.0 s       66.7      -1000 mL   (real: -1000 mL)
+   3  inspiración   3.0 s       66.2      +1000 mL   (real: +1000 mL)
+   4  espiración    3.0 s       66.9      -1001 mL   (real: -1000 mL)
+   5  inspiración   3.0 s       66.5      +1000 mL   (real: +1000 mL)
+   6  espiración    3.0 s       67.1      -1000 mL   (real: -1000 mL)
+   7  inspiración   1.5 s      169.3      +1000 mL   (real: +1000 mL)
+   8  espiración    1.5 s      169.9      -1001 mL   (real: -1000 mL)
+   9  inspiración   1.5 s      169.2      +1000 mL   (real: +1000 mL)
+  10  espiración    1.5 s      169.8      -1000 mL   (real: -1000 mL)
+  11  inspiración   1.5 s      169.3      +1000 mL   (real: +1000 mL)
+  12  espiración    1.5 s      169.7      -1000 mL   (real: -1000 mL)
+  13  inspiración   1.0 s      309.2      +1000 mL   (real: +1000 mL)
+  14  espiración    1.0 s      309.5      -1001 mL   (real: -1000 mL)
+  15  inspiración   1.0 s      309.1      +1000 mL   (real: +1000 mL)
+  16  espiración    1.0 s      309.6      -1000 mL   (real: -1000 mL)
+  17  inspiración   1.0 s      308.8      +1000 mL   (real: +1000 mL)
+  18  espiración    1.0 s      309.9      -1000 mL   (real: -1000 mL)
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 0 de 7200 ticks = 0.0 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 0   Reinicios del firmware: 0
+  Telemetría (T): 25.0 por segundo (mínimo 24)   Resúmenes (R): 0   Alarmas (L): 0   Eventos técnicos (E): 1
+    t = 0.0 s  REINICIO  inicio firmware
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.

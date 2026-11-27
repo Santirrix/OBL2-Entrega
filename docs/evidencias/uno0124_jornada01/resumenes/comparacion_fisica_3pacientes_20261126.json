@@ -1,0 +1,877 @@
+{
+  "fecha": "2026-11-26",
+  "firmware": "0.12.4-vol",
+  "hardware": "Uno COM4, paciente virtual, sin procesamiento",
+  "juego": "prueba02",
+  "semilla": 3,
+  "estado": "NO_CERRAR_ACEPTACION_FUNCIONAL",
+  "resultados": [
+    {
+      "caso": "sano",
+      "estado": "NO_APROBADO_COMPLETO",
+      "fin": "FIN",
+      "ticks": 30000,
+      "ciclos_evaluados": 94,
+      "volumen": {
+        "objetivo_ml": 400.0,
+        "media_ml": 397.4148936170213,
+        "min_ml": 369.8,
+        "max_ml": 403.1,
+        "tolerancia_ml": 10,
+        "fuera_tolerancia": 19,
+        "detalle": [
+          {
+            "ciclo": 12,
+            "inicio_s": 34.17,
+            "vt_real_ml": 386.5,
+            "error_ml": -13.5
+          },
+          {
+            "ciclo": 17,
+            "inicio_s": 49.18,
+            "vt_real_ml": 385.1,
+            "error_ml": -14.9
+          },
+          {
+            "ciclo": 20,
+            "inicio_s": 58.18,
+            "vt_real_ml": 384.9,
+            "error_ml": -15.1
+          },
+          {
+            "ciclo": 31,
+            "inicio_s": 91.18,
+            "vt_real_ml": 385.0,
+            "error_ml": -15.0
+          },
+          {
+            "ciclo": 33,
+            "inicio_s": 97.17,
+            "vt_real_ml": 384.9,
+            "error_ml": -15.1
+          },
+          {
+            "ciclo": 34,
+            "inicio_s": 100.18,
+            "vt_real_ml": 385.7,
+            "error_ml": -14.3
+          },
+          {
+            "ciclo": 37,
+            "inicio_s": 109.18,
+            "vt_real_ml": 385.4,
+            "error_ml": -14.6
+          },
+          {
+            "ciclo": 41,
+            "inicio_s": 121.19,
+            "vt_real_ml": 385.3,
+            "error_ml": -14.7
+          },
+          {
+            "ciclo": 44,
+            "inicio_s": 130.19,
+            "vt_real_ml": 385.0,
+            "error_ml": -15.0
+          },
+          {
+            "ciclo": 47,
+            "inicio_s": 139.18,
+            "vt_real_ml": 385.0,
+            "error_ml": -15.0
+          },
+          {
+            "ciclo": 53,
+            "inicio_s": 157.18,
+            "vt_real_ml": 371.5,
+            "error_ml": -28.5
+          },
+          {
+            "ciclo": 69,
+            "inicio_s": 205.18,
+            "vt_real_ml": 385.3,
+            "error_ml": -14.7
+          },
+          {
+            "ciclo": 74,
+            "inicio_s": 220.18,
+            "vt_real_ml": 369.8,
+            "error_ml": -30.2
+          },
+          {
+            "ciclo": 75,
+            "inicio_s": 223.19,
+            "vt_real_ml": 386.1,
+            "error_ml": -13.9
+          },
+          {
+            "ciclo": 77,
+            "inicio_s": 229.18,
+            "vt_real_ml": 386.1,
+            "error_ml": -13.9
+          },
+          {
+            "ciclo": 85,
+            "inicio_s": 253.18,
+            "vt_real_ml": 384.9,
+            "error_ml": -15.1
+          },
+          {
+            "ciclo": 90,
+            "inicio_s": 268.18,
+            "vt_real_ml": 386.7,
+            "error_ml": -13.3
+          },
+          {
+            "ciclo": 94,
+            "inicio_s": 280.18,
+            "vt_real_ml": 386.7,
+            "error_ml": -13.3
+          },
+          {
+            "ciclo": 98,
+            "inicio_s": 292.18,
+            "vt_real_ml": 386.0,
+            "error_ml": -14.0
+          }
+        ]
+      },
+      "presion": {
+        "pico_csv_max_cmh2o": 30.52,
+        "limite_cmh2o": 35,
+        "muestras_mayor35": []
+      },
+      "fio2": {
+        "objetivo_pct": 100.0,
+        "estable_segun_banco_s": 35,
+        "ultimos30s_min_pct": 99.45,
+        "ultimos30s_media_pct": 99.77535333333333,
+        "ultimos30s_max_pct": 99.94
+      },
+      "comunicacion": {
+        "plazos_vencidos": 168,
+        "porcentaje": 0.56,
+        "a_atrasadas": 167,
+        "reinicios": 0,
+        "invalidas_banco": 0,
+        "telemetria_hz": 25
+      },
+      "gas_episodios": [
+        {
+          "tick_activa": 13623,
+          "t_sim_activa_s": 136.23,
+          "linea_gas": 2,
+          "ultimo_tick_sin_a": 13621,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 13626
+        },
+        {
+          "tick_activa": 28923,
+          "t_sim_activa_s": 289.23,
+          "linea_gas": 2,
+          "ultimo_tick_sin_a": 28921,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 28936
+        }
+      ],
+      "alarmas": [
+        {
+          "tick": 98,
+          "codigo": "COM_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1500,
+          "limite": 1500
+        },
+        {
+          "tick": 416,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 159,
+          "limite": 120
+        },
+        {
+          "tick": 1016,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 294,
+          "limite": 120
+        },
+        {
+          "tick": 13623,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 13626,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 28923,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 28936,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        }
+      ],
+      "eventos_firmware": [
+        {
+          "tick": 0,
+          "codigo": "REINICIO",
+          "texto": "boot"
+        },
+        {
+          "tick": 11218,
+          "codigo": "TRAMA_INVALIDA",
+          "texto": "cantidad=1"
+        }
+      ],
+      "archivos_sha256": {
+        "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\sano_usb300_20261126_194856_732\\ciclos_2026-11-26_194856_sano.csv": "7237ebd7c53e2371a34beaa4f82b5d50bc3add1b5146cb7cfa0c9314d1c7bad9",
+        "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\sano_usb300_20261126_194856_732\\muestras_2026-11-26_194856_sano.csv": "8ab6e2341e767e42d0870b547a894cc612426fd7616fe7452fb4704f5c5302bd",
+        "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\sano_usb300_20261126_194856_732\\banco_2026-11-26_194856_sano.jsonl": "363aa2d3ba0d78b5fbbaeabb8e288370301b82d23f1196f70dafad77539fd24c",
+        "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\sano_usb300_20261126_194856_732\\informe_2026-11-26_194856_sano.txt": "bea66874afaed0c93b13c702ff0e3e2d4f92c42e2fc99926b93b74a2b2339fc1"
+      }
+    },
+    {
+      "caso": "sdra",
+      "estado": "NO_APROBADO_COMPLETO",
+      "fin": "FIN",
+      "ticks": 30000,
+      "ciclos_evaluados": 94,
+      "volumen": {
+        "objetivo_ml": 300.0,
+        "media_ml": 300.61914893617023,
+        "min_ml": 277.6,
+        "max_ml": 308.5,
+        "tolerancia_ml": 10,
+        "fuera_tolerancia": 6,
+        "detalle": [
+          {
+            "ciclo": 13,
+            "inicio_s": 37.17,
+            "vt_real_ml": 278.5,
+            "error_ml": -21.5
+          },
+          {
+            "ciclo": 64,
+            "inicio_s": 190.17,
+            "vt_real_ml": 278.7,
+            "error_ml": -21.3
+          },
+          {
+            "ciclo": 70,
+            "inicio_s": 208.17,
+            "vt_real_ml": 277.7,
+            "error_ml": -22.3
+          },
+          {
+            "ciclo": 73,
+            "inicio_s": 217.17,
+            "vt_real_ml": 278.1,
+            "error_ml": -21.9
+          },
+          {
+            "ciclo": 85,
+            "inicio_s": 253.17,
+            "vt_real_ml": 278.3,
+            "error_ml": -21.7
+          },
+          {
+            "ciclo": 87,
+            "inicio_s": 259.17,
+            "vt_real_ml": 277.6,
+            "error_ml": -22.4
+          }
+        ]
+      },
+      "presion": {
+        "pico_csv_max_cmh2o": 35.68,
+        "limite_cmh2o": 35,
+        "muestras_mayor35": [
+          {
+            "tick": 7092,
+            "t_sim_s": 70.93,
+            "paw_cmh2o": 35.39,
+            "a_recibida": 0,
+            "vinsp": 1,
+            "vinsp_previa": 1
+          },
+          {
+            "tick": 11291,
+            "t_sim_s": 112.92,
+            "paw_cmh2o": 35.683,
+            "a_recibida": 0,
+            "vinsp": 1,
+            "vinsp_previa": 1
+          },
+          {
+            "tick": 25691,
+            "t_sim_s": 256.92,
+            "paw_cmh2o": 35.464,
+            "a_recibida": 0,
+            "vinsp": 1,
+            "vinsp_previa": 1
+          }
+        ]
+      },
+      "fio2": {
+        "objetivo_pct": 60.0,
+        "estable_segun_banco_s": 32,
+        "ultimos30s_min_pct": 59.660000000000004,
+        "ultimos30s_media_pct": 60.31588333333333,
+        "ultimos30s_max_pct": 61.4
+      },
+      "comunicacion": {
+        "plazos_vencidos": 151,
+        "porcentaje": 0.5033333333333333,
+        "a_atrasadas": 151,
+        "reinicios": 0,
+        "invalidas_banco": 0,
+        "telemetria_hz": 25
+      },
+      "gas_episodios": [
+        {
+          "tick_activa": 3473,
+          "t_sim_activa_s": 34.730000000000004,
+          "linea_gas": 1,
+          "ultimo_tick_sin_a": 3471,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 3489
+        },
+        {
+          "tick_activa": 11570,
+          "t_sim_activa_s": 115.7,
+          "linea_gas": 2,
+          "ultimo_tick_sin_a": 11567,
+          "ticks_desde_atraso": 3,
+          "tick_resuelta": 11585
+        },
+        {
+          "tick_activa": 13659,
+          "t_sim_activa_s": 136.59,
+          "linea_gas": 2,
+          "ultimo_tick_sin_a": 13657,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 13676
+        },
+        {
+          "tick_activa": 13922,
+          "t_sim_activa_s": 139.22,
+          "linea_gas": 2,
+          "ultimo_tick_sin_a": 13920,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 13938
+        },
+        {
+          "tick_activa": 18759,
+          "t_sim_activa_s": 187.59,
+          "linea_gas": 1,
+          "ultimo_tick_sin_a": 18757,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 18784
+        },
+        {
+          "tick_activa": 25634,
+          "t_sim_activa_s": 256.34000000000003,
+          "linea_gas": 1,
+          "ultimo_tick_sin_a": 25632,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 25651
+        },
+        {
+          "tick_activa": 27134,
+          "t_sim_activa_s": 271.34000000000003,
+          "linea_gas": 2,
+          "ultimo_tick_sin_a": 27132,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 27162
+        },
+        {
+          "tick_activa": 28059,
+          "t_sim_activa_s": 280.59000000000003,
+          "linea_gas": 1,
+          "ultimo_tick_sin_a": 28057,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 28084
+        }
+      ],
+      "alarmas": [
+        {
+          "tick": 98,
+          "codigo": "COM_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1500,
+          "limite": 1500
+        },
+        {
+          "tick": 3473,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 3489,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 11570,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 11585,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 13659,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 13676,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 13922,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 13938,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 18759,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 18784,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 25634,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 25651,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 27134,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 27162,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 28059,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 28084,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        }
+      ],
+      "eventos_firmware": [
+        {
+          "tick": 0,
+          "codigo": "REINICIO",
+          "texto": "boot"
+        }
+      ],
+      "archivos_sha256": {
+        "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\sdra_usb300_20261126_195901_729\\ciclos_2026-11-26_195901_sdra.csv": "280ed32b9fdbfcf33ffbfdaae908565597b850ce50491ab63fcf7e62a8fc7652",
+        "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\sdra_usb300_20261126_195901_729\\muestras_2026-11-26_195901_sdra.csv": "cb45158f67545002f6d6653856b07eab42aa9eb9c95e40f1b6347f4c51b19adb",
+        "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\sdra_usb300_20261126_195901_729\\banco_2026-11-26_195901_sdra.jsonl": "1dc2be6e24be5fad71fa2f6ec839b99b1c0befaf928bf1660b4f8c8818e23697",
+        "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\sdra_usb300_20261126_195901_729\\informe_2026-11-26_195901_sdra.txt": "fd46fb50109ba657dbe8a53b6d1ec5b1f42504cfd97d7f37007d6afa0d5af3d8"
+      }
+    },
+    {
+      "caso": "epoc",
+      "estado": "NO_APROBADO_COMPLETO",
+      "fin": "FIN",
+      "ticks": 30000,
+      "ciclos_evaluados": 54,
+      "volumen": {
+        "objetivo_ml": 400.0,
+        "media_ml": 405.44814814814816,
+        "min_ml": 377.0,
+        "max_ml": 424.1,
+        "tolerancia_ml": 10,
+        "fuera_tolerancia": 2,
+        "detalle": [
+          {
+            "ciclo": 7,
+            "inicio_s": 31.16,
+            "vt_real_ml": 377.0,
+            "error_ml": -23.0
+          },
+          {
+            "ciclo": 48,
+            "inicio_s": 236.16,
+            "vt_real_ml": 424.1,
+            "error_ml": 24.1
+          }
+        ]
+      },
+      "presion": {
+        "pico_csv_max_cmh2o": 36.13,
+        "limite_cmh2o": 35,
+        "muestras_mayor35": [
+          {
+            "tick": 21620,
+            "t_sim_s": 216.21,
+            "paw_cmh2o": 35.439,
+            "a_recibida": 0,
+            "vinsp": 1,
+            "vinsp_previa": 1
+          },
+          {
+            "tick": 23656,
+            "t_sim_s": 236.57,
+            "paw_cmh2o": 35.332,
+            "a_recibida": 0,
+            "vinsp": 1,
+            "vinsp_previa": 1
+          },
+          {
+            "tick": 26169,
+            "t_sim_s": 261.7,
+            "paw_cmh2o": 36.126,
+            "a_recibida": 0,
+            "vinsp": 1,
+            "vinsp_previa": 1
+          }
+        ]
+      },
+      "fio2": {
+        "objetivo_pct": 40.0,
+        "estable_segun_banco_s": 23,
+        "ultimos30s_min_pct": 39.92,
+        "ultimos30s_media_pct": 40.66481666666667,
+        "ultimos30s_max_pct": 41.160000000000004
+      },
+      "comunicacion": {
+        "plazos_vencidos": 108,
+        "porcentaje": 0.36,
+        "a_atrasadas": 108,
+        "reinicios": 0,
+        "invalidas_banco": 0,
+        "telemetria_hz": 25
+      },
+      "gas_episodios": [
+        {
+          "tick_activa": 2183,
+          "t_sim_activa_s": 21.830000000000002,
+          "linea_gas": 2,
+          "ultimo_tick_sin_a": 2181,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 2310
+        },
+        {
+          "tick_activa": 2675,
+          "t_sim_activa_s": 26.75,
+          "linea_gas": 2,
+          "ultimo_tick_sin_a": 2673,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 3137
+        },
+        {
+          "tick_activa": 13208,
+          "t_sim_activa_s": 132.08,
+          "linea_gas": 1,
+          "ultimo_tick_sin_a": 13206,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 13621
+        },
+        {
+          "tick_activa": 15674,
+          "t_sim_activa_s": 156.74,
+          "linea_gas": 1,
+          "ultimo_tick_sin_a": 15672,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 15693
+        },
+        {
+          "tick_activa": 18199,
+          "t_sim_activa_s": 181.99,
+          "linea_gas": 2,
+          "ultimo_tick_sin_a": 18197,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 18636
+        },
+        {
+          "tick_activa": 21622,
+          "t_sim_activa_s": 216.22,
+          "linea_gas": 1,
+          "ultimo_tick_sin_a": 21620,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 21653
+        },
+        {
+          "tick_activa": 23658,
+          "t_sim_activa_s": 236.58,
+          "linea_gas": 2,
+          "ultimo_tick_sin_a": 23656,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 23689
+        },
+        {
+          "tick_activa": 29199,
+          "t_sim_activa_s": 291.99,
+          "linea_gas": 2,
+          "ultimo_tick_sin_a": 29197,
+          "ticks_desde_atraso": 2,
+          "tick_resuelta": 29627
+        }
+      ],
+      "alarmas": [
+        {
+          "tick": 98,
+          "codigo": "COM_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1500,
+          "limite": 1500
+        },
+        {
+          "tick": 2183,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 2310,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 2675,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 3137,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 13208,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 13621,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 15674,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 15693,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 18199,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 18636,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 21622,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 21653,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 23658,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 23689,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 29199,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 29627,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        }
+      ],
+      "eventos_firmware": [
+        {
+          "tick": 0,
+          "codigo": "REINICIO",
+          "texto": "boot"
+        }
+      ],
+      "archivos_sha256": {
+        "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\epoc_usb300_20261126_201056_749\\ciclos_2026-11-26_201056_epoc.csv": "5919a9160d34cd82cdd417953e31b0a39238fff565fcc186a6a53056e85f5f70",
+        "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\epoc_usb300_20261126_201056_749\\muestras_2026-11-26_201056_epoc.csv": "8fb32bbbfa2ed6cdde2e5baf0b468f369ed37b0c789d21e221b04f3d4ae8a122",
+        "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\epoc_usb300_20261126_201056_749\\banco_2026-11-26_201056_epoc.jsonl": "3c30e5730318d8b72f1b842a281d5e25600d1b095884dd85a5e8415236335af4",
+        "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\epoc_usb300_20261126_201056_749\\informe_2026-11-26_201056_epoc.txt": "2b0a2a5de24a3a40c5bdc36f8fea53ecff25a5638553ee66310789bde6d2e034"
+      }
+    }
+  ],
+  "hallazgos": {
+    "picos_sobre35": 6,
+    "picos_coinciden_a_fuera_plazo": 6,
+    "activaciones_gas": 18,
+    "gas_tras_2_o_3_ticks_sin_a": 18,
+    "gas_todos_resueltos": true,
+    "ciclos_vt_fuera_total": 27
+  },
+  "interpretacion": [
+    "Confirmado en el banco: ante A ausente conserva actuadores previos; los picos se producen con VINSP todav\u00eda abierta en ese tick",
+    "Correlaci\u00f3n fuerte entre atraso e indicaci\u00f3n de gas sin falla programada; una hip\u00f3tesis es el desfase entre la orden emitida por MCU y la aplicada por el banco, que el detector no confirma directamente",
+    "No todos los desv\u00edos de volumen se atribuyen causalmente con esta comparaci\u00f3n; los ciclos y los atrasos cercanos deben revisarse individualmente",
+    "Los JSONL originales no guardan marcas PC de S enviada ni de A recibida, ni el contenido de A atrasadas; no permiten separar origen PC, USB y MCU",
+    "Plazos por debajo de 5 % y c\u00f3digo 0 no certifican presi\u00f3n/VT por ciclo",
+    "Siguiente paso acotado: EPOC 30 s con observador de PC, sin recompilar, sin cambiar banco en disco ni su plazo; no repetir la matriz completa todav\u00eda"
+  ]
+}

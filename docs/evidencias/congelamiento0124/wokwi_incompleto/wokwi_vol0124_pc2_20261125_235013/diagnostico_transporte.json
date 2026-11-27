@@ -1,0 +1,16 @@
+{
+  "completa": false,
+  "bytes_tx": 139437,
+  "bytes_rx": 118815,
+  "s_enviadas": 4275,
+  "ultima_s": 4274,
+  "ultima_a": 4273,
+  "ultima_t": 4272,
+  "tick_esperado": 4274,
+  "ultima_linea": "$A,4273,0,0,0,255,0*71",
+  "parcial_rx_hex": "",
+  "rx_invalidas": 0,
+  "segundos_pc_desde_ultimo_rx": 7705.277409600036,
+  "clasificacion": "causa_no_identificada",
+  "nota": "TX registra llamadas al transporte, no confirma recepcion en MCU. Los bytes no prueban por si solos si Wokwi se pauso o el MCU dejo de responder."
+}

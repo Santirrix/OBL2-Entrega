@@ -34,3 +34,21 @@ desktop.ini
 *.out
 *.toc
 informe/latex/*.log
+
+
+# Compilación local de firmware y pruebas
+*.exe
+*.hex
+*.elf
+*.bin
+*.o
+*.d
+firmware/firmware_base/arduino_build_*/
+firmware/simulacion/*.vcd
+
+# Configuracion local, copias y fragmentos preliminares reemplazados por .h
+firmware/simulacion/wokwi.toml
+firmware/simulacion/*_antes_clinico.*
+firmware/simulacion/*_antes_i2c.*
+firmware/firmware_base/inicio_control.inc
+firmware/firmware_base/muestra_control.inc

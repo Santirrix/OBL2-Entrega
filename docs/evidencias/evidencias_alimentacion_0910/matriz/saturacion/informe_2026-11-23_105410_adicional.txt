@@ -1,0 +1,35 @@
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.9.10-alim
+Modo: prueba   Juego de sensores: prueba02   Fin: FIN
+Escenario: adicional – adicional; hombre, 175 cm, peso ideal 70.6 kg
+Simulado: 300.0 s de 300 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 400 mL, f 20 rpm, I:E 1:2, PEEP 10 cmH2O, límite 35 cmH2O, FiO2 21 %
+
+VENTILACIÓN (se descartan los primeros 5 ciclos; detalle en ciclos_2026-11-23_105410_adicional.csv)
+  Toda la prueba: 94 ciclos
+    Volumen corriente real: 395.1 mL (ajustado 400 mL), error medio -1.2 %, error máximo -1.3 %
+    Presión pico real: media 19.8 cmH2O, máxima 19.9 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 15.3 cmH2O
+    PEEP real: 10.2 cmH2O (ajustada 10), auto-PEEP media 0.1 cmH2O
+    FiO2 real: 21.2 % (ajustada 21 %)
+    Vte informado por el firmware vs. volumen real: error medio 2.3 %
+
+OXÍGENO Y CONSUMO DE GASES
+  Tiempo hasta FiO2 estable (±3 % durante 30 s): 0 s
+  Consumo medio: aire 8.5 L/min, oxígeno 0.0 L/min
+
+ALARMAS
+  El firmware no informó ninguna alarma (trama L).
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 0 de 30000 ticks = 0.0 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 0   Reinicios del firmware: 0
+  Telemetría (T): 25.0 por segundo (mínimo 24)   Resúmenes (R): 99   Alarmas (L): 0   Eventos técnicos (E): 1
+    t = 0.0 s  REINICIO  inicio firmware
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.

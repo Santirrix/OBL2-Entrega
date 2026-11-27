@@ -1,0 +1,72 @@
+{
+  "estado": "FUNCIONAL_FAVORABLE_CON_INCIDENTE_DE_ARRANQUE",
+  "aprobacion_temporal_oficial": false,
+  "modo_rapido": true,
+  "duracion_sim_s": 60,
+  "fin": "FIN",
+  "ticks": 6000,
+  "ciclos_evaluados": 6,
+  "vt_min_ml": 393.6,
+  "vt_max_ml": 408.8,
+  "vt_fuera10": 0,
+  "pico_evaluado_max_cmh2o": 32.55,
+  "fio2_estable_s": 27,
+  "errores_banco": [
+    {
+      "tipo": "error",
+      "k": 0,
+      "fecha": "2026-11-26T20:53:52.248",
+      "detalle": "falta '$' o '*'",
+      "linea": "GRUPO-A-C-O,0.12.4-vol*35"
+    },
+    {
+      "tipo": "error",
+      "k": 0,
+      "fecha": "2026-11-26T20:53:52.248",
+      "detalle": "falta '$' o '*'",
+      "linea": "*35"
+    }
+  ],
+  "reinicios_reportados": [
+    {
+      "tipo": "reinicio",
+      "k": 1,
+      "fecha": "2026-11-26T20:53:54.376",
+      "presentacion": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.4-vol"
+      }
+    }
+  ],
+  "alarmas": [
+    {
+      "tick": 124,
+      "codigo": "COM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 1504,
+      "limite": 1500
+    }
+  ],
+  "eventos": [
+    {
+      "tick": 2,
+      "codigo": "REINICIO",
+      "texto": "boot"
+    }
+  ],
+  "ticks_sin_a": [
+    0,
+    1
+  ],
+  "hallazgos": [
+    "Los \u00fanicos dos ticks sin A son0 y1; desde tick2 las5998 A restantes se aplicaron",
+    "Las dos l\u00edneas inv\u00e1lidas se registraron antes de la presentaci\u00f3n inicial; parecen fragmentos de H de una sesi\u00f3n anterior",
+    "El banco vio H inmediatamente al abrir y otra H2.128s despu\u00e9s, en tick1; la secuencia es compatible con datos previos al reset de apertura por DTR, no prueba por s\u00ed sola un reinicio de aplicaci\u00f3n en r\u00e9gimen",
+    "No hubo GAS_FALLA; solo COM_FALLA esperable",
+    "VT y presi\u00f3n cumplen el criterio en los seis ciclos evaluados; es un tramo corto y modo r\u00e1pido con hasta100ms de espera, no aceptaci\u00f3n completa"
+  ],
+  "proximo_paso": "Mismo Uno, cable y EPOC en otra PC; banco original sin --rapido; primero30s para revisar comunicaci\u00f3n y arranque, luego decidir300s",
+  "informe_sha256": "ebcdb65e9628ba4d5b0c24151c3cc213fff048139a05ce33360264f6a673c139"
+}

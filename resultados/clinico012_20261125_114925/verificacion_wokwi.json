@@ -1,0 +1,165 @@
+{
+  "ok": false,
+  "firmware": "0.12-clinico",
+  "origen": "AVR simulado Wokwi",
+  "duracion_vcd_s": 21.2334,
+  "telemetria": 0,
+  "snapshots": 43,
+  "resumenes": 0,
+  "alarmas": [
+    {
+      "tick": 397,
+      "codigo": "ALIM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 0,
+      "limite": 1
+    },
+    {
+      "tick": 597,
+      "codigo": "ALIM_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 1,
+      "limite": 1
+    }
+  ],
+  "eventos": [
+    {
+      "tick": 0,
+      "codigo": "OTRO",
+      "texto": "CLINICO_10MS"
+    },
+    {
+      "tick": 0,
+      "codigo": "SENSOR_FALLA",
+      "texto": "ADC/O2"
+    },
+    {
+      "tick": 0,
+      "codigo": "REINICIO",
+      "texto": "boot"
+    },
+    {
+      "tick": 0,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 100,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 200,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 300,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 400,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 500,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 600,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 700,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 800,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 900,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 1000,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 1100,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 1200,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 1300,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 1400,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 1500,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 1600,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 1700,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 1800,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 1900,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 2000,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 2100,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    }
+  ],
+  "intervalo_T_ms": null,
+  "byte_final_incompleto": false,
+  "trama_final_incompleta": false,
+  "validacion_temporal_oficial": false,
+  "errores": [
+    "Telemetria hasta tick1900",
+    "Mediana T distinta de40ms en reloj Wokwi",
+    "Resumenes R insuficientes",
+    "No se observaron aperturas inspiratorias",
+    "No recupero telemetria tras SDP"
+  ]
+}

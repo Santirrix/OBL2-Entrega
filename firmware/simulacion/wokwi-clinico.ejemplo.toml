@@ -1,0 +1,13 @@
+[wokwi]
+version=1
+firmware="build/firmware_base.ino.hex"
+rfc2217ServerPort=4000
+vcdFile="clinico012.vcd"
+
+[[chip]]
+name="procesamiento"
+binary="procesamiento_chip/procesamiento.chip.wasm"
+
+[[chip]]
+name="sensores_clinicos"
+binary="procesamiento_chip/sensores_clinicos.chip.wasm"

@@ -1,0 +1,5 @@
+[wokwi]
+version = 1
+firmware = "../firmware_base/arduino_build_790057/firmware_base.ino.hex"
+rfc2217ServerPort = 4000
+vcdFile = "uart-software.vcd"

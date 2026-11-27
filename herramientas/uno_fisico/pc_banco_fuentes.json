@@ -1,0 +1,12 @@
+{
+  "banco.py": "5916c6d91476c3ebbebafee779de12f39df966be314a4442e2389332cf12ec55",
+  "banco_lib/__init__.py": "0af3834f76a7d4c08e13df516129b112bb4a44542f09b197379e69e1b0bc4d4a",
+  "banco_lib/constantes.py": "95d4a188c491e165f55157ecfc6d599afa293c5ec1dd61e064ace87b4989d9c9",
+  "banco_lib/escenarios.py": "eb160ed919dd8a78458447faa74af07a05736fb0a2fb38cbd6607beb7d4fca4a",
+  "banco_lib/informe.py": "cd9a5d688e6ccd8fcdd8671c224e2fcc34ed7bee813764a9913074d38add0388",
+  "banco_lib/nucleo.py": "05a8f8641f306a4bd6682823a07f915832b378861405489fe7f4c2d507ce4c10",
+  "banco_lib/protocolo.py": "9d388ae5f11fb2ebfb3fad4a836bb2114e06919340d3c60d1a1e5becb870433c",
+  "banco_lib/sensores.py": "e10a2a520193682bb1305ca0b6f1b33824a7b1e966002d321f5677a625f5f3e9",
+  "banco_lib/simulacion.py": "cc27ccc4e66b858a91b5f2f6caf05e16bc9e4a462f7e59f2b7aafe39283438a2",
+  "banco_lib/transporte.py": "0574e85996d14235b2e1df85267ff7ee71b3be666672f084ab351beb25689c50"
+}

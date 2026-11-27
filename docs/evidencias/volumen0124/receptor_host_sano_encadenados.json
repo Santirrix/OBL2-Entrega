@@ -1,0 +1,201 @@
+{
+  "ok": true,
+  "caso": {
+    "id": "sano_encadenados",
+    "escenario": "sano",
+    "parametros": [
+      400,
+      200,
+      20,
+      150,
+      350,
+      100
+    ],
+    "eventos": [
+      "aumento_r:5@60.21",
+      "caida_o2:0@65.53",
+      "fin_evento@95.53",
+      "fin_evento@100.21"
+    ]
+  },
+  "duracion_s": 180.0,
+  "firmware_h": {
+    "proto": 1,
+    "grupo": "GRUPO-A-C-O",
+    "fw": "0.12.4-vol"
+  },
+  "comunicacion": {
+    "tramas_invalidas": 0,
+    "a_atrasadas": 0,
+    "reinicios": 0,
+    "plazos_vencidos": 0
+  },
+  "ciclos_completos": 59,
+  "ciclos_evaluados": 54,
+  "error_vt_max_ml": 99.89999999999998,
+  "pico_real_max_cmh2o": 34.187,
+  "error_fio2_final_max_pp": 0.5999999999999943,
+  "telemetria": 4500,
+  "alarmas": [
+    {
+      "tick": 523,
+      "codigo": "PAW_BAJA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 158,
+      "limite": 120
+    },
+    {
+      "tick": 1123,
+      "codigo": "PAW_BAJA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 299,
+      "limite": 120
+    },
+    {
+      "tick": 6523,
+      "codigo": "VT_BAJO",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 306,
+      "limite": 320
+    },
+    {
+      "tick": 6556,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 2,
+      "limite": null
+    },
+    {
+      "tick": 6823,
+      "codigo": "PAW_ALTA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 340,
+      "limite": 350
+    },
+    {
+      "tick": 9561,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 2,
+      "limite": null
+    },
+    {
+      "tick": 10423,
+      "codigo": "VT_BAJO",
+      "prioridad": "M",
+      "estado": 0,
+      "valor": 426,
+      "limite": 360
+    },
+    {
+      "tick": 10723,
+      "codigo": "PAW_ALTA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 300,
+      "limite": 350
+    }
+  ],
+  "eventos": [
+    {
+      "evento": "caida_o2:0@65.53",
+      "nombre": "caida_o2",
+      "inicio_s": 65.53,
+      "fin_s": 95.53,
+      "limite_deteccion_s": 60,
+      "activaciones": [
+        {
+          "tick": 6556,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        }
+      ],
+      "recuperaciones": [
+        {
+          "tick": 9561,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        }
+      ],
+      "demora_s": 0.03
+    },
+    {
+      "evento": "aumento_r:5@60.21",
+      "nombre": "aumento_r",
+      "inicio_s": 60.21,
+      "fin_s": 100.21000000000001,
+      "limite_deteccion_s": 60,
+      "activaciones": [
+        {
+          "tick": 6823,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 340,
+          "limite": 350
+        }
+      ],
+      "recuperaciones": [
+        {
+          "tick": 10723,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 300,
+          "limite": 350
+        }
+      ],
+      "demora_s": 8.02
+    }
+  ],
+  "vt_bajo_por_resistencia": [
+    {
+      "activacion": 6523,
+      "evento": "aumento_r:5@60.21",
+      "ticks_bajos": [
+        6223,
+        6523
+      ],
+      "vte_bajos_ml": [
+        299,
+        306
+      ],
+      "cortes_efectivos": [],
+      "evidencia_corte": "L PAW_ALTA (dos cortes)",
+      "confirmacion_paw_alta": 6823,
+      "resolucion": 10423,
+      "ticks_buenos": [
+        10123,
+        10423
+      ],
+      "vte_buenos_ml": [
+        394,
+        426
+      ]
+    }
+  ],
+  "errores": [],
+  "advertencias": [
+    "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+  ],
+  "firmware": "0.12.4-vol",
+  "semilla": 4,
+  "tipo": "FUNCIONAL_SIN_CALIFICACION_TEMPORAL",
+  "validacion_temporal_oficial": false,
+  "ticks": 18000,
+  "respuestas_a": 18000,
+  "respuestas_sobre100ms": 0,
+  "tiempo_pc_s": 3.84
+}

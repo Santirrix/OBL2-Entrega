@@ -1,0 +1,26 @@
+{
+  "fecha": "2026-11-26",
+  "base": "firmware-0.12.4",
+  "commit": "5446d5cad6b6ccf401b5f140d227d8a293f95376",
+  "tests_sin_placa": {
+    "ejecutados": 39,
+    "fallos": 0,
+    "errores": 0,
+    "resultado": "OK"
+  },
+  "transporte_prueba": "USB/reloj simulados; apertura de serial.Serial sustituida en test de CLI",
+  "casos_destacados": [
+    "Solo una apertura COM",
+    "COM_FALLA permitida y registrada",
+    "Reinicio normal con buzzer COM no suplanta WATCHDOG",
+    "WATCHDOG viejo o anterior a nueva H rechazado",
+    "Buzzer=1 exigido en dos sesiones"
+  ],
+  "firmware_modificado_en_repo_usuario": false,
+  "fuentes_mcu_en_zip": false,
+  "codigo_avr_nuevo": false,
+  "watchdog_fisico": "PENDIENTE DE EJECUTAR",
+  "sonido_y_causalidad_exclusiva_buzzer": "PENDIENTES",
+  "uart_y_plazos_banco": "PENDIENTES",
+  "python": "3.13.17"
+}

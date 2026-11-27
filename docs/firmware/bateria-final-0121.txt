@@ -1,0 +1,148 @@
+BATERIA FINAL AUTOMATIZADA PARA 0.12.1-TWI
+========================================
+
+Extraer este ZIP en la raiz de OBL2-Entrega. Agrega pruebas y este documento.
+No reemplaza el firmware, sus constantes, el perfil activo ni la configuracion
+de Wokwi. No hace falta volver a compilar para Uno ni cargar otro HEX.
+
+REQUISITOS
+Python 3, g++ de MSYS2 UCRT64 y Node.js, ya usados en las pruebas anteriores.
+Ejecutar desde la raiz del repo. No necesita placa, puerto COM ni simulador
+abierto. Utiliza el sketch real compilado para escritorio y el banco docente.
+
+EJECUTAR DESDE POWERSHELL
+
+Set-Location -LiteralPath "C:\Users\agust\OneDrive\Documents\ORT\Ingenieria Biomedica\OBL2-Entrega"
+$env:Path = "C:\msys64\ucrt64\bin;C:\Program Files\nodejs;$env:Path"
+$rFinal = Join-Path "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs" ("bateria0121_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+$vcdFinal = Join-Path (Get-Location) "resultados\clinico0121_21s_20261125_121603\clinico012.vcd"
+Write-Host "Resultados: $rFinal"
+python .\firmware\tests\bateria_final.py --repo . --salida "$rFinal" --semilla 3 --vcd-clinico "$vcdFinal"
+$codigoBateria = $LASTEXITCODE
+Get-Content -LiteralPath "$rFinal\LEER_RESULTADO.txt"
+Write-Host "Codigo de salida: $codigoBateria"
+
+El VCD indicado es la captura de 21s ya aprobada de la 0.12.1. El ejecutor
+vuelve a decodificarla: no toma el ok de un JSON como prueba suficiente.
+Si moviste el VCD, corregi solo $vcdFinal. Para ejecutar exclusivamente las
+pruebas de escritorio se puede omitir --vcd-clinico y su argumento; el resumen
+indicara que Wokwi no fue incluido. No cambiar esos argumentos al continuar.
+
+SI WINDOWS BLOQUEA UN EXE O SE INTERRUMPE LA EJECUCION
+
+No volver a asignar $rFinal ni crear otra carpeta. En la misma terminal:
+
+python .\firmware\tests\bateria_final.py --repo . --salida "$rFinal" --semilla 3 --vcd-clinico "$vcdFinal" --continuar
+$codigoBateria = $LASTEXITCODE
+Get-Content -LiteralPath "$rFinal\LEER_RESULTADO.txt"
+Write-Host "Codigo de salida: $codigoBateria"
+
+Si cerraste la terminal, restaurar $rFinal con la ruta que imprimio el primer
+comando, $vcdFinal y el PATH. --continuar verifica fuentes, argumentos y hashes
+de evidencias. Reutiliza compilaciones aprobadas, incluido el mismo binario
+bloqueado. Conserva los intentos incompletos; no omite ni aprueba un fallo.
+No modifica la politica de Application Control. Si el bloqueo persiste,
+conservar el error y resolver esa restriccion en el entorno antes de seguir.
+
+QUE EJECUTA
+
+1. Diez pruebas del propio ejecutor: limites de deteccion, recuperacion completa,
+   rechazo de alarmas previas/tardias, encadenamiento LIFO, identidad de fuentes,
+   ZIP sin perdida y continuacion que conserva el binario y la evidencia fallida.
+2. Diez ejecutables C++ de unidades actuales: reglas de alarmas del PDF, R2/R6,
+   secuenciador, PAW_ALTA, VT_ALTO, VT_BAJO, alimentacion, protecciones del equipo,
+   capa ADC/SDP y formateador serie. Las antiguas pruebas previas al cambio de API
+   de la 0.10.4 no se ejecutan como si fueran compatibles con la API actual.
+3. Modo clinico 5/5: normal, perdida/recuperacion de SDP, hueco de calendario,
+   adquisicion lenta y perdida/recuperacion del enlace. Incluye D2 y salidas seguras.
+4. UART3: parametros 8/8, codec/CRC, observador externo y negativo, T/R/L/E/P y
+   campos vacios; catorce regresiones de alarmas y R2/R6.
+5. VCD clinico Wokwi, si se indica: D2, I2C/CRC, salidas y recuperacion.
+6. Matriz del banco original: 34 corridas de 300s cada una, semilla 3.
+
+Control sin fallas (parametros: VT, FRx10, IEx10, PEEPx10, Plimx10, FiO2):
+  sano:           400 200 20 150 350 100
+  sdra:           300 200 20 100 350  60
+  epoc:           400 120 30  50 350  40
+  adicional1:     400 160 20  80 350  50; R=7,  C=35
+  adicional2:     400 120 30  50 350  80; R=18, C=45
+  adicional3:     400 200 20 100 350  21; R=3,  C=80
+  limite_presion: 400 200 20 150 350 100; paciente SDRA
+
+Fallas: en sano, SDRA y EPOC se prueban fuga R=20, desconexion, aumento R x5,
+caida O2 a 0bar, caida aire a 0bar y falla de alimentacion. Se agregan fuga R=10,
+aumento R x10 y una cadena aumento R + caida O2 por escenario. Cada evento se
+revierte a los 30s; en la cadena se revierte el ultimo primero, como en el banco.
+Los instantes varian y quedan registrados. No constituye un barrido exhaustivo
+de todos los instantes de las fases respiratorias.
+
+CRITERIOS Y RESULTADO
+
+- FIN y todos los ticks, cero tramas invalidas, atrasadas, reinicios y plazos
+  vencidos en este ensayo de escritorio; T >=24Hz, ticks ordenados y sin duplicados.
+- Parametros P exactamente iguales a los del caso; H de ingenieria 0.11-proto.
+  Ese nombre historico se mantiene en la 0.12.1: la release se identifica tambien
+  por VERSION_CLINICA y el manifiesto SHA256 de las fuentes, no solo por H.
+- Presion real maxima <= Plim en todos los ticks, sin descontar tolerancias.
+- En los seis casos normales: tras cinco ciclos iniciales, VT real +/-10mL y
+  FiO2 real de los ultimos cinco ciclos +/-3 puntos porcentuales. Son los criterios
+  adoptados para esta matriz, no una aprobacion general de la consigna.
+- Precision de VTe, pico y meseta por ciclo en los seis casos normales, reutilizando
+  el verificador: VTe <=4+15% del VT real; presiones <=2+4% de la referencia.
+  El descarte inicial y la referencia de meseta quedan detallados en precision.csv.
+- En limite_presion se exige PAW_ALTA y se exceptua el objetivo de VT: proteger
+  la presion puede impedir alcanzar el volumen. No se exceptua el limite de presion.
+- Cada falla debe producir una activacion nueva entre su inicio y su fin,
+  en <=3s para desconexion y <=60s para las otras; las alarmas activadas deben
+  resolver en <=60s tras revertir el evento. No acredita una alarma ya activa.
+- Se registran alarmas iniciales y se rechazan las no explicadas por el escenario
+  despues de la estabilizacion, segun los codigos esperados del banco. Tambien se
+  rechazan alarmas aun activas al cierre, salvo PAW_ALTA en limite_presion.
+
+Codigos de salida:
+  0 = APROBADO para el alcance ejecutado, con al menos 300s por caso.
+  1 = INCOMPLETA: error de ejecucion, bloqueo, dependencia o regresion interrumpida.
+  2 = NO CUMPLE: matriz completa con criterios incumplidos; o PARCIAL si se eligio
+      --duracion menor que 300 (minimo admitido 170). No confundirlo con un bloqueo.
+
+Al completar NO CUMPLE, --continuar no vuelve a ejecutar las corridas fallidas
+como si no existieran. Tras corregir fuentes se requiere una carpeta nueva.
+
+EVIDENCIAS Y ESPACIO
+
+LEER_RESULTADO.txt: resumen que podes revisar y enviar sin adjuntar todo.
+resumen_bateria.json: criterios por caso, errores, metricas y pendientes.
+continuacion_bateria.json: fuentes, argumentos, hashes y pasos completados.
+fuentes/: copia aislada de los insumos para reproducir el ensayo.
+prueba02_*/captura_001.zip: los cuatro archivos originales del banco (JSONL,
+muestras CSV, ciclos CSV e informe TXT), mas precision y resultado del caso.
+Cada ZIP se comprueba por CRC y SHA256 antes de retirar solo los temporales
+generados para ese intento. No borra ni comprime capturas anteriores del repo.
+Los intentos incompletos se conservan. No borrar fuentes, diarios ni binarios
+si se desea usar --continuar.
+
+Los comandos guardan las evidencias fuera de OneDrive para no ocupar su cuota.
+La ruta se imprime al comenzar; despues podes guardar en Git los resumenes y
+los ZIP que decidas conservar.
+
+Tiempo orientativo: 5 a 15min de PC, segun equipo y bloqueos. Son 10.200s
+simulados en modo rapido, no 170min de espera real. Prever unos 100-150MB libres.
+
+ALCANCE Y PENDIENTES
+
+Por defecto prueba el juego activo, actualmente prueba02, con las constantes
+exactas del firmware. No recalibra ni instala constantes para lograr un aprobado.
+Para --juegos lote01 prueba02 se requieren headers ADC vigentes de ambos juegos.
+En este repo no hay una calibracion O2 ADC guardada para lote01; su antigua
+O2_GANANCIA no es intercambiable con O2_ADC_GANANCIA. Esa segunda matriz queda
+pendiente hasta generar y validar esa calibracion.
+
+Esta bateria no cierra la integracion con la aplicacion real de procesamiento,
+las pruebas electricas ni el plazo oficial en Arduino Uno fisico. Tampoco prueba
+la equivalencia con el banco en tiempo real ni variantes de evaluacion futuras.
+El reloj simulado del host C++ no mide el tiempo real del MCU. El VCD comprueba
+el fixture clinico de Wokwi, que no es un modelo de pulmon.
+
+Consultar bateria-final-0121-validacion.txt para el resultado obtenido al
+preparar el paquete. Los criterios incumplidos se conservan: no bajar umbrales
+ni ampliar plazos para convertirlos en APROBADO.

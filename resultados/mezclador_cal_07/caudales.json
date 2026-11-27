@@ -1,0 +1,75 @@
+{
+  "origen": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\mezclador_cal_07\\muestras_2026-11-19_082716_sano.csv",
+  "volumen_reservorio_l": 1.0,
+  "cero_pres_mv": 175.725,
+  "pres_max_bar": 0.7785055555555556,
+  "pulsos": [
+    {
+      "gas": "aire",
+      "tick_inicio": 252,
+      "ticks_abierto": 5,
+      "pres_inicial_bar": 0.40548333333333336,
+      "pres_final_bar": 0.46899444444444444,
+      "subida_bar_tick": 0.012702222222222215,
+      "caudal_lmin": 75.21671190064967
+    },
+    {
+      "gas": "aire",
+      "tick_inicio": 277,
+      "ticks_abierto": 5,
+      "pres_inicial_bar": 0.46881666666666666,
+      "pres_final_bar": 0.5324166666666666,
+      "subida_bar_tick": 0.012719999999999999,
+      "caudal_lmin": 75.32198371576608
+    },
+    {
+      "gas": "aire",
+      "tick_inicio": 302,
+      "ticks_abierto": 5,
+      "pres_inicial_bar": 0.5325500000000001,
+      "pres_final_bar": 0.5961500000000001,
+      "subida_bar_tick": 0.012719999999999999,
+      "caudal_lmin": 75.32198371576608
+    },
+    {
+      "gas": "o2",
+      "tick_inicio": 327,
+      "ticks_abierto": 5,
+      "pres_inicial_bar": 0.5956611111111111,
+      "pres_final_bar": 0.6558388888888889,
+      "subida_bar_tick": 0.012035555555555555,
+      "caudal_lmin": 71.26901883378567
+    },
+    {
+      "gas": "o2",
+      "tick_inicio": 352,
+      "ticks_abierto": 5,
+      "pres_inicial_bar": 0.6555722222222222,
+      "pres_final_bar": 0.7158833333333334,
+      "subida_bar_tick": 0.012062222222222242,
+      "caudal_lmin": 71.42692655646034
+    },
+    {
+      "gas": "o2",
+      "tick_inicio": 377,
+      "ticks_abierto": 5,
+      "pres_inicial_bar": 0.7161500000000001,
+      "pres_final_bar": 0.7764611111111112,
+      "subida_bar_tick": 0.012062222222222219,
+      "caudal_lmin": 71.4269265564602
+    }
+  ],
+  "condiciones": "Caudal equivalente a 1,01325 bar absolutos y la temperatura del ensayo.",
+  "aire": {
+    "caudal_lmin": 75.28689311072728,
+    "desviacion_lmin": 0.06077871079553985,
+    "dispersion_relativa_pct": 0.09321836401774282,
+    "subida_bar_tick": 0.01271407407407407
+  },
+  "o2": {
+    "caudal_lmin": 71.37429064890208,
+    "desviacion_lmin": 0.09116806619330567,
+    "dispersion_relativa_pct": 0.14749262536878102,
+    "subida_bar_tick": 0.012053333333333338
+  }
+}

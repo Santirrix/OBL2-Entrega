@@ -1,0 +1,188 @@
+{
+  "ok": true,
+  "control_sin_fallas": [
+    {
+      "caso": "sano",
+      "ticks": 30000,
+      "iguales": true
+    },
+    {
+      "caso": "sdra",
+      "ticks": 30000,
+      "iguales": true
+    },
+    {
+      "caso": "epoc",
+      "ticks": 30000,
+      "iguales": true
+    },
+    {
+      "caso": "adicional1",
+      "ticks": 30000,
+      "iguales": true
+    },
+    {
+      "caso": "adicional2",
+      "ticks": 30000,
+      "iguales": true
+    },
+    {
+      "caso": "adicional3",
+      "ticks": 30000,
+      "iguales": true
+    },
+    {
+      "caso": "limite_presion",
+      "ticks": 30000,
+      "iguales": true
+    }
+  ],
+  "receptor_wokwi_con_host": [
+    {
+      "ok": true,
+      "firmware": "0.12.3-gas",
+      "caso": "aire",
+      "parametros": [
+        300,
+        200,
+        20,
+        100,
+        350,
+        60
+      ],
+      "tipo": "FUNCIONAL_SIN_CALIFICACION_TEMPORAL",
+      "validacion_temporal_oficial": false,
+      "segundos_simulados": 110.0,
+      "ticks": 11000,
+      "semilla": 3,
+      "evento": [
+        {
+          "evento": "caida_aire:0@10.37",
+          "nombre": "caida_aire",
+          "inicio_s": 10.370000000000001,
+          "fin_s": 40.37,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 1049,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 4058,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "demora_s": 0.12
+        }
+      ],
+      "alarmas": [
+        {
+          "tick": 1049,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 4058,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        }
+      ],
+      "recuperacion_gas_s": 0.21000000000000085,
+      "pico_max_cmh2o": 33.315,
+      "error_fio2_final_max_pp": 0.3999999999999986,
+      "latencia_pc_mediana_ms": 0.04,
+      "respuestas_sobre100ms": 0,
+      "tiempo_pc_s": 2.1,
+      "errores": []
+    },
+    {
+      "ok": true,
+      "firmware": "0.12.3-gas",
+      "caso": "o2",
+      "parametros": [
+        300,
+        200,
+        20,
+        100,
+        350,
+        60
+      ],
+      "tipo": "FUNCIONAL_SIN_CALIFICACION_TEMPORAL",
+      "validacion_temporal_oficial": false,
+      "segundos_simulados": 110.0,
+      "ticks": 11000,
+      "semilla": 3,
+      "evento": [
+        {
+          "evento": "caida_o2:0@10.37",
+          "nombre": "caida_o2",
+          "inicio_s": 10.370000000000001,
+          "fin_s": 40.37,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 1048,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 4060,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "demora_s": 0.11
+        }
+      ],
+      "alarmas": [
+        {
+          "tick": 1048,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 4060,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        }
+      ],
+      "recuperacion_gas_s": 0.23000000000000398,
+      "pico_max_cmh2o": 33.166,
+      "error_fio2_final_max_pp": 0.5,
+      "latencia_pc_mediana_ms": 0.04,
+      "respuestas_sobre100ms": 0,
+      "tiempo_pc_s": 2.18,
+      "errores": []
+    }
+  ]
+}

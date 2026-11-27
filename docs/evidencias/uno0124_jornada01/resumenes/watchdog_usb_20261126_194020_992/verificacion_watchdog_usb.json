@@ -1,0 +1,35 @@
+{
+  "ok_usb": true,
+  "firmware": "0.12.4-vol",
+  "alcance": "Watchdog USB sin receptor UART; aceptaci\u00f3n parcial",
+  "pendientes": [
+    "Sonido real y nivel el\u00e9ctrico de D7: observaci\u00f3n del operador",
+    "Aislar el buzzer de COM_FALLA sin receptor de heartbeat",
+    "Bit watchdog de estado UART y enlace el\u00e9ctrico RX/TX D8/D9",
+    "Recepci\u00f3n UART simult\u00e1nea, heartbeat y recuperaci\u00f3n del enlace",
+    "Plazos oficiales y control: ejecutar despu\u00e9s el banco original"
+  ],
+  "errores": [],
+  "configuracion_sha256": {
+    "configuracion.h": "84ebba861605477cd994788c4532885052d6cba00e9111e17f75516136677359",
+    "configuracion.cpp": "3db2b5b38d20b83099a38b96b6c0abdb00b6ce42d9176aded857e987d5bf38bc",
+    "calibracion_sensores.h": "16f8529f7d85d3ea008f27eabcc95d83fffa1430b7930ebc1e8a26eb140176ef",
+    "calibracion_o2_adc.h": "c304ea9829fb2ce138696a66594acae656cdc0be8b0c49f14cdab04d2430e434"
+  },
+  "apertura_usb": 1,
+  "reinicio_automatico": true,
+  "eventos_watchdog": 1,
+  "muestras_antes": 51,
+  "buzzer_antes": {
+    "0": 51
+  },
+  "muestras_buzzer1_despues": 20,
+  "sesiones_buzzer_persistente": 2,
+  "com_falla_esperable": true,
+  "com_falla_observada": [],
+  "causalidad_exclusiva_buzzer_watchdog": "NO EVALUADA: COM_FALLA puede activar el buzzer",
+  "watchdog_uart_persistente": null,
+  "demora_pc_a50_hasta_p_post_reinicio_s": 2.8093,
+  "nota_tiempo": "Incluye USB, bootloader y K/P; no mide tiempo exacto del watchdog MCU",
+  "ruido_boot": []
+}

@@ -1,0 +1,23 @@
+{
+  "estado": "CON INCIDENCIAS; NO CERRAR",
+  "codigo": 2,
+  "errores": [],
+  "plazos_vencidos": 88,
+  "a_atrasadas": 88,
+  "a_aplicadas_con_llegada_pc_tardia": 0,
+  "invalidas": 0,
+  "reinicios": 0,
+  "pico_max_cmh2o": 35.245,
+  "ciclos_evaluados": 0,
+  "vt_fuera": [],
+  "incidencias": [
+    "Objetivo de esta verificaci\u00f3n corta: cero \u00f3rdenes retenidas",
+    "Alarma sin falla programada: {'tick': 221, 'codigo': 'GAS_FALLA', 'prioridad': 'A', 'estado': 1, 'valor': 1, 'limite': None}",
+    "Alarma sin falla programada: {'tick': 1711, 'codigo': 'GAS_FALLA', 'prioridad': 'A', 'estado': 1, 'valor': 1, 'limite': None}",
+    "Alarma sin falla programada: {'tick': 2637, 'codigo': 'GAS_FALLA', 'prioridad': 'A', 'estado': 1, 'valor': 2, 'limite': None}",
+    "Presi\u00f3n pico real supera Plim"
+  ],
+  "observaciones": [
+    "Ensayo corto de transporte; no cierra las pruebas de300s ni las alarmas pendientes"
+  ]
+}

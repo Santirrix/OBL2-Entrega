@@ -1,0 +1,81 @@
+{
+  "fecha": "2026-11-26",
+  "version": "0.12.4-vol",
+  "estado": "CONGELADO_FUNCIONAL_PARA_INTEGRACION",
+  "escritorio_usuario": {
+    "3": {
+      "aprobados": 34,
+      "casos": 34,
+      "unidades": 13,
+      "clinico": "5/5",
+      "enlace": "8/8",
+      "regresiones": "14/14",
+      "duracion_por_caso_s": 300
+    },
+    "4": {
+      "aprobados": 34,
+      "casos": 34,
+      "unidades": 13,
+      "clinico": "5/5",
+      "enlace": "8/8",
+      "regresiones": "14/14",
+      "duracion_por_caso_s": 300
+    }
+  },
+  "capturas_completas_seleccionadas": 5,
+  "capturas_originales_indexadas": 68,
+  "bytes_capturas_originales": 157055597,
+  "compilacion_usuario": {
+    "fuente": "Resultado de Arduino IDE comunicado por el usuario el25/11/2026",
+    "firmware": "0.12.4-vol",
+    "perfil": "banco/SDRA",
+    "placa": "Arduino Uno (OBL2 compacto)",
+    "flash_bytes": 31918,
+    "limite_flash_bytes": 32256,
+    "margen_flash_bytes": 338,
+    "sram_global_bytes": 1301,
+    "sram_libre_estatica_bytes": 747,
+    "hex_incluido": false
+  },
+  "wokwi_0124": [
+    {
+      "origen": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\wokwi_vol0124_pc2_20261125_235013",
+      "ok": false,
+      "ticks": 4274,
+      "errores": [
+        "Sin A4274 en ventana funcional de10.0s; no se avanza el modelo"
+      ]
+    },
+    {
+      "origen": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\wokwi_volumen0124_adicional2_20261125_224034",
+      "ok": false,
+      "ticks": 5321,
+      "errores": [
+        "Sin A5321 en ventana funcional de2s; no se avanza el modelo",
+        "No completo FIN y todos los ticks solicitados",
+        "T menor a 24Hz o con ticks duplicados/fuera de orden",
+        "FiO2 real final fuera de +/-3 puntos porcentuales",
+        "Se requiere exactamente una A confirmada por S"
+      ]
+    },
+    {
+      "origen": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\wokwi_volumen0124_adicional2_20261125_225534",
+      "ok": false,
+      "ticks": 4472,
+      "errores": [
+        "Sin A4472 en ventana funcional de2s; no se avanza el modelo",
+        "No completo FIN y todos los ticks solicitados",
+        "T menor a 24Hz o con ticks duplicados/fuera de orden",
+        "FiO2 real final fuera de +/-3 puntos porcentuales",
+        "Se requiere exactamente una A confirmada por S"
+      ]
+    }
+  ],
+  "validacion_temporal_oficial": false,
+  "pendientes": [
+    "Integracion Arduino/RPi y aplicacion real",
+    "Aceptacion temporal y electrica con Uno",
+    "Control con segundo juego recalibrado",
+    "Clon limpio e informe/evidencias finales"
+  ]
+}

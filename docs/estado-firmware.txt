@@ -1,0 +1,21 @@
+ESTADO DEL FIRMWARE - 26/11/2026
+
+Version congelada funcionalmente:0.12.4-vol.
+Acta:docs/avances/congelamiento-firmware-0124-2026-11-26.md
+Evidencias:docs/evidencias/congelamiento0124/
+
+Escritorio usuario:34/34 semilla3 y34/34 semilla4, prueba02,300s por caso.
+En cada bateria:13 unitarias,5 clinicas,8 enlace,14 regresiones aprobadas.
+Compilacion Uno OBL2 compacto, banco/SDRA:31918 flash;1301 SRAM global.
+
+Wokwi0.12.4:ensayos largos incompletos por ausencia de A; no aprobados.
+Ultimos ensayos de GAS/O2 aprobados por usuario en Wokwi:0.12.3-gas.
+Modo clinico autonomo:simulacion aprobada desde0.12.1; regresiones conservadas.
+
+Pendiente:integracion con la aplicacion real de procesamiento, prueba temporal
+y electrica con Uno fisico, control con otro juego recalibrado y entrega
+reproducible desde clon limpio. No se declara el proyecto completo.
+
+Contrato implementado:protocolo-procesamiento-v3.txt.
+Perfil a guardar en Git:clinico normal,MODO_INGENIERIA=0 y parametros
+400/200/20/150/350/100. Los preparadores generan los perfiles de banco.

@@ -1,0 +1,51 @@
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.9.11-com
+Modo: prueba   Juego de sensores: prueba02   Fin: FIN
+Escenario: sano – Adulto sin patología pulmonar, sedado; hombre, 175 cm, peso ideal 70.6 kg
+Simulado: 300.0 s de 300 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 400 mL, f 20 rpm, I:E 1:2, PEEP 15 cmH2O, límite 35 cmH2O, FiO2 100 %
+
+VENTILACIÓN (se descartan los primeros 5 ciclos; detalle en ciclos_2026-11-23_122234_sano.csv)
+  Antes de los eventos: 15 ciclos
+    Volumen corriente real: 401.4 mL (ajustado 400 mL), error medio 0.3 %, error máximo 0.8 %
+    Presión pico real: media 30.0 cmH2O, máxima 30.4 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 23.4 cmH2O
+    PEEP real: 15.1 cmH2O (ajustada 15), auto-PEEP media 0.1 cmH2O
+    FiO2 real: 96.0 % (ajustada 100 %)
+    Vte informado por el firmware vs. volumen real: error medio 1.7 %
+  desde caida_o2@60: 10 ciclos
+    Volumen corriente real: 400.9 mL (ajustado 400 mL), error medio 0.2 %, error máximo 1.7 %
+    Presión pico real: media 29.7 cmH2O, máxima 30.1 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 23.3 cmH2O
+    PEEP real: 15.1 cmH2O (ajustada 15), auto-PEEP media 0.1 cmH2O
+    FiO2 real: 51.5 % (ajustada 100 %)
+    Vte informado por el firmware vs. volumen real: error medio 1.4 %
+  desde fin_evento@90 (se revierte caida_o2): 69 ciclos
+    Volumen corriente real: 400.0 mL (ajustado 400 mL), error medio -0.0 %, error máximo -2.6 %
+    Presión pico real: media 30.0 cmH2O, máxima 30.5 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 23.3 cmH2O
+    PEEP real: 15.1 cmH2O (ajustada 15), auto-PEEP media 0.1 cmH2O
+    FiO2 real: 95.1 % (ajustada 100 %)
+    Vte informado por el firmware vs. volumen real: error medio 1.7 %
+
+OXÍGENO Y CONSUMO DE GASES
+  Tiempo hasta FiO2 estable (±3 % durante 30 s): 130 s
+  Consumo medio: aire 0.9 L/min, oxígeno 7.8 L/min
+
+ALARMAS
+  Respuesta a los eventos:
+    caida_o2@60: GAS_FALLA (prioridad A) a los 0.7 s del evento. [OK]
+      Al revertirse el evento, GAS_FALLA se resolvió a los 0.8 s.
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 0 de 30000 ticks = 0.0 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 0   Reinicios del firmware: 0
+  Telemetría (T): 25.0 por segundo (mínimo 24)   Resúmenes (R): 99   Alarmas (L): 4   Eventos técnicos (E): 1
+    t = 0.0 s  REINICIO  inicio firmware
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.

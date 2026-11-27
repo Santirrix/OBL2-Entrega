@@ -1,0 +1,140 @@
+PAW_BAJA - 0.12.2-PAW
+====================
+
+Parche sobre0.12.1 y la bateria final ya instalada. Extraer en la raiz del repo.
+Conserva calibraciones y no incluye wokwi.toml ni diagram.json.
+
+CAMBIO
+El contador de50 ticks cerrada se reiniciaba con los pulsos R6. La otra regla
+se comprobaba al final de la respiracion: la desconexion podia demorar5.77s.
+Se conservan ambas y se agrega un respaldo de200 muestras consecutivas validas
+(2s a10ms). Se arma con Paw<PEEP-3 y se cancela al recuperar Paw>=PEEP-1.
+Los picos pequenos de R6 no acreditan recuperacion. Cruza el comienzo de otra
+respiracion, pero se reinicia ante discontinuidad, dato no finito o cambio de
+referencia de PEEP. La resolucion continua exigiendo2 respiraciones buenas.
+Mantiene las inhibiciones de alarmas secundarias y la inhibicion R6 posterior.
+La referencia menor durante2 respiraciones tras cambiar PEEP sigue vigente.
+
+La emision de transiciones se comparte para reducir flash. No se modifica el
+predictor, Plim, reservorio, rampa espiratoria, salidas, watchdog, UART ni R2/R6.
+La presentacion H y el evento clinico ahora identifican0.12.2-paw.
+
+VALIDACION PREVIA
+- Banco:22/22, de170s, prueba02/semilla3. Siete casos de control y15 desconexiones
+  (cinco momentos en cada uno de sano, SDRA y EPOC): todas detectadas en2.0s y
+  recuperadas. Precision de VTe/pico/meseta aprobada en los seis casos normales.
+- Unidades C++11/11; clinico5/5; enlace8/8; regresiones14/14.
+- Se comparan66 fuentes protegidas con0.12.1, permitiendo en control.cpp solo
+  el nuevo argumento de continuidad del detector.
+- Replay de los siete controles y una aspiracion R6: mismas A/T/R/L/E/P/D que
+  la referencia, salvo H. No se altero el comportamiento normal ni el predictor.
+- Compilacion del usuario para Uno compacto, banco/EPOC:32110bytes flash y
+  1300bytes SRAM globales. Margen flash146; SRAM para pila/locales748bytes.
+- El HEX y el ELF incluidos son esa compilacion. Coinciden los segmentos ELF
+  y HEX y69 C++/cabeceras copiadas por el IDE. Se guardan SHA256 de70 fuentes.
+- El receptor del ensayo Wokwi se probo con el transporte host en los tres
+  escenarios. La ejecucion AVR de Wokwi la realiza el usuario con los pasos
+  siguientes; no se presenta como ya aprobada.
+
+1. ESCRITORIO
+
+Detener Wokwi. Extraer el ZIP final sobre el repo. Desde su raiz, PowerShell:
+
+$env:Path = "C:\msys64\ucrt64\bin;C:\Program Files\nodejs;$env:Path"
+python .\calibracion\preparar_desconexion.py --repo . --perfil clinico
+$rPaw = Join-Path "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs" ("paw0122_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+python .\firmware\tests\bateria_final.py --repo . --salida "$rPaw" --grupo desconexion --duracion 170 --semilla 3
+$codigoPaw = $LASTEXITCODE
+Get-Content "$rPaw\LEER_RESULTADO.txt"
+Write-Host "Codigo de salida: $codigoPaw"
+
+El respaldo de parametros fue creado al preparar el primer parche de banco.
+Restaurar clinico antes de esta prueba deja los valores normales que requieren
+los vectores de regresion. Las compilaciones de escritorio seleccionan ambos
+backends por flags; no recompilan el HEX ni cambian el perfil de tus fuentes.
+
+Revisar: APROBADO, banco22/22, unidades11/11, clinico5/5, enlace8/8,
+regresiones14/14, criterios incumplidos0 y codigo0.
+Tiempo orientativo:3-7min. Las evidencias quedan fuera de OneDrive, en ZIP
+verificados por CRC y SHA256. Para compartir alcanza LEER_RESULTADO.txt.
+
+Si Application Control bloquea un ejecutable, conservar $rPaw y repetir SOLO:
+
+python .\firmware\tests\bateria_final.py --repo . --salida "$rPaw" --grupo desconexion --duracion 170 --semilla 3 --continuar
+Get-Content "$rPaw\LEER_RESULTADO.txt"
+
+No cambiar el perfil/parametros mientras se completa esta bateria. --continuar
+reutiliza compilaciones y conserva el mismo binario; no omite el paso bloqueado.
+Codigo1 es ejecucion incompleta;2 es criterio incumplido. Conservar sus registros.
+
+2. WOKWI - PRIMERO EPOC
+
+Este fue el caso de mayor demora. Conserva el circuito y receptor normal que
+ya estaban funcionando con0.12.1. No requiere agregar componentes.
+El HEX incluido es de INGENIERIA/BANCO, con400mL,12rpm,I:E1:3,PEEP5,Plim35 y40%O2.
+No es el HEX del modo clinico autonomo.
+
+Con la simulacion detenida, desde la raiz del repo:
+
+python .\calibracion\preparar_desconexion.py --repo . --perfil banco --escenario epoc
+python .\calibracion\instalar_hex_banco.py --repo . --precompilado
+
+El instalador comprueba los SHA de fuentes/calibraciones, la version, el limite
+real de32256bytes y los checksums del HEX. Copia HEX/ELF a las rutas existentes.
+No cambia ninguna ruta de wokwi.toml. Si el precompilado es incompatible,
+detenerse y leer el archivo indicado; no ignorar el error ni cambiar constantes.
+Para EPOC no hace falta repetir la compilacion que acaba de entrar en el Uno.
+
+En VS Code, iniciar Wokwi normalmente. Mantener la simulacion visible y el PC
+activo. Cerrar el Monitor Serie y otros scripts que ocupen el puerto4000.
+Abrir PowerShell y ejecutar:
+
+$rWokwiPaw = Join-Path "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs" ("wokwi_paw0122_epoc_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+python .\firmware\simulacion\probar_desconexion_wokwi.py --repo . --puerto rfc2217://localhost:4000 --escenario epoc --salida "$rWokwiPaw"
+$codigoWokwiPaw = $LASTEXITCODE
+Get-Content "$rWokwiPaw\LEER_RESULTADO.txt"
+Write-Host "Codigo de salida: $codigoWokwiPaw"
+
+Simula32s: desconecta en10.37s y reconecta en15.37s. Son3200 S/A; puede llevar
+4-8min de PC por la velocidad del enlace de Wokwi. No requiere capturar VCD.
+Revisar: APROBADO, demora_s<=3.0, recuperacion=[1,0], ticks3200/3200,
+pico<=35cmH2O, errores[] y codigo0. Se rechazan HEX anteriores por su H.
+Conservar los cuatro archivos del banco y verificacion_desconexion_wokwi.json.
+Si se interrumpe, detener/reiniciar Wokwi y ejecutar con una carpeta nueva.
+
+Este ensayo espera A de manera sincronizada hasta2s de PC, registra respuestas
+sobre100ms y no avanza el modelo sin A. La demora de la alarma se calcula con
+ticks de10ms del banco. No certifica el plazo oficial del enlace ni el tiempo
+fisico del Uno. Las pruebas fisicas siguen pendientes.
+
+3. WOKWI - SDRA Y SANO
+
+El banco de escritorio ya cubre ambos en cinco momentos del ciclo. Para
+confirmarlos tambien en AVR de Wokwi, repetir este procedimiento por escenario:
+
+python .\calibracion\preparar_desconexion.py --repo . --perfil banco --escenario sdra
+
+Compilar con Arduino Uno (OBL2 compacto) y usar Sketch/Programa -> Exportar
+binarios compilados. El archivo debe quedar en firmware/firmware_base; elegir
+el HEX sin bootloader. Luego:
+
+python .\calibracion\instalar_hex_banco.py --repo . --ultimo
+
+Detener/iniciar Wokwi y ejecutar el ensayo con --escenario sdra y salida nueva.
+Para sano usar --escenario sano al preparar Y al ensayar, recompilar/exportar
+e instalar --ultimo. El precompilado entregado corresponde solo a EPOC.
+Si el HEX esta en otro lugar, usar --hex "RUTA COMPLETA" en vez de --ultimo.
+
+4. AL TERMINAR
+
+python .\calibracion\preparar_desconexion.py --repo . --perfil clinico
+
+Restaura los parametros anteriores y MODO_INGENIERIA=0. Para ejecutar el modo
+autonomo, compilar ese perfil y usar instalar_hex_clinico.py con su HEX exportado.
+Restaurar las fuentes no sustituye automaticamente el HEX de banco ya instalado.
+La compilacion clinica de esta version no fue medida en esta preparacion;
+comprobar el resultado del IDE antes de cargarla.
+
+GAS_FALLA y FiO2 conservan los pendientes de la bateria0.12.1. Este cambio cierra
+el detector de desconexion dentro de los ensayos indicados; no cierra toda la
+bateria ni la integracion con la aplicacion real de procesamiento.

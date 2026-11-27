@@ -1,0 +1,126 @@
+{
+  "ok": false,
+  "estado": "NO CUMPLE",
+  "release": "0.12.1-twi",
+  "juegos": [
+    "prueba02"
+  ],
+  "semilla": 3,
+  "duracion_por_caso_s": 300,
+  "casos": 34,
+  "aprobados": 24,
+  "unidades": 10,
+  "clinico": "5/5",
+  "enlace": "8/8",
+  "regresiones": "14/14",
+  "errores": [
+    {
+      "juego": "prueba02",
+      "caso": "sano_desconexion",
+      "errores": [
+        "desconexion@60.37: sin activacion nueva dentro del evento y de 3s"
+      ]
+    },
+    {
+      "juego": "prueba02",
+      "caso": "sano_caida_o2",
+      "errores": [
+        "caida_o2:0@60: sin resolucion en los 60s siguientes a fin_evento",
+        "Alarmas sin causa esperada tras estabilizacion: [{'tick': 16139, 'codigo': 'FIO2_BAJA', 'prioridad': 'A', 'estado': 1, 'valor': 48, 'limite': 95}]"
+      ]
+    },
+    {
+      "juego": "prueba02",
+      "caso": "sano_encadenados",
+      "errores": [
+        "caida_o2:0@65.53: sin resolucion en los 60s siguientes a fin_evento",
+        "Alarmas sin causa esperada tras estabilizacion: [{'tick': 16729, 'codigo': 'FIO2_BAJA', 'prioridad': 'A', 'estado': 1, 'valor': 49, 'limite': 95}]"
+      ]
+    },
+    {
+      "juego": "prueba02",
+      "caso": "sdra_desconexion",
+      "errores": [
+        "desconexion@60.37: sin activacion nueva dentro del evento y de 3s"
+      ]
+    },
+    {
+      "juego": "prueba02",
+      "caso": "sdra_caida_o2",
+      "errores": [
+        "Alarmas sin causa esperada tras estabilizacion: [{'tick': 18443, 'codigo': 'FIO2_ALTA', 'prioridad': 'M', 'estado': 1, 'valor': 66, 'limite': 65}]"
+      ]
+    },
+    {
+      "juego": "prueba02",
+      "caso": "sdra_caida_aire",
+      "errores": [
+        "Alarmas sin causa esperada tras estabilizacion: [{'tick': 13145, 'codigo': 'FIO2_ALTA', 'prioridad': 'M', 'estado': 1, 'valor': 88, 'limite': 65}, {'tick': 18871, 'codigo': 'FIO2_BAJA', 'prioridad': 'A', 'estado': 1, 'valor': 54, 'limite': 55}]"
+      ]
+    },
+    {
+      "juego": "prueba02",
+      "caso": "sdra_encadenados",
+      "errores": [
+        "caida_o2:0@65.53: sin resolucion en los 60s siguientes a fin_evento",
+        "Alarmas sin causa esperada tras estabilizacion: [{'tick': 19735, 'codigo': 'FIO2_BAJA', 'prioridad': 'A', 'estado': 1, 'valor': 33, 'limite': 55}, {'tick': 25000, 'codigo': 'FIO2_ALTA', 'prioridad': 'M', 'estado': 1, 'valor': 66, 'limite': 65}]",
+        "Alarmas siguen activas al cierre: FIO2_ALTA"
+      ]
+    },
+    {
+      "juego": "prueba02",
+      "caso": "epoc_desconexion",
+      "errores": [
+        "desconexion@60.37: sin activacion nueva dentro del evento y de 3s"
+      ]
+    },
+    {
+      "juego": "prueba02",
+      "caso": "epoc_caida_aire",
+      "errores": [
+        "caida_aire:0@60.37: sin resolucion en los 60s siguientes a fin_evento",
+        "Alarmas sin causa esperada tras estabilizacion: [{'tick': 16138, 'codigo': 'FIO2_ALTA', 'prioridad': 'M', 'estado': 1, 'valor': 85, 'limite': 45}, {'tick': 23355, 'codigo': 'FIO2_BAJA', 'prioridad': 'A', 'estado': 1, 'valor': 34, 'limite': 35}]",
+        "Alarmas siguen activas al cierre: FIO2_BAJA"
+      ]
+    },
+    {
+      "juego": "prueba02",
+      "caso": "epoc_encadenados",
+      "errores": [
+        "caida_o2:0@65.53: sin resolucion en los 60s siguientes a fin_evento",
+        "Alarmas sin causa esperada tras estabilizacion: [{'tick': 16659, 'codigo': 'FIO2_BAJA', 'prioridad': 'A', 'estado': 1, 'valor': 26, 'limite': 35}]"
+      ]
+    }
+  ],
+  "pendientes": [
+    "Integracion con la aplicacion real de procesamiento",
+    "Plazo oficial y pruebas electricas en Arduino Uno fisico",
+    "Equivalencia con el banco en tiempo real y variantes de evaluacion no publicadas",
+    "Repetir matriz completa con el otro juego y su O2 ADC calibrada"
+  ],
+  "validacion_temporal_oficial": false,
+  "manifiesto_fuentes_sha256": "ab4acbfcc79d9431bfad2688ce587ca92cc5d0e9ff6dc7d2d06e6fd00c858643",
+  "auditoria_ejecutor": {
+    "ok": true,
+    "continuacion_sin_recompilar": true,
+    "binarios_conservados": 17,
+    "rechazo_evidencia_alterada": true,
+    "rechazo_argumentos_distintos": true,
+    "rechazo_salida_no_vacia": true,
+    "pruebas_oraculos": 10
+  },
+  "wokwi": {
+    "ok": true,
+    "firmware": "0.12.1-twi",
+    "duracion_vcd_s": 21.5122,
+    "telemetria": 516,
+    "resumenes": 6,
+    "errores": []
+  },
+  "fuentes_firmware_sin_modificar": 70,
+  "demora_desconexion_s": {
+    "sano": 3.79,
+    "sdra": 3.78,
+    "epoc": 5.77
+  }
+}

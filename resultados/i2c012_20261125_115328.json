@@ -1,0 +1,49 @@
+{
+  "diagnostico_completo": true,
+  "clasificacion": "sin_comando_SDP_completo",
+  "duracion_s": 3.3,
+  "comandos_3615": 0,
+  "lecturas": 0,
+  "lecturas_crc_validas": 0,
+  "direcciones_sin_ack": 0,
+  "transacciones": 0,
+  "primeras_transacciones": [],
+  "eventos_mcu": [
+    {
+      "tick": 0,
+      "codigo": "OTRO",
+      "texto": "CLINICO_10MS"
+    },
+    {
+      "tick": 0,
+      "codigo": "SENSOR_FALLA",
+      "texto": "ADC/O2"
+    },
+    {
+      "tick": 0,
+      "codigo": "REINICIO",
+      "texto": "boot"
+    },
+    {
+      "tick": 0,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 100,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 200,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 300,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    }
+  ],
+  "telemetria": 0
+}

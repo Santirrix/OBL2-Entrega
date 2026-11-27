@@ -1,0 +1,15 @@
+{
+  "revision_ensayo": "vol0124-pc2",
+  "firmware": "0.12.4-vol",
+  "fuentes_mcu_sin_cambios": 70,
+  "pruebas": {
+    "fragmentos_y_bytes_invalidos": "OK",
+    "timeout_sin_avance_ni_criterios_finales": "OK",
+    "demora_2_2s_sin_reenvio_30000_A": "OK",
+    "criterio_funcional_fallido_sigue_rechazado": "OK"
+  },
+  "origen_pruebas": "Escritorio con sketch real e inyecciones de transporte; no es una corrida Wokwi",
+  "ventana_pc_default_s": 2,
+  "ventana_pc_max_s": 10,
+  "validacion_temporal_oficial": false
+}

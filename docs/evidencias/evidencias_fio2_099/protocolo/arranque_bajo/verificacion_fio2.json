@@ -1,0 +1,96 @@
+{
+  "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-fio2\\validacion\\protocolo\\arranque_bajo\\captura_fio2.jsonl",
+  "ok": true,
+  "firmware": "0.9.9-fio2",
+  "muestras": 7800,
+  "habilitaciones": [
+    6000
+  ],
+  "supresiones_por_gas": [],
+  "esperadas": [
+    {
+      "tick": 7000,
+      "codigo": "FIO2_BAJA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 40,
+      "limite": 45
+    },
+    {
+      "tick": 7600,
+      "codigo": "FIO2_BAJA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 50,
+      "limite": 47
+    }
+  ],
+  "observadas": [
+    {
+      "tick": 7000,
+      "codigo": "FIO2_BAJA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 40,
+      "limite": 45
+    },
+    {
+      "tick": 7600,
+      "codigo": "FIO2_BAJA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 50,
+      "limite": 47
+    }
+  ],
+  "activas_finales": [
+    false,
+    false
+  ],
+  "comunicacion": {
+    "perfil": "estricto",
+    "ticks": 7800,
+    "plazos_vencidos": 0,
+    "a_atrasadas": 0,
+    "tramas_invalidas": 0,
+    "reinicios": 0,
+    "porcentaje_plazos_vencidos": 0.0,
+    "limite_porcentaje": 0
+  },
+  "advertencias": [],
+  "errores": [],
+  "caso": "arranque_bajo",
+  "max_bytes_tick": 147,
+  "gas": {
+    "ok": true,
+    "firmware": "0.9.9-fio2",
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-fio2\\validacion\\protocolo\\arranque_bajo\\captura_fio2.jsonl",
+    "estados_finales": [
+      0,
+      0
+    ],
+    "esperadas": [],
+    "observadas": [],
+    "bloqueos": [
+      0,
+      0
+    ],
+    "ticks_sondeo_bloqueada": [
+      0,
+      0
+    ],
+    "cambios_lineas": [],
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 7800,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": []
+  }
+}

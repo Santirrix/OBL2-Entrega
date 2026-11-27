@@ -1,0 +1,108 @@
+{
+  "estado": "DATOS_Y_HEARTBEAT_OBSERVADOS_CON_INCIDENCIAS_NO_APROBADO_COMPLETO",
+  "alcance": "Receptor de consola, no interfaz del companero. Banco30s EPOC; driver CP2102 operativo COM5.",
+  "fuentes": {
+    "banco_usb": "COM4",
+    "receptor_uart": "COM5",
+    "baud_uart": 38400,
+    "driver": "11.5.0.417",
+    "firmware": "0.12.4-vol"
+  },
+  "resultado_receptor": {
+    "S": 160,
+    "B": 160,
+    "T": 745,
+    "R": 5,
+    "L": 4,
+    "E": 1,
+    "P": 1,
+    "invalidas_crc_marcos": 0,
+    "ruido_bytes": 21,
+    "parcial_bytes": 0
+  },
+  "banco": {
+    "FIN": true,
+    "ticks": 3000,
+    "plazos_vencidos": 46,
+    "porcentaje": 1.5333333333333334,
+    "invalidas": 1,
+    "reinicios_contados": 1,
+    "T": 746,
+    "R": 5,
+    "pico_real": 34.356,
+    "Plim": 35
+  },
+  "comparacion": {
+    "T": {
+      "banco": 746,
+      "uart": 745,
+      "faltan_uart": [
+        {
+          "fase": "E",
+          "flujo_x10": -3,
+          "paw_x10": -1,
+          "tick": 264,
+          "volumen_ml": 0
+        }
+      ],
+      "extras_uart": []
+    },
+    "R": {
+      "banco": 5,
+      "uart": 5,
+      "faltan_uart": [],
+      "extras_uart": []
+    },
+    "L": {
+      "banco": 4,
+      "uart": 4,
+      "faltan_uart": [],
+      "extras_uart": []
+    },
+    "E": {
+      "banco": 1,
+      "uart": 1,
+      "faltan_uart": [],
+      "extras_uart": []
+    },
+    "P": {
+      "banco": 1,
+      "uart": 1,
+      "faltan_uart": [],
+      "extras_uart": []
+    }
+  },
+  "encabezado_danado": {
+    "tick": 264,
+    "offset": 3167,
+    "esperado_hex": "a603440f542c3236342c2d312c2d332c302c4578bb",
+    "recibido_hex": "4c03440f542c3236342c2d312c2d332c302c4578bb",
+    "causa": "No determinada; no atribuir al receptor del companero"
+  },
+  "COM_FALLA": {
+    "activa": 114,
+    "resuelta": 1115
+  },
+  "GAS_FALLA": {
+    "activa": 1347,
+    "resuelta": 1376
+  },
+  "arranque": "Fragmento H sin dolar en tick0 y H nueva en tick13; compatible con reset de apertura USB, no demostrado como fallo en regimen.",
+  "limitaciones": [
+    "No es prueba de la interfaz real",
+    "No prueba cambios de parametros ni perdida dirigida de heartbeat",
+    "Persisten incidencias de arranque/COM/GAS y una T perdida",
+    "No cierra VT ni FiO2 estable por duracion"
+  ],
+  "archivos_originales_sha256": {
+    "banco/banco_2026-11-26_230521_epoc.jsonl": "40130ab1d8d17afc95151c0997b19d4b6ee44bd568d189f39ec9682e6c640681",
+    "banco/ciclos_2026-11-26_230521_epoc.csv": "958cd0b1854abcd365874aa6c4bdabd18c567f1998ba23ef1b4bceb22d70109a",
+    "banco/informe_2026-11-26_230521_epoc.txt": "bcf6fe6146da5b1950d1c3342aace9b0d1ac56b68e198442b1c1d4e9a854b844",
+    "banco/muestras_2026-11-26_230521_epoc.csv": "7be10a23b6552a7d46a7685fae7b5aca204f4a0b5b80f6e27b390adcb7b49549",
+    "uart/LEER_RESULTADO.txt": "ef4eeda93890371857f803173c87fc7725980c0e05c8f277e38b06f766339d61",
+    "uart/resumen_receptor.json": "40d2bef4691071190611405ede28dcce6d24ba8c5aa25676594f302329823d74",
+    "uart/rx.bin": "d4d4eac6b11365a6dc9930082bc83c36cc52a8e8ac8a3536347e6a6f07756c05",
+    "uart/tramas.jsonl": "014e18bb9ab250e9c0107dc5e2bddf9cb747dc5b94dd48fdf470ebc3e2ef3c3f",
+    "uart/tx.bin": "b01cfb08b58147cc59353a015a7cb73ad24ff92c4014fbc48ad5ad9637f83160"
+  }
+}

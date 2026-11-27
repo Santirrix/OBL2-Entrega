@@ -1,0 +1,33 @@
+PARCHE 0.12.1-TWI — 25/11/2026
+
+La captura de21s de0.12 fue INCOMPLETA por cero T/R; no por una cola final
+incompleta. La captura SCL/SDA muestra START seguido de STOP antes de SLA.
+Este parche corrige dos casos del driver y permite registrar el estado real
+si el problema persiste. La validacion de la causa en Wokwi sigue pendiente.
+
+Cambios:
+- Preservar bits de estado TWSR al configurar solo TWPS0/TWPS1.
+- Admitir START0x08 y START repetido0x10; mantener ACK/NACK, CRC y timeout.
+- E OTRO TWI_ERR: entero16bits, byte alto=estado esperado, bajo=observado.
+  BajoFF=timeout esperando TWINT; FE=plazo total excedido al validar estado;
+  E0FF=timeout de STOP. Solo informa cambios y conserva el valor tras reset TWI.
+- Arranque anuncia CLINICO_10MS 0.12.1-twi. El instalador rechaza HEX anteriores.
+- No modifica control, alarmas, constantes ni asignacion de pines.
+
+Referencia: estados TWI START/repeated START documentados por Microchip:
+https://onlinedocs.microchip.com/oxy/GUID-317042D4-BCCE-4065-BB05-AC4312DBC2C4-en-US-2/GUID-68048F70-F1F0-4290-925C-37F58A2A820A.html
+
+Pruebas: escritorio5/5, TWI START/repeated START, fallos/timeout/STOP,
+codec9/9, enlace8/8 y regresion14/14. Compilacion Uno y Wokwi del parche:
+pendientes de ejecutar por el usuario. No incluye un HEX nuevo.
+
+Aplicar sobre0.12, compilar con Uno(OBL2 compacto) y exportar binarios.
+Instalar la nueva exportacion con calibracion/instalar_hex_clinico.py.
+Mantener el circuito de diagnostico I2C. Stop, cerrar y volver a abrir Wokwi.
+Capturar3s SIMULADOS, detener con Stop y ejecutar diagnosticar_i2c_vcd.py.
+Esperado: firmware=0.12.1-twi; comandos3615>0, lecturas_crc_validas>0,
+telemetria>0. Es un diagnostico corto; no reemplaza la prueba completa21s.
+Guardar el JSON de cualquier intento incompleto.
+
+Para restaurar el circuito clinico completo despues del diagnostico:
+python .\calibracion\preparar_diagnostico_i2c.py --repo . --restaurar

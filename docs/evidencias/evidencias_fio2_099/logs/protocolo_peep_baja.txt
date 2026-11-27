@@ -1,0 +1,1 @@
+OK: sketch real PEEP_BAJA activa/resuelta, prioridad M, inhibicion PAW_BAJA, conservacion de activa, XOR y A primero

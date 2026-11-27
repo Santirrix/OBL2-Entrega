@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "caso": "com",
+  "muestras": 1000,
+  "telemetria": 242,
+  "alarmas": [
+    {
+      "tick": 33,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 2,
+      "limite": null
+    },
+    {
+      "tick": 250,
+      "codigo": "COM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 1500,
+      "limite": 1500
+    },
+    {
+      "tick": 650,
+      "codigo": "COM_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 0,
+      "limite": 1500
+    }
+  ],
+  "eventos": [
+    {
+      "tick": 0,
+      "codigo": "OTRO",
+      "texto": "CLINICO_10MS"
+    },
+    {
+      "tick": 0,
+      "codigo": "REINICIO",
+      "texto": "boot"
+    },
+    {
+      "tick": 0,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 100,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 200,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 300,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 400,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 500,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 600,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 700,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 800,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 900,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    }
+  ]
+}

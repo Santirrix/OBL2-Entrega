@@ -1,0 +1,555 @@
+{
+  "capturas": [
+    {
+      "semilla": 3,
+      "caso": "sano",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sano\\captura_001.zip",
+      "sha256_zip": "5d2378ec0b50f32bc3540a803f31d868d6a38228918388ae7c4c462919be26c3",
+      "bytes": 2342238,
+      "incluida_completa": true,
+      "ruta_en_repo": "docs/evidencias/congelamiento0124/capturas_completas/semilla3_sano.zip"
+    },
+    {
+      "semilla": 3,
+      "caso": "sdra",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sdra\\captura_001.zip",
+      "sha256_zip": "2cb8a3d126bf6a1063dd9dd7b9d5611763234a466460170a79a839ff480b85c1",
+      "bytes": 2378587,
+      "incluida_completa": true,
+      "ruta_en_repo": "docs/evidencias/congelamiento0124/capturas_completas/semilla3_sdra.zip"
+    },
+    {
+      "semilla": 3,
+      "caso": "epoc",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_epoc\\captura_001.zip",
+      "sha256_zip": "17a287a06c6253d7119d764c1e0a95d164bf9d9db2e243095ad93319dbb20ac4",
+      "bytes": 2267686,
+      "incluida_completa": true,
+      "ruta_en_repo": "docs/evidencias/congelamiento0124/capturas_completas/semilla3_epoc.zip"
+    },
+    {
+      "semilla": 3,
+      "caso": "adicional1",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_adicional1\\captura_001.zip",
+      "sha256_zip": "0a1cc2f914b56eaa718fa19d22b1dfe3ecaca6050fdfcdce60be583c89da6461",
+      "bytes": 2278456,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "adicional2",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_adicional2\\captura_001.zip",
+      "sha256_zip": "ec22fd1d892cb2b107c43892439f5089e87385da57b370334c8bea0e5fa12b39",
+      "bytes": 2274208,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "adicional3",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_adicional3\\captura_001.zip",
+      "sha256_zip": "a8e95d8d9c370b4eeb004f4c4494fee21c821b320e44cee23e6936cbd3ff2e85",
+      "bytes": 2262008,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "limite_presion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_limite_presion\\captura_001.zip",
+      "sha256_zip": "aadc43876535c743e9420bcd060f691a48453aeae348ba95725d1df73c031894",
+      "bytes": 2229650,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sano_fuga",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sano_fuga\\captura_001.zip",
+      "sha256_zip": "62693217cde17851d4218b0fd98c013606cb00e4b90a2a807000a85245539a39",
+      "bytes": 2333128,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sano_desconexion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sano_desconexion\\captura_001.zip",
+      "sha256_zip": "e745edbedbaa1ff405c7f6bd1786d62c27646dc711d3dd17fc209ba4fa8cc8a8",
+      "bytes": 2217948,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sano_aumento_r",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sano_aumento_r\\captura_001.zip",
+      "sha256_zip": "8e4025ab5f37135b7a2e5b117863bf09e88b67d0dd4ddb2b6f93bb3117bce505",
+      "bytes": 2346873,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sano_caida_o2",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sano_caida_o2\\captura_001.zip",
+      "sha256_zip": "ed3d610b6079c1e5aaaaf51854976b2ede7d548f97e7a377ab8fbc693e76c057",
+      "bytes": 2355784,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sano_caida_aire",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sano_caida_aire\\captura_001.zip",
+      "sha256_zip": "296d4be6d578bf37b4624bea0f144781047160e806c4453f1ee82305b7e03c3f",
+      "bytes": 2337192,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sano_falla_alimentacion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sano_falla_alimentacion\\captura_001.zip",
+      "sha256_zip": "f0adccbfc3a6df816f1ffe89cbf98fc5dbd63c4348b5662bd139ccc50022a4c7",
+      "bytes": 2337215,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sano_fuga_10",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sano_fuga_10\\captura_001.zip",
+      "sha256_zip": "f751184608fed71211213b34ea0f84e1caad6abce2c435138b89107e970f6e52",
+      "bytes": 2328178,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sano_aumento_r_10",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sano_aumento_r_10\\captura_001.zip",
+      "sha256_zip": "04666d64823b10ba367eedd8415f34cb7f65651636eea6d915443dde5cc1a61a",
+      "bytes": 2335700,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sano_encadenados",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sano_encadenados\\captura_001.zip",
+      "sha256_zip": "93744a900a471ac527792d553608a2b42b3235ecc089c9f9598c27956f995fe9",
+      "bytes": 2364937,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sdra_fuga",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sdra_fuga\\captura_001.zip",
+      "sha256_zip": "dd37befdacf2531e8a4c0a69ab2841258f16e1f1f2affc81afae7be7100b3a9f",
+      "bytes": 2432092,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sdra_desconexion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sdra_desconexion\\captura_001.zip",
+      "sha256_zip": "19af63e70fc9366de90bd88b93f3e58c4e1fd642f819411dcd3941c61a89647e",
+      "bytes": 2261655,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sdra_aumento_r",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sdra_aumento_r\\captura_001.zip",
+      "sha256_zip": "df0387c94377b8a68b5d549417b5e8bf72cadbcb601f68666fe97b5339f69b84",
+      "bytes": 2374524,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sdra_caida_o2",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sdra_caida_o2\\captura_001.zip",
+      "sha256_zip": "6f5f33bc984c70c56ff4a9a8c3c1433e72163301d3a0148c40d217bd25e20613",
+      "bytes": 2376348,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sdra_caida_aire",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sdra_caida_aire\\captura_001.zip",
+      "sha256_zip": "516777887073048ebd169b2fbc1f26359d0d964b675a7ad0c3484436d273c76e",
+      "bytes": 2377402,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sdra_falla_alimentacion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sdra_falla_alimentacion\\captura_001.zip",
+      "sha256_zip": "17fe5d6449162c3282ab19afa7baef856ca6b6e376dc18f9d544bc28db71fbdd",
+      "bytes": 2373141,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sdra_fuga_10",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sdra_fuga_10\\captura_001.zip",
+      "sha256_zip": "a44cf2862544ce432f566f77080dc5b46057d6e99963f173239a385ac765d251",
+      "bytes": 2364138,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sdra_aumento_r_10",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sdra_aumento_r_10\\captura_001.zip",
+      "sha256_zip": "d7c67d64b7d67a6a402e509113e976399b3226b481497f4b96c69d9369cc0060",
+      "bytes": 2364443,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "sdra_encadenados",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_sdra_encadenados\\captura_001.zip",
+      "sha256_zip": "2e051b9846beed84ee4bf037239a6c5a1df0393ba82366f4efd687071163a639",
+      "bytes": 2380617,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "epoc_fuga",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_epoc_fuga\\captura_001.zip",
+      "sha256_zip": "061fc43570595e2d594afcec0153deaa1e2cae7f5625eb01c6bfef954e0a1a05",
+      "bytes": 2297731,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "epoc_desconexion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_epoc_desconexion\\captura_001.zip",
+      "sha256_zip": "4bee9acaf00b889f570436784d5aeb67a5b5453e7ea4e5577b0536192bc45627",
+      "bytes": 2174147,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "epoc_aumento_r",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_epoc_aumento_r\\captura_001.zip",
+      "sha256_zip": "1ed4d4091587871edfc17f63316157f7f912a4c5f9039b83c28c1a08b2e7a4ba",
+      "bytes": 2246012,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "epoc_caida_o2",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_epoc_caida_o2\\captura_001.zip",
+      "sha256_zip": "0aef3d67588eca38a1ba9a9f639256c1f2a59c820c2dd5677fb671712dab8075",
+      "bytes": 2270069,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "epoc_caida_aire",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_epoc_caida_aire\\captura_001.zip",
+      "sha256_zip": "336e7ccb0778ac53a5bbfea47e9b9b8a212431e202dbd41eb4a99bb241ad5482",
+      "bytes": 2277846,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "epoc_falla_alimentacion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_epoc_falla_alimentacion\\captura_001.zip",
+      "sha256_zip": "3afcb0a8b62a535d0d75c24af82205e62cdd1c554c3ef0ce12f2b5408b444cb8",
+      "bytes": 2264837,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "epoc_fuga_10",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_epoc_fuga_10\\captura_001.zip",
+      "sha256_zip": "3f334161f5ab59dfa10fc7cc3069fa8252adbb5bfe2e0d4ddd32c06e7c589059",
+      "bytes": 2313022,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "epoc_aumento_r_10",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_epoc_aumento_r_10\\captura_001.zip",
+      "sha256_zip": "88dde5f511f78ad200a2049909bc82a7b03bee14e9beac8ae9a7e2e0cdac0e4b",
+      "bytes": 2228456,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 3,
+      "caso": "epoc_encadenados",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla3\\prueba02_epoc_encadenados\\captura_001.zip",
+      "sha256_zip": "a3ae73fb0c87aea9de4c737191992d16245f7e364b5abf1f93182181e780da2d",
+      "bytes": 2243292,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sano",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sano\\captura_001.zip",
+      "sha256_zip": "dc0ad6097e3c76199af33f543a0e28e13b283707ac7549d668ff6eebd444af27",
+      "bytes": 2345520,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sdra",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sdra\\captura_001.zip",
+      "sha256_zip": "bebdd03a224cd9898b1a0972ec346c211e72a7ba3391aa801f2cc3518991f249",
+      "bytes": 2370076,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "epoc",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_epoc\\captura_001.zip",
+      "sha256_zip": "3f12d68dfb42cdc35588622e17fd4e1c98284a00279f4b949f0a946ef30afaff",
+      "bytes": 2263504,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "adicional1",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_adicional1\\captura_001.zip",
+      "sha256_zip": "59f094f941ca74a713bbc344ca41eaa963ef7e3ea5236436b40f5f809398346b",
+      "bytes": 2270817,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "adicional2",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_adicional2\\captura_001.zip",
+      "sha256_zip": "181b8e8f86cdc649c33777115cd464bdd184182710eb93d413981edf712896c0",
+      "bytes": 2267759,
+      "incluida_completa": true,
+      "ruta_en_repo": "docs/evidencias/congelamiento0124/capturas_completas/semilla4_adicional2.zip"
+    },
+    {
+      "semilla": 4,
+      "caso": "adicional3",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_adicional3\\captura_001.zip",
+      "sha256_zip": "6d0e751c5b3d435cac1b08b0e74e59230aced0b5d3fc724c46a81e0f2adb6415",
+      "bytes": 2258885,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "limite_presion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_limite_presion\\captura_001.zip",
+      "sha256_zip": "9721257f079aa99ad44143917ad1e6d6ea746ab59f0a5b6ee108f4184312d353",
+      "bytes": 2224731,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sano_fuga",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sano_fuga\\captura_001.zip",
+      "sha256_zip": "cc0908ac797bd0005f709cd329f08f169f26cb0826a03eae2c9fa25e762f7fd1",
+      "bytes": 2327987,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sano_desconexion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sano_desconexion\\captura_001.zip",
+      "sha256_zip": "9453de89283f8fdd0da26666ac066515f6af31577cc12ebd60ea0cb75cad7f23",
+      "bytes": 2212443,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sano_aumento_r",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sano_aumento_r\\captura_001.zip",
+      "sha256_zip": "9b61780b5a9130c2aad3baefb3c41e66093c99923e1c339e8314fcd7757f4df6",
+      "bytes": 2344182,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sano_caida_o2",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sano_caida_o2\\captura_001.zip",
+      "sha256_zip": "3f9d50eff4fae118a210630aa03078f5a1795fa602f35f0274603d816125dfa5",
+      "bytes": 2352807,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sano_caida_aire",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sano_caida_aire\\captura_001.zip",
+      "sha256_zip": "52a8e25756169a4c08aed7db3177843a4d59fcf15de9e6c28779ec2dbc2c1312",
+      "bytes": 2340824,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sano_falla_alimentacion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sano_falla_alimentacion\\captura_001.zip",
+      "sha256_zip": "0c5659247d59f3ae0661b973db84a9815c80fdcf9ee90665d3a680335327d986",
+      "bytes": 2340713,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sano_fuga_10",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sano_fuga_10\\captura_001.zip",
+      "sha256_zip": "efad7bd8e812ee9a8b1a4b5238a79d1a2573060b0d10b8f4f0f31d479043bcc8",
+      "bytes": 2323492,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sano_aumento_r_10",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sano_aumento_r_10\\captura_001.zip",
+      "sha256_zip": "851cf014da21cd59591a6ea7daf157c078dd49b0f392681024d723641df05d32",
+      "bytes": 2331337,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sano_encadenados",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sano_encadenados\\captura_001.zip",
+      "sha256_zip": "618269b2df68d4ccfda35463d5595abb73186aba42197f91c51900a8668dff24",
+      "bytes": 2360998,
+      "incluida_completa": true,
+      "ruta_en_repo": "docs/evidencias/congelamiento0124/capturas_completas/semilla4_sano_encadenados.zip"
+    },
+    {
+      "semilla": 4,
+      "caso": "sdra_fuga",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sdra_fuga\\captura_001.zip",
+      "sha256_zip": "44ea2808f3fc3cb77cf15c816dcc5d8a715335fcc562a66f49a692607ce82af4",
+      "bytes": 2415188,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sdra_desconexion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sdra_desconexion\\captura_001.zip",
+      "sha256_zip": "818769a88e0e941e81f2ddf41dc86791ad740b0185e40a9733ce3b9616039bb7",
+      "bytes": 2252372,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sdra_aumento_r",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sdra_aumento_r\\captura_001.zip",
+      "sha256_zip": "6b8b1dceed662013d24b180a4563830abf51f43049dc74135ff7b6c8d7b1dfa7",
+      "bytes": 2367887,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sdra_caida_o2",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sdra_caida_o2\\captura_001.zip",
+      "sha256_zip": "a40393d8bb8111cf2a1448608a05ca8a9086c37cf5a6404e087f4917d74544db",
+      "bytes": 2368855,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sdra_caida_aire",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sdra_caida_aire\\captura_001.zip",
+      "sha256_zip": "db022712b918a8b274b3bd6b17cbf03550feb834bde279bea5a3c22154a566c7",
+      "bytes": 2370222,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sdra_falla_alimentacion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sdra_falla_alimentacion\\captura_001.zip",
+      "sha256_zip": "bc08c1152f5e8e264167e7f13c048888c71570e642f1a52e757f528e257ee46e",
+      "bytes": 2364674,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sdra_fuga_10",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sdra_fuga_10\\captura_001.zip",
+      "sha256_zip": "6ac9db45c8db9be08d920d04d736498adc5636d98180e538613fe2e1df48b5f9",
+      "bytes": 2356357,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sdra_aumento_r_10",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sdra_aumento_r_10\\captura_001.zip",
+      "sha256_zip": "a5e8e78e52dd064f9062a67c126a04da4a277778fe6c6ef277dfc68892b2a897",
+      "bytes": 2357587,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "sdra_encadenados",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_sdra_encadenados\\captura_001.zip",
+      "sha256_zip": "ab044b609a2801a626de717679108948a24e52ba75bed5bad2cae07288d6380e",
+      "bytes": 2374287,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "epoc_fuga",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_epoc_fuga\\captura_001.zip",
+      "sha256_zip": "cf5a5710dd8e6a679706fc3b7ab267d63908cef70d19166f647449fe1b631fba",
+      "bytes": 2294155,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "epoc_desconexion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_epoc_desconexion\\captura_001.zip",
+      "sha256_zip": "90066f82af5db4fe207c1e96573f80aad6a5ac1cd6366a306ca9cbaf305819fb",
+      "bytes": 2169540,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "epoc_aumento_r",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_epoc_aumento_r\\captura_001.zip",
+      "sha256_zip": "db974c8e3899b12d32e2d606f289dd5efc6fd24c3cd8dfc72297c4523340d9db",
+      "bytes": 2242076,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "epoc_caida_o2",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_epoc_caida_o2\\captura_001.zip",
+      "sha256_zip": "88986e63977353b93d506ae8f39d5f20afeddb5f9e12143b9bf5edf862572fb0",
+      "bytes": 2265670,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "epoc_caida_aire",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_epoc_caida_aire\\captura_001.zip",
+      "sha256_zip": "78bc53c674af5113df3e38dfcb6d7e8acb676a8ae5e1c4515f3fd44a9655b590",
+      "bytes": 2275253,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "epoc_falla_alimentacion",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_epoc_falla_alimentacion\\captura_001.zip",
+      "sha256_zip": "20b6190b92efd746f6967222f699c25feffd25200ce0eb72b64fdf8cadfc7360",
+      "bytes": 2260547,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "epoc_fuga_10",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_epoc_fuga_10\\captura_001.zip",
+      "sha256_zip": "ce55a7bcada8d5ef47f3cbfb5eab349ae20ac3b1ca3c3459889fe782c6f47a1e",
+      "bytes": 2310059,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "epoc_aumento_r_10",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_epoc_aumento_r_10\\captura_001.zip",
+      "sha256_zip": "af721e6012160bdce63062f84ebb2314460e985bdbcd2f0215e0deab0d127236",
+      "bytes": 2222789,
+      "incluida_completa": false
+    },
+    {
+      "semilla": 4,
+      "caso": "epoc_encadenados",
+      "origen_local": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\volumen0124_20261125_222848\\semilla4\\prueba02_epoc_encadenados\\captura_001.zip",
+      "sha256_zip": "d6d0434622daa13f2a31c775bfdabf9ae1ab7ce874f012b164c7e41fd1f3ffcf",
+      "bytes": 2242444,
+      "incluida_completa": false
+    }
+  ],
+  "originales_no_eliminados": true,
+  "nota": "Las68capturas completas permanecen fuera de OneDrive; la seleccion paraGit no es el paquete final de evaluacion."
+}

@@ -1,0 +1,119 @@
+{
+  "juego": "lote01",
+  "tolerancia_vol_pct": 3,
+  "tolerancia_o2_pp": 3,
+  "emboladas": [
+    {
+      "numero": 1,
+      "volumen_ml": 999,
+      "error_pct": 0.1
+    },
+    {
+      "numero": 2,
+      "volumen_ml": -1000,
+      "error_pct": 0.0
+    },
+    {
+      "numero": 3,
+      "volumen_ml": 1000,
+      "error_pct": 0.0
+    },
+    {
+      "numero": 4,
+      "volumen_ml": -1001,
+      "error_pct": 0.1
+    },
+    {
+      "numero": 5,
+      "volumen_ml": 1000,
+      "error_pct": 0.0
+    },
+    {
+      "numero": 6,
+      "volumen_ml": -1000,
+      "error_pct": 0.0
+    },
+    {
+      "numero": 7,
+      "volumen_ml": 1000,
+      "error_pct": 0.0
+    },
+    {
+      "numero": 8,
+      "volumen_ml": -1001,
+      "error_pct": 0.1
+    },
+    {
+      "numero": 9,
+      "volumen_ml": 999,
+      "error_pct": 0.1
+    },
+    {
+      "numero": 10,
+      "volumen_ml": -1000,
+      "error_pct": 0.0
+    },
+    {
+      "numero": 11,
+      "volumen_ml": 1000,
+      "error_pct": 0.0
+    },
+    {
+      "numero": 12,
+      "volumen_ml": -1000,
+      "error_pct": 0.0
+    },
+    {
+      "numero": 13,
+      "volumen_ml": 1000,
+      "error_pct": 0.0
+    },
+    {
+      "numero": 14,
+      "volumen_ml": -1001,
+      "error_pct": 0.1
+    },
+    {
+      "numero": 15,
+      "volumen_ml": 1000,
+      "error_pct": 0.0
+    },
+    {
+      "numero": 16,
+      "volumen_ml": -1000,
+      "error_pct": 0.0
+    },
+    {
+      "numero": 17,
+      "volumen_ml": 1000,
+      "error_pct": 0.0
+    },
+    {
+      "numero": 18,
+      "volumen_ml": -1000,
+      "error_pct": 0.0
+    }
+  ],
+  "mesetas": [
+    {
+      "inicio_s": 40,
+      "fin_s": 60,
+      "media_pct": 20.938,
+      "error_max_pp": 0.10999999999999943
+    },
+    {
+      "inicio_s": 130,
+      "fin_s": 150,
+      "media_pct": 100.0,
+      "error_max_pp": 0.1700000000000017
+    },
+    {
+      "inicio_s": 190,
+      "fin_s": 210,
+      "media_pct": 20.9755,
+      "error_max_pp": 0.129999999999999
+    }
+  ],
+  "eventos_entrada_invalida": 0,
+  "resultado": "mediciones dentro de tolerancia"
+}

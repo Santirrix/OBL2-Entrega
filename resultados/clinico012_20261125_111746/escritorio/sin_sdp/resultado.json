@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "caso": "sin_sdp",
+  "muestras": 250,
+  "telemetria": 48,
+  "alarmas": [
+    {
+      "tick": 33,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 2,
+      "limite": null
+    }
+  ],
+  "eventos": [
+    {
+      "tick": 0,
+      "codigo": "OTRO",
+      "texto": "CLINICO_10MS"
+    },
+    {
+      "tick": 0,
+      "codigo": "REINICIO",
+      "texto": "boot"
+    },
+    {
+      "tick": 0,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 100,
+      "codigo": "SENSOR_FALLA",
+      "texto": "ADC/O2"
+    },
+    {
+      "tick": 100,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 200,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    }
+  ]
+}

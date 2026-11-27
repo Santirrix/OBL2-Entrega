@@ -1,0 +1,11 @@
+{
+  "version": "diagnostico-pc0124-1",
+  "fecha": "2026-11-26",
+  "archivos_sha256": {
+    "COMANDOS-diagnostico-pc0124.txt": "75d924db21189ca0fbdebce8149f15dd63953caf094c7c6ab7e692401c658845",
+    "herramientas/uno_fisico/diagnostico_pc_banco.py": "d180c113e75aa712e83b6a91f421df6501b7d1fe70dc2fc22dd82b8504c74f35",
+    "herramientas/uno_fisico/test_diagnostico_pc.py": "278eb65f776041973502088eacde3bb5d6672a97dcfd2168b60f002699962305",
+    "LEEME-diagnostico-pc0124.txt": "8419f2f20e7e863273ae5c7abccc015a89e8b5d4851a65af964335192bd9142b",
+    "validacion/diagnostico_pc0124/verificacion_previa.json": "5e9192328bd238137467d37bc74710998df576395373dc94490ed2a1056a4480"
+  }
+}

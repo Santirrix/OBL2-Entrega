@@ -1,0 +1,62 @@
+{
+  "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-alimentacion\\validacion\\alimentacion\\arranque\\falla\\captura_alimentacion.jsonl",
+  "ok": true,
+  "firmware": "0.9.10-alim",
+  "muestras": 1000,
+  "watchdog_simulado": false,
+  "esperadas": [
+    {
+      "tick": 10,
+      "codigo": "ALIM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 0,
+      "limite": 1
+    },
+    {
+      "tick": 350,
+      "codigo": "ALIM_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 1,
+      "limite": 1
+    }
+  ],
+  "observadas": [
+    {
+      "tick": 10,
+      "codigo": "ALIM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 0,
+      "limite": 1
+    },
+    {
+      "tick": 350,
+      "codigo": "ALIM_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 1,
+      "limite": 1
+    }
+  ],
+  "activa_final": false,
+  "ticks_buzzer_activo": 340,
+  "comunicacion": {
+    "perfil": "estricto",
+    "ticks": 1000,
+    "plazos_vencidos": 0,
+    "a_atrasadas": 0,
+    "tramas_invalidas": 0,
+    "reinicios": 0,
+    "porcentaje_plazos_vencidos": 0.0,
+    "limite_porcentaje": 0
+  },
+  "advertencias": [],
+  "errores": [],
+  "caso": "arranque",
+  "referencia": false,
+  "max_bytes_tick": 117,
+  "ram_min_bytes": -1,
+  "control_us_max": 1
+}

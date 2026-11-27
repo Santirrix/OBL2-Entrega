@@ -1,0 +1,5 @@
+ESTADO: EXPERIMENTAL, NO VALIDADO EN PLACA.
+Dos corridas EPOC30s con r1 terminaron CON INCIDENCIAS:88 y75 vencidos;
+picos35.245 y35.953 con Plim35;GAS_FALLA no programada.
+Tests17/17 OK no demuestran correccion fisica. Investigacion detenida.
+Consultar docs/avances/pruebas-fisicas-0124-2026-11-26.txt.

@@ -1,0 +1,8 @@
+
+[[chip]]
+name="procesamiento"
+binary="procesamiento_chip/procesamiento.chip.wasm"
+
+[[chip]]
+name="sensores_clinicos"
+binary="procesamiento_chip/sensores_clinicos.chip.wasm"

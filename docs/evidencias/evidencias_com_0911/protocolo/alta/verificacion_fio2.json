@@ -1,0 +1,96 @@
+{
+  "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\alta\\captura_fio2.jsonl",
+  "ok": true,
+  "firmware": "0.9.11-com",
+  "muestras": 2400,
+  "habilitaciones": [
+    300
+  ],
+  "supresiones_por_gas": [],
+  "esperadas": [
+    {
+      "tick": 1500,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 60,
+      "limite": 55
+    },
+    {
+      "tick": 2200,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 0,
+      "valor": 50,
+      "limite": 53
+    }
+  ],
+  "observadas": [
+    {
+      "tick": 1500,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 60,
+      "limite": 55
+    },
+    {
+      "tick": 2200,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 0,
+      "valor": 50,
+      "limite": 53
+    }
+  ],
+  "activas_finales": [
+    false,
+    false
+  ],
+  "comunicacion": {
+    "perfil": "estricto",
+    "ticks": 2400,
+    "plazos_vencidos": 0,
+    "a_atrasadas": 0,
+    "tramas_invalidas": 0,
+    "reinicios": 0,
+    "porcentaje_plazos_vencidos": 0.0,
+    "limite_porcentaje": 0
+  },
+  "advertencias": [],
+  "errores": [],
+  "caso": "alta",
+  "max_bytes_tick": 147,
+  "gas": {
+    "ok": true,
+    "firmware": "0.9.11-com",
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\alta\\captura_fio2.jsonl",
+    "estados_finales": [
+      0,
+      0
+    ],
+    "esperadas": [],
+    "observadas": [],
+    "bloqueos": [
+      0,
+      0
+    ],
+    "ticks_sondeo_bloqueada": [
+      0,
+      0
+    ],
+    "cambios_lineas": [],
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 2400,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": []
+  }
+}

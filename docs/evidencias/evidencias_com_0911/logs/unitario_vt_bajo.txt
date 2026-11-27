@@ -1,0 +1,1 @@
+OK: VT_BAJO 5 iniciales, 2/2, histeresis, inhibicion, invalidez, cero valido, cambio y reinicio

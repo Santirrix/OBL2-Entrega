@@ -1,0 +1,8 @@
+{
+  "pruebas": "4/4",
+  "partes_activas_y_conexiones_conservadas": true,
+  "restauracion_byte_por_byte": true,
+  "elf_incorrecto_rechazado_sin_mutacion": true,
+  "cambios_manuales_protegidos": true,
+  "medicion_rendimiento_wokwi_pendiente": true
+}

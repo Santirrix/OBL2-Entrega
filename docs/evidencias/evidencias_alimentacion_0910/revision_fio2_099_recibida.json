@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "firmware": "0.9.9-fio2",
+  "pc_pasos_verificados": 42,
+  "wokwi_casos": [
+    {
+      "caso": "alta",
+      "ok": true,
+      "muestras": 2400,
+      "eventos": 2,
+      "max_bytes_tick": 145
+    },
+    {
+      "caso": "baja",
+      "ok": true,
+      "muestras": 2400,
+      "eventos": 2,
+      "max_bytes_tick": 145
+    },
+    {
+      "caso": "arranque_bajo",
+      "ok": true,
+      "muestras": 7800,
+      "eventos": 2,
+      "max_bytes_tick": 145
+    },
+    {
+      "caso": "invalidos",
+      "ok": true,
+      "muestras": 3000,
+      "eventos": 2,
+      "max_bytes_tick": 145
+    },
+    {
+      "caso": "supresion_alta",
+      "ok": true,
+      "muestras": 6900,
+      "eventos": 4,
+      "max_bytes_tick": 145
+    },
+    {
+      "caso": "supresion_baja",
+      "ok": true,
+      "muestras": 6900,
+      "eventos": 4,
+      "max_bytes_tick": 145
+    },
+    {
+      "caso": "inhibicion_previa",
+      "ok": true,
+      "muestras": 5400,
+      "eventos": 2,
+      "max_bytes_tick": 145
+    }
+  ],
+  "muestras": 34800,
+  "ram_min_bytes": 1024,
+  "control_us_max": 1732,
+  "tiempo_fisico_10ms_validado": false
+}

@@ -1,0 +1,15 @@
+{
+  "repo": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega",
+  "creado_utc": "2026-11-26T13:06:08.188126+00:00",
+  "original_sha256": {
+    "configuracion.h": "aaa6ba45455a6870a86c1d89c779700caab8694e64cff7bd45bf6ed1445dff6e",
+    "configuracion.cpp": "3db2b5b38d20b83099a38b96b6c0abdb00b6ce42d9176aded857e987d5bf38bc"
+  },
+  "ultimo_sha256": {
+    "configuracion.h": "e071196b0848957cbc110e1106cca7ec0beb2504f60f099f6a51e39ed36543cc",
+    "configuracion.cpp": "e67bea865ad04162ab3d089bfc13d0e9c7827ae7ef683525d86fd332c5825fae"
+  },
+  "perfil": "banco",
+  "caso": "epoc",
+  "actualizado_utc": "2026-11-26T23:09:42.176330+00:00"
+}

@@ -1,0 +1,4 @@
+pyserial>=3.5
+PySide6>=6.4
+pyqtgraph>=0.13
+pytest>=8  # solo para correr los tests

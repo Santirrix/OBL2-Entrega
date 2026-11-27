@@ -1,0 +1,37 @@
+FIN FIN invalidas 0 atrasadas 0
+Informe C:\Users\agust\Documents\Codex\2026-11-17\ho\work\fase5-alimentacion\validacion\matriz\sano\informe_2026-11-23_105319_sano.txt
+Ciclos 94 VT min/media/max 399.2 400.32 403.0 Pico 30.51 PEEP 15.1 FiO2 99.86
+VTe errores 7.5 R 99
+FIN FIN invalidas 0 atrasadas 0
+Informe C:\Users\agust\Documents\Codex\2026-11-17\ho\work\fase5-alimentacion\validacion\matriz\sdra\informe_2026-11-23_105326_sdra.txt
+Ciclos 94 VT min/media/max 292.5 305.52 308.5 Pico 33.17 PEEP 10.02 FiO2 60.04
+VTe errores 5.199999999999989 R 99
+FIN FIN invalidas 0 atrasadas 0
+Informe C:\Users\agust\Documents\Codex\2026-11-17\ho\work\fase5-alimentacion\validacion\matriz\epoc\informe_2026-11-23_105335_epoc.txt
+Ciclos 54 VT min/media/max 406.7 407.98 409.1 Pico 32.52 PEEP 5.38 FiO2 40.02
+VTe errores 1.8000000000000114 R 59
+FIN FIN invalidas 0 atrasadas 0
+Informe C:\Users\agust\Documents\Codex\2026-11-17\ho\work\fase5-alimentacion\validacion\matriz\adicional1\informe_2026-11-23_105348_adicional.txt
+Ciclos 74 VT min/media/max 394.5 395.55 397.5 Pico 29.26 PEEP 7.97 FiO2 50.0
+VTe errores 6.5 R 79
+FIN FIN invalidas 0 atrasadas 0
+Informe C:\Users\agust\Documents\Codex\2026-11-17\ho\work\fase5-alimentacion\validacion\matriz\adicional2\informe_2026-11-23_105359_adicional.txt
+Ciclos 54 VT min/media/max 392.9 406.19 409.9 Pico 32.84 PEEP 5.13 FiO2 80.1
+VTe errores 3.3999999999999773 R 59
+FIN FIN invalidas 0 atrasadas 0
+Informe C:\Users\agust\Documents\Codex\2026-11-17\ho\work\fase5-alimentacion\validacion\matriz\saturacion\informe_2026-11-23_105410_adicional.txt
+Ciclos 94 VT min/media/max 394.7 395.1 395.5 Pico 19.86 PEEP 10.18 FiO2 21.16
+VTe errores 10.100000000000023 R 99
+FIN FIN invalidas 0 atrasadas 0
+Informe C:\Users\agust\Documents\Codex\2026-11-17\ho\work\fase5-alimentacion\validacion\matriz\limite_presion\informe_2026-11-23_105419_sdra.txt
+Ciclos 94 VT min/media/max 241.4 241.97 244.1 Pico 34.42 PEEP 15.01 FiO2 99.72
+VTe errores 5.099999999999994 R 99
+Matriz guardada en C:\Users\agust\Documents\Codex\2026-11-17\ho\work\fase5-alimentacion\validacion\matriz\resumen_matriz.json
+sano VT fuera de tolerancia: 0 / 94 limite de presion: OK preventivos: 42 cortes: 0 diagnostico: OK PAW_ALTA: OK
+sdra VT fuera de tolerancia: 0 / 94 limite de presion: OK preventivos: 94 cortes: 0 diagnostico: OK PAW_ALTA: OK
+epoc VT fuera de tolerancia: 0 / 54 limite de presion: OK preventivos: 54 cortes: 0 diagnostico: OK PAW_ALTA: OK
+adicional1 VT fuera de tolerancia: 0 / 74 limite de presion: OK preventivos: 0 cortes: 0 diagnostico: OK PAW_ALTA: OK
+adicional2 VT fuera de tolerancia: 0 / 54 limite de presion: OK preventivos: 54 cortes: 0 diagnostico: OK PAW_ALTA: OK
+saturacion VT fuera de tolerancia: 0 / 94 limite de presion: OK preventivos: 0 cortes: 0 diagnostico: OK PAW_ALTA: OK
+limite_presion VT fuera de tolerancia: 94 / 94 limite de presion: OK preventivos: 94 cortes: 94 diagnostico: OK PAW_ALTA: OK
+OK: VT, pico y separacion preventivo/corte efectivo verificados.

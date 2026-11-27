@@ -1,0 +1,4 @@
+FIN FIN invalidas 0 atrasadas 0
+Informe C:\Users\agust\Documents\Codex\2026-11-17\ho\work\fase5-com\verificacion-definitiva\gas_banco\aire_bloqueada\informe_2026-11-23_122239_sano.txt
+Ciclos 94 VT min/media/max 389.4 402.22 407.6 Pico 30.57 PEEP 15.1 FiO2 21.28
+VTe errores 8.5 R 99

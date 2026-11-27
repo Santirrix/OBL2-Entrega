@@ -1,0 +1,33 @@
+VALIDACION DEL PAQUETE - 25/11/2026
+
+Bateria ejecutada sobre fuentes 0.12.1-twi, prueba02, semilla 3.
+34 corridas de 300s: 24 aprobadas, 10 con criterios incumplidos.
+No se corrigio el firmware ni se relajaron umbrales para aprobar.
+
+Los siete casos de control cumplen sus criterios de volumen y presion.
+Precision VTe/pico/meseta aprobada en los seis casos normales.
+Unidades C++ 10/10; modo clinico 5/5; enlace 8/8; regresiones 14/14.
+VCD clinico Wokwi 0.12.1: APROBADO; 21.5122s, 516 T, 43 snapshots y 6 R.
+Oraculos del ejecutor: 10 pruebas aprobadas, incluidos casos negativos.
+Continuacion: 17 binarios conservados byte por byte y sin recompilar.
+Se rechazo evidencia alterada y se restauro la evidencia original del ensayo.
+Se rechazo continuar con otra semilla y sobrescribir una salida existente.
+Sintaxis de los comandos PowerShell comprobada sin errores.
+70 fuentes de firmware_base identicas al repo del usuario: ningun cambio de control.
+
+PENDIENTES DETECTADOS
+- Desconexion: sano3.79s, SDRA3.78s y EPOC5.77s; requisito <=3s.
+- Recuperacion GAS_FALLA: algunos casos superan los60s tras fin_evento.
+- Transitorios de FiO2: activaciones fuera de las ventanas/codigos que el banco
+  atribuye al evento; en dos casos aun hay una alarma activa al terminar300s.
+
+Primero corregir PAW_BAJA/desconexion; luego revisar recuperacion de gas y
+respuesta del mezclador/FiO2. Repetir con las fuentes corregidas en salida nueva.
+Las capturas completas de preparacion estan en:
+C:\Users\agust\Documents\Codex\2026-11-17\ho\work\bateria-final0121\verificacion_final
+El ZIP de entrega incluye solo fuentes de pruebas, guia y este resumen, sin
+las capturas pesadas. La ejecucion del usuario generara sus propias evidencias.
+
+No cierra la validacion fisica del Uno, la integracion de la aplicacion real,
+la matriz de lote01 con O2 ADC ni la equivalencia con el banco en tiempo real.
+Ver docs/evidencias/bateria0121/resumen-preparacion.json para detalle de fallos.

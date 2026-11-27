@@ -1,0 +1,101 @@
+{
+  "fecha": "2026-11-26",
+  "version": "0.12.4-vol",
+  "alcance": "Registro de pendientes de esta jornada fisica; no auditoria completa de todas las fases anteriores",
+  "estado_global": "VALIDACION_FISICA_ABIERTA",
+  "otra_pc": "APLAZADA_POR_USUARIO_NO_EJECUTADA",
+  "criterio": "FIN o codigo0 significa ejecucion terminada; no aprobacion funcional integral. Diagnosticos/mode rapido no cierran ensayos normales.",
+  "incidencias": [
+    {
+      "id": "F01",
+      "asunto": "Picos de presion por encima de Plim",
+      "estado": "ABIERTO_NO_CORREGIDO",
+      "prioridad": 1,
+      "evidencia": "SDRA: 3 ciclos, maximo35.683; EPOC: 3 ciclos, maximo36.126 cmH2O; Plim35",
+      "causa": "6/6 picos coinciden con A no aplicada dentro del plazo y VINSP anterior abierta; origen de latencias no completamente separado",
+      "cierre": "Repetir las corridas normales afectadas y comprobar pico<=Plim, sin relajar limite ni sustituir por modo rapido"
+    },
+    {
+      "id": "F02",
+      "asunto": "Volumen fuera de tolerancia por ciclo",
+      "estado": "ABIERTO_NO_CORREGIDO",
+      "prioridad": 1,
+      "evidencia": "Tras descartar5 ciclos: sano19/94, SDRA6/94, EPOC2/54 fuera de +/-10mL",
+      "causa": "Relacion temporal en investigacion; no se demostro causa individual de cada desvio",
+      "cierre": "Sano/SDRA/EPOC300s normales nuevamente dentro de los criterios de VT por ciclo; conservar registros y verificadores"
+    },
+    {
+      "id": "F03",
+      "asunto": "GAS_FALLA sin falla de gas programada",
+      "estado": "ABIERTO_NO_CORREGIDO",
+      "prioridad": 2,
+      "evidencia": "18 activaciones: sano2, SDRA8, EPOC8; todas resolvieron",
+      "causa": "18/18 precedidas por un vencimiento2-3 ticks antes; hipotesis de orden emitida distinta de la aplicada; no comprobada como causa exclusiva",
+      "cierre": "Verificar la condicion de cada activacion y ensayos normales sin activaciones injustificadas, manteniendo los ensayos previos de falla real y recuperacion"
+    },
+    {
+      "id": "F04",
+      "asunto": "Trama de entrada rechazada por firmware",
+      "estado": "ABIERTO_NO_CORREGIDO",
+      "prioridad": 2,
+      "evidencia": "Sano300s: evento TRAMA_INVALIDA cantidad1 en tick11218; el contador0 de invalidas del banco mide otra direccion",
+      "causa": "Sin determinar: no descartar ni atribuir automaticamente a MCU o PC",
+      "cierre": "Identificar la causa y repetir ensayo normal sin rechazos de entrada ni errores de protocolo recibidos por el banco"
+    },
+    {
+      "id": "F05",
+      "asunto": "Arranque USB no limpio",
+      "estado": "ABIERTO_NO_CORREGIDO",
+      "prioridad": 1,
+      "evidencia": "EPOC60s rapido: 2 fragmentos invalidos al inicio, H en tick1 contada como reinicio, ticks0/1 sinA",
+      "causa": "Secuencia compatible con datos de H previos al reset de apertura DTR; falta confirmacion controlada",
+      "cierre": "Arranque y sincronizacion con H/P correctas y cero errores/reinicios inesperados; no filtrar errores en regimen para aprobar"
+    },
+    {
+      "id": "F06",
+      "asunto": "Cadena temporal PC/USB/Uno",
+      "estado": "CAUSA_PARCIALMENTE_ACOTADA_NO_RESUELTA",
+      "prioridad": 1,
+      "evidencia": "Diagnostico3000ticks: 9 vencidos; 6 con S iniciada mas1ms tarde; envio hasta7.957ms tarde y margen restante1.859ms; A1707 pedia cerrar pero el banco mantuvo abierto",
+      "aclaracion": "El porcentaje oficial de plazos <=5% SI se cumplio. Este item es investigacion de causa y efectos, no un nuevo umbral porcentual incumplido",
+      "cierre": "Demostrar y corregir el origen medido; cumplir simultaneamente plazos oficiales y criterios de presion/VT/alarmas en el banco normal"
+    },
+    {
+      "id": "O01",
+      "asunto": "PAW_BAJA de arranque en sano",
+      "estado": "OBSERVACION_POR_JUSTIFICAR",
+      "prioridad": 2,
+      "evidencia": "Activacion4.16s y resolucion10.16s; tambien estaba en la referencia de escritorio",
+      "aclaracion": "No esta demostrado que sea una alarma incorrecta; tampoco esta cerrada su justificacion",
+      "cierre": "Contrastar condicion, persistencia e inhibiciones acordadas con las muestras; justificar si corresponde o corregir y repetir si es indebida"
+    }
+  ],
+  "aprobado_en_su_alcance": [
+    {
+      "prueba": "watchdog_usb",
+      "evidencia": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\watchdog_usb_20261126_194020_992\\verificacion_watchdog_usb.json",
+      "alcance": "Reinicio automatico, evento WATCHDOG nuevo y A.buzzer persistente en2 sesiones; sonido/electrica no medidos"
+    },
+    "FiO2 estable dentro del criterio del banco en las3 corridas normales",
+    "Porcentaje de plazos <=5%, telemetria25Hz y sin reinicios en las3 corridas normales",
+    "Ejecucion de herramientas/diagnostico PC validada; no valida por ello el control fisico"
+  ],
+  "no_ejecutado_o_no_demostrado": [
+    "Sonido fisico del buzzer y nivel D7; causalidad exclusiva watchdog frente a COM_FALLA",
+    "UART fisica bidireccional D8/D9, niveles electricos, heartbeat y recuperacion",
+    "Integracion con la aplicacion real de Raspberry Pi"
+  ],
+  "orden_de_trabajo": [
+    "Usar este registro como lista de cierre, antes de ampliar escenarios",
+    "Resolver cadena temporal y arranque controlado; priorizar efecto sobre presion y volumen",
+    "Repetir primero el caso sensible SDRA y luego los otros casos normales afectados",
+    "Revisar GAS y PAW con condiciones temporales documentadas; corregir solo causas demostradas y mantener protecciones",
+    "Cerrar cada item solo con evidencia nueva del ensayo correspondiente; mantener visibles los pendientes de hardware"
+  ],
+  "evidencias_principales": [
+    "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\comparacion_fisica_3pacientes_20261126.json",
+    "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\diag_pc_epoc30_20261126_204453_748\\revision_diagnostico_pc.json",
+    "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\epoc_usb60_rapido_diag_20261126_205352_128\\revision_epoc60_rapido.json",
+    "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\watchdog_usb_20261126_194020_992\\verificacion_watchdog_usb.json"
+  ]
+}

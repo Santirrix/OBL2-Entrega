@@ -1,0 +1,7575 @@
+{
+  "ok": true,
+  "firmware": "0.9.11-com",
+  "pasos_aprobados": [
+    "compilar_fio2",
+    "unitario_fio2",
+    "compilar_gases",
+    "unitario_gases",
+    "compilar_paw_alta",
+    "unitario_paw_alta",
+    "compilar_paw_baja",
+    "unitario_paw_baja",
+    "compilar_peep_baja",
+    "unitario_peep_baja",
+    "compilar_vt_alto",
+    "unitario_vt_alto",
+    "compilar_vt_bajo",
+    "unitario_vt_bajo",
+    "compilar_apnea",
+    "unitario_apnea",
+    "compilar_control_unitario",
+    "unitario_control_unitario",
+    "compilar_host",
+    "oraculo_fio2",
+    "oraculo_gas",
+    "enlace_gas",
+    "protocolo_paw_alta",
+    "protocolo_paw_baja",
+    "protocolo_peep_baja",
+    "protocolo_vt_alto",
+    "protocolo_vt_bajo",
+    "nueva_sesion_fio2",
+    "protocolo_fio2",
+    "fixture_gases",
+    "matriz",
+    "fio2_sin_falsas_alarmas",
+    "banco_o2_bloqueada",
+    "validar_o2_bloqueada",
+    "banco_aire_bloqueada",
+    "validar_aire_bloqueada",
+    "banco_aire_sin_uso",
+    "validar_aire_sin_uso",
+    "banco_o2_degradada",
+    "validar_o2_degradada",
+    "banco_ambas",
+    "validar_ambas",
+    "compilar_alimentacion",
+    "unitario_alimentacion",
+    "oraculo_alimentacion",
+    "sesion_alimentacion",
+    "protocolo_alimentacion",
+    "compilar_watchdog_alim",
+    "watchdog_y_alim",
+    "banco_alimentacion",
+    "validar_banco_alimentacion",
+    "compilar_uart_bits",
+    "unitario_uart_bits",
+    "compilar_com",
+    "unitario_com",
+    "oraculo_com",
+    "compilar_host_com",
+    "sesion_com",
+    "protocolo_com"
+  ],
+  "perfiles_fio2": {
+    "ok": true,
+    "firmware": "0.9.11-com",
+    "casos": [
+      {
+        "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\alta\\captura_fio2.jsonl",
+        "ok": true,
+        "firmware": "0.9.11-com",
+        "muestras": 2400,
+        "habilitaciones": [
+          300
+        ],
+        "supresiones_por_gas": [],
+        "esperadas": [
+          {
+            "tick": 1500,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 1,
+            "valor": 60,
+            "limite": 55
+          },
+          {
+            "tick": 2200,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 0,
+            "valor": 50,
+            "limite": 53
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 1500,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 1,
+            "valor": 60,
+            "limite": 55
+          },
+          {
+            "tick": 2200,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 0,
+            "valor": 50,
+            "limite": 53
+          }
+        ],
+        "activas_finales": [
+          false,
+          false
+        ],
+        "comunicacion": {
+          "perfil": "estricto",
+          "ticks": 2400,
+          "plazos_vencidos": 0,
+          "a_atrasadas": 0,
+          "tramas_invalidas": 0,
+          "reinicios": 0,
+          "porcentaje_plazos_vencidos": 0.0,
+          "limite_porcentaje": 0
+        },
+        "advertencias": [],
+        "errores": [],
+        "caso": "alta",
+        "max_bytes_tick": 147,
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\alta\\captura_fio2.jsonl",
+          "estados_finales": [
+            0,
+            0
+          ],
+          "esperadas": [],
+          "observadas": [],
+          "bloqueos": [
+            0,
+            0
+          ],
+          "ticks_sondeo_bloqueada": [
+            0,
+            0
+          ],
+          "cambios_lineas": [],
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 2400,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": []
+        }
+      },
+      {
+        "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\baja\\captura_fio2.jsonl",
+        "ok": true,
+        "firmware": "0.9.11-com",
+        "muestras": 2400,
+        "habilitaciones": [
+          300
+        ],
+        "supresiones_por_gas": [],
+        "esperadas": [
+          {
+            "tick": 1500,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 40,
+            "limite": 45
+          },
+          {
+            "tick": 2200,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 50,
+            "limite": 47
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 1500,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 40,
+            "limite": 45
+          },
+          {
+            "tick": 2200,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 50,
+            "limite": 47
+          }
+        ],
+        "activas_finales": [
+          false,
+          false
+        ],
+        "comunicacion": {
+          "perfil": "estricto",
+          "ticks": 2400,
+          "plazos_vencidos": 0,
+          "a_atrasadas": 0,
+          "tramas_invalidas": 0,
+          "reinicios": 0,
+          "porcentaje_plazos_vencidos": 0.0,
+          "limite_porcentaje": 0
+        },
+        "advertencias": [],
+        "errores": [],
+        "caso": "baja",
+        "max_bytes_tick": 147,
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\baja\\captura_fio2.jsonl",
+          "estados_finales": [
+            0,
+            0
+          ],
+          "esperadas": [],
+          "observadas": [],
+          "bloqueos": [
+            0,
+            0
+          ],
+          "ticks_sondeo_bloqueada": [
+            0,
+            0
+          ],
+          "cambios_lineas": [],
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 2400,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": []
+        }
+      },
+      {
+        "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\arranque_bajo\\captura_fio2.jsonl",
+        "ok": true,
+        "firmware": "0.9.11-com",
+        "muestras": 7800,
+        "habilitaciones": [
+          6000
+        ],
+        "supresiones_por_gas": [],
+        "esperadas": [
+          {
+            "tick": 7000,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 40,
+            "limite": 45
+          },
+          {
+            "tick": 7600,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 50,
+            "limite": 47
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 7000,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 40,
+            "limite": 45
+          },
+          {
+            "tick": 7600,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 50,
+            "limite": 47
+          }
+        ],
+        "activas_finales": [
+          false,
+          false
+        ],
+        "comunicacion": {
+          "perfil": "estricto",
+          "ticks": 7800,
+          "plazos_vencidos": 0,
+          "a_atrasadas": 0,
+          "tramas_invalidas": 0,
+          "reinicios": 0,
+          "porcentaje_plazos_vencidos": 0.0,
+          "limite_porcentaje": 0
+        },
+        "advertencias": [],
+        "errores": [],
+        "caso": "arranque_bajo",
+        "max_bytes_tick": 147,
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\arranque_bajo\\captura_fio2.jsonl",
+          "estados_finales": [
+            0,
+            0
+          ],
+          "esperadas": [],
+          "observadas": [],
+          "bloqueos": [
+            0,
+            0
+          ],
+          "ticks_sondeo_bloqueada": [
+            0,
+            0
+          ],
+          "cambios_lineas": [],
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 7800,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": []
+        }
+      },
+      {
+        "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\invalidos\\captura_fio2.jsonl",
+        "ok": true,
+        "firmware": "0.9.11-com",
+        "muestras": 3000,
+        "habilitaciones": [
+          300
+        ],
+        "supresiones_por_gas": [],
+        "esperadas": [
+          {
+            "tick": 2250,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 1,
+            "valor": 60,
+            "limite": 55
+          },
+          {
+            "tick": 2850,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 0,
+            "valor": 50,
+            "limite": 53
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 2250,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 1,
+            "valor": 60,
+            "limite": 55
+          },
+          {
+            "tick": 2850,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 0,
+            "valor": 50,
+            "limite": 53
+          }
+        ],
+        "activas_finales": [
+          false,
+          false
+        ],
+        "comunicacion": {
+          "perfil": "estricto",
+          "ticks": 3000,
+          "plazos_vencidos": 0,
+          "a_atrasadas": 0,
+          "tramas_invalidas": 0,
+          "reinicios": 0,
+          "porcentaje_plazos_vencidos": 0.0,
+          "limite_porcentaje": 0
+        },
+        "advertencias": [],
+        "errores": [],
+        "caso": "invalidos",
+        "max_bytes_tick": 147,
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\invalidos\\captura_fio2.jsonl",
+          "estados_finales": [
+            0,
+            0
+          ],
+          "esperadas": [],
+          "observadas": [],
+          "bloqueos": [
+            0,
+            0
+          ],
+          "ticks_sondeo_bloqueada": [
+            0,
+            0
+          ],
+          "cambios_lineas": [],
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 3000,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": []
+        }
+      },
+      {
+        "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\supresion_alta\\captura_fio2.jsonl",
+        "ok": true,
+        "firmware": "0.9.11-com",
+        "muestras": 6900,
+        "habilitaciones": [
+          300
+        ],
+        "supresiones_por_gas": [
+          2002
+        ],
+        "esperadas": [
+          {
+            "tick": 1500,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 1,
+            "valor": 60,
+            "limite": 55
+          },
+          {
+            "tick": 2002,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 0,
+            "valor": null,
+            "limite": 55
+          },
+          {
+            "tick": 6005,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 1,
+            "valor": 60,
+            "limite": 55
+          },
+          {
+            "tick": 6700,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 0,
+            "valor": 50,
+            "limite": 53
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 1500,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 1,
+            "valor": 60,
+            "limite": 55
+          },
+          {
+            "tick": 2002,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 0,
+            "valor": null,
+            "limite": 55
+          },
+          {
+            "tick": 6005,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 1,
+            "valor": 60,
+            "limite": 55
+          },
+          {
+            "tick": 6700,
+            "codigo": "FIO2_ALTA",
+            "prioridad": "M",
+            "estado": 0,
+            "valor": 50,
+            "limite": 53
+          }
+        ],
+        "activas_finales": [
+          false,
+          false
+        ],
+        "comunicacion": {
+          "perfil": "estricto",
+          "ticks": 6900,
+          "plazos_vencidos": 0,
+          "a_atrasadas": 0,
+          "tramas_invalidas": 0,
+          "reinicios": 0,
+          "porcentaje_plazos_vencidos": 0.0,
+          "limite_porcentaje": 0
+        },
+        "advertencias": [],
+        "errores": [],
+        "caso": "supresion_alta",
+        "max_bytes_tick": 147,
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\supresion_alta\\captura_fio2.jsonl",
+          "estados_finales": [
+            1,
+            1
+          ],
+          "esperadas": [
+            {
+              "tick": 2002,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1,
+              "limite": null
+            },
+            {
+              "tick": 5005,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "observadas": [
+            {
+              "tick": 2002,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1,
+              "limite": null
+            },
+            {
+              "tick": 5005,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "bloqueos": [
+            1,
+            1
+          ],
+          "ticks_sondeo_bloqueada": [
+            2,
+            2
+          ],
+          "cambios_lineas": [
+            {
+              "tick": 2002,
+              "linea": 1,
+              "estado": 3,
+              "ratio": 0.0
+            },
+            {
+              "tick": 2004,
+              "linea": 2,
+              "estado": 3,
+              "ratio": 0.0
+            },
+            {
+              "tick": 5003,
+              "linea": 1,
+              "estado": 1,
+              "ratio": 0.9977
+            },
+            {
+              "tick": 5005,
+              "linea": 2,
+              "estado": 1,
+              "ratio": 0.9951
+            }
+          ],
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 6900,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": []
+        }
+      },
+      {
+        "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\supresion_baja\\captura_fio2.jsonl",
+        "ok": true,
+        "firmware": "0.9.11-com",
+        "muestras": 6900,
+        "habilitaciones": [
+          300
+        ],
+        "supresiones_por_gas": [
+          2002
+        ],
+        "esperadas": [
+          {
+            "tick": 1500,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 40,
+            "limite": 45
+          },
+          {
+            "tick": 2002,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 40,
+            "limite": 45
+          },
+          {
+            "tick": 6005,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 40,
+            "limite": 45
+          },
+          {
+            "tick": 6700,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 50,
+            "limite": 47
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 1500,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 40,
+            "limite": 45
+          },
+          {
+            "tick": 2002,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 40,
+            "limite": 45
+          },
+          {
+            "tick": 6005,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 40,
+            "limite": 45
+          },
+          {
+            "tick": 6700,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 50,
+            "limite": 47
+          }
+        ],
+        "activas_finales": [
+          false,
+          false
+        ],
+        "comunicacion": {
+          "perfil": "estricto",
+          "ticks": 6900,
+          "plazos_vencidos": 0,
+          "a_atrasadas": 0,
+          "tramas_invalidas": 0,
+          "reinicios": 0,
+          "porcentaje_plazos_vencidos": 0.0,
+          "limite_porcentaje": 0
+        },
+        "advertencias": [],
+        "errores": [],
+        "caso": "supresion_baja",
+        "max_bytes_tick": 147,
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\supresion_baja\\captura_fio2.jsonl",
+          "estados_finales": [
+            1,
+            1
+          ],
+          "esperadas": [
+            {
+              "tick": 2002,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1,
+              "limite": null
+            },
+            {
+              "tick": 5005,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "observadas": [
+            {
+              "tick": 2002,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1,
+              "limite": null
+            },
+            {
+              "tick": 5005,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "bloqueos": [
+            1,
+            1
+          ],
+          "ticks_sondeo_bloqueada": [
+            2,
+            2
+          ],
+          "cambios_lineas": [
+            {
+              "tick": 2002,
+              "linea": 1,
+              "estado": 3,
+              "ratio": 0.0
+            },
+            {
+              "tick": 2004,
+              "linea": 2,
+              "estado": 3,
+              "ratio": 0.0
+            },
+            {
+              "tick": 5003,
+              "linea": 1,
+              "estado": 1,
+              "ratio": 0.9977
+            },
+            {
+              "tick": 5005,
+              "linea": 2,
+              "estado": 1,
+              "ratio": 0.9951
+            }
+          ],
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 6900,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": []
+        }
+      },
+      {
+        "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\inhibicion_previa\\captura_fio2.jsonl",
+        "ok": true,
+        "firmware": "0.9.11-com",
+        "muestras": 5400,
+        "habilitaciones": [
+          300
+        ],
+        "supresiones_por_gas": [],
+        "esperadas": [
+          {
+            "tick": 4505,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 40,
+            "limite": 45
+          },
+          {
+            "tick": 5200,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 50,
+            "limite": 47
+          }
+        ],
+        "observadas": [
+          {
+            "tick": 4505,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 1,
+            "valor": 40,
+            "limite": 45
+          },
+          {
+            "tick": 5200,
+            "codigo": "FIO2_BAJA",
+            "prioridad": "A",
+            "estado": 0,
+            "valor": 50,
+            "limite": 47
+          }
+        ],
+        "activas_finales": [
+          false,
+          false
+        ],
+        "comunicacion": {
+          "perfil": "estricto",
+          "ticks": 5400,
+          "plazos_vencidos": 0,
+          "a_atrasadas": 0,
+          "tramas_invalidas": 0,
+          "reinicios": 0,
+          "porcentaje_plazos_vencidos": 0.0,
+          "limite_porcentaje": 0
+        },
+        "advertencias": [],
+        "errores": [],
+        "caso": "inhibicion_previa",
+        "max_bytes_tick": 147,
+        "gas": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\protocolo\\inhibicion_previa\\captura_fio2.jsonl",
+          "estados_finales": [
+            1,
+            1
+          ],
+          "esperadas": [
+            {
+              "tick": 502,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1,
+              "limite": null
+            },
+            {
+              "tick": 3505,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "observadas": [
+            {
+              "tick": 502,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1,
+              "limite": null
+            },
+            {
+              "tick": 3505,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "bloqueos": [
+            1,
+            1
+          ],
+          "ticks_sondeo_bloqueada": [
+            2,
+            2
+          ],
+          "cambios_lineas": [
+            {
+              "tick": 502,
+              "linea": 1,
+              "estado": 3,
+              "ratio": 0.0
+            },
+            {
+              "tick": 504,
+              "linea": 2,
+              "estado": 3,
+              "ratio": 0.0
+            },
+            {
+              "tick": 3503,
+              "linea": 1,
+              "estado": 1,
+              "ratio": 0.9977
+            },
+            {
+              "tick": 3505,
+              "linea": 2,
+              "estado": 1,
+              "ratio": 0.9951
+            }
+          ],
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 5400,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": []
+        }
+      }
+    ]
+  },
+  "matriz": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\matriz\\resumen_matriz.json",
+  "alcance": "PC; Wokwi, AVR/SRAM y placa fisica pendientes de sus ensayos",
+  "alimentacion": {
+    "ok": true,
+    "firmware": "0.9.11-com",
+    "casos": [
+      {
+        "caso": "falla_recuperacion",
+        "ok": true,
+        "referencia": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\falla_recuperacion\\referencia\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 2000,
+          "watchdog_simulado": false,
+          "esperadas": [],
+          "observadas": [],
+          "activa_final": false,
+          "ticks_buzzer_activo": 0,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 2000,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "falla_recuperacion",
+          "referencia": true,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "falla": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\falla_recuperacion\\falla\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 2000,
+          "watchdog_simulado": false,
+          "esperadas": [
+            {
+              "tick": 510,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 1000,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "observadas": [
+            {
+              "tick": 510,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 1000,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "activa_final": false,
+          "ticks_buzzer_activo": 490,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 2000,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "falla_recuperacion",
+          "referencia": false,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 2000
+        }
+      },
+      {
+        "caso": "arranque",
+        "ok": true,
+        "referencia": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\arranque\\referencia\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 1000,
+          "watchdog_simulado": false,
+          "esperadas": [],
+          "observadas": [],
+          "activa_final": false,
+          "ticks_buzzer_activo": 0,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 1000,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "arranque",
+          "referencia": true,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "falla": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\arranque\\falla\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 1000,
+          "watchdog_simulado": false,
+          "esperadas": [
+            {
+              "tick": 10,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 350,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "observadas": [
+            {
+              "tick": 10,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 350,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "activa_final": false,
+          "ticks_buzzer_activo": 340,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 1000,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "arranque",
+          "referencia": false,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 1000
+        }
+      },
+      {
+        "caso": "rebotes",
+        "ok": true,
+        "referencia": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\rebotes\\referencia\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 1200,
+          "watchdog_simulado": false,
+          "esperadas": [],
+          "observadas": [],
+          "activa_final": false,
+          "ticks_buzzer_activo": 0,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 1200,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "rebotes",
+          "referencia": true,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "falla": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\rebotes\\falla\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 1200,
+          "watchdog_simulado": false,
+          "esperadas": [],
+          "observadas": [],
+          "activa_final": false,
+          "ticks_buzzer_activo": 0,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 1200,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "rebotes",
+          "referencia": false,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 1200
+        }
+      },
+      {
+        "caso": "rebotes_recuperacion",
+        "ok": true,
+        "referencia": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\rebotes_recuperacion\\referencia\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 1400,
+          "watchdog_simulado": false,
+          "esperadas": [],
+          "observadas": [],
+          "activa_final": false,
+          "ticks_buzzer_activo": 0,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 1400,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "rebotes_recuperacion",
+          "referencia": true,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "falla": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\rebotes_recuperacion\\falla\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 1400,
+          "watchdog_simulado": false,
+          "esperadas": [
+            {
+              "tick": 110,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 560,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "observadas": [
+            {
+              "tick": 110,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 560,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "activa_final": false,
+          "ticks_buzzer_activo": 450,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 1400,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "rebotes_recuperacion",
+          "referencia": false,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 1400
+        }
+      },
+      {
+        "caso": "bits",
+        "ok": true,
+        "referencia": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\bits\\referencia\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 1600,
+          "watchdog_simulado": false,
+          "esperadas": [],
+          "observadas": [],
+          "activa_final": false,
+          "ticks_buzzer_activo": 0,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 1600,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "bits",
+          "referencia": true,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "falla": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\bits\\falla\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 1600,
+          "watchdog_simulado": false,
+          "esperadas": [
+            {
+              "tick": 310,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 700,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "observadas": [
+            {
+              "tick": 310,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 700,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "activa_final": false,
+          "ticks_buzzer_activo": 390,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 1600,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "bits",
+          "referencia": false,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 1600
+        }
+      },
+      {
+        "caso": "simultaneas",
+        "ok": true,
+        "referencia": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\simultaneas\\referencia\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 2000,
+          "watchdog_simulado": false,
+          "esperadas": [],
+          "observadas": [],
+          "activa_final": false,
+          "ticks_buzzer_activo": 0,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 2000,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "simultaneas",
+          "referencia": true,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "falla": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\simultaneas\\falla\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 2000,
+          "watchdog_simulado": false,
+          "esperadas": [
+            {
+              "tick": 410,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 1000,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "observadas": [
+            {
+              "tick": 410,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 1000,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "activa_final": false,
+          "ticks_buzzer_activo": 590,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 2000,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "simultaneas",
+          "referencia": false,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 2000
+        }
+      },
+      {
+        "caso": "coincidente",
+        "ok": true,
+        "referencia": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\coincidente\\referencia\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 1400,
+          "watchdog_simulado": false,
+          "esperadas": [],
+          "observadas": [],
+          "activa_final": false,
+          "ticks_buzzer_activo": 0,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 1400,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "coincidente",
+          "referencia": true,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "falla": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\alimentacion\\coincidente\\falla\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 1400,
+          "watchdog_simulado": false,
+          "esperadas": [
+            {
+              "tick": 599,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 899,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "observadas": [
+            {
+              "tick": 599,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 899,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "activa_final": false,
+          "ticks_buzzer_activo": 300,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 1400,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "coincidente",
+          "referencia": false,
+          "max_bytes_tick": 145,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 1400
+        }
+      }
+    ]
+  },
+  "watchdog": {
+    "ok": true,
+    "firmware": "0.9.11-com",
+    "casos": [
+      {
+        "caso": "falla_recuperacion",
+        "ok": true,
+        "referencia": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\watchdog_alim\\falla_recuperacion\\referencia\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 2000,
+          "watchdog_simulado": true,
+          "esperadas": [],
+          "observadas": [],
+          "activa_final": false,
+          "ticks_buzzer_activo": 2000,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 2000,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "falla_recuperacion",
+          "referencia": true,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "falla": {
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\watchdog_alim\\falla_recuperacion\\falla\\captura_alimentacion.jsonl",
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "muestras": 2000,
+          "watchdog_simulado": true,
+          "esperadas": [
+            {
+              "tick": 510,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 1000,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "observadas": [
+            {
+              "tick": 510,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            },
+            {
+              "tick": 1000,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "activa_final": false,
+          "ticks_buzzer_activo": 2000,
+          "comunicacion": {
+            "perfil": "estricto",
+            "ticks": 2000,
+            "plazos_vencidos": 0,
+            "a_atrasadas": 0,
+            "tramas_invalidas": 0,
+            "reinicios": 0,
+            "porcentaje_plazos_vencidos": 0.0,
+            "limite_porcentaje": 0
+          },
+          "advertencias": [],
+          "errores": [],
+          "caso": "falla_recuperacion",
+          "referencia": false,
+          "max_bytes_tick": 129,
+          "ram_min_bytes": -1,
+          "control_us_max": 1
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 2000
+        }
+      }
+    ]
+  },
+  "banco_alimentacion": {
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\banco_alimentacion\\banco_2026-11-23_122308_sano.jsonl",
+    "ok": true,
+    "firmware": "0.9.11-com",
+    "muestras": 30000,
+    "watchdog_simulado": false,
+    "esperadas": [
+      {
+        "tick": 6010,
+        "codigo": "ALIM_FALLA",
+        "prioridad": "A",
+        "estado": 1,
+        "valor": 0,
+        "limite": 1
+      },
+      {
+        "tick": 9100,
+        "codigo": "ALIM_FALLA",
+        "prioridad": "A",
+        "estado": 0,
+        "valor": 1,
+        "limite": 1
+      }
+    ],
+    "observadas": [
+      {
+        "tick": 6010,
+        "codigo": "ALIM_FALLA",
+        "prioridad": "A",
+        "estado": 1,
+        "valor": 0,
+        "limite": 1
+      },
+      {
+        "tick": 9100,
+        "codigo": "ALIM_FALLA",
+        "prioridad": "A",
+        "estado": 0,
+        "valor": 1,
+        "limite": 1
+      }
+    ],
+    "activa_final": false,
+    "ticks_buzzer_activo": 3090,
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 30000,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": [],
+    "ticks_neumaticos_identicos_a_sano": 30000
+  },
+  "com": {
+    "ok": true,
+    "firmware": "0.9.11-com",
+    "casos": [
+      {
+        "caso": "perdida",
+        "ok": true,
+        "referencia": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\perdida\\referencia\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 507,
+              "ms": 5570,
+              "hb": 5570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 557,
+              "ms": 6070,
+              "hb": 6070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 6570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 657,
+              "ms": 7070,
+              "hb": 7070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 707,
+              "ms": 7570,
+              "hb": 7570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 757,
+              "ms": 8070,
+              "hb": 8070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 807,
+              "ms": 8570,
+              "hb": 8570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 857,
+              "ms": 9070,
+              "hb": 9070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 907,
+              "ms": 9570,
+              "hb": 9570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 957,
+              "ms": 10070,
+              "hb": 10070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1007,
+              "ms": 10570,
+              "hb": 10570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1057,
+              "ms": 11070,
+              "hb": 11070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1107,
+              "ms": 11570,
+              "hb": 11570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1157,
+              "ms": 12070,
+              "hb": 12070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1207,
+              "ms": 12570,
+              "hb": 12570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1257,
+              "ms": 13070,
+              "hb": 13070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1357,
+              "ms": 14070,
+              "hb": 14070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1407,
+              "ms": 14570,
+              "hb": 14570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "perdida",
+          "max_bytes_tick": 148
+        },
+        "falla": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\perdida\\falla\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [
+            {
+              "tick": 607,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1500,
+              "limite": 1500
+            },
+            {
+              "tick": 1407,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 0,
+              "limite": 1500
+            }
+          ],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 5070,
+              "q": 0,
+              "sync": 0,
+              "activa": 1
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 1,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1357,
+              "ms": 14070,
+              "hb": 14070,
+              "q": 2,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1407,
+              "ms": 14570,
+              "hb": 14570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "perdida",
+          "max_bytes_tick": 148
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 2800
+        }
+      },
+      {
+        "caso": "crc",
+        "ok": true,
+        "referencia": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\crc\\referencia\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 507,
+              "ms": 5570,
+              "hb": 5570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 557,
+              "ms": 6070,
+              "hb": 6070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 6570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 657,
+              "ms": 7070,
+              "hb": 7070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 707,
+              "ms": 7570,
+              "hb": 7570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 757,
+              "ms": 8070,
+              "hb": 8070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 807,
+              "ms": 8570,
+              "hb": 8570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 857,
+              "ms": 9070,
+              "hb": 9070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 907,
+              "ms": 9570,
+              "hb": 9570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 957,
+              "ms": 10070,
+              "hb": 10070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1007,
+              "ms": 10570,
+              "hb": 10570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1057,
+              "ms": 11070,
+              "hb": 11070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1107,
+              "ms": 11570,
+              "hb": 11570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1157,
+              "ms": 12070,
+              "hb": 12070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1207,
+              "ms": 12570,
+              "hb": 12570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1257,
+              "ms": 13070,
+              "hb": 13070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1357,
+              "ms": 14070,
+              "hb": 14070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1407,
+              "ms": 14570,
+              "hb": 14570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "crc",
+          "max_bytes_tick": 148
+        },
+        "falla": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\crc\\falla\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [
+            {
+              "tick": 607,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1500,
+              "limite": 1500
+            },
+            {
+              "tick": 1407,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 0,
+              "limite": 1500
+            }
+          ],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 5070,
+              "q": 0,
+              "sync": 0,
+              "activa": 1
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 1,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1357,
+              "ms": 14070,
+              "hb": 14070,
+              "q": 2,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1407,
+              "ms": 14570,
+              "hb": 14570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "crc",
+          "max_bytes_tick": 148
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 2800
+        }
+      },
+      {
+        "caso": "replay",
+        "ok": true,
+        "referencia": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\replay\\referencia\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 507,
+              "ms": 5570,
+              "hb": 5570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 557,
+              "ms": 6070,
+              "hb": 6070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 6570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 657,
+              "ms": 7070,
+              "hb": 7070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 707,
+              "ms": 7570,
+              "hb": 7570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 757,
+              "ms": 8070,
+              "hb": 8070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 807,
+              "ms": 8570,
+              "hb": 8570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 857,
+              "ms": 9070,
+              "hb": 9070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 907,
+              "ms": 9570,
+              "hb": 9570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 957,
+              "ms": 10070,
+              "hb": 10070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1007,
+              "ms": 10570,
+              "hb": 10570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1057,
+              "ms": 11070,
+              "hb": 11070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1107,
+              "ms": 11570,
+              "hb": 11570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1157,
+              "ms": 12070,
+              "hb": 12070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1207,
+              "ms": 12570,
+              "hb": 12570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1257,
+              "ms": 13070,
+              "hb": 13070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1357,
+              "ms": 14070,
+              "hb": 14070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1407,
+              "ms": 14570,
+              "hb": 14570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "replay",
+          "max_bytes_tick": 148
+        },
+        "falla": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\replay\\falla\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [
+            {
+              "tick": 607,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1500,
+              "limite": 1500
+            },
+            {
+              "tick": 1407,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 0,
+              "limite": 1500
+            }
+          ],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 5070,
+              "q": 0,
+              "sync": 0,
+              "activa": 1
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 1,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1357,
+              "ms": 14070,
+              "hb": 14070,
+              "q": 2,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1407,
+              "ms": 14570,
+              "hb": 14570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "replay",
+          "max_bytes_tick": 148
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 2800
+        }
+      },
+      {
+        "caso": "snapshot",
+        "ok": true,
+        "referencia": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\snapshot\\referencia\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 507,
+              "ms": 5570,
+              "hb": 5570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 557,
+              "ms": 6070,
+              "hb": 6070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 6570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 657,
+              "ms": 7070,
+              "hb": 7070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 707,
+              "ms": 7570,
+              "hb": 7570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 757,
+              "ms": 8070,
+              "hb": 8070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 807,
+              "ms": 8570,
+              "hb": 8570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 857,
+              "ms": 9070,
+              "hb": 9070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 907,
+              "ms": 9570,
+              "hb": 9570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 957,
+              "ms": 10070,
+              "hb": 10070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1007,
+              "ms": 10570,
+              "hb": 10570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1057,
+              "ms": 11070,
+              "hb": 11070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1107,
+              "ms": 11570,
+              "hb": 11570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1157,
+              "ms": 12070,
+              "hb": 12070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1207,
+              "ms": 12570,
+              "hb": 12570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1257,
+              "ms": 13070,
+              "hb": 13070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1357,
+              "ms": 14070,
+              "hb": 14070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1407,
+              "ms": 14570,
+              "hb": 14570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "snapshot",
+          "max_bytes_tick": 148
+        },
+        "falla": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\snapshot\\falla\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [
+            {
+              "tick": 607,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1500,
+              "limite": 1500
+            },
+            {
+              "tick": 1407,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 0,
+              "limite": 1500
+            }
+          ],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 5070,
+              "q": 0,
+              "sync": 0,
+              "activa": 1
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 1,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1357,
+              "ms": 14070,
+              "hb": 14070,
+              "q": 2,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1407,
+              "ms": 14570,
+              "hb": 14570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "snapshot",
+          "max_bytes_tick": 148
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 2800
+        }
+      },
+      {
+        "caso": "intermitente",
+        "ok": true,
+        "referencia": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\intermitente\\referencia\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 507,
+              "ms": 5570,
+              "hb": 5570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 557,
+              "ms": 6070,
+              "hb": 6070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 6570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 657,
+              "ms": 7070,
+              "hb": 7070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 707,
+              "ms": 7570,
+              "hb": 7570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 757,
+              "ms": 8070,
+              "hb": 8070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 807,
+              "ms": 8570,
+              "hb": 8570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 857,
+              "ms": 9070,
+              "hb": 9070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 907,
+              "ms": 9570,
+              "hb": 9570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 957,
+              "ms": 10070,
+              "hb": 10070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1007,
+              "ms": 10570,
+              "hb": 10570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1057,
+              "ms": 11070,
+              "hb": 11070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1107,
+              "ms": 11570,
+              "hb": 11570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1157,
+              "ms": 12070,
+              "hb": 12070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1207,
+              "ms": 12570,
+              "hb": 12570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1257,
+              "ms": 13070,
+              "hb": 13070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1357,
+              "ms": 14070,
+              "hb": 14070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1407,
+              "ms": 14570,
+              "hb": 14570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "intermitente",
+          "max_bytes_tick": 148
+        },
+        "falla": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\intermitente\\falla\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [
+            {
+              "tick": 607,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1500,
+              "limite": 1500
+            },
+            {
+              "tick": 1557,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 0,
+              "limite": 1500
+            }
+          ],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 5070,
+              "q": 0,
+              "sync": 0,
+              "activa": 1
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 1,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 1,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 2,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "intermitente",
+          "max_bytes_tick": 148
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 2800
+        }
+      },
+      {
+        "caso": "alarmas",
+        "ok": true,
+        "referencia": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\alarmas\\referencia\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 507,
+              "ms": 5570,
+              "hb": 5570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 557,
+              "ms": 6070,
+              "hb": 6070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 6570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 657,
+              "ms": 7070,
+              "hb": 7070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 707,
+              "ms": 7570,
+              "hb": 7570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 757,
+              "ms": 8070,
+              "hb": 8070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 807,
+              "ms": 8570,
+              "hb": 8570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 857,
+              "ms": 9070,
+              "hb": 9070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 907,
+              "ms": 9570,
+              "hb": 9570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 957,
+              "ms": 10070,
+              "hb": 10070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1007,
+              "ms": 10570,
+              "hb": 10570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1057,
+              "ms": 11070,
+              "hb": 11070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1107,
+              "ms": 11570,
+              "hb": 11570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1157,
+              "ms": 12070,
+              "hb": 12070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1207,
+              "ms": 12570,
+              "hb": 12570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1257,
+              "ms": 13070,
+              "hb": 13070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1357,
+              "ms": 14070,
+              "hb": 14070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1407,
+              "ms": 14570,
+              "hb": 14570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "alarmas",
+          "max_bytes_tick": 148
+        },
+        "falla": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\alarmas\\falla\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [
+            {
+              "tick": 607,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1500,
+              "limite": 1500
+            },
+            {
+              "tick": 1407,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 0,
+              "limite": 1500
+            }
+          ],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 5070,
+              "q": 0,
+              "sync": 0,
+              "activa": 1
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 1,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1357,
+              "ms": 14070,
+              "hb": 14070,
+              "q": 2,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1407,
+              "ms": 14570,
+              "hb": 14570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "alarmas",
+          "max_bytes_tick": 148
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 2800
+        }
+      },
+      {
+        "caso": "sin_ticks",
+        "ok": true,
+        "referencia": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\sin_ticks\\referencia\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 507,
+              "ms": 5570,
+              "hb": 5570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 557,
+              "ms": 6070,
+              "hb": 6070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 607,
+              "ms": 6570,
+              "hb": 6570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 657,
+              "ms": 7070,
+              "hb": 7070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 707,
+              "ms": 7570,
+              "hb": 7570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 757,
+              "ms": 8070,
+              "hb": 8070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 807,
+              "ms": 8570,
+              "hb": 8570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 857,
+              "ms": 9070,
+              "hb": 9070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 907,
+              "ms": 9570,
+              "hb": 9570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 957,
+              "ms": 10070,
+              "hb": 10070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1007,
+              "ms": 10570,
+              "hb": 10570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1057,
+              "ms": 11070,
+              "hb": 11070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1107,
+              "ms": 11570,
+              "hb": 11570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1157,
+              "ms": 12070,
+              "hb": 12070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1207,
+              "ms": 12570,
+              "hb": 12570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1257,
+              "ms": 13070,
+              "hb": 13070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1307,
+              "ms": 13570,
+              "hb": 13570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1357,
+              "ms": 14070,
+              "hb": 14070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1407,
+              "ms": 14570,
+              "hb": 14570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1457,
+              "ms": 15070,
+              "hb": 15070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1507,
+              "ms": 15570,
+              "hb": 15570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1557,
+              "ms": 16070,
+              "hb": 16070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1607,
+              "ms": 16570,
+              "hb": 16570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1657,
+              "ms": 17070,
+              "hb": 17070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1707,
+              "ms": 17570,
+              "hb": 17570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1757,
+              "ms": 18070,
+              "hb": 18070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1807,
+              "ms": 18570,
+              "hb": 18570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1857,
+              "ms": 19070,
+              "hb": 19070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1907,
+              "ms": 19570,
+              "hb": 19570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1957,
+              "ms": 20070,
+              "hb": 20070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2007,
+              "ms": 20570,
+              "hb": 20570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2057,
+              "ms": 21070,
+              "hb": 21070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2107,
+              "ms": 21570,
+              "hb": 21570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2157,
+              "ms": 22070,
+              "hb": 22070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2207,
+              "ms": 22570,
+              "hb": 22570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2257,
+              "ms": 23070,
+              "hb": 23070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2307,
+              "ms": 23570,
+              "hb": 23570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2357,
+              "ms": 24070,
+              "hb": 24070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2407,
+              "ms": 24570,
+              "hb": 24570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2457,
+              "ms": 25070,
+              "hb": 25070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2507,
+              "ms": 25570,
+              "hb": 25570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2557,
+              "ms": 26070,
+              "hb": 26070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2607,
+              "ms": 26570,
+              "hb": 26570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2657,
+              "ms": 27070,
+              "hb": 27070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2707,
+              "ms": 27570,
+              "hb": 27570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2757,
+              "ms": 28070,
+              "hb": 28070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "sin_ticks",
+          "max_bytes_tick": 148
+        },
+        "falla": {
+          "ok": true,
+          "firmware": "0.9.11-com",
+          "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\com\\sin_ticks\\falla\\captura_com.jsonl",
+          "muestras": 2800,
+          "cambios": [
+            {
+              "tick": 500,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 2430,
+              "limite": 1500
+            },
+            {
+              "tick": 1418,
+              "codigo": "COM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 0,
+              "limite": 1500
+            }
+          ],
+          "diagnosticos": [
+            {
+              "tick": 7,
+              "ms": 570,
+              "hb": 570,
+              "q": 1,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 57,
+              "ms": 1070,
+              "hb": 1070,
+              "q": 2,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 107,
+              "ms": 1570,
+              "hb": 1570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 157,
+              "ms": 2070,
+              "hb": 2070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 207,
+              "ms": 2570,
+              "hb": 2570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 257,
+              "ms": 3070,
+              "hb": 3070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 307,
+              "ms": 3570,
+              "hb": 3570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 357,
+              "ms": 4070,
+              "hb": 4070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 407,
+              "ms": 4570,
+              "hb": 4570,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 457,
+              "ms": 5070,
+              "hb": 5070,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 500,
+              "ms": 7500,
+              "hb": 5070,
+              "q": 0,
+              "sync": 0,
+              "activa": 1
+            },
+            {
+              "tick": 1318,
+              "ms": 15680,
+              "hb": 15680,
+              "q": 1,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1368,
+              "ms": 16180,
+              "hb": 16180,
+              "q": 2,
+              "sync": 1,
+              "activa": 1
+            },
+            {
+              "tick": 1418,
+              "ms": 16680,
+              "hb": 16680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1468,
+              "ms": 17180,
+              "hb": 17180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1518,
+              "ms": 17680,
+              "hb": 17680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1568,
+              "ms": 18180,
+              "hb": 18180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1618,
+              "ms": 18680,
+              "hb": 18680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1668,
+              "ms": 19180,
+              "hb": 19180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1718,
+              "ms": 19680,
+              "hb": 19680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1768,
+              "ms": 20180,
+              "hb": 20180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1818,
+              "ms": 20680,
+              "hb": 20680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1868,
+              "ms": 21180,
+              "hb": 21180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1918,
+              "ms": 21680,
+              "hb": 21680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 1968,
+              "ms": 22180,
+              "hb": 22180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2018,
+              "ms": 22680,
+              "hb": 22680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2068,
+              "ms": 23180,
+              "hb": 23180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2118,
+              "ms": 23680,
+              "hb": 23680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2168,
+              "ms": 24180,
+              "hb": 24180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2218,
+              "ms": 24680,
+              "hb": 24680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2268,
+              "ms": 25180,
+              "hb": 25180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2318,
+              "ms": 25680,
+              "hb": 25680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2368,
+              "ms": 26180,
+              "hb": 26180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2418,
+              "ms": 26680,
+              "hb": 26680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2468,
+              "ms": 27180,
+              "hb": 27180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2518,
+              "ms": 27680,
+              "hb": 27680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2568,
+              "ms": 28180,
+              "hb": 28180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2618,
+              "ms": 28680,
+              "hb": 28680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2668,
+              "ms": 29180,
+              "hb": 29180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2718,
+              "ms": 29680,
+              "hb": 29680,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            },
+            {
+              "tick": 2768,
+              "ms": 30180,
+              "hb": 30180,
+              "q": 3,
+              "sync": 1,
+              "activa": 0
+            }
+          ],
+          "errores": [],
+          "caso": "sin_ticks",
+          "max_bytes_tick": 160
+        },
+        "control": {
+          "ok": true,
+          "ticks_neumaticos_identicos": 2800
+        }
+      }
+    ]
+  }
+}

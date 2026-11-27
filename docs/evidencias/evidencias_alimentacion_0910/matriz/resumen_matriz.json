@@ -1,0 +1,4987 @@
+[
+  {
+    "caso": "sano",
+    "parametros": [
+      400,
+      200,
+      20,
+      150,
+      350,
+      100
+    ],
+    "ciclos": 94,
+    "vt_min_ml": 399.2,
+    "vt_max_ml": 403.0,
+    "vt_media_ml": 400.3202127659574,
+    "pico_cmH2O": 30.51,
+    "ciclos_fuera_vt_10ml": 0,
+    "cumple_vt_10ml": true,
+    "vt_exigido_en_este_caso": true,
+    "version_observada": "0.9.10-alim",
+    "semilla": 2,
+    "diagnostico_presion": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "ciclos_evaluados": 94,
+      "bloqueos_preventivos": 42,
+      "cortes_efectivos": 0,
+      "ticks_corte": [],
+      "consecutivos_max": 0,
+      "motivos_fin": {
+        "0": 0,
+        "1": 94,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "errores": []
+    },
+    "paw_alta": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "expectativa": "ninguna",
+      "ciclos": 99,
+      "activaciones": 0,
+      "resoluciones": 0,
+      "activa_final": false,
+      "esperadas": [],
+      "observadas": [],
+      "detalle": [
+        {
+          "tick": 364,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1264,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2464,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2764,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3064,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3664,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6064,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6364,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7564,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7864,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9364,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10264,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10564,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10864,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12664,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13264,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13564,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13864,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14164,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14464,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14764,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15064,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15364,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15664,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17164,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17464,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17764,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18064,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19264,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19864,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21664,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23164,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24364,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26464,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27364,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27664,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28264,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28564,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29164,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        }
+      ],
+      "errores": []
+    },
+    "regresion_ajuste4": null,
+    "pico_total_cmH2O": 30.514,
+    "fuentes_sha256": {
+      "firmware_base/alarma_alimentacion.cpp": "c9880d8f1ddd1bd13cf4ae8f6ee3330ecb3ae5175a8b0ac3c1dcb15b8eab8871",
+      "firmware_base/alarma_alimentacion.h": "154fc6c2251e5a1b6279c2015cd8206d1d1b174e68fcb7cb8a437db92f79f917",
+      "firmware_base/alarma_apnea.cpp": "6f8370a6938cd7d273e56d6b387d9843d33c808b953c139280b52d8f57809b8a",
+      "firmware_base/alarma_apnea.h": "c56de03db6b31e289ad8f3f74a769bc225dfabb5d9256856862f8f316e310e3f",
+      "firmware_base/alarma_paw_alta.cpp": "2675ebdaecd3c12258ca6513b2efb3b6729033746f6ed2ab808ac74d67763344",
+      "firmware_base/alarma_paw_alta.h": "8b706a254e2b0070c1f83cb18c5ea4a92ada25fabcfb4c9d1cd0a6eeb2f8f03d",
+      "firmware_base/alarma_paw_baja.cpp": "f5ab85ab3483fdbe97988ed5340f983963f42c5160eeba94499b0c4d68d15adc",
+      "firmware_base/alarma_paw_baja.h": "6e8eb243fa73c4a50c15dac05bf2e9d6cab5dc28df22cdefe899e9a0a6f915b2",
+      "firmware_base/alarma_peep_baja.cpp": "206753f3d4e24818497239d9805a4960fdb114a08f12f2f991a5c3659ea66a33",
+      "firmware_base/alarma_peep_baja.h": "7f7d47a93b4133321733b145235e03cb3975ffbe1f8097e2f3930e9977757b27",
+      "firmware_base/alarma_vt_alto.cpp": "c7804c95ef0af3d38df46e15f517583b80477f093ef6c41fc280dacda2a41e4d",
+      "firmware_base/alarma_vt_alto.h": "052f6aebfe24bed73531f6ca07ebcd6aefc853dde05c790e93995f66218ce743",
+      "firmware_base/alarma_vt_bajo.cpp": "3ab818e804eb3a30630125dccd73b69debaf6c9525019c202ea367c78fe21eb3",
+      "firmware_base/alarma_vt_bajo.h": "48022b1ad3ae73613e8819410742b2a529346f4fb1ff3f1e124911fb30618728",
+      "firmware_base/alarmas_fio2.cpp": "c75ad9d04d67eeb0282b47e15e727dce4fe19c767ed9d9084ca6d91b643696f3",
+      "firmware_base/alarmas_fio2.h": "ea85acecb1fe805a5459f2b5d70bb4084ae7df3b42b2223f9017ca6c2e6c05b6",
+      "firmware_base/calibracion_flujo.h": "b427730d78252f64f83f51ba9aa93e49dde8bde7eaf624f87241ae23b9ae1c27",
+      "firmware_base/calibracion_mezclador.cpp": "ac1bc85832619657f3d2107b8a103d2256d542ce3c98c46f1af1f747d6a0d7ca",
+      "firmware_base/calibracion_mezclador.h": "87c92b26b24eb72daeaaad1b316b8234fe612cbfcb0a239d45a08796fdc5b740",
+      "firmware_base/calibracion_sensores.h": "0965eeb31b68fa21e859b2e4a8307d6881692929aed290b6427112906a6e51ca",
+      "firmware_base/configuracion.cpp": "c8e5a2e0e7c9f113f14264577e1a69fa8a88290e6a1c233d5d9e62d68dedc1af",
+      "firmware_base/configuracion.h": "3c272a398b5384e1faf1aed7108177bd84e85f677ea14a111fb1ec2e6d228d4d",
+      "firmware_base/control.cpp": "ad5f5857457156a1b8aad36a2df7cf19598b115805ff3f0a57c90660c7e529b0",
+      "firmware_base/control.h": "d4d2c5f6b879200723105a49e52e57e13c55e1b1bae4fdffbb438ba41268819a",
+      "firmware_base/diagnostico.cpp": "802a9ef63d78c2d7bec23eca17f49c98e1131091c22600b0f72ed61fc7ca5314",
+      "firmware_base/diagnostico.h": "579f466e280a6274a134ded557b97c45c615bc4aed70ebb1132edb95c2d47b2b",
+      "firmware_base/ensayo_uart.cpp": "702f5d0167a7c2713deedf7db0966bb5db115da7d18f87e2fe72741ab7019485",
+      "firmware_base/ensayo_uart.h": "fd8e052d070a89382cf337414fe911d17727492841bf872390a1919cccba8281",
+      "firmware_base/firmware_base.ino": "0f7a6a6139a748d9046fbd464f3684b02aaef1b2c000d7e3cb24e5772b95d4c7",
+      "firmware_base/formato_serie.h": "fd58141f88dcd951de0872449f1c77186010bb65bc080ad8af63ed1052cbe378",
+      "firmware_base/gestion_gases.cpp": "0099c504802d94f1151d2b0b85a40596305e40e8fc1b02bb031ab9efdab74677",
+      "firmware_base/gestion_gases.h": "525d8b24bd15a01aa3af55e2ca1b1fc57723d84bea6b8e72ccf1a6953bed7000",
+      "firmware_base/medicion_flujo.cpp": "850aa04d6ba27f4b4ee6bfb8e679294fcec8f3e306f34dc1a209fc3bbc5e2551",
+      "firmware_base/medicion_flujo.h": "3060ac45f3b3364504cd98244cb1b9f37159462efd0656080c7611aaf6136d19",
+      "firmware_base/medicion_o2.cpp": "74cc1705bcd1610e5d1522f21efbcb1503a296465fa41a6f56136582040ee5c9",
+      "firmware_base/medicion_o2.h": "1724fc753b29df692608d5029744c2398bd1147d29acbcba984555748bd58e96",
+      "firmware_base/protocolo_sesion.cpp": "c15c04ad2df6288c7c63bdc729f79c1770d425d84614ce157f28a02150082936",
+      "firmware_base/protocolo_sesion.h": "ba9beb5f5ee8d61a8024ea799641dd7a5b2c847b7ae8b3996670b8d399bdbd3b",
+      "firmware_base/sensores_actuadores.cpp": "dbef2d0888aad52652f7bdd76eb580f577028792d529a85b3ff2cd74bbb6ae75",
+      "firmware_base/sensores_actuadores.h": "257d25660199a8b1146e5780906f98d5c8da55c2257e81ba523147967f9c6abe",
+      "firmware_base/supervision.cpp": "5240917971257b8660c28f60ee5aa26a4b49aac51e5e77ddec1662d423965d1e",
+      "firmware_base/supervision.h": "c640c61f3333da06fba981720f27ec2b870ed673817a4a55d578e3601a006d2c"
+    },
+    "supera_plim": false,
+    "error_max_vt_ml": 3.0,
+    "resumen_ciclos": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-alimentacion\\validacion\\matriz\\sano\\ciclos_2026-11-23_105319_sano.csv"
+  },
+  {
+    "caso": "sdra",
+    "parametros": [
+      300,
+      200,
+      20,
+      100,
+      350,
+      60
+    ],
+    "ciclos": 94,
+    "vt_min_ml": 292.5,
+    "vt_max_ml": 308.5,
+    "vt_media_ml": 305.5244680851064,
+    "pico_cmH2O": 33.17,
+    "ciclos_fuera_vt_10ml": 0,
+    "cumple_vt_10ml": true,
+    "vt_exigido_en_este_caso": true,
+    "version_observada": "0.9.10-alim",
+    "semilla": 2,
+    "diagnostico_presion": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "ciclos_evaluados": 94,
+      "bloqueos_preventivos": 94,
+      "cortes_efectivos": 0,
+      "ticks_corte": [],
+      "consecutivos_max": 0,
+      "motivos_fin": {
+        "0": 0,
+        "1": 94,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "errores": []
+    },
+    "paw_alta": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "expectativa": "ninguna",
+      "ciclos": 99,
+      "activaciones": 0,
+      "resoluciones": 0,
+      "activa_final": false,
+      "esperadas": [],
+      "observadas": [],
+      "detalle": [
+        {
+          "tick": 363,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 663,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 963,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1263,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1863,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2163,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2463,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2763,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3363,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3663,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3963,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4263,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4863,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5163,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5463,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5763,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6363,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6663,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6963,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7263,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7863,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8163,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8463,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8763,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9363,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9663,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9963,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10263,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10863,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11163,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11463,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11763,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12363,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12663,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12963,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13263,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13863,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14163,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14463,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14763,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15363,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15663,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15963,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16263,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16863,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17163,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17463,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17763,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18363,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18663,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18963,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19263,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19863,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20163,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20463,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20763,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21363,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21663,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21963,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22263,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22863,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23163,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23463,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23763,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24363,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24663,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24963,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25263,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25863,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26163,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26463,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26763,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27363,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27663,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27963,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28263,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28863,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29163,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29463,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29763,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        }
+      ],
+      "errores": []
+    },
+    "regresion_ajuste4": null,
+    "pico_total_cmH2O": 33.167,
+    "fuentes_sha256": {
+      "firmware_base/alarma_alimentacion.cpp": "c9880d8f1ddd1bd13cf4ae8f6ee3330ecb3ae5175a8b0ac3c1dcb15b8eab8871",
+      "firmware_base/alarma_alimentacion.h": "154fc6c2251e5a1b6279c2015cd8206d1d1b174e68fcb7cb8a437db92f79f917",
+      "firmware_base/alarma_apnea.cpp": "6f8370a6938cd7d273e56d6b387d9843d33c808b953c139280b52d8f57809b8a",
+      "firmware_base/alarma_apnea.h": "c56de03db6b31e289ad8f3f74a769bc225dfabb5d9256856862f8f316e310e3f",
+      "firmware_base/alarma_paw_alta.cpp": "2675ebdaecd3c12258ca6513b2efb3b6729033746f6ed2ab808ac74d67763344",
+      "firmware_base/alarma_paw_alta.h": "8b706a254e2b0070c1f83cb18c5ea4a92ada25fabcfb4c9d1cd0a6eeb2f8f03d",
+      "firmware_base/alarma_paw_baja.cpp": "f5ab85ab3483fdbe97988ed5340f983963f42c5160eeba94499b0c4d68d15adc",
+      "firmware_base/alarma_paw_baja.h": "6e8eb243fa73c4a50c15dac05bf2e9d6cab5dc28df22cdefe899e9a0a6f915b2",
+      "firmware_base/alarma_peep_baja.cpp": "206753f3d4e24818497239d9805a4960fdb114a08f12f2f991a5c3659ea66a33",
+      "firmware_base/alarma_peep_baja.h": "7f7d47a93b4133321733b145235e03cb3975ffbe1f8097e2f3930e9977757b27",
+      "firmware_base/alarma_vt_alto.cpp": "c7804c95ef0af3d38df46e15f517583b80477f093ef6c41fc280dacda2a41e4d",
+      "firmware_base/alarma_vt_alto.h": "052f6aebfe24bed73531f6ca07ebcd6aefc853dde05c790e93995f66218ce743",
+      "firmware_base/alarma_vt_bajo.cpp": "3ab818e804eb3a30630125dccd73b69debaf6c9525019c202ea367c78fe21eb3",
+      "firmware_base/alarma_vt_bajo.h": "48022b1ad3ae73613e8819410742b2a529346f4fb1ff3f1e124911fb30618728",
+      "firmware_base/alarmas_fio2.cpp": "c75ad9d04d67eeb0282b47e15e727dce4fe19c767ed9d9084ca6d91b643696f3",
+      "firmware_base/alarmas_fio2.h": "ea85acecb1fe805a5459f2b5d70bb4084ae7df3b42b2223f9017ca6c2e6c05b6",
+      "firmware_base/calibracion_flujo.h": "b427730d78252f64f83f51ba9aa93e49dde8bde7eaf624f87241ae23b9ae1c27",
+      "firmware_base/calibracion_mezclador.cpp": "ac1bc85832619657f3d2107b8a103d2256d542ce3c98c46f1af1f747d6a0d7ca",
+      "firmware_base/calibracion_mezclador.h": "87c92b26b24eb72daeaaad1b316b8234fe612cbfcb0a239d45a08796fdc5b740",
+      "firmware_base/calibracion_sensores.h": "0965eeb31b68fa21e859b2e4a8307d6881692929aed290b6427112906a6e51ca",
+      "firmware_base/configuracion.cpp": "c8e5a2e0e7c9f113f14264577e1a69fa8a88290e6a1c233d5d9e62d68dedc1af",
+      "firmware_base/configuracion.h": "3c272a398b5384e1faf1aed7108177bd84e85f677ea14a111fb1ec2e6d228d4d",
+      "firmware_base/control.cpp": "ad5f5857457156a1b8aad36a2df7cf19598b115805ff3f0a57c90660c7e529b0",
+      "firmware_base/control.h": "d4d2c5f6b879200723105a49e52e57e13c55e1b1bae4fdffbb438ba41268819a",
+      "firmware_base/diagnostico.cpp": "802a9ef63d78c2d7bec23eca17f49c98e1131091c22600b0f72ed61fc7ca5314",
+      "firmware_base/diagnostico.h": "579f466e280a6274a134ded557b97c45c615bc4aed70ebb1132edb95c2d47b2b",
+      "firmware_base/ensayo_uart.cpp": "702f5d0167a7c2713deedf7db0966bb5db115da7d18f87e2fe72741ab7019485",
+      "firmware_base/ensayo_uart.h": "fd8e052d070a89382cf337414fe911d17727492841bf872390a1919cccba8281",
+      "firmware_base/firmware_base.ino": "0f7a6a6139a748d9046fbd464f3684b02aaef1b2c000d7e3cb24e5772b95d4c7",
+      "firmware_base/formato_serie.h": "fd58141f88dcd951de0872449f1c77186010bb65bc080ad8af63ed1052cbe378",
+      "firmware_base/gestion_gases.cpp": "0099c504802d94f1151d2b0b85a40596305e40e8fc1b02bb031ab9efdab74677",
+      "firmware_base/gestion_gases.h": "525d8b24bd15a01aa3af55e2ca1b1fc57723d84bea6b8e72ccf1a6953bed7000",
+      "firmware_base/medicion_flujo.cpp": "850aa04d6ba27f4b4ee6bfb8e679294fcec8f3e306f34dc1a209fc3bbc5e2551",
+      "firmware_base/medicion_flujo.h": "3060ac45f3b3364504cd98244cb1b9f37159462efd0656080c7611aaf6136d19",
+      "firmware_base/medicion_o2.cpp": "74cc1705bcd1610e5d1522f21efbcb1503a296465fa41a6f56136582040ee5c9",
+      "firmware_base/medicion_o2.h": "1724fc753b29df692608d5029744c2398bd1147d29acbcba984555748bd58e96",
+      "firmware_base/protocolo_sesion.cpp": "c15c04ad2df6288c7c63bdc729f79c1770d425d84614ce157f28a02150082936",
+      "firmware_base/protocolo_sesion.h": "ba9beb5f5ee8d61a8024ea799641dd7a5b2c847b7ae8b3996670b8d399bdbd3b",
+      "firmware_base/sensores_actuadores.cpp": "dbef2d0888aad52652f7bdd76eb580f577028792d529a85b3ff2cd74bbb6ae75",
+      "firmware_base/sensores_actuadores.h": "257d25660199a8b1146e5780906f98d5c8da55c2257e81ba523147967f9c6abe",
+      "firmware_base/supervision.cpp": "5240917971257b8660c28f60ee5aa26a4b49aac51e5e77ddec1662d423965d1e",
+      "firmware_base/supervision.h": "c640c61f3333da06fba981720f27ec2b870ed673817a4a55d578e3601a006d2c"
+    },
+    "supera_plim": false,
+    "error_max_vt_ml": 8.5,
+    "resumen_ciclos": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-alimentacion\\validacion\\matriz\\sdra\\ciclos_2026-11-23_105326_sdra.csv"
+  },
+  {
+    "caso": "epoc",
+    "parametros": [
+      400,
+      120,
+      30,
+      50,
+      350,
+      40
+    ],
+    "ciclos": 54,
+    "vt_min_ml": 406.7,
+    "vt_max_ml": 409.1,
+    "vt_media_ml": 407.97777777777776,
+    "pico_cmH2O": 32.52,
+    "ciclos_fuera_vt_10ml": 0,
+    "cumple_vt_10ml": true,
+    "vt_exigido_en_este_caso": true,
+    "version_observada": "0.9.10-alim",
+    "semilla": 2,
+    "diagnostico_presion": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "ciclos_evaluados": 54,
+      "bloqueos_preventivos": 54,
+      "cortes_efectivos": 0,
+      "ticks_corte": [],
+      "consecutivos_max": 0,
+      "motivos_fin": {
+        "0": 0,
+        "1": 33,
+        "2": 21,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "errores": []
+    },
+    "paw_alta": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "expectativa": "ninguna",
+      "ciclos": 59,
+      "activaciones": 0,
+      "resoluciones": 0,
+      "activa_final": false,
+      "esperadas": [],
+      "observadas": [],
+      "detalle": [
+        {
+          "tick": 562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29062,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29562,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        }
+      ],
+      "errores": []
+    },
+    "regresion_ajuste4": null,
+    "pico_total_cmH2O": 32.749,
+    "fuentes_sha256": {
+      "firmware_base/alarma_alimentacion.cpp": "c9880d8f1ddd1bd13cf4ae8f6ee3330ecb3ae5175a8b0ac3c1dcb15b8eab8871",
+      "firmware_base/alarma_alimentacion.h": "154fc6c2251e5a1b6279c2015cd8206d1d1b174e68fcb7cb8a437db92f79f917",
+      "firmware_base/alarma_apnea.cpp": "6f8370a6938cd7d273e56d6b387d9843d33c808b953c139280b52d8f57809b8a",
+      "firmware_base/alarma_apnea.h": "c56de03db6b31e289ad8f3f74a769bc225dfabb5d9256856862f8f316e310e3f",
+      "firmware_base/alarma_paw_alta.cpp": "2675ebdaecd3c12258ca6513b2efb3b6729033746f6ed2ab808ac74d67763344",
+      "firmware_base/alarma_paw_alta.h": "8b706a254e2b0070c1f83cb18c5ea4a92ada25fabcfb4c9d1cd0a6eeb2f8f03d",
+      "firmware_base/alarma_paw_baja.cpp": "f5ab85ab3483fdbe97988ed5340f983963f42c5160eeba94499b0c4d68d15adc",
+      "firmware_base/alarma_paw_baja.h": "6e8eb243fa73c4a50c15dac05bf2e9d6cab5dc28df22cdefe899e9a0a6f915b2",
+      "firmware_base/alarma_peep_baja.cpp": "206753f3d4e24818497239d9805a4960fdb114a08f12f2f991a5c3659ea66a33",
+      "firmware_base/alarma_peep_baja.h": "7f7d47a93b4133321733b145235e03cb3975ffbe1f8097e2f3930e9977757b27",
+      "firmware_base/alarma_vt_alto.cpp": "c7804c95ef0af3d38df46e15f517583b80477f093ef6c41fc280dacda2a41e4d",
+      "firmware_base/alarma_vt_alto.h": "052f6aebfe24bed73531f6ca07ebcd6aefc853dde05c790e93995f66218ce743",
+      "firmware_base/alarma_vt_bajo.cpp": "3ab818e804eb3a30630125dccd73b69debaf6c9525019c202ea367c78fe21eb3",
+      "firmware_base/alarma_vt_bajo.h": "48022b1ad3ae73613e8819410742b2a529346f4fb1ff3f1e124911fb30618728",
+      "firmware_base/alarmas_fio2.cpp": "c75ad9d04d67eeb0282b47e15e727dce4fe19c767ed9d9084ca6d91b643696f3",
+      "firmware_base/alarmas_fio2.h": "ea85acecb1fe805a5459f2b5d70bb4084ae7df3b42b2223f9017ca6c2e6c05b6",
+      "firmware_base/calibracion_flujo.h": "b427730d78252f64f83f51ba9aa93e49dde8bde7eaf624f87241ae23b9ae1c27",
+      "firmware_base/calibracion_mezclador.cpp": "ac1bc85832619657f3d2107b8a103d2256d542ce3c98c46f1af1f747d6a0d7ca",
+      "firmware_base/calibracion_mezclador.h": "87c92b26b24eb72daeaaad1b316b8234fe612cbfcb0a239d45a08796fdc5b740",
+      "firmware_base/calibracion_sensores.h": "0965eeb31b68fa21e859b2e4a8307d6881692929aed290b6427112906a6e51ca",
+      "firmware_base/configuracion.cpp": "c8e5a2e0e7c9f113f14264577e1a69fa8a88290e6a1c233d5d9e62d68dedc1af",
+      "firmware_base/configuracion.h": "3c272a398b5384e1faf1aed7108177bd84e85f677ea14a111fb1ec2e6d228d4d",
+      "firmware_base/control.cpp": "ad5f5857457156a1b8aad36a2df7cf19598b115805ff3f0a57c90660c7e529b0",
+      "firmware_base/control.h": "d4d2c5f6b879200723105a49e52e57e13c55e1b1bae4fdffbb438ba41268819a",
+      "firmware_base/diagnostico.cpp": "802a9ef63d78c2d7bec23eca17f49c98e1131091c22600b0f72ed61fc7ca5314",
+      "firmware_base/diagnostico.h": "579f466e280a6274a134ded557b97c45c615bc4aed70ebb1132edb95c2d47b2b",
+      "firmware_base/ensayo_uart.cpp": "702f5d0167a7c2713deedf7db0966bb5db115da7d18f87e2fe72741ab7019485",
+      "firmware_base/ensayo_uart.h": "fd8e052d070a89382cf337414fe911d17727492841bf872390a1919cccba8281",
+      "firmware_base/firmware_base.ino": "0f7a6a6139a748d9046fbd464f3684b02aaef1b2c000d7e3cb24e5772b95d4c7",
+      "firmware_base/formato_serie.h": "fd58141f88dcd951de0872449f1c77186010bb65bc080ad8af63ed1052cbe378",
+      "firmware_base/gestion_gases.cpp": "0099c504802d94f1151d2b0b85a40596305e40e8fc1b02bb031ab9efdab74677",
+      "firmware_base/gestion_gases.h": "525d8b24bd15a01aa3af55e2ca1b1fc57723d84bea6b8e72ccf1a6953bed7000",
+      "firmware_base/medicion_flujo.cpp": "850aa04d6ba27f4b4ee6bfb8e679294fcec8f3e306f34dc1a209fc3bbc5e2551",
+      "firmware_base/medicion_flujo.h": "3060ac45f3b3364504cd98244cb1b9f37159462efd0656080c7611aaf6136d19",
+      "firmware_base/medicion_o2.cpp": "74cc1705bcd1610e5d1522f21efbcb1503a296465fa41a6f56136582040ee5c9",
+      "firmware_base/medicion_o2.h": "1724fc753b29df692608d5029744c2398bd1147d29acbcba984555748bd58e96",
+      "firmware_base/protocolo_sesion.cpp": "c15c04ad2df6288c7c63bdc729f79c1770d425d84614ce157f28a02150082936",
+      "firmware_base/protocolo_sesion.h": "ba9beb5f5ee8d61a8024ea799641dd7a5b2c847b7ae8b3996670b8d399bdbd3b",
+      "firmware_base/sensores_actuadores.cpp": "dbef2d0888aad52652f7bdd76eb580f577028792d529a85b3ff2cd74bbb6ae75",
+      "firmware_base/sensores_actuadores.h": "257d25660199a8b1146e5780906f98d5c8da55c2257e81ba523147967f9c6abe",
+      "firmware_base/supervision.cpp": "5240917971257b8660c28f60ee5aa26a4b49aac51e5e77ddec1662d423965d1e",
+      "firmware_base/supervision.h": "c640c61f3333da06fba981720f27ec2b870ed673817a4a55d578e3601a006d2c"
+    },
+    "supera_plim": false,
+    "error_max_vt_ml": 9.100000000000023,
+    "resumen_ciclos": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-alimentacion\\validacion\\matriz\\epoc\\ciclos_2026-11-23_105335_epoc.csv"
+  },
+  {
+    "caso": "adicional1",
+    "parametros": [
+      400,
+      160,
+      20,
+      80,
+      350,
+      50
+    ],
+    "ciclos": 74,
+    "vt_min_ml": 394.5,
+    "vt_max_ml": 397.5,
+    "vt_media_ml": 395.55135135135134,
+    "pico_cmH2O": 29.26,
+    "ciclos_fuera_vt_10ml": 0,
+    "cumple_vt_10ml": true,
+    "vt_exigido_en_este_caso": true,
+    "version_observada": "0.9.10-alim",
+    "semilla": 2,
+    "diagnostico_presion": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "ciclos_evaluados": 74,
+      "bloqueos_preventivos": 0,
+      "cortes_efectivos": 0,
+      "ticks_corte": [],
+      "consecutivos_max": 0,
+      "motivos_fin": {
+        "0": 0,
+        "1": 72,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "errores": []
+    },
+    "paw_alta": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "expectativa": "ninguna",
+      "ciclos": 79,
+      "activaciones": 0,
+      "resoluciones": 0,
+      "activa_final": false,
+      "esperadas": [],
+      "observadas": [],
+      "detalle": [
+        {
+          "tick": 437,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 812,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1187,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1562,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1937,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2312,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2687,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3062,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3437,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3812,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4187,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4562,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4937,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5312,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5687,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6062,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6437,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6812,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7187,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7562,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7937,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8312,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8687,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9062,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9437,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9812,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10187,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10562,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10937,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11312,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11687,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12062,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12437,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12812,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13187,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13562,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13937,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14312,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14687,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15062,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15437,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15812,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16187,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16562,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16937,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17312,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17687,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18062,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18437,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18812,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19187,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19562,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19937,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20312,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20687,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21062,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21437,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21812,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22187,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22562,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22937,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23312,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23687,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24062,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24437,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24812,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25187,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25562,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25937,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26312,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26687,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27062,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27437,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27812,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28187,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28562,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28937,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29312,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29687,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        }
+      ],
+      "errores": []
+    },
+    "regresion_ajuste4": null,
+    "pico_total_cmH2O": 29.317,
+    "fuentes_sha256": {
+      "firmware_base/alarma_alimentacion.cpp": "c9880d8f1ddd1bd13cf4ae8f6ee3330ecb3ae5175a8b0ac3c1dcb15b8eab8871",
+      "firmware_base/alarma_alimentacion.h": "154fc6c2251e5a1b6279c2015cd8206d1d1b174e68fcb7cb8a437db92f79f917",
+      "firmware_base/alarma_apnea.cpp": "6f8370a6938cd7d273e56d6b387d9843d33c808b953c139280b52d8f57809b8a",
+      "firmware_base/alarma_apnea.h": "c56de03db6b31e289ad8f3f74a769bc225dfabb5d9256856862f8f316e310e3f",
+      "firmware_base/alarma_paw_alta.cpp": "2675ebdaecd3c12258ca6513b2efb3b6729033746f6ed2ab808ac74d67763344",
+      "firmware_base/alarma_paw_alta.h": "8b706a254e2b0070c1f83cb18c5ea4a92ada25fabcfb4c9d1cd0a6eeb2f8f03d",
+      "firmware_base/alarma_paw_baja.cpp": "f5ab85ab3483fdbe97988ed5340f983963f42c5160eeba94499b0c4d68d15adc",
+      "firmware_base/alarma_paw_baja.h": "6e8eb243fa73c4a50c15dac05bf2e9d6cab5dc28df22cdefe899e9a0a6f915b2",
+      "firmware_base/alarma_peep_baja.cpp": "206753f3d4e24818497239d9805a4960fdb114a08f12f2f991a5c3659ea66a33",
+      "firmware_base/alarma_peep_baja.h": "7f7d47a93b4133321733b145235e03cb3975ffbe1f8097e2f3930e9977757b27",
+      "firmware_base/alarma_vt_alto.cpp": "c7804c95ef0af3d38df46e15f517583b80477f093ef6c41fc280dacda2a41e4d",
+      "firmware_base/alarma_vt_alto.h": "052f6aebfe24bed73531f6ca07ebcd6aefc853dde05c790e93995f66218ce743",
+      "firmware_base/alarma_vt_bajo.cpp": "3ab818e804eb3a30630125dccd73b69debaf6c9525019c202ea367c78fe21eb3",
+      "firmware_base/alarma_vt_bajo.h": "48022b1ad3ae73613e8819410742b2a529346f4fb1ff3f1e124911fb30618728",
+      "firmware_base/alarmas_fio2.cpp": "c75ad9d04d67eeb0282b47e15e727dce4fe19c767ed9d9084ca6d91b643696f3",
+      "firmware_base/alarmas_fio2.h": "ea85acecb1fe805a5459f2b5d70bb4084ae7df3b42b2223f9017ca6c2e6c05b6",
+      "firmware_base/calibracion_flujo.h": "b427730d78252f64f83f51ba9aa93e49dde8bde7eaf624f87241ae23b9ae1c27",
+      "firmware_base/calibracion_mezclador.cpp": "ac1bc85832619657f3d2107b8a103d2256d542ce3c98c46f1af1f747d6a0d7ca",
+      "firmware_base/calibracion_mezclador.h": "87c92b26b24eb72daeaaad1b316b8234fe612cbfcb0a239d45a08796fdc5b740",
+      "firmware_base/calibracion_sensores.h": "0965eeb31b68fa21e859b2e4a8307d6881692929aed290b6427112906a6e51ca",
+      "firmware_base/configuracion.cpp": "c8e5a2e0e7c9f113f14264577e1a69fa8a88290e6a1c233d5d9e62d68dedc1af",
+      "firmware_base/configuracion.h": "3c272a398b5384e1faf1aed7108177bd84e85f677ea14a111fb1ec2e6d228d4d",
+      "firmware_base/control.cpp": "ad5f5857457156a1b8aad36a2df7cf19598b115805ff3f0a57c90660c7e529b0",
+      "firmware_base/control.h": "d4d2c5f6b879200723105a49e52e57e13c55e1b1bae4fdffbb438ba41268819a",
+      "firmware_base/diagnostico.cpp": "802a9ef63d78c2d7bec23eca17f49c98e1131091c22600b0f72ed61fc7ca5314",
+      "firmware_base/diagnostico.h": "579f466e280a6274a134ded557b97c45c615bc4aed70ebb1132edb95c2d47b2b",
+      "firmware_base/ensayo_uart.cpp": "702f5d0167a7c2713deedf7db0966bb5db115da7d18f87e2fe72741ab7019485",
+      "firmware_base/ensayo_uart.h": "fd8e052d070a89382cf337414fe911d17727492841bf872390a1919cccba8281",
+      "firmware_base/firmware_base.ino": "0f7a6a6139a748d9046fbd464f3684b02aaef1b2c000d7e3cb24e5772b95d4c7",
+      "firmware_base/formato_serie.h": "fd58141f88dcd951de0872449f1c77186010bb65bc080ad8af63ed1052cbe378",
+      "firmware_base/gestion_gases.cpp": "0099c504802d94f1151d2b0b85a40596305e40e8fc1b02bb031ab9efdab74677",
+      "firmware_base/gestion_gases.h": "525d8b24bd15a01aa3af55e2ca1b1fc57723d84bea6b8e72ccf1a6953bed7000",
+      "firmware_base/medicion_flujo.cpp": "850aa04d6ba27f4b4ee6bfb8e679294fcec8f3e306f34dc1a209fc3bbc5e2551",
+      "firmware_base/medicion_flujo.h": "3060ac45f3b3364504cd98244cb1b9f37159462efd0656080c7611aaf6136d19",
+      "firmware_base/medicion_o2.cpp": "74cc1705bcd1610e5d1522f21efbcb1503a296465fa41a6f56136582040ee5c9",
+      "firmware_base/medicion_o2.h": "1724fc753b29df692608d5029744c2398bd1147d29acbcba984555748bd58e96",
+      "firmware_base/protocolo_sesion.cpp": "c15c04ad2df6288c7c63bdc729f79c1770d425d84614ce157f28a02150082936",
+      "firmware_base/protocolo_sesion.h": "ba9beb5f5ee8d61a8024ea799641dd7a5b2c847b7ae8b3996670b8d399bdbd3b",
+      "firmware_base/sensores_actuadores.cpp": "dbef2d0888aad52652f7bdd76eb580f577028792d529a85b3ff2cd74bbb6ae75",
+      "firmware_base/sensores_actuadores.h": "257d25660199a8b1146e5780906f98d5c8da55c2257e81ba523147967f9c6abe",
+      "firmware_base/supervision.cpp": "5240917971257b8660c28f60ee5aa26a4b49aac51e5e77ddec1662d423965d1e",
+      "firmware_base/supervision.h": "c640c61f3333da06fba981720f27ec2b870ed673817a4a55d578e3601a006d2c"
+    },
+    "supera_plim": false,
+    "error_max_vt_ml": 5.5,
+    "resumen_ciclos": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-alimentacion\\validacion\\matriz\\adicional1\\ciclos_2026-11-23_105348_adicional.csv"
+  },
+  {
+    "caso": "adicional2",
+    "parametros": [
+      400,
+      120,
+      30,
+      50,
+      350,
+      80
+    ],
+    "ciclos": 54,
+    "vt_min_ml": 392.9,
+    "vt_max_ml": 409.9,
+    "vt_media_ml": 406.18518518518516,
+    "pico_cmH2O": 32.84,
+    "ciclos_fuera_vt_10ml": 0,
+    "cumple_vt_10ml": true,
+    "vt_exigido_en_este_caso": true,
+    "version_observada": "0.9.10-alim",
+    "semilla": 2,
+    "diagnostico_presion": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "ciclos_evaluados": 54,
+      "bloqueos_preventivos": 54,
+      "cortes_efectivos": 0,
+      "ticks_corte": [],
+      "consecutivos_max": 0,
+      "motivos_fin": {
+        "0": 0,
+        "1": 32,
+        "2": 22,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "errores": []
+    },
+    "paw_alta": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "expectativa": "ninguna",
+      "ciclos": 59,
+      "activaciones": 0,
+      "resoluciones": 0,
+      "activa_final": false,
+      "esperadas": [],
+      "observadas": [],
+      "detalle": [
+        {
+          "tick": 563,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29063,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29563,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        }
+      ],
+      "errores": []
+    },
+    "regresion_ajuste4": null,
+    "pico_total_cmH2O": 32.84,
+    "fuentes_sha256": {
+      "firmware_base/alarma_alimentacion.cpp": "c9880d8f1ddd1bd13cf4ae8f6ee3330ecb3ae5175a8b0ac3c1dcb15b8eab8871",
+      "firmware_base/alarma_alimentacion.h": "154fc6c2251e5a1b6279c2015cd8206d1d1b174e68fcb7cb8a437db92f79f917",
+      "firmware_base/alarma_apnea.cpp": "6f8370a6938cd7d273e56d6b387d9843d33c808b953c139280b52d8f57809b8a",
+      "firmware_base/alarma_apnea.h": "c56de03db6b31e289ad8f3f74a769bc225dfabb5d9256856862f8f316e310e3f",
+      "firmware_base/alarma_paw_alta.cpp": "2675ebdaecd3c12258ca6513b2efb3b6729033746f6ed2ab808ac74d67763344",
+      "firmware_base/alarma_paw_alta.h": "8b706a254e2b0070c1f83cb18c5ea4a92ada25fabcfb4c9d1cd0a6eeb2f8f03d",
+      "firmware_base/alarma_paw_baja.cpp": "f5ab85ab3483fdbe97988ed5340f983963f42c5160eeba94499b0c4d68d15adc",
+      "firmware_base/alarma_paw_baja.h": "6e8eb243fa73c4a50c15dac05bf2e9d6cab5dc28df22cdefe899e9a0a6f915b2",
+      "firmware_base/alarma_peep_baja.cpp": "206753f3d4e24818497239d9805a4960fdb114a08f12f2f991a5c3659ea66a33",
+      "firmware_base/alarma_peep_baja.h": "7f7d47a93b4133321733b145235e03cb3975ffbe1f8097e2f3930e9977757b27",
+      "firmware_base/alarma_vt_alto.cpp": "c7804c95ef0af3d38df46e15f517583b80477f093ef6c41fc280dacda2a41e4d",
+      "firmware_base/alarma_vt_alto.h": "052f6aebfe24bed73531f6ca07ebcd6aefc853dde05c790e93995f66218ce743",
+      "firmware_base/alarma_vt_bajo.cpp": "3ab818e804eb3a30630125dccd73b69debaf6c9525019c202ea367c78fe21eb3",
+      "firmware_base/alarma_vt_bajo.h": "48022b1ad3ae73613e8819410742b2a529346f4fb1ff3f1e124911fb30618728",
+      "firmware_base/alarmas_fio2.cpp": "c75ad9d04d67eeb0282b47e15e727dce4fe19c767ed9d9084ca6d91b643696f3",
+      "firmware_base/alarmas_fio2.h": "ea85acecb1fe805a5459f2b5d70bb4084ae7df3b42b2223f9017ca6c2e6c05b6",
+      "firmware_base/calibracion_flujo.h": "b427730d78252f64f83f51ba9aa93e49dde8bde7eaf624f87241ae23b9ae1c27",
+      "firmware_base/calibracion_mezclador.cpp": "ac1bc85832619657f3d2107b8a103d2256d542ce3c98c46f1af1f747d6a0d7ca",
+      "firmware_base/calibracion_mezclador.h": "87c92b26b24eb72daeaaad1b316b8234fe612cbfcb0a239d45a08796fdc5b740",
+      "firmware_base/calibracion_sensores.h": "0965eeb31b68fa21e859b2e4a8307d6881692929aed290b6427112906a6e51ca",
+      "firmware_base/configuracion.cpp": "c8e5a2e0e7c9f113f14264577e1a69fa8a88290e6a1c233d5d9e62d68dedc1af",
+      "firmware_base/configuracion.h": "3c272a398b5384e1faf1aed7108177bd84e85f677ea14a111fb1ec2e6d228d4d",
+      "firmware_base/control.cpp": "ad5f5857457156a1b8aad36a2df7cf19598b115805ff3f0a57c90660c7e529b0",
+      "firmware_base/control.h": "d4d2c5f6b879200723105a49e52e57e13c55e1b1bae4fdffbb438ba41268819a",
+      "firmware_base/diagnostico.cpp": "802a9ef63d78c2d7bec23eca17f49c98e1131091c22600b0f72ed61fc7ca5314",
+      "firmware_base/diagnostico.h": "579f466e280a6274a134ded557b97c45c615bc4aed70ebb1132edb95c2d47b2b",
+      "firmware_base/ensayo_uart.cpp": "702f5d0167a7c2713deedf7db0966bb5db115da7d18f87e2fe72741ab7019485",
+      "firmware_base/ensayo_uart.h": "fd8e052d070a89382cf337414fe911d17727492841bf872390a1919cccba8281",
+      "firmware_base/firmware_base.ino": "0f7a6a6139a748d9046fbd464f3684b02aaef1b2c000d7e3cb24e5772b95d4c7",
+      "firmware_base/formato_serie.h": "fd58141f88dcd951de0872449f1c77186010bb65bc080ad8af63ed1052cbe378",
+      "firmware_base/gestion_gases.cpp": "0099c504802d94f1151d2b0b85a40596305e40e8fc1b02bb031ab9efdab74677",
+      "firmware_base/gestion_gases.h": "525d8b24bd15a01aa3af55e2ca1b1fc57723d84bea6b8e72ccf1a6953bed7000",
+      "firmware_base/medicion_flujo.cpp": "850aa04d6ba27f4b4ee6bfb8e679294fcec8f3e306f34dc1a209fc3bbc5e2551",
+      "firmware_base/medicion_flujo.h": "3060ac45f3b3364504cd98244cb1b9f37159462efd0656080c7611aaf6136d19",
+      "firmware_base/medicion_o2.cpp": "74cc1705bcd1610e5d1522f21efbcb1503a296465fa41a6f56136582040ee5c9",
+      "firmware_base/medicion_o2.h": "1724fc753b29df692608d5029744c2398bd1147d29acbcba984555748bd58e96",
+      "firmware_base/protocolo_sesion.cpp": "c15c04ad2df6288c7c63bdc729f79c1770d425d84614ce157f28a02150082936",
+      "firmware_base/protocolo_sesion.h": "ba9beb5f5ee8d61a8024ea799641dd7a5b2c847b7ae8b3996670b8d399bdbd3b",
+      "firmware_base/sensores_actuadores.cpp": "dbef2d0888aad52652f7bdd76eb580f577028792d529a85b3ff2cd74bbb6ae75",
+      "firmware_base/sensores_actuadores.h": "257d25660199a8b1146e5780906f98d5c8da55c2257e81ba523147967f9c6abe",
+      "firmware_base/supervision.cpp": "5240917971257b8660c28f60ee5aa26a4b49aac51e5e77ddec1662d423965d1e",
+      "firmware_base/supervision.h": "c640c61f3333da06fba981720f27ec2b870ed673817a4a55d578e3601a006d2c"
+    },
+    "supera_plim": false,
+    "error_max_vt_ml": 9.899999999999977,
+    "resumen_ciclos": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-alimentacion\\validacion\\matriz\\adicional2\\ciclos_2026-11-23_105359_adicional.csv"
+  },
+  {
+    "caso": "saturacion",
+    "parametros": [
+      400,
+      200,
+      20,
+      100,
+      350,
+      21
+    ],
+    "ciclos": 94,
+    "vt_min_ml": 394.7,
+    "vt_max_ml": 395.5,
+    "vt_media_ml": 395.1,
+    "pico_cmH2O": 19.86,
+    "ciclos_fuera_vt_10ml": 0,
+    "cumple_vt_10ml": true,
+    "vt_exigido_en_este_caso": true,
+    "version_observada": "0.9.10-alim",
+    "semilla": 2,
+    "diagnostico_presion": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "ciclos_evaluados": 94,
+      "bloqueos_preventivos": 0,
+      "cortes_efectivos": 0,
+      "ticks_corte": [],
+      "consecutivos_max": 0,
+      "motivos_fin": {
+        "0": 0,
+        "1": 94,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "errores": []
+    },
+    "paw_alta": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "expectativa": "ninguna",
+      "ciclos": 99,
+      "activaciones": 0,
+      "resoluciones": 0,
+      "activa_final": false,
+      "esperadas": [],
+      "observadas": [],
+      "detalle": [
+        {
+          "tick": 361,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 661,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 961,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1261,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1561,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1861,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2161,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2461,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2761,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3061,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3361,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3661,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3961,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4261,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4561,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4861,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5161,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5461,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5761,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6061,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6361,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6661,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6961,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7261,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7561,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 7861,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8161,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8461,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 8761,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9061,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9361,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9661,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9961,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10261,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10561,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10861,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11161,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11461,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11761,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12061,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12361,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12661,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12961,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13261,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13561,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13861,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14161,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14461,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14761,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15061,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15361,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15661,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15961,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16261,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16561,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16861,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17161,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17461,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17761,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18061,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18361,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18661,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18961,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19261,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19561,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19861,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20161,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20461,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20761,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21061,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21361,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21661,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21961,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22261,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22561,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22861,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23161,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23461,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23761,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24061,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24361,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24661,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24961,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25261,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25561,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25861,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26161,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26461,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26761,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27061,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27361,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27661,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27961,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28261,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28561,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28861,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29161,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29461,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29761,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        }
+      ],
+      "errores": []
+    },
+    "regresion_ajuste4": null,
+    "pico_total_cmH2O": 19.856,
+    "fuentes_sha256": {
+      "firmware_base/alarma_alimentacion.cpp": "c9880d8f1ddd1bd13cf4ae8f6ee3330ecb3ae5175a8b0ac3c1dcb15b8eab8871",
+      "firmware_base/alarma_alimentacion.h": "154fc6c2251e5a1b6279c2015cd8206d1d1b174e68fcb7cb8a437db92f79f917",
+      "firmware_base/alarma_apnea.cpp": "6f8370a6938cd7d273e56d6b387d9843d33c808b953c139280b52d8f57809b8a",
+      "firmware_base/alarma_apnea.h": "c56de03db6b31e289ad8f3f74a769bc225dfabb5d9256856862f8f316e310e3f",
+      "firmware_base/alarma_paw_alta.cpp": "2675ebdaecd3c12258ca6513b2efb3b6729033746f6ed2ab808ac74d67763344",
+      "firmware_base/alarma_paw_alta.h": "8b706a254e2b0070c1f83cb18c5ea4a92ada25fabcfb4c9d1cd0a6eeb2f8f03d",
+      "firmware_base/alarma_paw_baja.cpp": "f5ab85ab3483fdbe97988ed5340f983963f42c5160eeba94499b0c4d68d15adc",
+      "firmware_base/alarma_paw_baja.h": "6e8eb243fa73c4a50c15dac05bf2e9d6cab5dc28df22cdefe899e9a0a6f915b2",
+      "firmware_base/alarma_peep_baja.cpp": "206753f3d4e24818497239d9805a4960fdb114a08f12f2f991a5c3659ea66a33",
+      "firmware_base/alarma_peep_baja.h": "7f7d47a93b4133321733b145235e03cb3975ffbe1f8097e2f3930e9977757b27",
+      "firmware_base/alarma_vt_alto.cpp": "c7804c95ef0af3d38df46e15f517583b80477f093ef6c41fc280dacda2a41e4d",
+      "firmware_base/alarma_vt_alto.h": "052f6aebfe24bed73531f6ca07ebcd6aefc853dde05c790e93995f66218ce743",
+      "firmware_base/alarma_vt_bajo.cpp": "3ab818e804eb3a30630125dccd73b69debaf6c9525019c202ea367c78fe21eb3",
+      "firmware_base/alarma_vt_bajo.h": "48022b1ad3ae73613e8819410742b2a529346f4fb1ff3f1e124911fb30618728",
+      "firmware_base/alarmas_fio2.cpp": "c75ad9d04d67eeb0282b47e15e727dce4fe19c767ed9d9084ca6d91b643696f3",
+      "firmware_base/alarmas_fio2.h": "ea85acecb1fe805a5459f2b5d70bb4084ae7df3b42b2223f9017ca6c2e6c05b6",
+      "firmware_base/calibracion_flujo.h": "b427730d78252f64f83f51ba9aa93e49dde8bde7eaf624f87241ae23b9ae1c27",
+      "firmware_base/calibracion_mezclador.cpp": "ac1bc85832619657f3d2107b8a103d2256d542ce3c98c46f1af1f747d6a0d7ca",
+      "firmware_base/calibracion_mezclador.h": "87c92b26b24eb72daeaaad1b316b8234fe612cbfcb0a239d45a08796fdc5b740",
+      "firmware_base/calibracion_sensores.h": "0965eeb31b68fa21e859b2e4a8307d6881692929aed290b6427112906a6e51ca",
+      "firmware_base/configuracion.cpp": "c8e5a2e0e7c9f113f14264577e1a69fa8a88290e6a1c233d5d9e62d68dedc1af",
+      "firmware_base/configuracion.h": "3c272a398b5384e1faf1aed7108177bd84e85f677ea14a111fb1ec2e6d228d4d",
+      "firmware_base/control.cpp": "ad5f5857457156a1b8aad36a2df7cf19598b115805ff3f0a57c90660c7e529b0",
+      "firmware_base/control.h": "d4d2c5f6b879200723105a49e52e57e13c55e1b1bae4fdffbb438ba41268819a",
+      "firmware_base/diagnostico.cpp": "802a9ef63d78c2d7bec23eca17f49c98e1131091c22600b0f72ed61fc7ca5314",
+      "firmware_base/diagnostico.h": "579f466e280a6274a134ded557b97c45c615bc4aed70ebb1132edb95c2d47b2b",
+      "firmware_base/ensayo_uart.cpp": "702f5d0167a7c2713deedf7db0966bb5db115da7d18f87e2fe72741ab7019485",
+      "firmware_base/ensayo_uart.h": "fd8e052d070a89382cf337414fe911d17727492841bf872390a1919cccba8281",
+      "firmware_base/firmware_base.ino": "0f7a6a6139a748d9046fbd464f3684b02aaef1b2c000d7e3cb24e5772b95d4c7",
+      "firmware_base/formato_serie.h": "fd58141f88dcd951de0872449f1c77186010bb65bc080ad8af63ed1052cbe378",
+      "firmware_base/gestion_gases.cpp": "0099c504802d94f1151d2b0b85a40596305e40e8fc1b02bb031ab9efdab74677",
+      "firmware_base/gestion_gases.h": "525d8b24bd15a01aa3af55e2ca1b1fc57723d84bea6b8e72ccf1a6953bed7000",
+      "firmware_base/medicion_flujo.cpp": "850aa04d6ba27f4b4ee6bfb8e679294fcec8f3e306f34dc1a209fc3bbc5e2551",
+      "firmware_base/medicion_flujo.h": "3060ac45f3b3364504cd98244cb1b9f37159462efd0656080c7611aaf6136d19",
+      "firmware_base/medicion_o2.cpp": "74cc1705bcd1610e5d1522f21efbcb1503a296465fa41a6f56136582040ee5c9",
+      "firmware_base/medicion_o2.h": "1724fc753b29df692608d5029744c2398bd1147d29acbcba984555748bd58e96",
+      "firmware_base/protocolo_sesion.cpp": "c15c04ad2df6288c7c63bdc729f79c1770d425d84614ce157f28a02150082936",
+      "firmware_base/protocolo_sesion.h": "ba9beb5f5ee8d61a8024ea799641dd7a5b2c847b7ae8b3996670b8d399bdbd3b",
+      "firmware_base/sensores_actuadores.cpp": "dbef2d0888aad52652f7bdd76eb580f577028792d529a85b3ff2cd74bbb6ae75",
+      "firmware_base/sensores_actuadores.h": "257d25660199a8b1146e5780906f98d5c8da55c2257e81ba523147967f9c6abe",
+      "firmware_base/supervision.cpp": "5240917971257b8660c28f60ee5aa26a4b49aac51e5e77ddec1662d423965d1e",
+      "firmware_base/supervision.h": "c640c61f3333da06fba981720f27ec2b870ed673817a4a55d578e3601a006d2c"
+    },
+    "supera_plim": false,
+    "error_max_vt_ml": 5.300000000000011,
+    "resumen_ciclos": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-alimentacion\\validacion\\matriz\\saturacion\\ciclos_2026-11-23_105410_adicional.csv"
+  },
+  {
+    "caso": "limite_presion",
+    "parametros": [
+      400,
+      200,
+      20,
+      150,
+      350,
+      100
+    ],
+    "ciclos": 94,
+    "vt_min_ml": 241.4,
+    "vt_max_ml": 244.1,
+    "vt_media_ml": 241.97340425531914,
+    "pico_cmH2O": 34.42,
+    "ciclos_fuera_vt_10ml": 94,
+    "cumple_vt_10ml": false,
+    "vt_exigido_en_este_caso": false,
+    "version_observada": "0.9.10-alim",
+    "semilla": 2,
+    "diagnostico_presion": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "ciclos_evaluados": 94,
+      "bloqueos_preventivos": 94,
+      "cortes_efectivos": 94,
+      "ticks_corte": [
+        1864,
+        2164,
+        2464,
+        2764,
+        3064,
+        3364,
+        3664,
+        3964,
+        4264,
+        4564,
+        4864,
+        5164,
+        5464,
+        5764,
+        6064,
+        6364,
+        6664,
+        6964,
+        7264,
+        7564,
+        7864,
+        8164,
+        8464,
+        8764,
+        9064,
+        9364,
+        9664,
+        9964,
+        10264,
+        10564,
+        10864,
+        11164,
+        11464,
+        11764,
+        12064,
+        12364,
+        12664,
+        12964,
+        13264,
+        13564,
+        13864,
+        14164,
+        14464,
+        14764,
+        15064,
+        15364,
+        15664,
+        15964,
+        16264,
+        16564,
+        16864,
+        17164,
+        17464,
+        17764,
+        18064,
+        18364,
+        18664,
+        18964,
+        19264,
+        19564,
+        19864,
+        20164,
+        20464,
+        20764,
+        21064,
+        21364,
+        21664,
+        21964,
+        22264,
+        22564,
+        22864,
+        23164,
+        23464,
+        23764,
+        24064,
+        24364,
+        24664,
+        24964,
+        25264,
+        25564,
+        25864,
+        26164,
+        26464,
+        26764,
+        27064,
+        27364,
+        27664,
+        27964,
+        28264,
+        28564,
+        28864,
+        29164,
+        29464,
+        29764
+      ],
+      "consecutivos_max": 94,
+      "motivos_fin": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 94,
+        "5": 0,
+        "6": 0
+      },
+      "errores": []
+    },
+    "paw_alta": {
+      "ok": true,
+      "firmware": "0.9.10-alim",
+      "expectativa": "activa",
+      "ciclos": 99,
+      "activaciones": 1,
+      "resoluciones": 0,
+      "activa_final": true,
+      "esperadas": [
+        {
+          "tick": 964,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 346,
+          "limite": 350
+        }
+      ],
+      "observadas": [
+        {
+          "tick": 964,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 346,
+          "limite": 350
+        }
+      ],
+      "detalle": [
+        {
+          "tick": 364,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 664,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 964,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 1264,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 1564,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 1864,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 2164,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 2464,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 2764,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 3064,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 3364,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 3664,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 3964,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 4264,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 4564,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 4864,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 5164,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 5464,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 5764,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 6064,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 6364,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 6664,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 6964,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 7264,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 7564,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 7864,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 8164,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 8464,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 8764,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 9064,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 9364,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 9664,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 9964,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 10264,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 10564,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 10864,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 11164,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 11464,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 11764,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 12064,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 12364,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 12664,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 12964,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 13264,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 13564,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 13864,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 14164,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 14464,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 14764,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 15064,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 15364,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 15664,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 15964,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 16264,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 16564,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 16864,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 17164,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 17464,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 17764,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 18064,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 18364,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 18664,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 18964,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 19264,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 19564,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 19864,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 20164,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 20464,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 20764,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 21064,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 21364,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 21664,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 21964,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 22264,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 22564,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 22864,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 23164,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 23464,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 23764,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 24064,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 24364,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 24664,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 24964,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 25264,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 25564,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 25864,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 26164,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 26464,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 26764,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 27064,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 27364,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 27664,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 27964,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 28264,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 28564,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 28864,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 29164,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 29464,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 29764,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        }
+      ],
+      "errores": []
+    },
+    "regresion_ajuste4": null,
+    "pico_total_cmH2O": 34.597,
+    "fuentes_sha256": {
+      "firmware_base/alarma_alimentacion.cpp": "c9880d8f1ddd1bd13cf4ae8f6ee3330ecb3ae5175a8b0ac3c1dcb15b8eab8871",
+      "firmware_base/alarma_alimentacion.h": "154fc6c2251e5a1b6279c2015cd8206d1d1b174e68fcb7cb8a437db92f79f917",
+      "firmware_base/alarma_apnea.cpp": "6f8370a6938cd7d273e56d6b387d9843d33c808b953c139280b52d8f57809b8a",
+      "firmware_base/alarma_apnea.h": "c56de03db6b31e289ad8f3f74a769bc225dfabb5d9256856862f8f316e310e3f",
+      "firmware_base/alarma_paw_alta.cpp": "2675ebdaecd3c12258ca6513b2efb3b6729033746f6ed2ab808ac74d67763344",
+      "firmware_base/alarma_paw_alta.h": "8b706a254e2b0070c1f83cb18c5ea4a92ada25fabcfb4c9d1cd0a6eeb2f8f03d",
+      "firmware_base/alarma_paw_baja.cpp": "f5ab85ab3483fdbe97988ed5340f983963f42c5160eeba94499b0c4d68d15adc",
+      "firmware_base/alarma_paw_baja.h": "6e8eb243fa73c4a50c15dac05bf2e9d6cab5dc28df22cdefe899e9a0a6f915b2",
+      "firmware_base/alarma_peep_baja.cpp": "206753f3d4e24818497239d9805a4960fdb114a08f12f2f991a5c3659ea66a33",
+      "firmware_base/alarma_peep_baja.h": "7f7d47a93b4133321733b145235e03cb3975ffbe1f8097e2f3930e9977757b27",
+      "firmware_base/alarma_vt_alto.cpp": "c7804c95ef0af3d38df46e15f517583b80477f093ef6c41fc280dacda2a41e4d",
+      "firmware_base/alarma_vt_alto.h": "052f6aebfe24bed73531f6ca07ebcd6aefc853dde05c790e93995f66218ce743",
+      "firmware_base/alarma_vt_bajo.cpp": "3ab818e804eb3a30630125dccd73b69debaf6c9525019c202ea367c78fe21eb3",
+      "firmware_base/alarma_vt_bajo.h": "48022b1ad3ae73613e8819410742b2a529346f4fb1ff3f1e124911fb30618728",
+      "firmware_base/alarmas_fio2.cpp": "c75ad9d04d67eeb0282b47e15e727dce4fe19c767ed9d9084ca6d91b643696f3",
+      "firmware_base/alarmas_fio2.h": "ea85acecb1fe805a5459f2b5d70bb4084ae7df3b42b2223f9017ca6c2e6c05b6",
+      "firmware_base/calibracion_flujo.h": "b427730d78252f64f83f51ba9aa93e49dde8bde7eaf624f87241ae23b9ae1c27",
+      "firmware_base/calibracion_mezclador.cpp": "ac1bc85832619657f3d2107b8a103d2256d542ce3c98c46f1af1f747d6a0d7ca",
+      "firmware_base/calibracion_mezclador.h": "87c92b26b24eb72daeaaad1b316b8234fe612cbfcb0a239d45a08796fdc5b740",
+      "firmware_base/calibracion_sensores.h": "0965eeb31b68fa21e859b2e4a8307d6881692929aed290b6427112906a6e51ca",
+      "firmware_base/configuracion.cpp": "c8e5a2e0e7c9f113f14264577e1a69fa8a88290e6a1c233d5d9e62d68dedc1af",
+      "firmware_base/configuracion.h": "3c272a398b5384e1faf1aed7108177bd84e85f677ea14a111fb1ec2e6d228d4d",
+      "firmware_base/control.cpp": "ad5f5857457156a1b8aad36a2df7cf19598b115805ff3f0a57c90660c7e529b0",
+      "firmware_base/control.h": "d4d2c5f6b879200723105a49e52e57e13c55e1b1bae4fdffbb438ba41268819a",
+      "firmware_base/diagnostico.cpp": "802a9ef63d78c2d7bec23eca17f49c98e1131091c22600b0f72ed61fc7ca5314",
+      "firmware_base/diagnostico.h": "579f466e280a6274a134ded557b97c45c615bc4aed70ebb1132edb95c2d47b2b",
+      "firmware_base/ensayo_uart.cpp": "702f5d0167a7c2713deedf7db0966bb5db115da7d18f87e2fe72741ab7019485",
+      "firmware_base/ensayo_uart.h": "fd8e052d070a89382cf337414fe911d17727492841bf872390a1919cccba8281",
+      "firmware_base/firmware_base.ino": "0f7a6a6139a748d9046fbd464f3684b02aaef1b2c000d7e3cb24e5772b95d4c7",
+      "firmware_base/formato_serie.h": "fd58141f88dcd951de0872449f1c77186010bb65bc080ad8af63ed1052cbe378",
+      "firmware_base/gestion_gases.cpp": "0099c504802d94f1151d2b0b85a40596305e40e8fc1b02bb031ab9efdab74677",
+      "firmware_base/gestion_gases.h": "525d8b24bd15a01aa3af55e2ca1b1fc57723d84bea6b8e72ccf1a6953bed7000",
+      "firmware_base/medicion_flujo.cpp": "850aa04d6ba27f4b4ee6bfb8e679294fcec8f3e306f34dc1a209fc3bbc5e2551",
+      "firmware_base/medicion_flujo.h": "3060ac45f3b3364504cd98244cb1b9f37159462efd0656080c7611aaf6136d19",
+      "firmware_base/medicion_o2.cpp": "74cc1705bcd1610e5d1522f21efbcb1503a296465fa41a6f56136582040ee5c9",
+      "firmware_base/medicion_o2.h": "1724fc753b29df692608d5029744c2398bd1147d29acbcba984555748bd58e96",
+      "firmware_base/protocolo_sesion.cpp": "c15c04ad2df6288c7c63bdc729f79c1770d425d84614ce157f28a02150082936",
+      "firmware_base/protocolo_sesion.h": "ba9beb5f5ee8d61a8024ea799641dd7a5b2c847b7ae8b3996670b8d399bdbd3b",
+      "firmware_base/sensores_actuadores.cpp": "dbef2d0888aad52652f7bdd76eb580f577028792d529a85b3ff2cd74bbb6ae75",
+      "firmware_base/sensores_actuadores.h": "257d25660199a8b1146e5780906f98d5c8da55c2257e81ba523147967f9c6abe",
+      "firmware_base/supervision.cpp": "5240917971257b8660c28f60ee5aa26a4b49aac51e5e77ddec1662d423965d1e",
+      "firmware_base/supervision.h": "c640c61f3333da06fba981720f27ec2b870ed673817a4a55d578e3601a006d2c"
+    },
+    "supera_plim": false,
+    "error_max_vt_ml": 158.6,
+    "resumen_ciclos": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-alimentacion\\validacion\\matriz\\limite_presion\\ciclos_2026-11-23_105419_sdra.csv"
+  }
+]

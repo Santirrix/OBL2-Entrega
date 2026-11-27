@@ -1,0 +1,23 @@
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.8-medicion
+Modo: calibracion_o2   Juego de sensores: prueba02   Fin: FIN
+Simulado: 210.0 s de 210 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 400 mL, f 20 rpm, I:E 1:2, PEEP 15 cmH2O, límite 35 cmH2O, FiO2 100 %
+
+CALIBRACIÓN DE OXÍGENO
+  De     0 s a    60 s: celda expuesta a 20.9 % de O2 (esperar unos 30 s a que se estabilice)
+  De    60 s a   150 s: celda expuesta a 100.0 % de O2 (esperar unos 30 s a que se estabilice)
+  De   150 s a   210 s: celda expuesta a 20.9 % de O2 (esperar unos 30 s a que se estabilice)
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 1 de 21000 ticks = 0.0 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 1   Reinicios del firmware: 0
+  Telemetría (T): 25.0 por segundo (mínimo 24)   Resúmenes (R): 0   Alarmas (L): 0   Eventos técnicos (E): 1
+    t = 0.0 s  REINICIO  inicio firmware
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.

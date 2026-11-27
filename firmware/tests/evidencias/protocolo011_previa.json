@@ -1,0 +1,52 @@
+{
+  "fecha": "2026-11-25",
+  "memoria": {
+    "flash": 32198,
+    "sram": 1299,
+    "margen_flash": 58,
+    "placa": "obl2:avr:uno"
+  },
+  "codec": 9,
+  "kernel": "CRC, limites atomicos, calendario125 combinaciones, COM y Q/F",
+  "enlace": {
+    "ok": true,
+    "firmware": "0.11-proto",
+    "casos_parametros": 8,
+    "confirmaciones": {
+      "K": 5,
+      "N": 3
+    },
+    "revision": 3,
+    "muestras": 1700,
+    "cola_saturacion_y_recuperacion": true,
+    "datos": {
+      "T": {
+        "n": 425,
+        "hash": 1376902214
+      },
+      "R": {
+        "n": 5,
+        "hash": 640134124
+      },
+      "L": {
+        "n": 4,
+        "hash": 1704159526
+      },
+      "E": {
+        "n": 1,
+        "hash": 999260729
+      },
+      "P": {
+        "n": 1,
+        "hash": 127408657
+      }
+    },
+    "resumenes_vte_vacio": 3,
+    "peer_errores": 0,
+    "comparacion_externa_confirmada_por_P410": true
+  },
+  "observador_negativo": true,
+  "regresiones": 14,
+  "wokwi_usuario": "pendiente",
+  "tiempos_oficiales_uno": "pendiente"
+}

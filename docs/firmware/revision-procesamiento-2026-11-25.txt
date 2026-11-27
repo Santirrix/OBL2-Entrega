@@ -1,0 +1,72 @@
+REVISION GIT Y COHERENCIA FIRMWARE/PROCESAMIENTO — 25/11/2026
+
+REFERENCIAS ACTUALIZADAS DESPUES DE GIT FETCH ORIGIN
+main:54b0988 (24/11).
+procesamiento/base:cf2ca7f (25/11 01:24, hora Uruguay).
+firmware/fase5-6-protocolo011:223b334 (25/11 08:08).
+La app de Mateo esta en procesamiento/base; main solo conserva procesamiento/.gitkeep.
+La punta remota de firmware es0.11. La0.12.1-twi validada en el Uno simulado
+esta en los archivos locales y debe preservarse al integrar.
+La revision se hizo en una copia aislada del Git; no modifica el repo del usuario.
+
+PRUEBAS DE LA BASE DE MATEO
+68 pruebas unicas del nucleo aprobadas: protocolo, enlace, parametros,
+calculos, alarmas, registro y sonido. Primera ejecucion:67passed/1skipped;
+se ejecuto luego el caso de replay real con las referencias Git:1passed.
+Pruebas de interfaz Qt no ejecutadas: faltan PySide6/pyqtgraph en este entorno.
+La simulacion Git merge-tree de las dos ramas REMOTAS da un arbol sin conflictos.
+Esto no incluye los cambios locales0.12.1 ni acredita compatibilidad de protocolo.
+
+DOCUMENTOS Y CODIGO REVISADOS
+procesamiento/PLAN.md, PROTOCOLO_RPI.md, PINOUT.md, RASPBERRY.md;
+enlace.py, protocolo.py, interfaz.py, registro.py, alarmas.py y pruebas.
+ANALISIS_GIT.md es una fotografia del24/11 y describe firmware0.9: sus pendientes
+no reflejan los avances posteriores de0.11/0.12.1.
+El PDF Fase1_para_carril_procesamiento es el mismo de main: no cambia entre
+estas referencias. Velocidad y pines se presentan como eleccion/sugerencia;
+la restriccion funcional es evitar bloquear las interrupciones del Uno.
+
+COINCIDENCIAS
+Parametros, rangos, pasos, escalas, 11 codigos de alarma, campos no disponibles,
+calculos de pantalla y formato del log coinciden con el banco/proyecto.
+D8/D9,38400,8N1 y enlace RPi GPIO14/15 coinciden con la capa fisica propuesta.
+La UART temporizada del firmware usa Timer1/PCINT0 y evita SoftwareSerial
+bloqueante; PINOUT/PLAN deben documentar esa implementacion actual.
+
+DIFERENCIAS A RESOLVER EN LA INTEGRACION
+1. Transporte: enlace.py de Mateo lee ASCII $...*XOR. El Uno validado transmite
+   UART3 binario A6 03, CRC16 y cuerpos T/R/L/E/P encapsulados en D.
+   El PDF exige conservar la informacion/escala de telemetria y los campos
+   no disponibles; el documento PROTOCOLO_RPI.md esta expresamente rotulado
+   propuesta para discutir. No es una implementacion final acordada.
+2. Heartbeat: la propuesta V/1s/3s no existe en el firmware validado.
+   UART3 usa S cada500ms y B asociado a id+CRC; COM_FALLA1500ms y3B para resolver.
+3. Parametros: la GUI valida pero no transmite. Con UART3 debe enviar C con
+   los seis parametros y token vigente, esperar K/N, y registrar solo cambios
+   confirmados. Timeout3s significa resultado desconocido, no rechazo.
+4. Resincronizacion: S recupera parametros/alarma/equipo al reconectar. No se
+   inventan eventos L ni ticks historicos a partir del bitmap. La GUI debe
+   separar presencia de enlace de vigencia de medidas T/R.
+5. Identificacion: el modo clinico informa version en E OTRO CLINICO_10MS;
+   la GUI actual actualiza version solo con H. Se necesita adaptar ese enlace.
+6. Silenciado: Z/estado2 es una propuesta. El firmware transmite L activa/resuelta.
+   Hay que definir el silencio de procesamiento sin resolver falsas alarmas ni
+   apagar el buzzer persistente de proteccion del Uno.
+7. Apagado: Q/F tienen tokens y semantica de ACK_APAGADO/FIN_VENTILACION en UART3.
+   La propuesta Q=reenviar H/P y F=liberar directamente es incompatible.
+   Integrar confirmacion del operador, cierre del registro y apagado del OS
+   con la maquina de estados del control; no traducirlo a un F sin contexto.
+8. En clinico, bit6 del estado significa fallo temporal enclavado; el contrato
+   viejo0.11 lo describia como ensayo COM. Actualizar ambos carriles.
+
+BASE PROPUESTA PARA CONTINUAR
+Conservar el firmware0.12.1 y su control validado; incorporar la app de Mateo.
+Implementar un adaptador UART3 manteniendo sus modelos de pantalla y log.
+Mantener el modo ASCII para el Arduino falso/replay existente, seleccionado
+explicitamente. Las pruebas de integracion deben agregar el firmware real
+simulado (Arduino falso B), heartbeat, perdida/reconexion, parametros K/N y
+campos vacios. Despues completar silencio y apagado coordinados.
+Actualizar conjuntamente la documentacion de contrato y PLAN/PINOUT: hoy
+ambos documentos describen revisiones anteriores o propuestas diferentes.
+Este archivo es una revision y propuesta de integracion; no declara que
+la app real ya este integrada ni que se haya probado en Raspberry Pi fisica.

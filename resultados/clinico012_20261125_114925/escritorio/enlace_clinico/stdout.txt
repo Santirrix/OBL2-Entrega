@@ -1,0 +1,1 @@
+OK: heartbeat, duplicados, parametros atomicos, COM1500ms/3B y Q/F explicitos

@@ -1,0 +1,958 @@
+[
+  {
+    "carpeta": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\pcaj1_epoc30_20261126_213457_075",
+    "estado": "NO_APROBADO",
+    "banco": {
+      "fin": "FIN",
+      "ticks": 3000,
+      "plazos_vencidos": 88,
+      "a_atrasadas": 88,
+      "invalidas": 0,
+      "reinicios": 0
+    },
+    "porcentaje_vencidos": 2.933333333333333,
+    "a_validas_rx": 3000,
+    "a_aplicadas_con_llegada_tardia": [],
+    "pico": 35.245,
+    "telemetria_hz": 25.0,
+    "picos": [
+      {
+        "tick": 620,
+        "paw": 35.245,
+        "a_aplicada": [
+          0,
+          1,
+          1,
+          255,
+          1
+        ],
+        "a_recibida": false,
+        "a_firmware_rx": {
+          "tick": 620,
+          "vo2": 0,
+          "vaire": 1,
+          "vinsp": 0,
+          "piloto": 255,
+          "buzzer": 1
+        },
+        "contexto": [
+          {
+            "k": 619,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ],
+            "recibida": true,
+            "paw": 32.032
+          },
+          {
+            "k": 620,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ],
+            "recibida": false,
+            "paw": 35.245
+          },
+          {
+            "k": 621,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ],
+            "recibida": true,
+            "paw": 28.373
+          }
+        ]
+      }
+    ],
+    "gas": [
+      {
+        "alarma": {
+          "tick": 221,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        "ventana_ultimos5": [
+          {
+            "k": 216,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 217,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 218,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 219,
+            "recibida": false,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 220,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 221,
+            "recibida": false,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "alarma": {
+          "tick": 655,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        },
+        "ventana_ultimos5": [
+          {
+            "k": 650,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 651,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 652,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 653,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 654,
+            "recibida": false,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 655,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              0,
+              255,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "alarma": {
+          "tick": 1711,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        "ventana_ultimos5": [
+          {
+            "k": 1706,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1707,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1708,
+            "recibida": false,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1709,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1710,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1711,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "alarma": {
+          "tick": 2121,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        },
+        "ventana_ultimos5": [
+          {
+            "k": 2116,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2117,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2118,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2119,
+            "recibida": true,
+            "a": [
+              1,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2120,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2121,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "alarma": {
+          "tick": 2637,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        "ventana_ultimos5": [
+          {
+            "k": 2632,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2633,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2634,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2635,
+            "recibida": false,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2636,
+            "recibida": true,
+            "a": [
+              1,
+              0,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2637,
+            "recibida": false,
+            "a": [
+              1,
+              0,
+              0,
+              255,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "alarma": {
+          "tick": 2691,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        "ventana_ultimos5": [
+          {
+            "k": 2686,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2687,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2688,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2689,
+            "recibida": true,
+            "a": [
+              1,
+              0,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2690,
+            "recibida": true,
+            "a": [
+              1,
+              0,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 2691,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              0,
+              255,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "arranque": [
+      {
+        "espera_s": 2.5009956000139937,
+        "bytes_leidos_pre_sesion": 301,
+        "purgas_pre_sesion": 1,
+        "purgas_durante_sesion": 0
+      }
+    ],
+    "nota": "El porcentaje de vencidos cumple5%, pero hay sobrepresion y GAS no programada. El ajuste PC r1 no resuelve la cadena temporal; no repetir300s ni cerrar incidencias. Todas las A se observaron finalmente. No se atribuye la demora exclusivamente a PC o MCU."
+  },
+  {
+    "carpeta": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\pcaj1_epoc30_20261126_213616_077",
+    "estado": "NO_APROBADO",
+    "banco": {
+      "fin": "FIN",
+      "ticks": 3000,
+      "plazos_vencidos": 75,
+      "a_atrasadas": 75,
+      "invalidas": 0,
+      "reinicios": 0
+    },
+    "porcentaje_vencidos": 2.5,
+    "a_validas_rx": 3000,
+    "a_aplicadas_con_llegada_tardia": [],
+    "pico": 35.953,
+    "telemetria_hz": 25.0,
+    "picos": [
+      {
+        "tick": 1665,
+        "paw": 35.953,
+        "a_aplicada": [
+          0,
+          1,
+          1,
+          255,
+          1
+        ],
+        "a_recibida": false,
+        "a_firmware_rx": {
+          "tick": 1665,
+          "vo2": 0,
+          "vaire": 1,
+          "vinsp": 0,
+          "piloto": 255,
+          "buzzer": 1
+        },
+        "contexto": [
+          {
+            "k": 1664,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ],
+            "recibida": true,
+            "paw": 31.97
+          },
+          {
+            "k": 1665,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ],
+            "recibida": false,
+            "paw": 35.953
+          },
+          {
+            "k": 1666,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ],
+            "recibida": true,
+            "paw": 29.673
+          }
+        ]
+      }
+    ],
+    "gas": [
+      {
+        "alarma": {
+          "tick": 638,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        "ventana_ultimos5": [
+          {
+            "k": 633,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 634,
+            "recibida": true,
+            "a": [
+              1,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 635,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 636,
+            "recibida": false,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 637,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 638,
+            "recibida": false,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "alarma": {
+          "tick": 669,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        },
+        "ventana_ultimos5": [
+          {
+            "k": 664,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 665,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 666,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 667,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 668,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 669,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              0,
+              255,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "alarma": {
+          "tick": 1637,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        "ventana_ultimos5": [
+          {
+            "k": 1632,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1633,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1634,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1635,
+            "recibida": false,
+            "a": [
+              0,
+              1,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1636,
+            "recibida": true,
+            "a": [
+              1,
+              0,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1637,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "alarma": {
+          "tick": 1685,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        "ventana_ultimos5": [
+          {
+            "k": 1680,
+            "recibida": true,
+            "a": [
+              0,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1681,
+            "recibida": false,
+            "a": [
+              0,
+              0,
+              1,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1682,
+            "recibida": true,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1683,
+            "recibida": false,
+            "a": [
+              0,
+              1,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1684,
+            "recibida": true,
+            "a": [
+              1,
+              0,
+              0,
+              255,
+              1
+            ]
+          },
+          {
+            "k": 1685,
+            "recibida": false,
+            "a": [
+              1,
+              0,
+              0,
+              255,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "arranque": [
+      {
+        "espera_s": 2.5021096999989823,
+        "bytes_leidos_pre_sesion": 240,
+        "purgas_pre_sesion": 1,
+        "purgas_durante_sesion": 0
+      }
+    ],
+    "nota": "El porcentaje de vencidos cumple5%, pero hay sobrepresion y GAS no programada. El ajuste PC r1 no resuelve la cadena temporal; no repetir300s ni cerrar incidencias. Todas las A se observaron finalmente. No se atribuye la demora exclusivamente a PC o MCU."
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "ok": false,
+  "firmware": "0.11-proto",
+  "error": "Parametros inesperados: [400, 200, 20, 150, 350, 100]"
+}

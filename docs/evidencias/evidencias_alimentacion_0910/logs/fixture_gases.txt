@@ -1,0 +1,4 @@
+GAS o2_bloqueada OK [{'tick': 3016, 'codigo': 'GAS_FALLA', 'prioridad': 'A', 'estado': 1, 'valor': 2, 'limite': None}, {'tick': 6030, 'codigo': 'GAS_FALLA', 'prioridad': 'A', 'estado': 0, 'valor': 2, 'limite': None}] []
+GAS aire_bloqueada OK [{'tick': 3011, 'codigo': 'GAS_FALLA', 'prioridad': 'A', 'estado': 1, 'valor': 1, 'limite': None}, {'tick': 6022, 'codigo': 'GAS_FALLA', 'prioridad': 'A', 'estado': 0, 'valor': 1, 'limite': None}] []
+GAS o2_degradada OK [{'tick': 3016, 'codigo': 'GAS_FALLA', 'prioridad': 'A', 'estado': 1, 'valor': 2, 'limite': None}, {'tick': 6015, 'codigo': 'GAS_FALLA', 'prioridad': 'A', 'estado': 0, 'valor': 2, 'limite': None}] []
+GAS ambas OK [{'tick': 3016, 'codigo': 'GAS_FALLA', 'prioridad': 'A', 'estado': 1, 'valor': 2, 'limite': None}, {'tick': 9622, 'codigo': 'GAS_FALLA', 'prioridad': 'A', 'estado': 0, 'valor': 2, 'limite': None}] []

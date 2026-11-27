@@ -1,0 +1,16 @@
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Modo: jeringa   Juego de sensores: prueba02   Fin: SIN_PRESENTACION
+Simulado: 0.0 s de 72 s previstos
+
+JERINGA VIRTUAL (emboladas de 1,000 L)
+  N°  Sentido      Duración  ΔP máx [Pa]  Variación de vol_ml informada por el firmware
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 0 de 0 ticks = 0.0 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 0   Reinicios del firmware: 0
+  Telemetría (T): 0.0 por segundo (mínimo 24)   Resúmenes (R): 0   Alarmas (L): 0   Eventos técnicos (E): 0
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.

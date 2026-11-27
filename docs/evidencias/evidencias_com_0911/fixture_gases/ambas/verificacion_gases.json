@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "firmware": "0.9.11-com",
+  "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-com\\verificacion-definitiva\\fixture_gases\\ambas\\captura_gases.jsonl",
+  "estados_finales": [
+    1,
+    1
+  ],
+  "esperadas": [
+    {
+      "tick": 3016,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 2,
+      "limite": null
+    },
+    {
+      "tick": 9622,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 2,
+      "limite": null
+    }
+  ],
+  "observadas": [
+    {
+      "tick": 3016,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 2,
+      "limite": null
+    },
+    {
+      "tick": 9622,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 2,
+      "limite": null
+    }
+  ],
+  "bloqueos": [
+    1,
+    1
+  ],
+  "ticks_sondeo_bloqueada": [
+    3,
+    2
+  ],
+  "cambios_lineas": [
+    {
+      "tick": 2,
+      "linea": 2,
+      "estado": 1,
+      "ratio": 1.0135
+    },
+    {
+      "tick": 3011,
+      "linea": 1,
+      "estado": 1,
+      "ratio": 1.0152
+    },
+    {
+      "tick": 3016,
+      "linea": 2,
+      "estado": 3,
+      "ratio": 0.0
+    },
+    {
+      "tick": 3611,
+      "linea": 1,
+      "estado": 3,
+      "ratio": 0.0
+    },
+    {
+      "tick": 6104,
+      "linea": 2,
+      "estado": 1,
+      "ratio": 1.0135
+    },
+    {
+      "tick": 9622,
+      "linea": 1,
+      "estado": 1,
+      "ratio": 0.9977
+    }
+  ],
+  "comunicacion": {
+    "perfil": "estricto",
+    "ticks": 12000,
+    "plazos_vencidos": 0,
+    "a_atrasadas": 0,
+    "tramas_invalidas": 0,
+    "reinicios": 0,
+    "porcentaje_plazos_vencidos": 0.0,
+    "limite_porcentaje": 0
+  },
+  "advertencias": [],
+  "errores": [],
+  "caso": "ambas",
+  "max_bytes_tick": 150
+}

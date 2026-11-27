@@ -1,0 +1,35 @@
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.9-control-aj4
+Modo: prueba   Juego de sensores: prueba02   Fin: FIN
+Escenario: adicional2 – Adicional 2: R=18, C=45; hombre, 175 cm, peso ideal 70.6 kg
+Simulado: 300.0 s de 300 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 400 mL, f 12 rpm, I:E 1:3, PEEP 5 cmH2O, límite 35 cmH2O, FiO2 80 %
+
+VENTILACIÓN (se descartan los primeros 5 ciclos; detalle en ciclos_2026-11-20_112214_adicional2.csv)
+  Toda la prueba: 54 ciclos
+    Volumen corriente real: 406.5 mL (ajustado 400 mL), error medio 1.6 %, error máximo 2.5 %
+    Presión pico real: media 32.2 cmH2O, máxima 32.9 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 14.4 cmH2O
+    PEEP real: 5.1 cmH2O (ajustada 5), auto-PEEP media 0.1 cmH2O
+    FiO2 real: 80.3 % (ajustada 80 %)
+    Vte informado por el firmware vs. volumen real: error medio 0.5 %
+
+OXÍGENO Y CONSUMO DE GASES
+  Tiempo hasta FiO2 estable (±3 % durante 30 s): 46 s
+  Consumo medio: aire 1.3 L/min, oxígeno 4.1 L/min
+
+ALARMAS
+  El firmware no informó ninguna alarma (trama L).
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 4 de 30000 ticks = 0.0 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 4   Reinicios del firmware: 0
+  Telemetría (T): 25.0 por segundo (mínimo 24)   Resúmenes (R): 59   Alarmas (L): 0   Eventos técnicos (E): 1
+    t = 0.0 s  REINICIO  inicio firmware
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.

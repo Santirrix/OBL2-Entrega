@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "firmware": "0.9.4-peep",
+  "activacion_recuperacion": [
+    {
+      "tick": 599,
+      "codigo": "PEEP_BAJA",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 110,
+      "limite": 120
+    },
+    {
+      "tick": 1199,
+      "codigo": "PEEP_BAJA",
+      "prioridad": "M",
+      "estado": 0,
+      "valor": 150,
+      "limite": 135
+    }
+  ],
+  "desconexion_inhibida": [
+    {
+      "tick": 29,
+      "codigo": "PAW_BAJA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 0,
+      "limite": 20
+    },
+    {
+      "tick": 999,
+      "codigo": "PAW_BAJA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 150,
+      "limite": 135
+    }
+  ],
+  "activa_antes_de_desconexion": [
+    {
+      "tick": 599,
+      "codigo": "PEEP_BAJA",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 110,
+      "limite": 120
+    },
+    {
+      "tick": 619,
+      "codigo": "PAW_BAJA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 0,
+      "limite": 120
+    },
+    {
+      "tick": 1299,
+      "codigo": "PAW_BAJA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 150,
+      "limite": 135
+    },
+    {
+      "tick": 1799,
+      "codigo": "PEEP_BAJA",
+      "prioridad": "M",
+      "estado": 0,
+      "valor": 150,
+      "limite": 135
+    }
+  ]
+}

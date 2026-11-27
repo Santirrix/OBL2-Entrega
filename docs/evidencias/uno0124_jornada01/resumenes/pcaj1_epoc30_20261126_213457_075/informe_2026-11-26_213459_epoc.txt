@@ -1,0 +1,33 @@
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.12.4-vol
+Modo: prueba   Juego de sensores: prueba02   Fin: FIN
+Escenario: epoc – EPOC exacerbado, resistencia alta; hombre, 170 cm, peso ideal 66 kg
+Simulado: 30.0 s de 30 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 400 mL, f 12 rpm, I:E 1:3, PEEP 5 cmH2O, límite 35 cmH2O, FiO2 40 %
+
+VENTILACIÓN (se descartan los primeros 5 ciclos; detalle en ciclos_2026-11-26_213459_epoc.csv)
+  Toda la prueba: sin ciclos completos.
+
+OXÍGENO Y CONSUMO DE GASES
+  Tiempo hasta FiO2 estable (±3 % durante 30 s): no se estabilizó
+  Consumo medio: aire 5.2 L/min, oxígeno 1.5 L/min
+
+ALARMAS
+  Alarmas activadas sin un evento del escenario que las explique (revisar si corresponden):
+    t =     2.2 s  GAS_FALLA  prioridad A  valor 1  límite None
+    t =    17.1 s  GAS_FALLA  prioridad A  valor 1  límite None
+    t =    26.4 s  GAS_FALLA  prioridad A  valor 2  límite None
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 88 de 3000 ticks = 2.9 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 88   Reinicios del firmware: 0
+  Telemetría (T): 25.0 por segundo (mínimo 24)   Resúmenes (R): 5   Alarmas (L): 7   Eventos técnicos (E): 1
+  Activaciones del buzzer de falla del sistema: 1
+    t = 0.0 s  REINICIO  boot
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.

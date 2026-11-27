@@ -1,0 +1,40 @@
+{
+  "T": {
+    "banco": 746,
+    "uart": 745,
+    "faltan_uart": [
+      {
+        "fase": "E",
+        "flujo_x10": -3,
+        "paw_x10": -1,
+        "tick": 264,
+        "volumen_ml": 0
+      }
+    ],
+    "extras_uart": []
+  },
+  "R": {
+    "banco": 5,
+    "uart": 5,
+    "faltan_uart": [],
+    "extras_uart": []
+  },
+  "L": {
+    "banco": 4,
+    "uart": 4,
+    "faltan_uart": [],
+    "extras_uart": []
+  },
+  "E": {
+    "banco": 1,
+    "uart": 1,
+    "faltan_uart": [],
+    "extras_uart": []
+  },
+  "P": {
+    "banco": 1,
+    "uart": 1,
+    "faltan_uart": [],
+    "extras_uart": []
+  }
+}

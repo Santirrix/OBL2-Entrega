@@ -1,0 +1,264 @@
+{
+  "modelo": "adc_fm1",
+  "juego": "lote01",
+  "id_fm": "A4333658",
+  "constantes": {
+    "DP_CERO_PA": -0.25275,
+    "FLUJO_A": 1.5210009812525946,
+    "FLUJO_B": 0.018685612020434395,
+    "PAW_CERO_MV": 216.765,
+    "PRES_CERO_MV": 175.725,
+    "O2_GANANCIA": 0.0022719138594,
+    "O2_OFFSET": -0.00052181162325,
+    "CAUDAL_AIRE_LMIN": 75.54942091685083,
+    "CAUDAL_O2_LMIN": 71.51897507906196,
+    "SUBIDA_AIRE_BAR_TICK": 0.012758408457333186,
+    "SUBIDA_O2_BAR_TICK": 0.012077766916476588
+  },
+  "equipo": {
+    "grupo": "GRUPO-A-C-O",
+    "regulador_aire_bar": 2.5,
+    "regulador_o2_bar": 2.5,
+    "oido_aire_mm": 1.7,
+    "oido_o2_mm": 1.7,
+    "volumen_reservorio_l": 1.0,
+    "alivio_reservorio_bar": 0.865,
+    "orificio_inspiratorio_mm": 2.75,
+    "presion_max_piloto_cmh2o": 75,
+    "alivio_circuito_cmh2o": 76
+  },
+  "header_sha256_lf": "25d2ba34f02daadabc2ca22c8da3db73356f82c1e69981254d1b728adee15645",
+  "base_sha256_lf": "8e9fdc68153bee405d604d8e4dbc25a1fa3a215ee88686b918221bac0a41651a",
+  "curva": {
+    "escala_dp": 60,
+    "dt_s": 0.01,
+    "dp_cero_pa": -0.25275,
+    "dp_ruido_sd_pa": 0.19026985376809255,
+    "paw_offset_mv": 16.764999999999986,
+    "pres_offset_mv": -24.275000000000006,
+    "a_pa_por_lmin": 1.5210009812525946,
+    "b_pa_por_lmin_cuadrado": 0.018685612020434395,
+    "max_dp_abs_pa": 309.76391666666666,
+    "emboladas": [
+      {
+        "embolada": 1,
+        "sentido": 1,
+        "duracion_s": 3.0,
+        "uso": "ajuste",
+        "volumen_ml": 999.4102473627881,
+        "error_pct": -0.05897526372118591
+      },
+      {
+        "embolada": 2,
+        "sentido": -1,
+        "duracion_s": 3.0,
+        "uso": "ajuste",
+        "volumen_ml": -1000.7581783078269,
+        "error_pct": 0.07581783078269382
+      },
+      {
+        "embolada": 3,
+        "sentido": 1,
+        "duracion_s": 3.0,
+        "uso": "ajuste",
+        "volumen_ml": 999.7710478877359,
+        "error_pct": -0.02289521122640963
+      },
+      {
+        "embolada": 4,
+        "sentido": -1,
+        "duracion_s": 3.0,
+        "uso": "ajuste",
+        "volumen_ml": -1000.1801760429436,
+        "error_pct": 0.01801760429435717
+      },
+      {
+        "embolada": 5,
+        "sentido": 1,
+        "duracion_s": 3.0,
+        "uso": "verificacion",
+        "volumen_ml": 999.5228350249521,
+        "error_pct": -0.047716497504791275
+      },
+      {
+        "embolada": 6,
+        "sentido": -1,
+        "duracion_s": 3.0,
+        "uso": "verificacion",
+        "volumen_ml": -1000.3299175752376,
+        "error_pct": 0.03299175752375731
+      },
+      {
+        "embolada": 7,
+        "sentido": 1,
+        "duracion_s": 1.5,
+        "uso": "ajuste",
+        "volumen_ml": 999.437843652544,
+        "error_pct": -0.05621563474560389
+      },
+      {
+        "embolada": 8,
+        "sentido": -1,
+        "duracion_s": 1.5,
+        "uso": "ajuste",
+        "volumen_ml": -1000.4337034276771,
+        "error_pct": 0.04337034276770737
+      },
+      {
+        "embolada": 9,
+        "sentido": 1,
+        "duracion_s": 1.5,
+        "uso": "ajuste",
+        "volumen_ml": 999.5666334152407,
+        "error_pct": -0.04333665847592556
+      },
+      {
+        "embolada": 10,
+        "sentido": -1,
+        "duracion_s": 1.5,
+        "uso": "ajuste",
+        "volumen_ml": -1000.2273382864714,
+        "error_pct": 0.02273382864714222
+      },
+      {
+        "embolada": 11,
+        "sentido": 1,
+        "duracion_s": 1.5,
+        "uso": "verificacion",
+        "volumen_ml": 999.8283866760673,
+        "error_pct": -0.017161332393266095
+      },
+      {
+        "embolada": 12,
+        "sentido": -1,
+        "duracion_s": 1.5,
+        "uso": "verificacion",
+        "volumen_ml": -1000.4301764555432,
+        "error_pct": 0.04301764555432328
+      },
+      {
+        "embolada": 13,
+        "sentido": 1,
+        "duracion_s": 1.0,
+        "uso": "ajuste",
+        "volumen_ml": 999.7228277096343,
+        "error_pct": -0.02771722903656837
+      },
+      {
+        "embolada": 14,
+        "sentido": -1,
+        "duracion_s": 1.0,
+        "uso": "ajuste",
+        "volumen_ml": -1000.2023332366667,
+        "error_pct": 0.020233323666673186
+      },
+      {
+        "embolada": 15,
+        "sentido": 1,
+        "duracion_s": 1.0,
+        "uso": "ajuste",
+        "volumen_ml": 1000.3024054239904,
+        "error_pct": 0.03024054239904217
+      },
+      {
+        "embolada": 16,
+        "sentido": -1,
+        "duracion_s": 1.0,
+        "uso": "ajuste",
+        "volumen_ml": -999.9853046855623,
+        "error_pct": -0.0014695314437744855
+      },
+      {
+        "embolada": 17,
+        "sentido": 1,
+        "duracion_s": 1.0,
+        "uso": "verificacion",
+        "volumen_ml": 999.6896556254067,
+        "error_pct": -0.031034437459334187
+      },
+      {
+        "embolada": 18,
+        "sentido": -1,
+        "duracion_s": 1.0,
+        "uso": "verificacion",
+        "volumen_ml": -999.8930419072547,
+        "error_pct": -0.010695809274534441
+      }
+    ]
+  },
+  "mezclador": {
+    "modelo": "presion_adc10bits_cero_dinamico",
+    "pres_max_bar": 0.7787227109807755,
+    "pulsos": [
+      {
+        "gas": "aire",
+        "tick_inicio": 253,
+        "subida_bar_tick": 0.012772890192245024,
+        "caudal_lmin": 75.63517508361228
+      },
+      {
+        "gas": "aire",
+        "tick_inicio": 278,
+        "subida_bar_tick": 0.012729444987509497,
+        "caudal_lmin": 75.3779125833279
+      },
+      {
+        "gas": "aire",
+        "tick_inicio": 303,
+        "subida_bar_tick": 0.012772890192245034,
+        "caudal_lmin": 75.63517508361234
+      },
+      {
+        "gas": "o2",
+        "tick_inicio": 328,
+        "subida_bar_tick": 0.012077766916476574,
+        "caudal_lmin": 71.51897507906187
+      },
+      {
+        "gas": "o2",
+        "tick_inicio": 353,
+        "subida_bar_tick": 0.011990876507005565,
+        "caudal_lmin": 71.00445007849335
+      },
+      {
+        "gas": "o2",
+        "tick_inicio": 378,
+        "subida_bar_tick": 0.012164657325947625,
+        "caudal_lmin": 72.03350007963064
+      }
+    ],
+    "cero_adc": 36.03,
+    "aire": {
+      "caudal_lmin": 75.54942091685083,
+      "subida_bar_tick": 0.012758408457333186,
+      "dispersion_pct": 0.22701475595914558,
+      "referencia_diseno_lmin": 75.0
+    },
+    "o2": {
+      "caudal_lmin": 71.51897507906196,
+      "subida_bar_tick": 0.012077766916476588,
+      "dispersion_pct": 0.719424460431502,
+      "referencia_diseno_lmin": 71.4
+    }
+  },
+  "fuentes": {
+    "flujo": {
+      "archivo": "banco_2026-11-24_094121_jeringa.jsonl",
+      "sha256": "c2272724c9d30fba9d87a60affd5f0dbaaf5403e1b2cafda29d8e7258946da49",
+      "incidencia_arranque": null
+    },
+    "mezclador": {
+      "archivo": "banco_2026-11-24_094128_sano.jsonl",
+      "sha256": "8ee3bed9d702e75c2750e3eb9cf44eba8a1d1c29e6ad6cbf813cd2a9e4956797",
+      "incidencia_arranque": null
+    }
+  },
+  "criterios": {
+    "volumen_ml": 20.0,
+    "reproduccion_telemetria_ml": 3.0,
+    "mezclador_pct": 3.0,
+    "diseno_pct": 5.0
+  },
+  "estado": "ajuste generado; validar otra semilla sin reajustar",
+  "o2": "No recalibrada ni reemplazada por este ajuste"
+}

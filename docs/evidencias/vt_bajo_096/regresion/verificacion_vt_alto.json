@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "firmware": "0.9.6-vt-bajo",
+  "capturas_sin_vt_alto_inesperado": 14,
+  "regresion": "work\\fase5-resultados\\vt_bajo\\regresion\\regresion\\verificacion_peep_baja.json",
+  "protocolo": {
+    "ok": true,
+    "firmware": "0.9.6-vt-bajo",
+    "activacion_recuperacion": [
+      {
+        "tick": 2099,
+        "codigo": "VT_ALTO",
+        "prioridad": "A",
+        "estado": 1,
+        "valor": 709,
+        "limite": 480
+      },
+      {
+        "tick": 2699,
+        "codigo": "VT_ALTO",
+        "prioridad": "A",
+        "estado": 0,
+        "valor": 302,
+        "limite": 440
+      }
+    ],
+    "invalidez": [
+      {
+        "tick": 2699,
+        "codigo": "VT_ALTO",
+        "prioridad": "A",
+        "estado": 1,
+        "valor": 709,
+        "limite": 480
+      },
+      {
+        "tick": 3599,
+        "codigo": "VT_ALTO",
+        "prioridad": "A",
+        "estado": 0,
+        "valor": 302,
+        "limite": 440
+      }
+    ],
+    "max_bytes_tick": 178
+  }
+}

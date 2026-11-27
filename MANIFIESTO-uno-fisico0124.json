@@ -1,0 +1,18 @@
+{
+  "version": "uno-fisico0124-pc2-usb",
+  "fecha": "2026-11-26",
+  "firmware_base": "0.12.4-vol",
+  "modo_usb": "herramientas/uno_fisico/watchdog_usb.py",
+  "archivos_sha256": {
+    "COMANDOS-watchdog-usb0124.txt": "c7c79f46c559753a7011ec8919042c3ef73e6e07ecdedfd1051108824908400f",
+    "herramientas/uno_fisico/preparar_uno.py": "cd30adb797a6c2701ca0d88bfe01cf60eb9735ced2a45541008c2eb61ef96806",
+    "herramientas/uno_fisico/receptor_pc.py": "5a23bf4346278310795384155583a6cbdbb5c5a6573f9be1af1d79fd153c0a56",
+    "herramientas/uno_fisico/test_herramientas.py": "dc96c42a7f18cc934032f38949b622d95d6efaf9005c548dff7dd535263adddf",
+    "herramientas/uno_fisico/uart3.py": "c5180a3f242dfd1154a46bc9c4f1c360662e18811123be22fb5edc76b4cd5b34",
+    "herramientas/uno_fisico/verificar_paquete.py": "62a079faacd6f3c5032e7e267ec3d4b6a7118b2b0996c0386c353e9a7a3bc4f8",
+    "herramientas/uno_fisico/watchdog_fisico.py": "e3d5dbd06b956025226aba2fea688c4c9796d170c7853817bd9ccc8a649e7757",
+    "herramientas/uno_fisico/watchdog_usb.py": "2a7fce5860df583b9d405ade7062c200a495bb06e343cb4fb788136de4545abf",
+    "LEEME-watchdog-usb0124.txt": "cb6f324515eb30cc9e32f961e4fc0936d98ae25d8f12897328c304ba52ccadc5",
+    "validacion/uno_fisico0124_usb/verificacion_previa.json": "ce98c5c482769ec8284862d06f69eb2765c794b9b476ff85892ac8f6bd9414bf"
+  }
+}

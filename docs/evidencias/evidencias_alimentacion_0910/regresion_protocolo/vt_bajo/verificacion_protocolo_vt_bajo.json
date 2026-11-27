@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "firmware": "0.9.10-alim",
+  "activacion_recuperacion": [
+    {
+      "tick": 2099,
+      "codigo": "VT_BAJO",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 302,
+      "limite": 320
+    },
+    {
+      "tick": 2699,
+      "codigo": "VT_BAJO",
+      "prioridad": "M",
+      "estado": 0,
+      "valor": 392,
+      "limite": 360
+    }
+  ],
+  "invalidez": [
+    {
+      "tick": 2699,
+      "codigo": "VT_BAJO",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 302,
+      "limite": 320
+    },
+    {
+      "tick": 3599,
+      "codigo": "VT_BAJO",
+      "prioridad": "M",
+      "estado": 0,
+      "valor": 392,
+      "limite": 360
+    }
+  ],
+  "inhibicion_paw_alta": [
+    {
+      "tick": 2099,
+      "codigo": "PAW_ALTA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 340,
+      "limite": 350
+    },
+    {
+      "tick": 2699,
+      "codigo": "PAW_ALTA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 150,
+      "limite": 350
+    }
+  ],
+  "inhibicion_paw_baja": [
+    {
+      "tick": 29,
+      "codigo": "PAW_BAJA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 0,
+      "limite": 20
+    },
+    {
+      "tick": 2199,
+      "codigo": "PAW_BAJA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 150,
+      "limite": 135
+    }
+  ],
+  "activa_antes_de_desconexion": [
+    {
+      "tick": 2099,
+      "codigo": "VT_BAJO",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 302,
+      "limite": 320
+    },
+    {
+      "tick": 2129,
+      "codigo": "PAW_BAJA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 0,
+      "limite": 120
+    },
+    {
+      "tick": 3099,
+      "codigo": "PAW_BAJA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 150,
+      "limite": 135
+    },
+    {
+      "tick": 3599,
+      "codigo": "VT_BAJO",
+      "prioridad": "M",
+      "estado": 0,
+      "valor": 392,
+      "limite": 360
+    }
+  ],
+  "max_bytes_tick": 148
+}

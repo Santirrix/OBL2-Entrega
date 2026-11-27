@@ -1,0 +1,1 @@
+OK: TWI0x25, 0x3615,9bytes/ACK/NACK, timeout total1500us, STOP/reset y rollover

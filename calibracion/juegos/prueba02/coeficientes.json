@@ -1,0 +1,319 @@
+{
+  "juego": "prueba02",
+  "constantes": {
+    "DP_CERO_PA": -0.2791666666666667,
+    "FLUJO_A": 1.4364851621297239,
+    "FLUJO_B": 0.019761147207964267,
+    "PAW_CERO_MV": 203.24,
+    "PRES_CERO_MV": 193.19,
+    "O2_GANANCIA": 0.002013977667420747,
+    "O2_OFFSET": -0.00010461664954419803,
+    "CAUDAL_AIRE_LMIN": 75.18162129561094,
+    "CAUDAL_O2_LMIN": 71.40938125394084,
+    "SUBIDA_AIRE_BAR_TICK": 0.0126962962962963,
+    "SUBIDA_O2_BAR_TICK": 0.012059259259259257
+  },
+  "fuentes": {
+    "flujo": {
+      "archivo": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\prueba02_validacion_flujo\\banco_2026-11-19_131322_jeringa.jsonl",
+      "sha256": "77097ee02bd4313d0d44c0e1f838acdf8256d9f41532eec9b11c3cac753ec25c"
+    },
+    "o2": {
+      "archivo": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\prueba02_validacion_o2\\banco_2026-11-19_131557_calibracion_o2.jsonl",
+      "sha256": "68f1e3ab866180bad084cf232c0e922620a70ae0a982cdeb66bb86dbc90225ea"
+    },
+    "mezclador": {
+      "archivo": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\prueba02_validacion_mezclador\\banco_2026-11-19_132424_sano.jsonl",
+      "sha256": "c325f74b77016e9d57f5d0c0c758741631b339a7eb466ada14079e22696427e3"
+    }
+  },
+  "equipo": {
+    "grupo": "GRUPO-A-C-O",
+    "regulador_aire_bar": 2.5,
+    "regulador_o2_bar": 2.5,
+    "oido_aire_mm": 1.7,
+    "oido_o2_mm": 1.7,
+    "volumen_reservorio_l": 1.0,
+    "alivio_reservorio_bar": 0.85,
+    "orificio_inspiratorio_mm": 2.75,
+    "presion_max_piloto_cmh2o": 75,
+    "alivio_circuito_cmh2o": 78
+  },
+  "dt_ms": 10,
+  "escala_dp": 60,
+  "flujo": {
+    "origen": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\prueba02_validacion_flujo\\banco_2026-11-19_131322_jeringa.jsonl",
+    "escala_dp": 60,
+    "dt_s": 0.01,
+    "dp_cero_pa": -0.2791666666666667,
+    "dp_ruido_sd_pa": 0.2038281728926801,
+    "paw_offset_mv": 3.240000000000009,
+    "pres_offset_mv": -6.810000000000002,
+    "a_pa_por_lmin": 1.4364851621297239,
+    "b_pa_por_lmin_cuadrado": 0.019761147207964267,
+    "max_dp_abs_pa": 311.17083333333335,
+    "emboladas": [
+      {
+        "embolada": 1,
+        "sentido": 1,
+        "duracion_s": 3.0,
+        "uso": "ajuste",
+        "volumen_ml": 999.8219340121163,
+        "error_pct": -0.01780659878836559
+      },
+      {
+        "embolada": 2,
+        "sentido": -1,
+        "duracion_s": 3.0,
+        "uso": "ajuste",
+        "volumen_ml": -999.5195413159628,
+        "error_pct": -0.04804586840372167
+      },
+      {
+        "embolada": 3,
+        "sentido": 1,
+        "duracion_s": 3.0,
+        "uso": "ajuste",
+        "volumen_ml": 1000.2816003019119,
+        "error_pct": 0.0281600301911908
+      },
+      {
+        "embolada": 4,
+        "sentido": -1,
+        "duracion_s": 3.0,
+        "uso": "ajuste",
+        "volumen_ml": -1000.3557518318343,
+        "error_pct": 0.03557518318342545
+      },
+      {
+        "embolada": 5,
+        "sentido": 1,
+        "duracion_s": 3.0,
+        "uso": "verificacion",
+        "volumen_ml": 999.956031232974,
+        "error_pct": -0.004396876702594454
+      },
+      {
+        "embolada": 6,
+        "sentido": -1,
+        "duracion_s": 3.0,
+        "uso": "verificacion",
+        "volumen_ml": -999.5515522256545,
+        "error_pct": -0.04484477743454818
+      },
+      {
+        "embolada": 7,
+        "sentido": 1,
+        "duracion_s": 1.5,
+        "uso": "ajuste",
+        "volumen_ml": 1000.1120062921296,
+        "error_pct": 0.011200629212964941
+      },
+      {
+        "embolada": 8,
+        "sentido": -1,
+        "duracion_s": 1.5,
+        "uso": "ajuste",
+        "volumen_ml": -999.984991253729,
+        "error_pct": -0.0015008746270950724
+      },
+      {
+        "embolada": 9,
+        "sentido": 1,
+        "duracion_s": 1.5,
+        "uso": "ajuste",
+        "volumen_ml": 1000.0862656775126,
+        "error_pct": 0.008626567751264247
+      },
+      {
+        "embolada": 10,
+        "sentido": -1,
+        "duracion_s": 1.5,
+        "uso": "ajuste",
+        "volumen_ml": -999.8740941607953,
+        "error_pct": -0.012590583920473363
+      },
+      {
+        "embolada": 11,
+        "sentido": 1,
+        "duracion_s": 1.5,
+        "uso": "verificacion",
+        "volumen_ml": 1000.0430841946486,
+        "error_pct": 0.00430841946485998
+      },
+      {
+        "embolada": 12,
+        "sentido": -1,
+        "duracion_s": 1.5,
+        "uso": "verificacion",
+        "volumen_ml": -999.6065929539168,
+        "error_pct": -0.039340704608321175
+      },
+      {
+        "embolada": 13,
+        "sentido": 1,
+        "duracion_s": 1.0,
+        "uso": "ajuste",
+        "volumen_ml": 999.8719355926448,
+        "error_pct": -0.012806440735516844
+      },
+      {
+        "embolada": 14,
+        "sentido": -1,
+        "duracion_s": 1.0,
+        "uso": "ajuste",
+        "volumen_ml": -1000.0603405898452,
+        "error_pct": 0.006034058984516833
+      },
+      {
+        "embolada": 15,
+        "sentido": 1,
+        "duracion_s": 1.0,
+        "uso": "ajuste",
+        "volumen_ml": 1000.0827233288485,
+        "error_pct": 0.008272332884848766
+      },
+      {
+        "embolada": 16,
+        "sentido": -1,
+        "duracion_s": 1.0,
+        "uso": "ajuste",
+        "volumen_ml": -999.9482816123898,
+        "error_pct": -0.005171838761020809
+      },
+      {
+        "embolada": 17,
+        "sentido": 1,
+        "duracion_s": 1.0,
+        "uso": "verificacion",
+        "volumen_ml": 1000.4795861115558,
+        "error_pct": 0.04795861115558182
+      },
+      {
+        "embolada": 18,
+        "sentido": -1,
+        "duracion_s": 1.0,
+        "uso": "verificacion",
+        "volumen_ml": -999.637419650086,
+        "error_pct": -0.036258034991396924
+      }
+    ]
+  },
+  "o2": {
+    "origen": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\prueba02_validacion_o2\\banco_2026-11-19_131557_calibracion_o2.jsonl",
+    "ganancia_pct_por_uv": 0.002013977667420747,
+    "offset_pct": -0.00010461664954419803,
+    "ventanas": [
+      {
+        "nombre": "aire_ajuste",
+        "inicio_s": 40,
+        "fin_s": 60,
+        "referencia_pct": 20.95,
+        "media_uv": 10402.352,
+        "desviacion_uv": 19.97835487050087,
+        "muestras": 2000,
+        "concentracion_pct": 20.95,
+        "error_pp": 0.0
+      },
+      {
+        "nombre": "oxigeno_ajuste",
+        "inicio_s": 130,
+        "fin_s": 150,
+        "referencia_pct": 100,
+        "media_uv": 49653.0355,
+        "desviacion_uv": 20.11804184193325,
+        "muestras": 2000,
+        "concentracion_pct": 100.0,
+        "error_pp": 0.0
+      },
+      {
+        "nombre": "aire_verificacion",
+        "inicio_s": 190,
+        "fin_s": 210,
+        "referencia_pct": 20.95,
+        "media_uv": 10406.6135,
+        "desviacion_uv": 20.60078430319956,
+        "muestras": 2000,
+        "concentracion_pct": 20.95858256582971,
+        "error_pp": 0.008582565829708955
+      }
+    ],
+    "alcance": "Aire y oxigeno de referencia a presion atmosferica; lote01."
+  },
+  "mezclador": {
+    "origen": "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\resultados\\prueba02_validacion_mezclador\\banco_2026-11-19_132424_sano.jsonl",
+    "volumen_reservorio_l": 1.0,
+    "cero_pres_mv": 193.19,
+    "pres_max_bar": 0.7786244444444445,
+    "pulsos": [
+      {
+        "gas": "aire",
+        "tick_inicio": 252,
+        "ticks_abierto": 5,
+        "pres_inicial_bar": 0.4050244444444444,
+        "pres_final_bar": 0.4687133333333333,
+        "subida_bar_tick": 0.012737777777777782,
+        "caudal_lmin": 75.4272555308825
+      },
+      {
+        "gas": "aire",
+        "tick_inicio": 277,
+        "ticks_abierto": 5,
+        "pres_inicial_bar": 0.4690244444444444,
+        "pres_final_bar": 0.53218,
+        "subida_bar_tick": 0.012631111111111116,
+        "caudal_lmin": 74.79562464018424
+      },
+      {
+        "gas": "aire",
+        "tick_inicio": 302,
+        "ticks_abierto": 5,
+        "pres_inicial_bar": 0.5319133333333333,
+        "pres_final_bar": 0.5955133333333333,
+        "subida_bar_tick": 0.012719999999999999,
+        "caudal_lmin": 75.32198371576608
+      },
+      {
+        "gas": "o2",
+        "tick_inicio": 327,
+        "ticks_abierto": 5,
+        "pres_inicial_bar": 0.5958688888888889,
+        "pres_final_bar": 0.6559577777777778,
+        "subida_bar_tick": 0.012017777777777771,
+        "caudal_lmin": 71.16374701866927
+      },
+      {
+        "gas": "o2",
+        "tick_inicio": 352,
+        "ticks_abierto": 5,
+        "pres_inicial_bar": 0.6562244444444444,
+        "pres_final_bar": 0.7164911111111111,
+        "subida_bar_tick": 0.012053333333333338,
+        "caudal_lmin": 71.37429064890208
+      },
+      {
+        "gas": "o2",
+        "tick_inicio": 377,
+        "ticks_abierto": 5,
+        "pres_inicial_bar": 0.7162244444444444,
+        "pres_final_bar": 0.7767577777777778,
+        "subida_bar_tick": 0.012106666666666665,
+        "caudal_lmin": 71.69010609425116
+      }
+    ],
+    "condiciones": "Caudal equivalente a 1,01325 bar absolutos y la temperatura del ensayo.",
+    "aire": {
+      "caudal_lmin": 75.18162129561094,
+      "desviacion_lmin": 0.3384015399860427,
+      "dispersion_relativa_pct": 0.5134189031505084,
+      "subida_bar_tick": 0.0126962962962963
+    },
+    "o2": {
+      "caudal_lmin": 71.40938125394084,
+      "desviacion_lmin": 0.2649282582763609,
+      "dispersion_relativa_pct": 0.3931203931203858,
+      "subida_bar_tick": 0.012059259259259257
+    }
+  },
+  "estado": "ajuste generado; validacion con otra semilla pendiente"
+}

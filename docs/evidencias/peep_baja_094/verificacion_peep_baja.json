@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "firmware": "0.9.4-peep",
+  "capturas_sin_peep_inesperada": 14,
+  "regresion": "work\\fase5-resultados\\peep_baja\\regresion\\verificacion_paw_baja.json",
+  "protocolo": {
+    "ok": true,
+    "firmware": "0.9.4-peep",
+    "activacion_recuperacion": [
+      {
+        "tick": 599,
+        "codigo": "PEEP_BAJA",
+        "prioridad": "M",
+        "estado": 1,
+        "valor": 110,
+        "limite": 120
+      },
+      {
+        "tick": 1199,
+        "codigo": "PEEP_BAJA",
+        "prioridad": "M",
+        "estado": 0,
+        "valor": 150,
+        "limite": 135
+      }
+    ],
+    "desconexion_inhibida": [
+      {
+        "tick": 29,
+        "codigo": "PAW_BAJA",
+        "prioridad": "A",
+        "estado": 1,
+        "valor": 0,
+        "limite": 20
+      },
+      {
+        "tick": 999,
+        "codigo": "PAW_BAJA",
+        "prioridad": "A",
+        "estado": 0,
+        "valor": 150,
+        "limite": 135
+      }
+    ],
+    "activa_antes_de_desconexion": [
+      {
+        "tick": 599,
+        "codigo": "PEEP_BAJA",
+        "prioridad": "M",
+        "estado": 1,
+        "valor": 110,
+        "limite": 120
+      },
+      {
+        "tick": 619,
+        "codigo": "PAW_BAJA",
+        "prioridad": "A",
+        "estado": 1,
+        "valor": 0,
+        "limite": 120
+      },
+      {
+        "tick": 1299,
+        "codigo": "PAW_BAJA",
+        "prioridad": "A",
+        "estado": 0,
+        "valor": 150,
+        "limite": 135
+      },
+      {
+        "tick": 1799,
+        "codigo": "PEEP_BAJA",
+        "prioridad": "M",
+        "estado": 0,
+        "valor": 150,
+        "limite": 135
+      }
+    ]
+  },
+  "fuentes_sha256": {
+    "firmware_base/alarma_paw_alta.cpp": "2675ebdaecd3c12258ca6513b2efb3b6729033746f6ed2ab808ac74d67763344",
+    "firmware_base/alarma_paw_alta.h": "8b706a254e2b0070c1f83cb18c5ea4a92ada25fabcfb4c9d1cd0a6eeb2f8f03d",
+    "firmware_base/alarma_paw_baja.cpp": "f5ab85ab3483fdbe97988ed5340f983963f42c5160eeba94499b0c4d68d15adc",
+    "firmware_base/alarma_paw_baja.h": "6e8eb243fa73c4a50c15dac05bf2e9d6cab5dc28df22cdefe899e9a0a6f915b2",
+    "firmware_base/alarma_peep_baja.cpp": "206753f3d4e24818497239d9805a4960fdb114a08f12f2f991a5c3659ea66a33",
+    "firmware_base/alarma_peep_baja.h": "7f7d47a93b4133321733b145235e03cb3975ffbe1f8097e2f3930e9977757b27",
+    "firmware_base/calibracion_flujo.h": "b427730d78252f64f83f51ba9aa93e49dde8bde7eaf624f87241ae23b9ae1c27",
+    "firmware_base/calibracion_mezclador.cpp": "ac1bc85832619657f3d2107b8a103d2256d542ce3c98c46f1af1f747d6a0d7ca",
+    "firmware_base/calibracion_mezclador.h": "87c92b26b24eb72daeaaad1b316b8234fe612cbfcb0a239d45a08796fdc5b740",
+    "firmware_base/calibracion_sensores.h": "0965eeb31b68fa21e859b2e4a8307d6881692929aed290b6427112906a6e51ca",
+    "firmware_base/configuracion.cpp": "c8e5a2e0e7c9f113f14264577e1a69fa8a88290e6a1c233d5d9e62d68dedc1af",
+    "firmware_base/configuracion.h": "4ac015249b4b674e7deeb593c2efcf7187194a4e8d9ec924ee4a85620a99cd2d",
+    "firmware_base/control.cpp": "0a04f9cf5a2f28bc9c37c6c3c6c74d862465bc46b18fffbf5db84216ea75dbfb",
+    "firmware_base/control.h": "4faec7beabc4df85b1518df977cb8803ec33e93c44d944aaaa9ef0174a375c35",
+    "firmware_base/diagnostico.cpp": "802a9ef63d78c2d7bec23eca17f49c98e1131091c22600b0f72ed61fc7ca5314",
+    "firmware_base/diagnostico.h": "579f466e280a6274a134ded557b97c45c615bc4aed70ebb1132edb95c2d47b2b",
+    "firmware_base/ensayo_uart.cpp": "702f5d0167a7c2713deedf7db0966bb5db115da7d18f87e2fe72741ab7019485",
+    "firmware_base/ensayo_uart.h": "fd8e052d070a89382cf337414fe911d17727492841bf872390a1919cccba8281",
+    "firmware_base/firmware_base.ino": "0f7a6a6139a748d9046fbd464f3684b02aaef1b2c000d7e3cb24e5772b95d4c7",
+    "firmware_base/medicion_flujo.cpp": "850aa04d6ba27f4b4ee6bfb8e679294fcec8f3e306f34dc1a209fc3bbc5e2551",
+    "firmware_base/medicion_flujo.h": "3060ac45f3b3364504cd98244cb1b9f37159462efd0656080c7611aaf6136d19",
+    "firmware_base/medicion_o2.cpp": "74cc1705bcd1610e5d1522f21efbcb1503a296465fa41a6f56136582040ee5c9",
+    "firmware_base/medicion_o2.h": "1724fc753b29df692608d5029744c2398bd1147d29acbcba984555748bd58e96",
+    "firmware_base/protocolo_sesion.cpp": "9b1ced60dc9bb357d29f50cb8996d4b902909a739f6cc8f873f48698611f3713",
+    "firmware_base/protocolo_sesion.h": "ba9beb5f5ee8d61a8024ea799641dd7a5b2c847b7ae8b3996670b8d399bdbd3b",
+    "firmware_base/sensores_actuadores.cpp": "dbef2d0888aad52652f7bdd76eb580f577028792d529a85b3ff2cd74bbb6ae75",
+    "firmware_base/sensores_actuadores.h": "257d25660199a8b1146e5780906f98d5c8da55c2257e81ba523147967f9c6abe",
+    "firmware_base/supervision.cpp": "5240917971257b8660c28f60ee5aa26a4b49aac51e5e77ddec1662d423965d1e",
+    "firmware_base/supervision.h": "c640c61f3333da06fba981720f27ec2b870ed673817a4a55d578e3601a006d2c"
+  }
+}

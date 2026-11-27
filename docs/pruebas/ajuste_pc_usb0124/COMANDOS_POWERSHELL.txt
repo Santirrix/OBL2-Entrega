@@ -1,0 +1,59 @@
+EJECUTAR BLOQUES POR SEPARADO EN POWERSHELL
+No unir el final de Get-Content con la línea siguiente.
+
+1) Extraer el ZIP e instalar/verificar la única dependencia
+
+$repoPC = "C:\Users\agust\OneDrive\Documents\ORT\Ingenieria Biomedica\OBL2-Entrega"
+$basePC = "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs"
+Expand-Archive -LiteralPath "$basePC\ajuste-pc-usb-0124.zip" -DestinationPath "$repoPC" -Force
+python -m pip install pyserial
+if ($LASTEXITCODE -ne 0) { throw "No se pudo preparar pyserial." }
+
+2) Prueba de escritorio (no usa el Uno)
+
+python "$repoPC\herramientas\uno_fisico\test_banco_pc_ajustado.py" --repo "$repoPC"
+if ($LASTEXITCODE -ne 0) { throw "No continuar: fallaron los tests del ajuste PC." }
+
+Esperado: Ran17 tests / OK. No ejecuta firmware ni abre COM4.
+
+3) EPOC30s con el Uno que ya tiene el perfil EPOC
+
+Cerrar Monitor Serie y otros programas que usan COM4. Desconectar el USB5s,
+reconectar, esperar3s y comprobar que COM4 sigue siendo el Uno. No recargar el
+sketch ni cambiar sus parámetros para esta primera comparación.
+
+$rPC30 = Join-Path "$basePC\uno0124_jornada01" ("pcaj1_epoc30_" + (Get-Date -Format "yyyyMMdd_HHmmss_fff"))
+python "$repoPC\herramientas\uno_fisico\banco_pc_ajustado.py" --repo "$repoPC" --puerto COM4 --escenario epoc --duracion 30 --semilla 3 --salida "$rPC30"
+$codigoPC30 = $LASTEXITCODE
+Write-Host "Código de salida: $codigoPC30"
+if (Test-Path -LiteralPath "$rPC30\LEER_RESULTADO.txt") { Get-Content -LiteralPath "$rPC30\LEER_RESULTADO.txt" }
+Write-Host "Evidencia: $rPC30"
+if ($codigoPC30 -ne 0) { throw "No continuar: conservar esta corrida y revisar las incidencias." }
+
+Esperado: VERIFICACION CORTA LIMPIA / código0, plazos_vencidos0, invalidas0,
+reinicios0, a_aplicadas_con_llegada_pc_tardia0, incidencias[]. Los30s no cierran VT.
+
+4) Solo si el paso3 dio0: EPOC300s con el mismo firmware
+
+Repetir el encendido USB limpio. Cerrar Monitor Serie y esperar3s al reconectar.
+Este bloque no se ejecuta automáticamente. No usar --rapido ni una espera ampliada.
+
+if ($codigoPC30 -ne 0) { throw "Falta una verificación corta limpia en esta sesión." }
+$rPC300 = Join-Path "$basePC\uno0124_jornada01" ("pcaj1_epoc300_" + (Get-Date -Format "yyyyMMdd_HHmmss_fff"))
+python "$repoPC\herramientas\uno_fisico\banco_pc_ajustado.py" --repo "$repoPC" --puerto COM4 --escenario epoc --duracion 300 --semilla 3 --salida "$rPC300"
+$codigoPC300 = $LASTEXITCODE
+Write-Host "Código de salida: $codigoPC300"
+if (Test-Path -LiteralPath "$rPC300\LEER_RESULTADO.txt") { Get-Content -LiteralPath "$rPC300\LEER_RESULTADO.txt" }
+Write-Host "Evidencia: $rPC300"
+if ($codigoPC300 -ne 0) { throw "No continuar con otros escenarios: revisar esta evidencia." }
+
+Esperado: BLOQUE EVALUADO CUMPLE / código0, pico<=35, vt_fuera[], incidencias[].
+La documentación explica los criterios y los pendientes que esta corrida no cubre.
+
+5) SDRA y sano: después de revisar esta comparación
+Preparar/cargar cada escenario con preparar_uno.py como antes. Ejecutar el mismo
+banco_pc_ajustado.py --escenario sdra o sano, --duracion300 y carpeta nueva.
+No correr un escenario contra los parámetros de otro: la trama P lo bloquea.
+
+Si se cierra PowerShell, volver a definir repoPC/basePC. No aprobar el paso4
+solo asignando manualmente codigoPC30=0: primero revisar la corrida corta real.

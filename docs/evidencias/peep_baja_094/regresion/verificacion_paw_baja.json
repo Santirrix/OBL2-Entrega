@@ -1,0 +1,1673 @@
+{
+  "ok": true,
+  "regresion_paw_alta": [
+    {
+      "ok": true,
+      "firmware": "0.9.4-peep",
+      "expectativa": "recuperacion",
+      "ciclos": 99,
+      "activaciones": 1,
+      "resoluciones": 1,
+      "activa_final": false,
+      "esperadas": [
+        {
+          "tick": 6664,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 339,
+          "limite": 350
+        },
+        {
+          "tick": 9664,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 302,
+          "limite": 350
+        }
+      ],
+      "observadas": [
+        {
+          "tick": 6664,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 339,
+          "limite": 350
+        },
+        {
+          "tick": 9664,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 302,
+          "limite": 350
+        }
+      ],
+      "detalle": [
+        {
+          "tick": 364,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1264,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2464,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2764,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3064,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3664,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6364,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6664,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 6964,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 7264,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 7564,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 7864,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 8164,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 8464,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 8764,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 9064,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 9364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 9664,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10564,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11164,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12664,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13264,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13564,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13864,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15064,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15664,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16564,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17764,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18064,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19264,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19864,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20464,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21064,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23164,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23764,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25864,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26164,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27364,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28264,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28564,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29164,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "firmware": "0.9.4-peep",
+      "expectativa": "recuperacion",
+      "ciclos": 99,
+      "activaciones": 1,
+      "resoluciones": 1,
+      "activa_final": false,
+      "esperadas": [
+        {
+          "tick": 6664,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 341,
+          "limite": 350
+        },
+        {
+          "tick": 9664,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 302,
+          "limite": 350
+        }
+      ],
+      "observadas": [
+        {
+          "tick": 6664,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 341,
+          "limite": 350
+        },
+        {
+          "tick": 9664,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 302,
+          "limite": 350
+        }
+      ],
+      "detalle": [
+        {
+          "tick": 364,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1264,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 1864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2464,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 2764,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3064,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3664,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 3964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 4864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 5764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6364,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 6664,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 6964,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 7264,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 7564,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 7864,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 8164,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 8464,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 8764,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 9064,
+          "preventivo": 1,
+          "corte": 1,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 9364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": true
+        },
+        {
+          "tick": 9664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 9964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10564,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 10864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11464,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 11764,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12064,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12664,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 12964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 13864,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14164,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14464,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 14764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15364,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15664,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 15964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 16864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17464,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 17764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 18964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 19864,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 20764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 21964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 22864,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23164,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23464,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 23764,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24064,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24364,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 24964,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25264,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25564,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 25864,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26164,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 26764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27064,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27364,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27664,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 27964,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28264,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28564,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 28864,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29164,
+          "preventivo": 1,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29464,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        },
+        {
+          "tick": 29764,
+          "preventivo": 0,
+          "corte": 0,
+          "continuo": 1,
+          "activa_esperada": false
+        }
+      ],
+      "errores": []
+    }
+  ],
+  "firmware": "0.9.4-peep",
+  "casos": [
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\matriz\\adicional1\\banco_2026-11-21_223520_adicional.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\matriz\\adicional2\\banco_2026-11-21_223525_adicional.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\matriz\\epoc\\banco_2026-11-21_223516_epoc.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\matriz\\limite_presion\\banco_2026-11-21_223534_sdra.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\matriz\\sano\\banco_2026-11-21_223507_sano.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\matriz\\saturacion\\banco_2026-11-21_223530_adicional.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\matriz\\sdra\\banco_2026-11-21_223511_sdra.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\arranque\\banco_2026-11-21_223540_sano.jsonl",
+      "demora_s": 1.75,
+      "alarmas": [
+        {
+          "tick": 175,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 0,
+          "limite": 20
+        },
+        {
+          "tick": 9517,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 151,
+          "limite": 135
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\inspiracion\\banco_2026-11-21_223544_sano.jsonl",
+      "demora_s": 0.3,
+      "alarmas": [
+        {
+          "tick": 6110,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 0,
+          "limite": 120
+        },
+        {
+          "tick": 9522,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 153,
+          "limite": 135
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\espiracion\\banco_2026-11-21_223549_sano.jsonl",
+      "demora_s": 0.3,
+      "alarmas": [
+        {
+          "tick": 6230,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": -1,
+          "limite": 120
+        },
+        {
+          "tick": 9523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 153,
+          "limite": 135
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\epoc_arranque\\banco_2026-11-21_223553_epoc.jsonl",
+      "demora_s": 1.96,
+      "alarmas": [
+        {
+          "tick": 196,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 0,
+          "limite": 20
+        },
+        {
+          "tick": 9229,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 52,
+          "limite": 45
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\epoc_estable\\banco_2026-11-21_223558_epoc.jsonl",
+      "demora_s": 0.3,
+      "alarmas": [
+        {
+          "tick": 6230,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": -1,
+          "limite": 40
+        },
+        {
+          "tick": 9228,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 52,
+          "limite": 45
+        }
+      ],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\paw_alta_r5\\banco_2026-11-21_223602_sano.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": []
+    },
+    {
+      "ok": true,
+      "captura": "work\\fase5-resultados\\peep_baja\\regresion\\paw_alta_r10\\banco_2026-11-21_223606_sano.jsonl",
+      "demora_s": null,
+      "alarmas": [],
+      "errores": []
+    }
+  ]
+}

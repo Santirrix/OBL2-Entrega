@@ -1,0 +1,35 @@
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.12.4-vol
+Modo: prueba   Juego de sensores: prueba02   Fin: FIN
+Escenario: epoc – EPOC exacerbado, resistencia alta; hombre, 170 cm, peso ideal 66 kg
+Simulado: 60.0 s de 60 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 400 mL, f 12 rpm, I:E 1:3, PEEP 5 cmH2O, límite 35 cmH2O, FiO2 40 %
+
+VENTILACIÓN (se descartan los primeros 5 ciclos; detalle en ciclos_2026-11-26_205352_epoc.csv)
+  Toda la prueba: 6 ciclos
+    Volumen corriente real: 406.0 mL (ajustado 400 mL), error medio 1.5 %, error máximo 2.2 %
+    Presión pico real: media 32.4 cmH2O, máxima 32.5 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 12.8 cmH2O
+    PEEP real: 5.4 cmH2O (ajustada 5), auto-PEEP media 0.6 cmH2O
+    FiO2 real: 38.4 % (ajustada 40 %)
+    Vte informado por el firmware vs. volumen real: error medio 0.4 %
+
+OXÍGENO Y CONSUMO DE GASES
+  Tiempo hasta FiO2 estable (±3 % durante 30 s): 27 s
+  Consumo medio: aire 4.5 L/min, oxígeno 1.4 L/min
+
+ALARMAS
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 2 de 6000 ticks = 0.0 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 2   Tramas A atrasadas: 0   Reinicios del firmware: 1
+  Telemetría (T): 25.0 por segundo (mínimo 24)   Resúmenes (R): 11   Alarmas (L): 1   Eventos técnicos (E): 1
+  Activaciones del buzzer de falla del sistema: 1
+    t = 0.0 s  REINICIO  boot
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.

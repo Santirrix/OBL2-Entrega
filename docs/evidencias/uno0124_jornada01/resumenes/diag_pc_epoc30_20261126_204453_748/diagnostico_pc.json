@@ -1,0 +1,69 @@
+{
+  "ticks_con_traza": 3000,
+  "plazos_vencidos_observados": 9,
+  "s_solicitadas_con_plazo_ya_vencido": 0,
+  "s_escritas_con_plazo_ya_vencido": 0,
+  "esperas_iniciadas_sin_margen": 0,
+  "plazos_vencidos_sin_margen_al_esperar": 0,
+  "a_aceptadas_observadas_mas_1ms_tras_marca": 1,
+  "retraso_solicitud_envio_ms": {
+    "n": 3000,
+    "minimo": 0.0252000754699111,
+    "mediana": 0.39060000563040376,
+    "p95": 0.7907000253908336,
+    "maximo": 7.957200054079294
+  },
+  "duracion_escritura_api_ms": {
+    "n": 3000,
+    "minimo": 0.09839999256655574,
+    "mediana": 0.2699000178836286,
+    "p95": 0.4667000030167401,
+    "maximo": 1.9090999849140644
+  },
+  "margen_tras_escribir_ms": {
+    "n": 3000,
+    "minimo": 1.8593999557197094,
+    "mediana": 9.329899970907718,
+    "p95": 9.680299961473793,
+    "maximo": 9.83339996309951
+  },
+  "s_hasta_procesar_a_pc_ms": {
+    "n": 3000,
+    "minimo": 3.5334000131115317,
+    "mediana": 7.383899996057153,
+    "p95": 9.29099996574223,
+    "maximo": 11.143299983814359
+  },
+  "exceso_espera_lectura_pc_ms": {
+    "n": 6583,
+    "minimo": -2861.054500041064,
+    "mediana": -0.7662000134587288,
+    "p95": 0.6000999710522592,
+    "maximo": 5.919200018979609
+  },
+  "llamadas_lectura_sobre_espera_mas_1ms": 34,
+  "nota": "Reloj \u00fanico perf_counter del PC. La solicitud write no es el instante del bit en el cable; procesar A tampoco es el instante de llegada al driver. No mide CPU del MCU.",
+  "banco": {
+    "fin": "FIN",
+    "ticks": 3000,
+    "plazos_vencidos": 9,
+    "a_atrasadas": 9,
+    "invalidas": 0,
+    "reinicios": 0
+  },
+  "conteos_coinciden": true,
+  "diagnostico_completo": true,
+  "errores": [],
+  "codigo_banco": 0,
+  "escenario": "epoc",
+  "duracion_s": 30,
+  "fuentes_sha256": {
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\banco_pruebas_estudiantes\\banco_pruebas\\banco.py": "5916c6d91476c3ebbebafee779de12f39df966be314a4442e2389332cf12ec55",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\banco_pruebas_estudiantes\\banco_pruebas\\banco_lib\\nucleo.py": "05a8f8641f306a4bd6682823a07f915832b378861405489fe7f4c2d507ce4c10",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\banco_pruebas_estudiantes\\banco_pruebas\\banco_lib\\transporte.py": "0574e85996d14235b2e1df85267ff7ee71b3be666672f084ab351beb25689c50",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\banco_pruebas_estudiantes\\banco_pruebas\\banco_lib\\protocolo.py": "9d388ae5f11fb2ebfb3fad4a836bb2114e06919340d3c60d1a1e5becb870433c",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\configuracion.h": "e071196b0848957cbc110e1106cca7ec0beb2504f60f099f6a51e39ed36543cc",
+    "C:\\Users\\agust\\OneDrive\\Documents\\ORT\\Ingenieria Biomedica\\OBL2-Entrega\\firmware\\firmware_base\\configuracion.cpp": "e67bea865ad04162ab3d089bfc13d0e9c7827ae7ef683525d86fd332c5825fae"
+  },
+  "advertencia": "Ejecuci\u00f3n instrumentada, con overhead de observaci\u00f3n; conservar separada de las corridas originales. No prueba tiempos locales del MCU ni llegada el\u00e9ctrica de bytes."
+}

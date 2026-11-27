@@ -1,0 +1,26 @@
+{
+  "fecha_ensayos": "2026-11-26",
+  "base_git": "be3da90327550a30b1a6ee68f8b47af322686376",
+  "firmware": "0.12.4-vol",
+  "perfil": "ingenieria / EPOC",
+  "parametros": {
+    "vt_ml": 400,
+    "fr_rpm": 12,
+    "ie": "1:3",
+    "peep_cmh2o": 5,
+    "plim_cmh2o": 35,
+    "fio2_pct": 40
+  },
+  "com_usb_banco": "COM4",
+  "com_uart_procesamiento": "COM5",
+  "baud_uart": 38400,
+  "sha256_archivos_al_guardar": {
+    "firmware/firmware_base/configuracion.cpp": "e67bea865ad04162ab3d089bfc13d0e9c7827ae7ef683525d86fd332c5825fae",
+    "firmware/firmware_base/configuracion.h": "e071196b0848957cbc110e1106cca7ec0beb2504f60f099f6a51e39ed36543cc",
+    "herramientas/uno_fisico/receptor_pc.py": "5a23bf4346278310795384155583a6cbdbb5c5a6573f9be1af1d79fd153c0a56",
+    "herramientas/uno_fisico/uart3.py": "c5180a3f242dfd1154a46bc9c4f1c360662e18811123be22fb5edc76b4cd5b34",
+    "banco_pruebas_estudiantes/banco_pruebas/banco.py": "5916c6d91476c3ebbebafee779de12f39df966be314a4442e2389332cf12ec55",
+    "equipo.json": "4b26a04514ae60d7eb004dec947994e89768d2a6e2618be443eb3b109a60d847"
+  },
+  "nota": "Hashes del estado local al guardar. El HEX cargado no fue extraido de la placa; las capturas identifican su version. La interfaz c9ca114 fue preparada en una copia aislada; su ensayo con banco queda pendiente."
+}

@@ -1,0 +1,25 @@
+{
+  "modelo": "adc1",
+  "juego": "prueba02",
+  "ganancia_pct_por_cuenta": 0.15439211801057856,
+  "offset_pct": -0.047720894245003365,
+  "adc_aire": 136,
+  "adc_100": 648,
+  "cero_inicial_adc": [
+    41.81,
+    39.34
+  ],
+  "error_ajuste_y_retorno_pp": 0.005280404271687189,
+  "log_sha256": "3ac89fdcd0483e54c6ff120dd6df3c776082145bdc46f22d006538f37b7d04d0",
+  "equipo_sha256": "4b26a04514ae60d7eb004dec947994e89768d2a6e2618be443eb3b109a60d847",
+  "incidencia_arranque": {
+    "tick": 70,
+    "segundos_virtuales": 0.7000000000000001,
+    "plazos_vencidos": 1,
+    "a_atrasadas": 1,
+    "criterio": "un A tardio tras el cero y antes de 2 s; solo calibracion virtual",
+    "tiempo_real_validado": false
+  },
+  "estado": "ajuste generado; validacion con otra semilla pendiente",
+  "header_sha256": "c304ea9829fb2ce138696a66594acae656cdc0be8b0c49f14cdab04d2430e434"
+}

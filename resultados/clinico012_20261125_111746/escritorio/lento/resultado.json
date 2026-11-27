@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "caso": "lento",
+  "muestras": 250,
+  "telemetria": 17,
+  "alarmas": [
+    {
+      "tick": 33,
+      "codigo": "GAS_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 2,
+      "limite": null
+    },
+    {
+      "tick": 99,
+      "codigo": "COM_FALLA",
+      "prioridad": "A",
+      "estado": 1,
+      "valor": 4294967294,
+      "limite": 1500
+    },
+    {
+      "tick": 99,
+      "codigo": "COM_FALLA",
+      "prioridad": "A",
+      "estado": 0,
+      "valor": 0,
+      "limite": 1500
+    }
+  ],
+  "eventos": [
+    {
+      "tick": 0,
+      "codigo": "OTRO",
+      "texto": "CLINICO_10MS"
+    },
+    {
+      "tick": 0,
+      "codigo": "REINICIO",
+      "texto": "boot"
+    },
+    {
+      "tick": 0,
+      "codigo": "OTRO",
+      "texto": "VBAT_MV=11818"
+    },
+    {
+      "tick": 100,
+      "codigo": "OTRO",
+      "texto": "TICK_10MS=1"
+    }
+  ]
+}

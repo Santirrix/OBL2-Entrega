@@ -1,0 +1,4 @@
+FIN FIN invalidas 0 atrasadas 0
+Informe C:\Users\agust\Documents\Codex\2026-11-17\ho\work\fase5-alimentacion\validacion\gas_banco\o2_bloqueada\informe_2026-11-23_105436_sano.txt
+Ciclos 94 VT min/media/max 389.5 400.31 406.9 Pico 30.52 PEEP 15.1 FiO2 99.86
+VTe errores 9.100000000000023 R 99

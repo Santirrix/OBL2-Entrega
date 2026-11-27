@@ -1,0 +1,12 @@
+{
+  "fuente": "Resultado de Arduino IDE comunicado por el usuario el25/11/2026",
+  "firmware": "0.12.4-vol",
+  "perfil": "banco/SDRA",
+  "placa": "Arduino Uno (OBL2 compacto)",
+  "flash_bytes": 31918,
+  "limite_flash_bytes": 32256,
+  "margen_flash_bytes": 338,
+  "sram_global_bytes": 1301,
+  "sram_libre_estatica_bytes": 747,
+  "hex_incluido": false
+}

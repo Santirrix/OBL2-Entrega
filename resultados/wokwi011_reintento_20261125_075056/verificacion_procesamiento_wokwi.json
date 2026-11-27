@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "firmware": "0.11-proto",
+  "casos_parametros": 8,
+  "comparacion_externa_confirmada_por_P410": true,
+  "confirmaciones_validadas_por_peer": {
+    "K": 4,
+    "N": 3
+  },
+  "muestras": 1700,
+  "datos": {
+    "T": {
+      "n": 425,
+      "hash": 1376902214
+    },
+    "R": {
+      "n": 5,
+      "hash": 640134124
+    },
+    "L": {
+      "n": 4,
+      "hash": 1704159526
+    },
+    "E": {
+      "n": 2,
+      "hash": 1903127393
+    },
+    "P": {
+      "n": 1,
+      "hash": 127408657
+    }
+  },
+  "resumenes_vte_vacio": 3,
+  "latencia_pc_max_ms": 268.83,
+  "validacion_temporal_oficial": false,
+  "configuracion_final": "VT410 de ensayo; detener y reiniciar Wokwi con receptor normal para volver a400"
+}

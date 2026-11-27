@@ -1,0 +1,1 @@
+OK: fixture WASM real, ABI I2C/DAC, comando SDP, espera20ms, 1999 lecturas, CRC y fallas programadas

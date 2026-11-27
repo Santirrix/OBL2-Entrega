@@ -1,0 +1,189 @@
+{
+  "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-alimentacion\\validacion\\protocolo\\supresion_alta\\captura_fio2.jsonl",
+  "ok": true,
+  "firmware": "0.9.10-alim",
+  "muestras": 6900,
+  "habilitaciones": [
+    300
+  ],
+  "supresiones_por_gas": [
+    2002
+  ],
+  "esperadas": [
+    {
+      "tick": 1500,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 60,
+      "limite": 55
+    },
+    {
+      "tick": 2002,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 0,
+      "valor": null,
+      "limite": 55
+    },
+    {
+      "tick": 6005,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 60,
+      "limite": 55
+    },
+    {
+      "tick": 6700,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 0,
+      "valor": 50,
+      "limite": 53
+    }
+  ],
+  "observadas": [
+    {
+      "tick": 1500,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 60,
+      "limite": 55
+    },
+    {
+      "tick": 2002,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 0,
+      "valor": null,
+      "limite": 55
+    },
+    {
+      "tick": 6005,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 1,
+      "valor": 60,
+      "limite": 55
+    },
+    {
+      "tick": 6700,
+      "codigo": "FIO2_ALTA",
+      "prioridad": "M",
+      "estado": 0,
+      "valor": 50,
+      "limite": 53
+    }
+  ],
+  "activas_finales": [
+    false,
+    false
+  ],
+  "comunicacion": {
+    "perfil": "estricto",
+    "ticks": 6900,
+    "plazos_vencidos": 0,
+    "a_atrasadas": 0,
+    "tramas_invalidas": 0,
+    "reinicios": 0,
+    "porcentaje_plazos_vencidos": 0.0,
+    "limite_porcentaje": 0
+  },
+  "advertencias": [],
+  "errores": [],
+  "caso": "supresion_alta",
+  "max_bytes_tick": 147,
+  "gas": {
+    "ok": true,
+    "firmware": "0.9.10-alim",
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-alimentacion\\validacion\\protocolo\\supresion_alta\\captura_fio2.jsonl",
+    "estados_finales": [
+      1,
+      1
+    ],
+    "esperadas": [
+      {
+        "tick": 2002,
+        "codigo": "GAS_FALLA",
+        "prioridad": "A",
+        "estado": 1,
+        "valor": 1,
+        "limite": null
+      },
+      {
+        "tick": 5005,
+        "codigo": "GAS_FALLA",
+        "prioridad": "A",
+        "estado": 0,
+        "valor": 1,
+        "limite": null
+      }
+    ],
+    "observadas": [
+      {
+        "tick": 2002,
+        "codigo": "GAS_FALLA",
+        "prioridad": "A",
+        "estado": 1,
+        "valor": 1,
+        "limite": null
+      },
+      {
+        "tick": 5005,
+        "codigo": "GAS_FALLA",
+        "prioridad": "A",
+        "estado": 0,
+        "valor": 1,
+        "limite": null
+      }
+    ],
+    "bloqueos": [
+      1,
+      1
+    ],
+    "ticks_sondeo_bloqueada": [
+      2,
+      2
+    ],
+    "cambios_lineas": [
+      {
+        "tick": 2002,
+        "linea": 1,
+        "estado": 3,
+        "ratio": 0.0
+      },
+      {
+        "tick": 2004,
+        "linea": 2,
+        "estado": 3,
+        "ratio": 0.0
+      },
+      {
+        "tick": 5003,
+        "linea": 1,
+        "estado": 1,
+        "ratio": 0.9977
+      },
+      {
+        "tick": 5005,
+        "linea": 2,
+        "estado": 1,
+        "ratio": 0.9951
+      }
+    ],
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 6900,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": []
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "estado": "ORIGEN_PARCIALMENTE_ACOTADO",
+  "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\outputs\\uno0124_jornada01\\diag_pc_epoc30_20261126_204453_748",
+  "ticks": 3000,
+  "as_validas_observadas": 3000,
+  "plazos_vencidos": 9,
+  "s_solicitada_con_tick_ya_vencido": 0,
+  "s_solicitada_mas1ms_tarde_desde_inicio_tick_en_fallos": 6,
+  "fallos_con_orden_realmente_distinta": 1,
+  "fallos": [
+    {
+      "tick": 347,
+      "t_sim_s": 3.48,
+      "envio_tarde_desde_inicio_tick_ms": 2.775500062853098,
+      "margen_tras_write_ms": 6.477199960500002,
+      "a_solicitud_hasta_observacion_pc_ms": 8.931300020776689,
+      "a_observada_tras_limite_ms": 1.7068000743165612,
+      "orden_pedida_A": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_aplicada_banco": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_distinta": false,
+      "lectura_previa": {
+        "exceso_espera_ms": -0.2535999519750476,
+        "bytes": 8.0
+      },
+      "pc_entre_lectura_previa_y_s_ms": 3.0282000079751015
+    },
+    {
+      "tick": 349,
+      "t_sim_s": 3.5,
+      "envio_tarde_desde_inicio_tick_ms": 4.244400013703853,
+      "margen_tras_write_ms": 5.461499968077987,
+      "a_solicitud_hasta_observacion_pc_ms": 8.160400029737502,
+      "a_observada_tras_limite_ms": 2.4048000341281295,
+      "orden_pedida_A": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_aplicada_banco": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_distinta": false,
+      "lectura_previa": {
+        "exceso_espera_ms": 4.09960001707077,
+        "bytes": 23.0
+      },
+      "pc_entre_lectura_previa_y_s_ms": 0.1441999920643866
+    },
+    {
+      "tick": 1040,
+      "t_sim_s": 10.41,
+      "envio_tarde_desde_inicio_tick_ms": 5.975000036414713,
+      "margen_tras_write_ms": 3.540799953043461,
+      "a_solicitud_hasta_observacion_pc_ms": 7.146000047214329,
+      "a_observada_tras_limite_ms": 3.121000074315816,
+      "orden_pedida_A": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_aplicada_banco": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_distinta": false,
+      "lectura_previa": {
+        "exceso_espera_ms": 5.919200018979609,
+        "bytes": 0.0
+      },
+      "pc_entre_lectura_previa_y_s_ms": 0.05519995465874672
+    },
+    {
+      "tick": 1451,
+      "t_sim_s": 14.52,
+      "envio_tarde_desde_inicio_tick_ms": 1.4554000226780772,
+      "margen_tras_write_ms": 8.16219998523593,
+      "a_solicitud_hasta_observacion_pc_ms": 9.983399999327958,
+      "a_observada_tras_limite_ms": 1.438800012692809,
+      "orden_pedida_A": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_aplicada_banco": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_distinta": false,
+      "lectura_previa": {
+        "exceso_espera_ms": 1.3495000312104821,
+        "bytes": 0.0
+      },
+      "pc_entre_lectura_previa_y_s_ms": 0.10539998766034842
+    },
+    {
+      "tick": 1707,
+      "t_sim_s": 17.080000000000002,
+      "envio_tarde_desde_inicio_tick_ms": 2.3590000346302986,
+      "margen_tras_write_ms": 7.200699998065829,
+      "a_solicitud_hasta_observacion_pc_ms": 9.32379998266697,
+      "a_observada_tras_limite_ms": 1.6828000079840422,
+      "orden_pedida_A": [
+        0,
+        1,
+        0,
+        255,
+        1
+      ],
+      "orden_aplicada_banco": [
+        1,
+        0,
+        1,
+        255,
+        1
+      ],
+      "orden_distinta": true,
+      "lectura_previa": {
+        "exceso_espera_ms": 1.8363000708632171,
+        "bytes": 23.0
+      },
+      "pc_entre_lectura_previa_y_s_ms": 0.5216000135987997
+    },
+    {
+      "tick": 2400,
+      "t_sim_s": 24.01,
+      "envio_tarde_desde_inicio_tick_ms": 7.957200054079294,
+      "margen_tras_write_ms": 1.8593999557197094,
+      "a_solicitud_hasta_observacion_pc_ms": 8.915599959436804,
+      "a_observada_tras_limite_ms": 6.8728000042028725,
+      "orden_pedida_A": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_aplicada_banco": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_distinta": false,
+      "lectura_previa": {
+        "exceso_espera_ms": -3.684900002554059,
+        "bytes": 22.0
+      },
+      "pc_entre_lectura_previa_y_s_ms": 11.641500052064657
+    },
+    {
+      "tick": 2401,
+      "t_sim_s": 24.02,
+      "envio_tarde_desde_inicio_tick_ms": 0.1905999961309135,
+      "margen_tras_write_ms": 9.60659998236224,
+      "a_solicitud_hasta_observacion_pc_ms": 10.757500014733523,
+      "a_observada_tras_limite_ms": 0.9481000015512109,
+      "orden_pedida_A": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_aplicada_banco": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_distinta": false,
+      "lectura_previa": {
+        "exceso_espera_ms": 0.02600002335384488,
+        "bytes": 0.0
+      },
+      "pc_entre_lectura_previa_y_s_ms": 0.16369996592402458
+    },
+    {
+      "tick": 2542,
+      "t_sim_s": 25.43,
+      "envio_tarde_desde_inicio_tick_ms": 0.15820004045963287,
+      "margen_tras_write_ms": 9.475299972109497,
+      "a_solicitud_hasta_observacion_pc_ms": 10.960599989630282,
+      "a_observada_tras_limite_ms": 1.118800020776689,
+      "orden_pedida_A": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_aplicada_banco": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_distinta": false,
+      "lectura_previa": {
+        "exceso_espera_ms": 0.12590002734214067,
+        "bytes": 0.0
+      },
+      "pc_entre_lectura_previa_y_s_ms": 0.0315000070258975
+    },
+    {
+      "tick": 2553,
+      "t_sim_s": 25.54,
+      "envio_tarde_desde_inicio_tick_ms": 0.5817000637762249,
+      "margen_tras_write_ms": 9.005899948533624,
+      "a_solicitud_hasta_observacion_pc_ms": 10.10449999012053,
+      "a_observada_tras_limite_ms": 0.6862000445835292,
+      "orden_pedida_A": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_aplicada_banco": [
+        0,
+        0,
+        0,
+        17,
+        1
+      ],
+      "orden_distinta": false,
+      "lectura_previa": {
+        "exceso_espera_ms": 0.4344999906606972,
+        "bytes": 0.0
+      },
+      "pc_entre_lectura_previa_y_s_ms": 0.14600000577047467
+    }
+  ],
+  "hallazgos": [
+    "No se perdieron definitivamente A: se observaron las 3000 sin CRC inv\u00e1lido; nueve no se aplicaron en su tick",
+    "PC envi\u00f3 S hasta 7.957 ms despu\u00e9s del inicio ideal y dej\u00f3 1.859 ms tras write, aunque el tick a\u00fan no hab\u00eda vencido",
+    "En tick1040, una lectura anterior retorn\u00f3 vac\u00eda 5.919 ms despu\u00e9s de su espera solicitada; la siguiente S comenz\u00f3 5.975 ms tarde",
+    "En tick2400 hubo 11.642 ms entre la \u00faltima lectura del PC y la siguiente solicitud S; ese intervalo incluye procesamiento, I/O y planificaci\u00f3n del PC",
+    "En tick1707 A ped\u00eda VINSP=0; fue observada 1.683 ms despu\u00e9s de la marca del tick y el banco aplic\u00f3 la orden anterior VINSP=1"
+  ],
+  "limites": [
+    "S->A observado en PC suma escritura/colas/USB/MCU/lectura; no es CPU del MCU",
+    "Los 34 retornos de lectura sobre espera incluyen esperas entre ticks; no atribuirlos todos a respuestas fallidas",
+    "Hay 76 A observadas tras la marca temporal, pero el banco acept\u00f3 algunas dentro de una llamada de lectura que retorn\u00f3 tarde; se conserva el criterio oficial y su contador de nueve",
+    "La instrumentaci\u00f3n a\u00f1ade overhead y no mide llegada el\u00e9ctrica de bytes",
+    "Persisten tres fallos con S iniciada menos de 1 ms tarde; no queda separado USB de MCU ni de la recepci\u00f3n PC"
+  ],
+  "proximo_paso": "EPOC 60 s con banco original --rapido: diagn\u00f3stico funcional con espera de hasta100 ms, no aceptaci\u00f3n temporal oficial. Mismo firmware y sin recompilar.",
+  "diagnostico_origen_sha256": "b582131be3e3afc72af928661f7184587a1fa7153be292013298a77bf746409c"
+}

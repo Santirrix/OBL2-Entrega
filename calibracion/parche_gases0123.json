@@ -1,0 +1,10 @@
+{
+  "version": "0.12.3-gas",
+  "fuentes_normalizadas": {
+    "firmware/firmware_base/configuracion.h": "80282140215a0d8921bce1052c8c134ce2abcf5d66d1d893c677055d4f213e10",
+    "firmware/firmware_base/control.cpp": "d861a82839502029923001b01a8a24e9247ae470270ffb9c9cae6130e252d7ae",
+    "firmware/firmware_base/gestion_gases.cpp": "14e866d1aec9f77f6fb7a7528187d60175c567170205496c8ebed8b4fef2f646",
+    "firmware/firmware_base/gestion_gases.h": "9a4f99593ceaade7716ddc6aa0030bc6a175499ea55895c79c38458a35c16480",
+    "firmware/firmware_base/alarmas_fio2.cpp": "4eeff00375b698c7075eb7c58f1da8fc6be6712dee94ded9c0e013bf822ebc3d"
+  }
+}

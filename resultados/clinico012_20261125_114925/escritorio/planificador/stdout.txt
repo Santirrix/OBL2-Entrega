@@ -1,0 +1,1 @@
+OK: 10ms, sin rafagas, omisiones y rollover de micros; piloto nominal

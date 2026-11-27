@@ -1,0 +1,14 @@
+REGISTRO DE USO DE IA - PREPARACION DE LA JORNADA FISICA PC2
+Fecha: 26/11/2026, America/Montevideo.
+Herramienta: Codex/ChatGPT.
+Uso: lectura y contraste de la consigna, manual y PDF de firmware; organizacion
+de requisitos y evidencias; redaccion de guia, comandos y plantilla de analisis;
+empaquetado del banco original y del receptor de PC existente.
+Fuentes: referencias documentales y hashes en docs/fuentes_documentales.json;
+hoja de datos CP2102/9 de Silicon Labs y guia del fabricante SparkFun citadas
+en la guia de conexiones. No se modifico el algoritmo de control ni el banco.
+Comprobacion automatica: integridad de los archivos del paquete; resultados
+anteriores de tests del receptor. No se ejecutaron pruebas fisicas nuevas.
+Verificacion humana: PENDIENTE de completar por el operador y el equipo al
+ejecutar cada prueba y revisar su analisis. No atribuir a la IA observaciones
+de sonido, tensiones, curvas o resultados que no se hayan medido realmente.

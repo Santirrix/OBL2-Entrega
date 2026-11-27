@@ -1,0 +1,137 @@
+MODO CLINICO AUTONOMO 0.12 — 25/11/2026
+
+ALCANCE
+El Uno genera su propio tick de10ms. Adquiere ADC e I2C, ejecuta el control
+comun y aplica salidas fisicas. Ingenieria conserva el banco USB.
+El fixture verifica E/S, tiempos simulados y fallos; sus senales no son
+un modelo de pulmon para validar precision de VT o del mezclador.
+
+1. ESCRITORIO
+Desde la raiz del repo, extraer el ZIP final conservando su estructura.
+No incluye calibracion_sensores.h ni calibracion_o2_adc.h: usa las constantes
+ya validadas. Tampoco reemplaza directamente tu wokwi.toml/diagram.
+
+$env:Path = "C:\Program Files\nodejs;C:\msys64\ucrt64\bin;$env:Path"
+$r12 = ".\resultados\clinico012_$(Get-Date -Format yyyyMMdd_HHmmss)"
+python .\firmware\tests\probar_clinico.py --repo . --salida "$r12\escritorio"
+if ($LASTEXITCODE -ne 0) { throw "Ensayo incompleto: revisar la salida anterior." }
+Get-Content "$r12\escritorio\LEER_RESULTADO.txt"
+
+Esperado: APROBADO:5/5 casos. Incluye tambien:
+- Planificador:10ms, omisiones, sin rafagas y rollover de micros.
+- TWI:0x3615,9bytes, ACK/NACK, timeout TOTAL1500us y reset.
+- Enlace: cambios atomicos, Q/F y rechazo de C con fallo temporal(bit6).
+- Fixture WASM real y tres pruebas positivas/negativas del verificador VCD.
+- Sketch real: ADC, I2C/CRC y recuperacion, GPIO, D2 y COM_FALLA.
+Ante WinError4551, repetir EL MISMO comando agregando --continuar.
+Mantener $r12 y los binarios: no se borra ni aprueba el paso fallido.
+WinError2: revisar herramienta/archivo ausente, g++ y node --version.
+
+2. PERFIL Y CIRCUITO
+python .\calibracion\preparar_clinico.py --repo . --perfil clinico --wokwi
+Select-String .\firmware\firmware_base\configuracion.h -Pattern '^#define MODO_INGENIERIA '
+
+Debe mostrar0. Conserva la ruta firmware existente. Guarda
+wokwi_antes_clinico.toml y diagram_antes_clinico.json una sola vez.
+Configura sensores ADC/SDP810, peer UART y analizador logico.
+El perfil se selecciona al compilar, nunca mediante una orden remota.
+
+3. HEX COMPILADO INCLUIDO
+El ZIP incluye el HEX de la compilacion confirmada:
+flash31274/32256(982libres); globales1069/2048(979para pila/locales).
+Verifique que las fuentes compiladas por el IDE coinciden con esta entrega.
+El instalador comprueba tambien las constantes, el perfil y el SHA256 del
+HEX mediante su JSON asociado. No hace falta volver a compilar:
+
+python .\calibracion\instalar_hex_clinico.py --repo . --hex .\firmware\simulacion\clinico\firmware-012.hex
+if ($LASTEXITCODE -ne 0) { throw "No cargar: revisar fuentes/constantes o recompilar." }
+
+Si modificaste fuentes o constantes, usar esta alternativa:
+Abrir firmware/firmware_base/firmware_base.ino en Arduino IDE.
+Elegir Arduino Uno (OBL2 compacto), verificar y luego Sketch > Exportar
+binarios compilados. Parametros de este ensayo en configuracion.cpp:
+VT400, FR200, IE20, PEEP150, Plim350, FiO2=100. Conservar calibraciones.
+Guardar las lineas de flash/SRAM del compilador con la evidencia.
+
+Instalar la exportacion mas reciente SIN bootloader:
+$hex12 = Get-ChildItem .\firmware\firmware_base -File -Filter "*.hex" |
+    Where-Object { $_.Name -notmatch 'with_bootloader' } |
+    Sort-Object LastWriteTime -Descending | Select-Object -First 1
+if (-not $hex12) { throw "Primero exportar el binario desde Arduino IDE." }
+$hex12 | Format-List Name,LastWriteTime
+python .\calibracion\instalar_hex_clinico.py --repo . --hex $hex12.FullName
+if ($LASTEXITCODE -ne 0) { throw "HEX no instalado: revisar la salida anterior." }
+
+Valida checksum, limite32256 y marca CLINICO_10MS. Copia a la ruta que ya
+tenes; no cambia la direccion ni inventa otra carpeta arduino_build.
+
+4. WOKWI
+Seleccionar firmware/simulacion/wokwi.toml con Wokwi: Select Config File.
+Iniciar. El Uno arranca solo, sin K/S de la PC. Dejar correr hasta al
+menos21s del RELOJ DE LA SIMULACION y detener.
+El monitor USB queda vacio; las tramas viajan por D9 al peer.
+No ejecutar banco_wokwi.py en este perfil: espera H por USB.
+
+Secuencia automatica del fixture:
+0–1s: circuito/reservorio despresurizados para obtener el cero.
+Desde1s: presion y flujo periodicos; reservorio disponible.
+3–5s: red ausente(D2 alto), ALIM_FALLA con1s de persistencia.
+12–12,5s: CRC incorrecto del SDP; valvulas/piloto0 y buzzer.
+Luego: recuperacion del sensor. El peer mantiene heartbeat.
+Pueden aparecer alarmas respiratorias: estas senales no representan
+la respuesta de una planta al mando del controlador.
+
+Al detener, Wokwi guarda firmware/simulacion/clinico012.vcd.
+Referencia: https://docs.wokwi.com/vscode/project-config#logic-analyzer-vcd-export
+
+5. VERIFICAR Y CONSERVAR
+New-Item -ItemType Directory -Force "$r12\wokwi" | Out-Null
+Copy-Item .\firmware\simulacion\clinico012.vcd "$r12\wokwi\clinico012.vcd"
+python .\firmware\simulacion\verificar_clinico_vcd.py "$r12\wokwi\clinico012.vcd" --salida "$r12\wokwi\verificacion_clinico.json"
+if ($LASTEXITCODE -ne 0) { throw "Wokwi no aprobado: revisar el verificador." }
+
+Esperado: APROBADO, ok=true y errores=[].
+Comprueba CRC UART, T/R, avance de ticks, heartbeat, exclusion aire/O2,
+retencion D13, falla/recuperacion SDP, ALIM_FALLA y medicion A3.
+Una cola final incompleta del VCD queda registrada sin invalidar ventanas
+completas; los errores anteriores hacen fallar. No captura PWM31kHz
+continuamente, para limitar el archivo VCD.
+
+Para revisar juntos alcanza con copiar:
+- LEER_RESULTADO.txt de escritorio.
+- Linea APROBADO del verificador Wokwi.
+- Flash/SRAM del compilador.
+Conservar JSON/VCD en resultados; no hace falta enviarlos completos.
+
+6. VOLVER A INGENIERIA
+Regresion opcional de escritorio:
+python .\firmware\tests\probar_procesamiento.py --repo . --salida "$r12\regresion_ingenieria"
+Ese runner fuerza MODO_INGENIERIA=1 solo para su compilacion de escritorio.
+Restaurar el perfil del IDE y el circuito del banco:
+python .\calibracion\preparar_clinico.py --repo . --perfil ingenieria --wokwi
+Recompilar/exportar e instalar su HEX antes de usar el banco USB.
+
+COMPORTAMIENTO Y PENDIENTES
+- Deadline local por micros(), sin rafagas para recuperar atraso.
+- Un intervalo completo perdido, o adquisicion/control que cruza el siguiente
+  deadline: E OTRO TICK_10MS enclavado, valvulas/piloto0, buzzer continuo.
+  Snapshot.equipo bit6=1; mantiene enlace/watchdog y requiere reinicio.
+- Error/CRC I2C: medicion invalida, salida segura; reinicio del SDP cada250ms,
+  espera minima20ms y recuperacion al medir bien.
+- ADC DEFAULT5V: O2 A0, reservorio A2, bateria A3; cuatro Paw A1 al final.
+- TWI A4/A5,0x25,400kHz; promedio hasta lectura. En placa requiere pull-up
+  y niveles compatibles con el modulo; el fixture ya proporciona pull-up.
+- D2 bajo=red presente,1s estable; D11 bajo=encendido, debounce50ms;
+  D12 alto=riel presente; D13 retencion; D7 buzzer digital.
+- D4 O2/D5 aire/D6 inspiracion digitales. D3 Timer2 PWM de fase correcta,
+  prescaler1, nominal31,37kHz; Timer1 UART D8/D9 y Timer0 reloj.
+- calibracion_piloto.h: dos puntos NOMINALES0/255 para0/75cmH2O.
+  Medicion de frecuencia y puntos del E/P en hardware: pendientes.
+- El cero inicial exige circuito/reservorio despresurizados. No recalibra
+  el cero durante la ventilacion.
+- Las constantes existentes son del banco/simulacion; los sensores fisicos
+  requieren calibracion propia.
+- UART3 conservado. En clinico bit6 significa fallo temporal y rechaza
+  una C nueva; cliente de referencia actualizado.
+- Integracion de la app real, pruebas fisicas y plazo temporal oficial en
+  Uno siguen pendientes. Este ensayo no cierra esas verificaciones.

@@ -1,0 +1,16 @@
+{
+  "name": "Procesamiento UART3",
+  "author": "Proyecto OBL2",
+  "pins": [
+    "RX",
+    "TX",
+    "FAULT",
+    "CRC",
+    "OLD",
+    "ACK",
+    "GND",
+    "USB",
+    "UNUSED"
+  ],
+  "controls": []
+}

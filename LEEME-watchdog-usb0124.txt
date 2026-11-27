@@ -1,0 +1,109 @@
+WATCHDOG USB 0.12.4 — SOLO ARDUINO UNO
+Preparado: 26/11/2026. El ensayo físico sigue pendiente.
+
+1. CAMBIO
+
+Se añade herramientas/uno_fisico/watchdog_usb.py. Abre únicamente el COM USB del
+Uno, sin receptor, segundo puerto ni USB-UART. Conserva la UART del firmware y
+COM_FALLA: no se quita ninguna protección ni se modifica el control.
+El ZIP reúne las herramientas anteriores y esta variante nueva; no incluye
+fuentes MCU, constantes ni HEX. Los perfiles se seleccionan con preparar_uno.py,
+que conserva un respaldo de configuracion.h y configuracion.cpp.
+
+2. QUÉ COMPRUEBA AUTOMÁTICAMENTE ESTE ENSAYO
+
+- Presentación H de 0.12.4-vol y parámetros P del perfil sano.
+- Una apertura de USB y secuencia de A hasta A50, donde el firmware se bloquea.
+- Nueva H sin que el script cierre/reabra el COM ni toque DTR/RTS después de A50.
+- Evento WATCHDOG nuevo en el arranque posterior al bloqueo, exactamente una vez.
+  Un REINICIO normal o un WATCHDOG anterior no sirven para aprobar.
+- 20 respuestas A con buzzer=1, repartidas en dos sesiones después del reinicio.
+- XOR y secuencias: exactamente 71 A, 3 P y 4 H, sin reinicios adicionales.
+
+Se espera APROBADO USB (PARCIAL), código 0 y ok_usb=true. Es aprobación del
+alcance USB de este ensayo, no del banco completo ni de todas las protecciones.
+
+3. QUÉ QUEDA PENDIENTE
+
+- Sonido real y nivel eléctrico de D7: observarlos con buzzer/módulo apropiado.
+- Atribución exclusiva del buzzer al watchdog: sin receptor, COM_FALLA también
+  puede encenderlo. El buzzer podría estar encendido ANTES de A50; no exigir
+  silencio previo en esta variante. El script registra buzzer_antes y COM_FALLA.
+- Bit de watchdog en S de UART, recepción de heartbeat, simultaneidad RX/TX,
+  recuperación de comunicación y adaptación eléctrica D8/D9 con Raspberry Pi.
+- Plazos del banco original y comportamiento del control durante 300 segundos.
+
+Sin un buzzer conectado se puede ejecutar la parte automática; la comprobación
+audible queda pendiente. Observar sonido después del reset prueba la salida
+audible en ese montaje, pero no aísla su causa de COM_FALLA.
+
+4. PREPARAR AHORA
+
+Extraer en la raíz del repo. Requiere Python 3.9+ y pyserial; si falta:
+  python -m pip install pyserial
+Ejecutar verificar_paquete.py y test_herramientas.py --repo RUTA_DEL_REPO.
+Se esperan 39 tests OK. Son pruebas de herramientas con placa/reloj simulados,
+incluidos casos negativos. No acreditan un reinicio real del AVR.
+
+El codec UART3 de referencia, receptor_pc.py y el ensayo con receptor siguen
+incluidos para cuando estén disponibles el segundo puerto o la Raspberry Pi.
+Para esta jornada usar watchdog_usb.py, que no necesita --uart.
+
+5. ENSAYAR CON EL UNO FÍSICO
+
+a) Ejecutar preparar_uno.py --perfil watchdog con el respaldo de la jornada.
+   Si ya creaste respaldo_config con el paquete anterior, reutilizar esa ruta.
+   Selecciona ingeniería, WOKWI_TX_USB=0, UART=1, sano y bloqueo watchdog=true.
+   Conserva constantes prueba02 y protecciones. Verifica las fuentes congeladas.
+b) Abrir el sketch indicado, seleccionar Arduino Uno (OBL2 compacto), compilar
+   y cargar. Anotar flash/SRAM. Si no entra, detenerse sin quitar protecciones.
+c) Cerrar Monitor Serie, banco, Wokwi y otros programas que ocupen el COM.
+   Desconectar/reconectar alimentación una vez ANTES del ensayo para un arranque
+   limpio. Volver a identificar COM si cambió.
+d) Ejecutar watchdog_usb.py con --repo, --puerto y una salida NUEVA.
+   El script abre USB una sola vez. Esa apertura puede resetear por DTR al inicio;
+   después de A50 no vuelve a abrirlo ni acciona DTR/RTS.
+e) Cuando diga «A50 confirmada», no tocar RESET, USB ni alimentación. Esperar el
+   reinicio automático. La ventana por defecto es 12 segundos: si vence o la
+   placa reinicia en bucle, conservar el intento para revisar el bootloader.
+f) Leer LEER_RESULTADO.txt y verificacion_watchdog_usb.json. Para resultado OK:
+     ok_usb: true
+     reinicio_automatico: true
+     eventos_watchdog: 1
+     muestras_buzzer1_despues: 20
+     sesiones_buzzer_persistente: 2
+     errores: []
+   COM_FALLA es esperable, se registra y no hace fallar este ensayo. No se
+   omiten errores TRAMA_INVALIDA/SENSOR_FALLA ni XOR incorrectos.
+g) Registrar observación del buzzer si está conectado. No declarar sonido
+   comprobado únicamente porque A contiene buzzer=1.
+
+La duración PC que se registra incluye arranque/bootloader/USB/K/P y no mide el
+tiempo exacto del watchdog del MCU. El diseño tiene interrupción y luego reset.
+No sustituye la evaluación temporal del banco y no mezcla relojes distintos.
+
+El RX original queda en usb/rx.bin; las escrituras confirmadas en usb/tx.bin;
+cada intento de escritura y las tramas validadas, en usb/tramas.jsonl. Se copian
+las dos configuraciones del ensayo y los SHA256 de constantes/configuración.
+Solo se permite ruido de hasta 8 bytes ANTES de una H válida en las ventanas
+de encendido/reset; se conserva y se informa. No se repara ruido en marcha.
+
+6. DESACTIVAR EL BLOQUEO Y PROBAR EL BANCO
+
+Después del ensayo, incluso si falló:
+  preparar_uno.py --perfil banco --escenario sano, con el MISMO respaldo.
+  COMPILAR y CARGAR nuevamente el Uno: cambiar el archivo no cambia la placa.
+
+Ejecutar el banco original 30 segundos por USB con --sin-procesamiento, sensores
+prueba02 y sin --rapido. Verificar FIN, inválidas=0, reinicios inesperados=0,
+plazos <=5 % y T>=24 Hz. COM_FALLA y el buzzer por falta de receptor son esperables.
+El banco continúa teniendo carga de TX UART; RX/heartbeat quedan pendientes.
+
+Al terminar toda la jornada se puede usar --perfil restaurar para recuperar
+las dos configuraciones previas byte por byte. No modifica el firmware ya
+cargado. Si el respaldo partió del perfil clínico congelado, su verificador
+debe volver a dar 70/70. Si partió de otro perfil preparado, restaura ese perfil;
+no asumir que siempre vuelve a clínico ni sobrescribir trabajo del equipo.
+
+Los comandos completos están en COMANDOS-watchdog-usb0124.txt. Ejecutar por
+etapas, con la compilación/carga entre bloques; no pegarlos todos de corrido.

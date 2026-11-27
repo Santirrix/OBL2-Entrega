@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "firmware": "0.9-control-aj4",
+  "muestras_inyectadas": [
+    1200,
+    1372,
+    1672
+  ],
+  "resumenes_vte_vacio": [
+    1264,
+    1564,
+    1864
+  ],
+  "resumenes_vte_numerico": [
+    364,
+    664,
+    964,
+    2164,
+    2464,
+    2764,
+    3064,
+    3364,
+    3664,
+    3964,
+    4264,
+    4564,
+    4864,
+    5164,
+    5464,
+    5764
+  ],
+  "errores": []
+}

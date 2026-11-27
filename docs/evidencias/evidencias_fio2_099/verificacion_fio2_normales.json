@@ -1,0 +1,198 @@
+[
+  {
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-fio2\\validacion\\matriz\\adicional1\\banco_2026-11-22_163442_adicional.jsonl",
+    "ok": true,
+    "firmware": "0.9.9-fio2",
+    "muestras": 30000,
+    "habilitaciones": [
+      3524
+    ],
+    "supresiones_por_gas": [],
+    "esperadas": [],
+    "observadas": [],
+    "activas_finales": [
+      false,
+      false
+    ],
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 30000,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": []
+  },
+  {
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-fio2\\validacion\\matriz\\adicional2\\banco_2026-11-22_163453_adicional.jsonl",
+    "ok": true,
+    "firmware": "0.9.9-fio2",
+    "muestras": 30000,
+    "habilitaciones": [
+      5451
+    ],
+    "supresiones_por_gas": [],
+    "esperadas": [],
+    "observadas": [],
+    "activas_finales": [
+      false,
+      false
+    ],
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 30000,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": []
+  },
+  {
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-fio2\\validacion\\matriz\\epoc\\banco_2026-11-22_163433_epoc.jsonl",
+    "ok": true,
+    "firmware": "0.9.9-fio2",
+    "muestras": 30000,
+    "habilitaciones": [
+      3492
+    ],
+    "supresiones_por_gas": [],
+    "esperadas": [],
+    "observadas": [],
+    "activas_finales": [
+      false,
+      false
+    ],
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 30000,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": []
+  },
+  {
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-fio2\\validacion\\matriz\\limite_presion\\banco_2026-11-22_163516_sdra.jsonl",
+    "ok": true,
+    "firmware": "0.9.9-fio2",
+    "muestras": 30000,
+    "habilitaciones": [
+      6000
+    ],
+    "supresiones_por_gas": [],
+    "esperadas": [],
+    "observadas": [],
+    "activas_finales": [
+      false,
+      false
+    ],
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 30000,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": []
+  },
+  {
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-fio2\\validacion\\matriz\\sano\\banco_2026-11-22_163410_sano.jsonl",
+    "ok": true,
+    "firmware": "0.9.9-fio2",
+    "muestras": 30000,
+    "habilitaciones": [
+      4615
+    ],
+    "supresiones_por_gas": [],
+    "esperadas": [],
+    "observadas": [],
+    "activas_finales": [
+      false,
+      false
+    ],
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 30000,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": []
+  },
+  {
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-fio2\\validacion\\matriz\\saturacion\\banco_2026-11-22_163504_adicional.jsonl",
+    "ok": true,
+    "firmware": "0.9.9-fio2",
+    "muestras": 30000,
+    "habilitaciones": [
+      300
+    ],
+    "supresiones_por_gas": [],
+    "esperadas": [],
+    "observadas": [],
+    "activas_finales": [
+      false,
+      false
+    ],
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 30000,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": []
+  },
+  {
+    "captura": "C:\\Users\\agust\\Documents\\Codex\\2026-11-17\\ho\\work\\fase5-fio2\\validacion\\matriz\\sdra\\banco_2026-11-22_163420_sdra.jsonl",
+    "ok": true,
+    "firmware": "0.9.9-fio2",
+    "muestras": 30000,
+    "habilitaciones": [
+      4133
+    ],
+    "supresiones_por_gas": [],
+    "esperadas": [],
+    "observadas": [],
+    "activas_finales": [
+      false,
+      false
+    ],
+    "comunicacion": {
+      "perfil": "estricto",
+      "ticks": 30000,
+      "plazos_vencidos": 0,
+      "a_atrasadas": 0,
+      "tramas_invalidas": 0,
+      "reinicios": 0,
+      "porcentaje_plazos_vencidos": 0.0,
+      "limite_porcentaje": 0
+    },
+    "advertencias": [],
+    "errores": []
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "ok": false,
+  "caso": {
+    "id": "adicional2",
+    "escenario": "sano",
+    "rc": [
+      18,
+      45
+    ],
+    "parametros": [
+      400,
+      120,
+      30,
+      50,
+      350,
+      80
+    ]
+  },
+  "duracion_s": 53.21,
+  "firmware_h": {
+    "proto": 1,
+    "grupo": "GRUPO-A-C-O",
+    "fw": "0.12.4-vol"
+  },
+  "comunicacion": {
+    "tramas_invalidas": 0,
+    "a_atrasadas": 0,
+    "reinicios": 0,
+    "plazos_vencidos": 0
+  },
+  "ciclos_completos": 10,
+  "ciclos_evaluados": 5,
+  "error_vt_max_ml": 5.5,
+  "pico_real_max_cmh2o": 32.799,
+  "error_fio2_final_max_pp": 9.400000000000006,
+  "telemetria": 1331,
+  "alarmas": [],
+  "eventos": [],
+  "vt_bajo_por_resistencia": [],
+  "errores": [
+    "Sin A5321 en ventana funcional de2s; no se avanza el modelo",
+    "No completo FIN y todos los ticks solicitados",
+    "T menor a 24Hz o con ticks duplicados/fuera de orden",
+    "FiO2 real final fuera de +/-3 puntos porcentuales",
+    "Se requiere exactamente una A confirmada por S"
+  ],
+  "advertencias": [],
+  "firmware": "0.12.4-vol",
+  "semilla": 4,
+  "tipo": "FUNCIONAL_SIN_CALIFICACION_TEMPORAL",
+  "validacion_temporal_oficial": false,
+  "ticks": 5321,
+  "respuestas_a": 5321,
+  "respuestas_sobre100ms": 5309,
+  "tiempo_pc_s": 865.87
+}

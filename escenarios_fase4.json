@@ -1,0 +1,21 @@
+{
+  "escenarios": {
+    "adicional1": {
+      "descripcion": "Adicional 1: R=7, C=35",
+      "sexo": "M",
+      "talla_cm": 175,
+      "R": 7,
+      "C": 35,
+      "red_aire_bar": 3.5,
+      "red_o2_bar": 3.5,
+      "eventos": []
+    },"adicional2": {
+      "descripcion": "Adicional 2: R=18, C=45",
+      "sexo": "M",
+      "talla_cm": 175,
+      "R": 18,
+      "C": 45,
+      "eventos": []
+    }
+  }
+}

@@ -1,0 +1,121 @@
+RECUPERACION GAS / TRANSITORIOS FiO2 - 0.12.3-GAS
+==============================================
+
+Parche sobre0.12.2-paw. Cerrar Arduino IDE y detener Wokwi antes de extraer
+en la raiz de OBL2-Entrega. Conserva calibraciones, diagram.json y wokwi.toml.
+Este ZIP final reemplaza los parches de compilacion anteriores.
+
+Compilacion confirmada por el usuario, perfil banco/SDRA, Uno OBL2 compacto:
+32092 bytes de flash (164 libres), 1300 bytes de SRAM global (748 libres).
+El HEX nuevo no quedo exportado: este paquete contiene fuentes y pruebas,
+sin un binario precompilado. Exportarlo en el paso2 para cargar esta version.
+
+CAMBIO Y CRITERIOS
+
+- Las lineas falladas se sondean sin reutilizar la pendiente ni una confirmacion
+  vieja. Siguen siendo necesarias2 mediciones frescas para confirmar el cambio.
+  Se conservan los umbrales30/70/90%, el sondeo de30s, el bloqueo y la otra linea.
+  GAS_FALLA resuelve cuando las DOS lineas vuelven a normal.
+- El mezclador vuelve al reparto calibrado durante GAS y espera30s desde su
+  resolucion antes de adaptar con la celda lenta. Reutiliza la marca de tiempo
+  de GAS; no agrega otro reloj global.
+- FiO2 se rearma tras3s dentro de+/-3pp de la consigna, con tope60s tras GAS.
+  Luego conserva10s de persistencia para una nueva alarma. Una alarma que ya
+  estaba activa permanece hasta su recuperacion habitual de2s, incluso bajo GAS.
+  No se borra una alarma activa para hacer pasar el ensayo.
+- Se conserva PAW_BAJA2s, predictor de presion, R2/R6, watchdog, hardware y UART.
+  Las comparaciones compactas conservan NaN, infinitos y limites de conversion.
+
+1. ESCRITORIO
+
+Desde la raiz del repo, con Wokwi detenido y Arduino IDE cerrado:
+
+$env:Path = "C:\msys64\ucrt64\bin;C:\Program Files\nodejs;$env:Path"
+python .\calibracion\preparar_desconexion.py --repo . --perfil clinico
+$rGas = Join-Path "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs" ("gases0123_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+python .\firmware\tests\bateria_final.py --repo . --salida "$rGas" --grupo completa --duracion 300 --semilla 3
+$codigoGas = $LASTEXITCODE
+Get-Content "$rGas\LEER_RESULTADO.txt"
+Write-Host "Codigo de salida: $codigoGas"
+
+Esperado: APROBADO, banco34/34, unidades12/12, clinico5/5, enlace8/8,
+regresiones14/14, criterios incumplidos0 y codigo0. Tiempo orientativo:5-10min.
+Las evidencias quedan fuera de OneDrive, con los ZIP verificados por CRC y SHA.
+
+Ante bloqueo4551, conservar la carpeta y repetir SOLO el comando Python con
+--continuar. No volver a cambiar el perfil mientras se completa la ejecucion.
+No se omite ningun paso ni se vuelve a compilar un binario ya aprobado.
+
+2. PREPARAR WOKWI - SDRA, FiO2=60%
+
+Es el perfil que permite observar tanto el exceso de O2 tras perder aire
+como el deficit tras perder O2. Los dos ensayos usan el MISMO perfil y HEX.
+
+python .\calibracion\preparar_desconexion.py --repo . --perfil banco --escenario sdra
+python .\calibracion\verificar_parche_gases.py --repo .
+
+Debe mostrar OK5/5. El verificador exige el compacto2, con la marca de tiempo
+reutilizada; no debe aparecer uint32_t ultimoGas en control.cpp.
+
+Abrir el sketch que imprime el verificador, elegir Arduino Uno (OBL2 compacto),
+compilar sin errores y usar Programa -> Exportar binarios compilados
+(Ctrl+Alt+S). Mantener Arduino IDE abierto hasta que el instalador termine.
+El HEX SIN bootloader debe quedar en firmware/firmware_base. Instalarlo con:
+
+python .\calibracion\instalar_hex_banco.py --repo . --ultimo
+
+Si se encuentra en otro lugar, reemplazar --ultimo por --hex "RUTA COMPLETA".
+El instalador comprueba version0.12.3, checksum y limite32256bytes, y conserva
+la ruta de firmware existente. El precompilado de EPOC0.12.2 es otra version.
+
+3. WOKWI - PRIMERO CAIDA DE AIRE
+
+Detener/iniciar Wokwi para cargar el HEX nuevo. Mantener la simulacion visible,
+el PC activo y el puerto4000 libre de otros ensayos/monitores. Desde PowerShell:
+
+$casoGas = "aire"
+$rWGas = Join-Path "C:\Users\agust\Documents\Codex\2026-11-17\ho\outputs" ("wokwi_gases0123_" + $casoGas + "_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+python .\firmware\simulacion\probar_gases_fio2_wokwi.py --repo . --puerto rfc2217://localhost:4000 --caso $casoGas --salida "$rWGas"
+$codigoWGas = $LASTEXITCODE
+Get-Content "$rWGas\LEER_RESULTADO.txt"
+Write-Host "Codigo de salida: $codigoWGas"
+
+Son110s simulados: falla a10.37s y retorno a40.37s. La duracion permite observar
+los60s posteriores al retorno y el lavado del reservorio/celda. Puede llevar
+15-20min de PC, dependiendo de Wokwi; no son110s de espera real garantizada.
+No requiere captura VCD.
+
+Revisar APROBADO, estados[1,0], recuperacion_gas_s<=60, ticks11000/11000,
+error_fio2_final_pp<=3, errores[] y codigo0. Se exige mezcla REAL dentro de
+tolerancia en los cinco ultimos ciclos, no solo ausencia de alarmas.
+Tambien comprueba suministro por la linea sana, Plim, exclusividad de valvulas,
+sin alarmas secundarias inesperadas y sin alarmas activas al cierre.
+
+4. WOKWI - CAIDA DE OXIGENO
+
+Detener/reiniciar Wokwi. No cambiar perfil ni recompilar. Ejecutar el bloque
+anterior con $casoGas="o2" y una carpeta nueva (se crea con fecha/hora).
+Conservar los cuatro archivos del banco y verificacion_gases_fio2_wokwi.json.
+Para revisar alcanza LEER_RESULTADO.txt y los valores de recuperacion/error.
+
+La espera por A es funcional y sincronizada, de hasta2s de PC. El modelo no
+avanza sin A; se registran respuestas sobre100ms. Esto no certifica los plazos
+oficiales de comunicacion ni el tiempo fisico en Arduino Uno.
+
+5. RESTAURAR AL TERMINAR
+
+python .\calibracion\preparar_desconexion.py --repo . --perfil clinico
+
+Restaura parametros originales y MODO_INGENIERIA=0. Para ejecutar el modo
+autonomo hay que compilar ese perfil e instalar su HEX clinico; cambiar las
+fuentes no sustituye el HEX de banco que ya esta cargado en Wokwi.
+
+COBERTURA Y PENDIENTES
+
+La matriz principal usa prueba02/semilla3. La ampliacion con semilla4 incluye
+lineas degradadas y otros tiempos de falla. Se conservaron2 incidencias de
+volumen que tambien reproduce0.12.2: VT de adicional2 fuera de+/-10mL y un
+VT_BAJO durante el aumento de R de sano_encadenados, anterior a la caida de O2.
+No se relajaron los criterios ni se ocultaron esos resultados.
+La integracion de procesamiento real, placa fisica, otro juego y variantes
+de evaluacion siguen siendo verificaciones separadas.

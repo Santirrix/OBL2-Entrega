@@ -1,0 +1,2 @@
+ALIM falla_recuperacion referencia OK [] []
+ALIM falla_recuperacion falla OK [(510, 1), (1000, 0)] []
