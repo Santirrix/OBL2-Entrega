@@ -341,7 +341,8 @@ class Ventana(QMainWindow):
         self.graficos, self.curvas = {}, {}
         for fila, (clave, (titulo, color)) in enumerate(CURVAS.items()):
             g = self.lienzo.addPlot(row=fila, col=0)
-            g.setLabel("left", titulo)
+            # Los títulos largos van en dos líneas: con 480 px de alto no entran en una y se pisan con el de al lado.
+            g.setLabel("left", titulo.replace(" ", "<br>", 1) if len(titulo) > 9 else titulo)
             g.showGrid(x=True, y=True, alpha=0.15)
             g.setMouseEnabled(x=False, y=False)  # pantalla táctil: que un toque no mueva las curvas
             g.setMenuEnabled(False)
