@@ -33,12 +33,57 @@
 \section{Alcance y Limitaciones}
 \label{sec:alcance}
 
-\pendiente{Fase 9. Ver los comentarios del archivo \cod{secciones/13\_alcance.tex}; los supuestos del control los aporta el carril de \en{firmware}.}
+El respirador es un diseño académico y no está destinado al uso en pacientes. No se construyó: nada se compró, limpió, midió ni ensayó con gas real. Toda la verificación se hizo en simulación con el banco de pruebas y, para el enlace entre módulos, con el Arduino Uno físico conectado al banco y a una PC. Esta sección delimita qué cubre esa verificación y qué falta para un ensayo con un pulmón de prueba.
 
 \subsection{Alcance de la Validación en Simulación}
 
+La simulación valida el algoritmo de control, las mediciones, las alarmas y el protocolo contra un modelo del equipo y del paciente. El manual del banco advierte que es un buen punto de partida, pero que no garantiza el comportamiento del prototipo real~\cite{manualbanco}. El modelo tiene estas simplificaciones:
+\begin{itemize}
+  \item un pulmón de un solo compartimento, sin esfuerzo del paciente, de modo que no se pueden probar los modos espontáneos ni las asincronías;
+  \item gas ideal y seco a temperatura constante, con un reservorio isotérmico y mezcla perfecta;
+  \item válvulas ideales, que cambian de estado al inicio del \en{tick}, y orificios con coeficiente de descarga fijo;
+  \item sensores sin deriva ni histéresis, y una jeringa de calibración ideal;
+  \item sin retardo de transporte en los tubos.
+\end{itemize}
+
+Las corridas de escritorio, en las que el banco espera cada respuesta del \en{firmware}, no prueban el plazo físico de 10~ms. Las del Uno físico sí lo prueban, con hasta un 0,13~\% de plazos vencidos, pero se hicieron con un solo juego de sensores y con una PC en lugar de la Raspberry Pi. El modo clínico, con su planificador propio y la lectura real del ADC y del I\textsuperscript{2}C, se validó solo con un circuito de prueba en Wokwi, que comprueba entradas, salidas y fallas pero no es un modelo de pulmón.
+
 \subsection{Supuestos del Diseño y del Control}
+
+Varios márgenes y umbrales son supuestos, elegidos para cubrir el ruido, el error de cero y la diferencia entre el modelo y el hardware, y no medidos:
+\begin{itemize}
+  \item \textbf{Neumática:} el 16~\% de margen del SDP810, los 0,05~bar del alivio del reservorio, el margen de 1~\cmA bajo 80 del alivio del circuito y los 5~\cmA del piloto; la resistencia de la celda de 10~k$\Omega$ y los coeficientes de las válvulas de SMC, medidos con aire y escalados para el \Ot.
+  \item \textbf{Control:} los 90~L/min de la rampa espiratoria, el umbral de 25~\en{ticks} sin abrir durante la entrega, la ganancia de 0,3 en el modo pulsado, el margen de 1~\cmA del corte predictivo y la anticipación del 55~\% de un pulso.
+  \item \textbf{Alarmas:} la persistencia de 2 respiraciones, las bandas de 80/90~\% y 110/120~\% del \Vt, los $\pm$5 y $\pm$3 puntos de la \FiO, los umbrales de 70, 30 y 90~\% de la falla de gas y el sondeo cada 30~s (sección~\ref{sec:alarmas}).
+  \item \textbf{Mediciones:} la pendiente nominal del transductor de \Paw (44,13~mV/\cmA) en lugar de una calibrada; la presión atmosférica de referencia constante en la compensación de la celda; la densidad de la mezcla calculada con la \FiO medida, que llega con el retardo de la celda.
+  \item \textbf{Equipo:} el consumo de la Raspberry Pi y los ciclos de trabajo de las válvulas, usados para estimar la autonomía de la batería.
+\end{itemize}
+
+El control supone además que el circuito y el reservorio están despresurizados al encender, porque ahí toma los ceros de presión, y que no cambian durante la ventilación. También supone que la línea piloto entrega la presión nominal: \cod{calibracion\_piloto.h} conserva los valores 0 y 255 porque el regulador E/P no se midió.
 
 \subsection{Limitaciones del Equipo}
 
+\begin{itemize}
+  \item \textbf{Puntos únicos de falla.} La fuente y el convertidor de 24~V de las válvulas son puntos únicos de falla, y no hay alarma ante la pérdida total de energía.
+  \item \textbf{Apagado suave dependiente del \en{firmware}.} La retención de la alimentación la libera el control; si el \en{firmware} está colgado, la libera recién el reinicio por \en{watchdog}.
+  \item \textbf{V\_INSP trabada abierta.} Con el paciente ocluido, la presión llega a 82,3~\cmA, porque RV2 sola no la limita (sección~\ref{sec:componentes_neumaticos}). La bajan la reacción del \en{firmware} (D-065), que pone el piloto en 0, o el reinicio por \en{watchdog}. Ese caso se ensayó solo en el banco, no con la válvula real.
+  \item \textbf{Batería sin supervisión.} El divisor de A3 está en el esquema, pero el \en{firmware} 0.12.7 no lo lee, así que no avisa la batería baja cerca de 11~V.
+  \item \textbf{Gas y ambiente.} No hay humidificación, y la temperatura y la presión atmosférica no se miden.
+  \item \textbf{Normas.} No se hicieron ensayos de compatibilidad electromagnética ni de seguridad según IEC~60601-1~\cite{iec60601_1}.
+  \item \textbf{Fallas pendientes del \en{firmware}.} La degradación parcial de la línea de aire con \FiO de 100~\% (regulador en 1,2~bar) no se detecta: con esa \FiO el aire se usa solo en los sondeos, y la pendiente medida, 0,79 de la calibrada, queda por encima del umbral de 0,70. Además, mientras nadie tiene abierto el puerto USB, las tramas H del arranque se acumulan, y el banco las cuenta como reinicios o tramas inválidas al abrirlo. La ventilación no se ve afectada, pero sí el informe del banco.
+  \item \textbf{Módulo de procesamiento.} La aplicación no se probó todavía en la Raspberry Pi 4: falta confirmar las dependencias, los permisos del PWM del sonido y el arranque automático (sección~\ref{sec:procesamiento}).
+\end{itemize}
+
 \subsection{Pasos para un Ensayo con Pulmón de Prueba}
+
+Antes de conectar un pulmón de prueba habría que:
+\begin{enumerate}
+  \item comprar los componentes de la lista de materiales (Anexo~2) y construir el equipo;
+  \item limpiar todo el circuito neumático con el procedimiento PL-O2-01 (Anexo~3);
+  \item ajustar los reguladores, verificar los alivios RV1 y RV2 y medir el orificio inspiratorio equivalente, con la corrección por temperatura del gas (Anexo~4);
+  \item identificar los terminales de la celda de \Ot y hacer la prueba hidrostática del reservorio (Anexo~4);
+  \item calibrar los sensores reales con los procedimientos de la sección~\ref{sec:calibraciones}, incluido el caudal de cada línea con el exponente politrópico medido;
+  \item caracterizar la válvula espiratoria y el regulador E/P, y calibrar el piloto en dos puntos;
+  \item repetir con el equipo la prueba de alivio de RMVS001 con el extremo ocluido, la reacción ante V\_INSP trabada y el reinicio por \en{watchdog} (Anexo~4);
+  \item integrar la Raspberry Pi 4 real con el conversor de niveles y repetir las corridas de integración.
+\end{enumerate}

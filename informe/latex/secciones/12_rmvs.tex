@@ -1,29 +1,67 @@
 % =============================================================================
-% CARRIL DE DISEÑO Y DOCUMENTACIÓN (fase 9). Planificada.
-% Borrador completo de la matriz en notas_diseno_documentacion/07_rmvs001.md §7;
-% falta completar la evidencia con las corridas del firmware.
-% La matriz completa va en el Anexo 5; aquí, el método y el resumen.
-% Columnas: requisito (número y texto), aplica, verificable en simulación,
-% evidencia (archivo o figura), estado, justificación.
-% Incumplimientos y parciales ya identificados: Gas 1d (consumo de O2 > 6 L/min
-% con FiO2 100 %), Vent 3b (pico <= meseta + 2), Gas 1a (mangueras ISO 5359), Gas 4 (materiales: VX214,
-% MD3100, selectora), PVC en tubos del Hamilton, biocompatibilidad no evaluada.
-% Vent 3d: CUMPLE (decisión del 25/11). RV2 abre entre 72,2 y 79,8 cmH2O y el
-% ensayo de alivio de RMVS lo cubre el corte predictivo con alarma (evidencia:
-% corrida del firmware). La falla con V_INSP trabada (82,3 cmH2O hasta D-065 o
-% el watchdog) va como análisis adicional en la sección 13, y el riesgo de
-% tolerancia de la Circle Seal (<= 1 psi) como criterio de aceptación del Anexo 4.
+% CARRIL DE DISEÑO Y DOCUMENTACIÓN (fase 9).
+% Método y resumen; la matriz completa va en el Anexo 5. Parte del borrador de
+% notas_diseno_documentacion/07_rmvs001.md §7 y de Diseño/revision_final.md, con
+% la evidencia de las corridas del firmware 0.12.4-vol (sección 11).
+% Vent 3d: CUMPLE (decisión del 25/11). La falla con V_INSP trabada va como
+% análisis adicional en la sección 13 y la tolerancia de la Circle Seal como
+% criterio de aceptación del Anexo 4.
 % =============================================================================
 \section{Verificación contra la Especificación RMVS001}
 \label{sec:rmvs}
 
-\pendiente{Fase 9: se completa con la evidencia de las corridas del \en{firmware}. Ver los comentarios del archivo \cod{secciones/12\_rmvs.tex}.}
-
 \subsection{Método}
-% Versión citada (v4.0, 10/04/2020), cómo se clasificaron los requisitos
-% (aplica, verificable en simulación, Must/Should/Could), qué cuenta como
-% evidencia.
+
+La consigna pide buscar la especificación, identificar los requisitos que se pueden verificar en simulación y entregar una matriz de cumplimiento justificada~\cite{consigna}. Se usó RMVS001 v4.0, del 10 de abril de 2020, la última versión publicada por la MHRA~\cite{rmvs}. Es una especificación para respiradores fabricados con urgencia durante la pandemia de COVID-19, pensados para estabilizar pacientes durante horas o pocos días.
+
+Cada requisito se clasificó según tres criterios:
+\begin{itemize}
+  \item \textbf{Nivel}, tal como lo da la especificación: \en{must} es el mínimo clínicamente aceptable, \en{should} es muy deseable y \en{could} es opcional. Un \en{should} o un \en{could} que no se cumple no es un incumplimiento, pero se justifica.
+  \item \textbf{Aplicabilidad.} Algunos requisitos no aplican al diseño (por ejemplo, los del modo espontáneo, que no tiene) o son propios del Reino Unido (enchufe de 240~V, sondas BS~5682) y se adaptan a Uruguay.
+  \item \textbf{Verificación en simulación.} Un requisito es verificable si el banco reproduce la magnitud o el evento que lo prueba.
+\end{itemize}
+
+Los estados son: \emph{Cumple}, con evidencia de las corridas del \en{firmware} en el banco o de la interfaz; \emph{Cumple por diseño}, cuando el diseño lo resuelve pero el banco no tiene el evento que lo prueba o el requisito no se puede simular; \emph{Parcial}; \emph{No}, con su justificación o mitigación; \emph{No aplica}; y \emph{No verificable}, para lo que exige un equipo construido. La evidencia es un resultado de la sección~\ref{sec:resultados}, una decisión de diseño o una sección del informe. Los resultados del controlador mínimo del carril de diseño solo se usan donde el \en{firmware} no tiene una corrida equivalente, y se marcan como tales.
 
 \subsection{Resumen del Cumplimiento}
-% Cuadro resumen por sección de RMVS001 (cumple / parcial / no cumple / no
-% verificable en simulación) y discusión de cada incumplimiento o parcial.
+
+El Cuadro~\ref{tab:resumen_rmvs} resume los 62 renglones de la matriz del Anexo~5. Varios renglones agrupan requisitos relacionados.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|l|c|>{\raggedright\arraybackslash}p{8.6cm}|}
+    \hline
+    \textbf{Estado} & \textbf{Renglones} & \textbf{Ejemplos} \\
+    \hline
+    Cumple & 22 & Vent~7a (\Vt $\pm$10~mL), Vent~4b, Gas~3a, Mon~1a, 1c y 1d, alarma de desconexión en $\leq$~3~s, exactitud de presión, volumen y \Ot \\
+    \hline
+    Cumple por diseño & 9 & Batería, alivio con oclusión, aspiración cerrada, ensayos de VCV del Apéndice~B, Mon~1e \\
+    \hline
+    Parcial & 8 & Gas~4, Gas~3d, Biol.~1D, cadena de suministro, software \\
+    \hline
+    No & 10 & Gas~1d y Gas~1a (\en{must}); Vent~3b, Vent~1e y Vent~7d (justificados); etiquetado e instrucciones \\
+    \hline
+    No aplica & 5 & Modos PRVC, PCV y espontáneo; enchufe británico \\
+    \hline
+    No verificable & 7 & Seguridad eléctrica, EMC, durabilidad, biocompatibilidad, gabinete \\
+    \hline
+    Diferencia de método & 1 & El banco muestrea a 100~Hz y el Apéndice~B pide 200~Hz \\
+    \hline
+  \end{tabular}
+  \caption{Resumen de la matriz de cumplimiento contra RMVS001.}
+  \label{tab:resumen_rmvs}
+\end{table}
+
+Todos los requisitos de ventilación y de alarmas que el banco puede probar se cumplen con el \en{firmware} congelado. Los incumplimientos y parciales que quedan son estos:
+\begin{itemize}
+  \item \textbf{Gas~1d, consumo de \Ot (\en{must}).} Con los valores por defecto (\FiO de 100~\%, 400~mL y 20~rpm) el consumo medido fue de 8,8~L/min, por encima de 6~L/min. La propia especificación admite que ese límite se relaje si el suministro de oxígeno está asegurado. Se mitiga bajando la \FiO cuando la clínica lo permite: con ese volumen minuto, el consumo queda por debajo de 6~L/min con una \FiO de un 74~\% o menos.
+  \item \textbf{Gas~1a, mangueras (\en{must}).} Se eligió manguera de soldadura ISO~3821 (D-055); la alternativa de uso médico ISO~5359 figura en la lista de materiales.
+  \item \textbf{Vent~3b, pico $\leq$ meseta $+$ 2 (\en{should}).} En volumen controlado con flujo constante el pico supera a la meseta en la caída resistiva, unos 7~\cmA en el paciente sano. Es incompatible con los rangos obligatorios de volumen y frecuencia (sección~\ref{sec:parametros}).
+  \item \textbf{Gas~4 y Biol.~1D, materiales.} La hoja de las válvulas VX214 no lista el oxígeno entre sus fluidos, el regulador MD3100 y la selectora V2 tienen materiales que no son los preferidos para oxígeno, y los tubos de medición del sensor de flujo son de PVC. Se declaran como excepciones (sección~\ref{sec:materiales_o2}).
+  \item \textbf{Vent~3d, alivio mecánico.} La válvula RV2 abre entre 72,2 y 79,8~\cmA y cumple el requisito. Como análisis adicional, si V\_INSP queda trabada abierta con el paciente ocluido, la presión llega a 82,3~\cmA hasta que el \en{firmware} pone el piloto en 0 o el \en{watchdog} reinicia el Uno (sección~\ref{sec:alcance}).
+  \item \textbf{Cadena de suministro, software, etiquetado e instrucciones.} Son propios de un producto y no de un diseño académico. Se declaran como parciales o no cumplidos.
+\end{itemize}
+
+Dos requisitos que se cumplen tienen poco margen y conviene destacarlos. El volumen de Vent~7a quedó en un máximo de 9,9~mL frente a 10, por la cuantización de 10~ms (sección~\ref{sec:resultados}). La exactitud de \Ot del Apéndice~B se cumple con holgura en el banco, pero en el equipo real el presupuesto de error es de $\pm$4,9~\% frente a $\pm$5~\%, y depende de que el \en{firmware} replique el filtro de la celda sobre \Paw (sección~\ref{sec:celda_o2}).

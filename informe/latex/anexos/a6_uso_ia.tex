@@ -12,4 +12,31 @@
 \addcontentsline{toc}{section}{Anexo 6: Uso de Herramientas de Inteligencia Artificial}
 \label{anexo:ia}
 
-\pendiente{Fase 9: redactar a partir del registro de uso de IA de los tres carriles.}
+La consigna permite usar herramientas de inteligencia artificial generativa siempre que se cite la herramienta y la forma de uso, y que el grupo verifique lo generado~\cite{consigna}. Cada carril llevó su propio registro. Este anexo resume qué se usó, para qué y cómo se verificó, en el Cuadro~\ref{tab:uso_ia}.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.6cm}|}
+  \caption{Uso de herramientas de inteligencia artificial por carril.}
+  \label{tab:uso_ia} \\
+  \hline
+  \textbf{Carril} & \textbf{Herramienta} & \textbf{Uso} & \textbf{Verificación} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Carril} & \textbf{Herramienta} & \textbf{Uso} & \textbf{Verificación} \\
+  \hline
+  \endhead
+  Diseño y documentación & Claude (claude.ai) y Claude Code & Plan de trabajo del grupo por fases; lectura de la consigna, del manual del banco y de RMVS001; apoyo en el dimensionado y en los scripts de verificación con el simulador; búsqueda de componentes, hojas de datos y proveedores; revisiones de las fases 1 y 8 y revisión final, que solo proponen correcciones; redacción de documentos & Simulador del banco sin modificar (\cod{verificacion\_banco.py}), simulaciones de LTspice, chequeos del esquema y del \en{netlist}, contraste con las hojas de datos y con la norma, y decisión final del carril en cada propuesta. El registro (entradas IA-001 a IA-021) separa lo que verificó la herramienta de lo que verificó el grupo \\
+  \hline
+  \en{Firmware} & Codex (ChatGPT) & Estudio de los documentos y del código del banco; organización del \en{firmware} en módulos; código, pruebas de escritorio y verificadores; análisis de los registros del banco; guías y comandos de los ensayos, incluida la jornada física & Ejecución de las pruebas por el carril, en Windows, en Wokwi y con el Uno físico; verificadores automáticos con huellas SHA-256 de fuentes y capturas; pruebas negativas para evitar aprobaciones sin evidencia; revisión del estado de Git antes de cada cierre. Las observaciones físicas (sonido, tensiones, curvas) no se atribuyen a la herramienta \\
+  \hline
+  Procesamiento & Claude Code & Código de la aplicación de la Raspberry Pi (interfaz, enlace UART3, registro, sonido, API de análisis) y sus pruebas; análisis de la compatibilidad con el \en{firmware}; redacción de las secciones~\ref{sec:protocolo} y~\ref{sec:procesamiento} & 196 pruebas automáticas; contraste con la referencia del protocolo del carril de \en{firmware}; el \en{firmware} real compilado en la PC contra el enlace (436 tramas idénticas); corridas con el banco y \cod{comparar\_logs.py}; ensayo con el Uno físico \\
+  \hline
+  Informe & Claude Code & Redacción de las secciones~\ref{sec:firmware}, \ref{sec:alarmas} y~\ref{sec:calibraciones} a~\ref{sec:conclusiones} y de los Anexos~2 y~4 a~6, a partir de los documentos de los tres carriles, de las fuentes del \en{firmware} y de los registros del banco; conversión de las listas de materiales a tablas & Cada número se tomó de un archivo del repositorio (informes y ciclos del banco, coeficientes de calibración, fuentes del \en{firmware}); lo que no estaba en el repositorio quedó marcado como pendiente. Falta la revisión de cada sección por el integrante del carril correspondiente \\
+  \hline
+\end{longtable}
+}
+
+Las herramientas no ejecutaron ensayos físicos ni tomaron decisiones de diseño por su cuenta: propusieron, y cada integrante decidió y verificó. Ningún resultado del informe sale de una afirmación de la herramienta sin un archivo que lo respalde.
+
+\pendiente{Falta incorporar el detalle de las entradas IA-001 a IA-021 de \cod{Diseño/registro\_decisiones\_ia.md}, que está fuera del repositorio, y la revisión por cada integrante de las secciones redactadas con ayuda de IA.}

@@ -1,13 +1,163 @@
 % =============================================================================
-% CARRIL DE DISEÑO Y DOCUMENTACIÓN (fase 9). Planificado.
-% Matriz completa de cumplimiento contra RMVS001 v4.0. Borrador en
-% notas_diseno_documentacion/07_rmvs001.md §7. Columnas:
-%   requisito (número y texto) | aplica | verificable en simulación |
-%   evidencia (archivo o figura) | estado | justificación
-% En landscape y longtable.
+% CARRIL DE DISEÑO Y DOCUMENTACIÓN (fase 9).
+% Matriz completa de cumplimiento contra RMVS001 v4.0. Parte del borrador de
+% notas_diseno_documentacion/07_rmvs001.md §7 (20/11) y actualiza el estado con
+% las corridas del firmware congelado 0.12.4-vol (sección 11) y la decisión del
+% 25/11 sobre Vent 3d.
 % =============================================================================
 \section*{Anexo 5: Matriz de Cumplimiento RMVS001}
 \addcontentsline{toc}{section}{Anexo 5: Matriz de Cumplimiento RMVS001}
 \label{anexo:matriz}
 
-\pendiente{Fase 9: completar la evidencia con las corridas finales del \en{firmware}.}
+La matriz compara el diseño con RMVS001 v4.0~\cite{rmvs}. El método y los estados se explican en la sección~\ref{sec:rmvs}. La columna \emph{Sim.} indica si el requisito se puede verificar con el banco (Sí, Parcial o No). ``Contr.~mín.'' indica que la evidencia es del controlador mínimo con el que el carril de diseño verificó la neumática, y no del \en{firmware}. ``Fw'' indica las corridas del \en{firmware} 0.12.4-vol de la sección~\ref{sec:resultados}.
+
+\begin{landscape}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\centering\arraybackslash}p{1.1cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{7.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|}
+  \caption{Matriz de cumplimiento contra RMVS001 v4.0.}
+  \label{tab:matriz_rmvs} \\
+  \hline
+  \textbf{Ref.} & \textbf{Requisito} & \textbf{Nivel} & \textbf{Sim.} & \textbf{Evidencia y justificación} & \textbf{Estado} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Ref.} & \textbf{Requisito} & \textbf{Nivel} & \textbf{Sim.} & \textbf{Evidencia y justificación} & \textbf{Estado} \\
+  \hline
+  \endhead
+  \multicolumn{6}{|l|}{\textbf{Ventilación}} \\
+  \hline
+  Vent 1a, 1b, 1d & CMV; como mínimo VCV, con control de límite de presión & Must & Sí & VCV con límite de presión predictivo (D-003, D-026). Fw: pico real $\leq$ 34,5~\cmA con \Plim 35 en todos los casos & Cumple \\
+  \hline
+  Vent 1c & PRVC o PCV & --- & No & El diseño es VCV con límite de presión, el mínimo que acepta Vent~1d & No aplica \\
+  \hline
+  Vent 1e & Modo espontáneo con soporte de presión & Should & No & El banco no modela esfuerzo del paciente~\cite{manualbanco} & No (justificado) \\
+  \hline
+  Vent 2 & Paso a modo mandatorio si falla el espontáneo & Must & No & No hay modo espontáneo & No aplica \\
+  \hline
+  Vent 3a & Meseta limitada a 35 por defecto; hasta 70 con decisión positiva & Must & Sí & \Plim por defecto en 35, aplicado al pico (más conservador). La interfaz pide una confirmación extra por encima de 35 (sección~\ref{sec:procesamiento}); falta probarla a mano & Cumple \\
+  \hline
+  Vent 3b & Pico $\leq$ meseta $+$ 2 & Should & Sí & Con flujo constante el pico supera a la meseta en $R \cdot Q$ (sección~\ref{sec:parametros}). Fw, sano: pico 30,5 y meseta 23,3 & No (justificado) \\
+  \hline
+  Vent 3c & \Plim ajustable de 15 a 40, pasos $\leq$ 5 & Must & Sí & 15 a 70~\cmA, paso 1 & Cumple \\
+  \hline
+  Vent 3d & Válvula mecánica que abra a 80~\cmA & Must & Parcial & RV2 Circle Seal D500-2M en 76~\cmA $\pm$5~\%: abre entre 72,2 y 79,8 (D-064). La falla con V\_INSP trabada (82,3~\cmA hasta que actúa el \en{firmware}) se analiza en la sección~\ref{sec:alcance} y la tolerancia de la válvula queda como criterio del Anexo~4 & Cumple \\
+  \hline
+  Vent 4a & PEEP de 5 a 20 en pasos de 5 & Must & Sí & 5 a 20~\cmA, paso 1 & Cumple \\
+  \hline
+  Vent 4b & PEEP mantenida en la espiración & Must & Sí & Piloto con rampa (D-025). Fw: PEEP real a 0,4~\cmA o menos de la ajustada, auto-PEEP $\leq$ 0,6~\cmA (Cuadro~\ref{tab:resultados_base}) & Cumple \\
+  \hline
+  Vent 5a, 5b & I:E 1:2 por defecto; de 1:1 a 1:3 & Must / Could & Sí & Por defecto 1:2; rango 1:1 a 1:3, paso 0,5 & Cumple \\
+  \hline
+  Vent 6a & $f$ de 10 a 30 en pasos de 2 & Must & Sí & 6 a 30~rpm, paso 1 (D-007) & Cumple \\
+  \hline
+  Vent 7a & Ajuste de 400~mL $\pm$ 10~mL & Must & Sí & Fw: 928 de 928 ciclos dentro de $\pm$10~mL, máximo 9,9~mL (sección~\ref{sec:resultados}) & Cumple \\
+  \hline
+  Vent 7b, 7c & 350 y 450~mL; 250 a 600 en pasos de 50 & Should / Could & Sí & 100 a 600~mL, paso 10 & Cumple \\
+  \hline
+  Vent 7d & Hasta 800~mL & Could & Sí & No se adopta: 600~mL cubren 8~mL/kg hasta 75~kg de peso predicho & No (justificado) \\
+  \hline
+  \multicolumn{6}{|l|}{\textbf{Gas y electricidad}} \\
+  \hline
+  Gas 1a & Mangueras y conectores ISO~5359 / BS~2050 & Must & No & Manguera de soldadura ISO~3821 (D-055). La alternativa ISO~5359 figura en la lista de materiales & No (declarado) \\
+  \hline
+  Gas 1b, 1e & Sondas BS~5682 o NIST; red de \Ot de 3,7 a 4,5~bar & Must & Parcial & Toma según el hospital (supuesto); reguladores en 2,5~bar, por debajo de la red & Parcial (adaptado) \\
+  \hline
+  Gas 1c & Reservorio para picos de hasta 100~L/min & Should & Sí & 1~L; pico de 97,1~L/min previsto y 96,9~L/min con el contr.~mín. & Cumple \\
+  \hline
+  Gas 1d & Consumo medio de \Ot $\leq$ 6~L/min & Must & Sí & Fw, sano con \FiO 100~\%: 8,8~L/min. Mitigación: bajar la \FiO cuando la clínica lo permita (por debajo de un 74~\% con ese volumen minuto) y mostrar el consumo estimado & No (declarado) \\
+  \hline
+  Gas 1f, 1g & Evacuación de gases anestésicos; concentrador & Must si aplica / Could & No & --- & No aplica \\
+  \hline
+  Gas 3a & El usuario controla la \FiO & Must & Sí & Mezclador por tiempos con lazo cerrado de la celda. Fw: \FiO real a 0,7 puntos o menos de la ajustada, entre 21 y 100~\%, en los seis casos con volumen exigible (1,7 en el limitado por presión) & Cumple \\
+  \hline
+  Gas 3b, 3c & 50 a 60~\% y 90 a 100~\%; 30 a 100~\% en pasos de 10 & Must / Should & Sí & 21 a 100~\%, paso 1 & Cumple \\
+  \hline
+  Gas 3d & Conectores de 22~mm metálicos en salida y entrada, separados $\geq$ 10~cm & Must & No & Salida metálica de 22~mm; con una sola rama no hay puerto de retorno & Parcial (adaptado) \\
+  \hline
+  Gas 4 & Camino del gas con seguridad biológica y para \Ot & Must & No & Materiales y limpieza PL-O2-01 (sección~\ref{sec:materiales_o2}, Anexo~3). VX214 sin el \Ot en su hoja (supuesto); MD3100 y V2 declarados como excepción & Parcial \\
+  \hline
+  Elec 2a & Enchufe británico de 240~V & Must & No & IEC~C14, 230~V & No aplica (adaptado) \\
+  \hline
+  Elec 2b, 2e & Ensayos de seguridad eléctrica; sin emisiones dañinas & Must & No & Fuera del alcance de un diseño no construido & No verificable \\
+  \hline
+  Elec 2c & Batería $\geq$ 20~min & Must & No & RT1290: 88~min con la carga media degradada y 51~min en la cota alta (sección~\ref{sec:alimentacion}) & Cumple por diseño \\
+  \hline
+  Elec 2d & Baterías intercambiables en caliente & Could & No & --- & No \\
+  \hline
+  \multicolumn{6}{|l|}{\textbf{Control de infecciones, monitoreo, alarmas y seguridad biológica}} \\
+  \hline
+  Infec. 1 & Partes en contacto con el aliento descartables o reutilizables & Must & No & Circuito y sensor descartables (D-058) & Cumple por diseño \\
+  \hline
+  Infec. 2, 3 & Carcasa impermeable; superficies limpiables & Must & No & Gabinete no diseñado & No verificable \\
+  \hline
+  Infec. 4 & Filtro HMEF entre máquina y paciente & --- & No & Filtro F5 a la salida (sección~\ref{sec:componentes_neumaticos}) & Cumple por diseño \\
+  \hline
+  Infec. 5 & Humidificador & Could & No & Gas seco & No \\
+  \hline
+  Mon 1a & Alarma por falla de gas o de electricidad & Must & Sí & Fw: GAS\_FALLA en 0,9 a 1,2~s y ALIM\_FALLA en 0,1~s (Cuadro~\ref{tab:eventos}) & Cumple \\
+  \hline
+  Mon 1b & Alarma con la máquina apagada en ventilación mandatoria & Must & No & Apagado suave (D-060): el control espera la confirmación del fin de la ventilación. No hay alarma ante la pérdida total de energía & Cumple por diseño \\
+  \hline
+  Mon 1c & Presión inspiratoria excedida & Must & Sí & Fw: PAW\_ALTA en 6,0 a 10,9~s en el aumento de $R$, con el pico real $\leq$ \Plim & Cumple \\
+  \hline
+  Mon 1d & Presión inspiratoria y PEEP no alcanzadas (desconexión) & Must & Sí & Fw: PAW\_BAJA en 2,0~s en la desconexión y en 2,1 a 16,1~s en la fuga; sin PEEP\_BAJA ni APNEA redundantes (D-067) & Cumple \\
+  \hline
+  Mon 1e & \Vt no alcanzado o excedido & Must & Parcial & VT\_BAJO y VT\_ALTO implementadas (sección~\ref{sec:alarmas}) y probadas con pruebas unitarias; ningún evento del banco las provoca como alarma principal & Cumple por diseño \\
+  \hline
+  Mon 2a, 2b & Mostrar los ajustes y la presión actual & Must & Sí & Interfaz de la sección~\ref{sec:procesamiento}, probada con el Uno físico y una PC & Cumple \\
+  \hline
+  Mon 2c & Mostrar \Vt logrado, $f$, PEEP y \FiO & Should & Sí & Trama R en la interfaz & Cumple \\
+  \hline
+  Mon 2d & Confirmación de respiración en soporte & Must si aplica & No & Sin modo espontáneo & No aplica \\
+  \hline
+  Mon 2e & Medición de \COt & Could & No & --- & No \\
+  \hline
+  Biol. 1D & Sin PVC en el camino del gas del paciente & Must & No & Tubos de medición de PVC del sensor Hamilton; material de los tubos del circuito sin confirmar & Parcial \\
+  \hline
+  Biol. 1A--C, 1E, 2, 3 & Materiales, proceso y mitigación & Must / Should & No & ISO~18562 no evaluada & No verificable \\
+  \hline
+  Software (Ap. C) & Desarrollo planificado, riesgos, verificación y validación & Must & No & Arquitectura separada, versiones identificadas, pruebas automáticas y verificación con el banco; sin sistema de calidad & Parcial \\
+  \hline
+  \multicolumn{6}{|l|}{\textbf{Varios y ensayos}} \\
+  \hline
+  Misc. 1, 2 & 14 días continuos; durabilidad especificada & Must / Should & No & --- & No verificable \\
+  \hline
+  Misc. 3--5, 8 & De piso, montable, robusto, no voluminoso & Could / Should / Must & No & Gabinete no diseñado & No verificable \\
+  \hline
+  Misc. 6 & Intuitivo, capacitación $\leq$ 30~min, instrucciones y etiquetado & Must & No & No hay instrucciones de uso ni etiquetas especificadas & No \\
+  \hline
+  Misc. 7 & Diseño transparente & Must & No & Documentación, registro de decisiones y repositorio & Parcial \\
+  \hline
+  Misc. 9 & Cadena de suministro local & Must & No & Importados: MD3100, RV1, RV2, celda, filtros y SDP810 (Anexo~2) & Parcial \\
+  \hline
+  Testing 1--5 & Seguridad esencial, marcado, etiqueta, usabilidad & Must / Should & No & --- & No verificable \\
+  \hline
+  \multicolumn{6}{|l|}{\textbf{Apéndice B}} \\
+  \hline
+  General & IP22, limpieza, alarma de red, 20~min de batería, descartables, resistencia mecánica & --- & Parcial & ALIM\_FALLA y batería sí; el resto no está diseñado & Parcial \\
+  \hline
+  Etiquetado & Etiquetas ISO~7010 y valores por defecto marcados & --- & No & Valores por defecto alineados (D-006); etiquetas no especificadas & No \\
+  \hline
+  Gas a presión & Transitorio $\leq$ 200~L/min en 3~s; fuga inversa $<$ 100~mL/min; filtro $\leq$ 100~$\mu$m & --- & Parcial & 75~L/min por línea; antirretornos ISO~5175-2 con ensayo del Anexo~4; filtro de 5~$\mu$m & Cumple por diseño \\
+  \hline
+  Montaje & Sensores con subida $\leq$ 10~ms, $\geq$ 200 muestras/s, \Ot $\pm$1~\% & --- & --- & El banco trabaja a 100 muestras/s & Diferencia de método \\
+  \hline
+  VCV & Volumen entregado en las 60 condiciones de ensayo & --- & Sí & Contr.~mín. con \Plim 70: 54 de 60 dentro de $\pm$(4~mL $+$ 15~\%); las 6 de $C = 10$, $R = 50$ y 500~mL quedan limitadas por presión. Fw: no se corrieron esas condiciones & Cumple por diseño \\
+  \hline
+  Aceptación & Presión indicada $\pm$(2 $+$ 4~\%) & --- & Sí & Fw: error máximo del pico 0,25~\cmA y de la meseta 0,52~\cmA & Cumple \\
+  \hline
+  Aceptación & Volumen espirado $>$ 50~mL dentro de $\pm$(4~mL $+$ 15~\%) & --- & Sí & Fw: error máximo 10,7~mL, todos los ciclos dentro de la tolerancia & Cumple \\
+  \hline
+  Aceptación & \Ot $\pm$5~\% del ajuste & --- & Sí & Fw: \FiO real a 1,7 puntos o menos de la ajustada. En el equipo real, presupuesto de $\pm$4,9~\% con la réplica del RC (sección~\ref{sec:celda_o2}) & Cumple \\
+  \hline
+  Aceptación & Alarma de desconexión en $\leq$ 3~s & --- & Sí & Fw: 2,0~s en los tres pacientes & Cumple \\
+  \hline
+  Alivio de presión & Con el ventilador funcionando y límite en 70, ocluido: $\leq$ 80 y alarma & --- & Parcial & Corte predictivo y PAW\_ALTA; el banco no tiene un evento de oclusión, así que no se corrió con el \en{firmware} & Cumple por diseño \\
+  \hline
+  Aspiración cerrada & PEEP $\geq$ 5 durante 3~s de aspiración a 30~L/min & --- & Parcial & Compensación de PEEP (D-069). Contr.~mín.: \Paw mínima 6,72~\cmA en 96 corridas. El banco no tiene un evento de aspiración & Cumple por diseño \\
+  \hline
+  EMC; ruido & IEC~60601-1-2; nivel sonoro & --- & No & --- & No verificable \\
+  \hline
+\end{longtable}
+\end{landscape}

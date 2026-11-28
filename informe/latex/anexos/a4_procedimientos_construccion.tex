@@ -26,4 +26,77 @@
 \addcontentsline{toc}{section}{Anexo 4: Procedimientos de Ajuste para una Construcción}
 \label{anexo:construccion}
 
-\pendiente{Redactar a partir de \cod{Diseño/fase8\_esquema\_neumatico.md}, sección~5. Ver los comentarios del archivo \cod{anexos/a4\_procedimientos\_construccion.tex}.}
+Estos procedimientos son para una futura construcción del equipo: como el respirador no se construye, no se ejecutaron. Los criterios marcados como supuesto son propuestas del grupo, no valores de una norma. Los procedimientos de calibración de los sensores y del caudal de cada línea están en la sección~\ref{sec:calibraciones}.
+
+\subsection*{1. Ajuste de los Reguladores y Caída del Antirretorno}
+
+\begin{enumerate}
+  \item Con la válvula de la línea abierta y el reservorio venteado a la atmósfera, ajustar el regulador hasta que el manómetro del oído (PG1 para el \Ot y PG2 para el aire) marque 2,50~bar.
+  \item Anotar la presión que marca el manómetro propio del regulador. La diferencia es la caída en el antirretorno y en el tubo a ese caudal.
+  \item Confirmar el caudal de la línea con la calibración por velocidad de llenado.
+\end{enumerate}
+\textbf{Criterio:} caída de 0,1~bar o menos (supuesto). Si es mayor, revisar el diámetro del tubo o el antirretorno.
+
+\subsection*{2. Alivio del Reservorio RV1}
+
+\begin{enumerate}
+  \item Montar RV1 en un recipiente de prueba con un manómetro de referencia de 0 a 1,6~bar, de clase 0,6 o mejor (supuesto), alimentado por una aguja con aire seco limpio para \Ot.
+  \item Primera apertura: con la válvula sin actuar desde hace al menos 24~h (supuesto), subir la presión despacio y anotar la primera indicación de flujo (burbujeo en la descarga o cambio en el ritmo de subida).
+  \item Hacer cinco aperturas más.
+  \item Si una apertura queda fuera del criterio y la válvula admite ajuste, llevarla a 0,865 $\pm$ 0,02~bar y repetir desde el paso 2. Si no admite ajuste, rechazarla. Precintar el ajuste.
+\end{enumerate}
+\textbf{Criterio:} todas las aperturas, incluida la primera, entre 0,82 y 0,91~bar, y cierre por encima de 0,80~bar.
+
+\subsection*{3. Orificio Inspiratorio Equivalente}
+
+Es el mismo principio de la calibración por velocidad de llenado, pero vaciando el reservorio. El vaciado de 0,8 a 0,6~bar dura unos 0,12~s y un termo metálico casi no intercambia calor con el gas en ese tiempo, así que el proceso es casi adiabático. Calcular el caudal con la fórmula isotérmica lo sobrestimaría hasta un 40~\%. Por eso se mide el exponente politrópico $k$ en el mismo ensayo:
+\begin{enumerate}
+  \item Con las líneas cerradas y el puerto del paciente abierto, llenar el reservorio a 0,8~bar y esperar al menos 60~s a que la presión quede estable (supuesto). Anotar $P_0$ y la temperatura ambiente $T_0$.
+  \item Abrir V\_INSP y registrar la presión del reservorio en cada \en{tick}. Cerrarla cuando baje de 0,58~bar y anotar la última lectura con la válvula abierta, $P_c$.
+  \item Esperar a que la presión deje de subir, porque el gas se recalienta, y anotar $P_{eq}$.
+  \item Calcular $k = (P_0 - P_c)/(P_0 - P_{eq})$, que tiene que quedar entre 1 y 1,4. Si no, revisar fugas y el transductor.
+  \item Calcular el caudal molar a 0,7 y 0,6~bar con el volumen medido del termo:
+  \begin{equation*}
+    \dot{n} = \frac{V}{k\,R\,T_0} \left(\frac{P_0}{P}\right)^{\frac{k-1}{k}} \left|\frac{dP}{dt}\right|
+  \end{equation*}
+  \item Compararlo con la ecuación del orificio del banco para 2,75~mm y coeficiente de descarga 0,8, corregida por la temperatura del gas, y obtener el diámetro equivalente $d_{eq} = 2{,}75~\mathrm{mm} \cdot \sqrt{\dot{n}_{\mathrm{medido}} / (\dot{n}_{\mathrm{modelo}} (P_0/P)^{(k-1)/(2k)})}$. Promediar los dos puntos.
+\end{enumerate}
+\textbf{Criterio:} $d_{eq}$ entre 2,77 y 2,82~mm. Si queda por debajo, agrandar OR3 un paso de mecha (0,05~mm); si queda por encima, rehacerlo en un niple nuevo con la mecha anterior. La ventana no es 2,75 $\pm$ 0,05~mm porque el conjunto de OR3 y V\_INSP no se comporta como un orificio: en la banda de servicio su $d_{eq}$ varía entre 0,984 y 1,008 veces el medido. Para que la pausa sea de al menos 50~ms en toda la banda hace falta medir 2,77~mm o más, y para que el pico no pase de 103,9~L/min, 2,82~mm o menos.
+
+\textbf{Prueba análoga de las válvulas del mezclador.} Con los manómetros de los oídos en 2,50~bar, medir la velocidad de llenado del reservorio en 0,5 y en 0,8~bar con la misma corrección. En el llenado el gas se calienta, así que $k = (P_c - P_0)/(P_{eq} - P_0)$ al cerrar la válvula. \textbf{Criterio:} diferencia de 5~\% o menos con el modelo en 0,8~bar (supuesto). Si es mayor, revisar la válvula. La misma corrección por temperatura se aplica a la calibración del caudal de cada línea en el equipo real.
+
+\subsection*{4. Alivio del Circuito RV2 y Prueba de Alivio de RMVS001}
+
+\begin{enumerate}
+  \item \textbf{Apertura de RV2.} En un recipiente con un manómetro de agua o uno de referencia de 0 a 100~\cmA, medir la primera indicación de flujo, también después de 24~h sin actuar (supuesto). \textbf{Criterio:} entre 72,2 y 79,8~\cmA (76~\cmA $\pm$5~\%). El catálogo de la Circle Seal admite más de $\pm$5~\% en ajustes de 1~psi o menos, así que este criterio se verifica en cada válvula.
+  \item \textbf{Prueba de RMVS001, con el ventilador funcionando.} Con un \Vt de 250 a 300~mL, PEEP de 10~\cmA, 10~rpm y el límite en 35~\cmA, comprimir el pulmón de prueba hasta que suene la alarma y anotar el máximo. Después, con el límite en 70~\cmA, sacar el pulmón y ocluir el extremo del paciente. \textbf{Criterio:} \Paw de 80~\cmA o menos y PAW\_ALTA activa~\cite{rmvs}.
+  \item \textbf{V\_INSP trabada.} Con el extremo ocluido, forzar V\_INSP abierta desde afuera, con su bobina alimentada aparte (supuesto de método), y medir \Paw. \textbf{Criterio:} el \en{firmware} pone el piloto en 0 y \Paw baja de 15~\cmA (supuesto; el cálculo da 8,6), con PAW\_ALTA, buzzer de falla y la trama E correspondiente.
+  \item \textbf{\en{Watchdog}.} Con el extremo ocluido, colgar el \en{firmware} con una versión de prueba y verificar que, al reiniciarse el Uno, V\_INSP cierra y \Paw baja.
+\end{enumerate}
+
+\subsection*{5. Fuga Inversa y Cruzada de los Antirretornos}
+
+Presurizar a 2,5~bar el lado de salida de CV1 y de CV2, con su entrada abierta a la atmósfera a través de un caudalímetro de burbuja. \textbf{Criterio:} menos de 100~mL/min por antirretorno~\cite{rmvs}, nuevo y después de 100 ciclos de las válvulas de las líneas (cantidad de ciclos supuesta).
+
+\subsection*{6. Prioridad de la Selectora de la Línea Piloto}
+
+\begin{enumerate}
+  \item Con el aire en 1,2~bar y el \Ot en 0,6~bar, la salida de la selectora V2 tiene que marcar 1,2~bar.
+  \item Cerrar el aire: la salida tiene que pasar a 0,6~bar sin bajar de 0,3~bar durante el cambio (supuesto).
+  \item El regulador MD3100 tiene que mantener una orden de 20~\cmA durante el cambio.
+\end{enumerate}
+
+\subsection*{7. Prueba Hidrostática del Reservorio}
+
+El termo no es un recipiente a presión certificado. Con el tapón metálico definitivo montado, llenarlo con agua y presurizarlo a 1,6~bar, que es 1,5 veces la presión que alcanza con una válvula de línea trabada y el alivio en el extremo alto de su tolerancia (D-066). Medir también su volumen interno, que es el que usan la calibración del caudal y el procedimiento 3. La prueba se hace solo con agua, nunca con gas, como indica también el Anexo~3. \textbf{Criterio:} sin fugas ni deformación permanente durante la prueba (supuesto).
+
+\subsection*{8. Identificación de los Terminales de la Celda de Oxígeno}
+
+La hoja de la celda no publica la asignación de los tres contactos de su conector~\cite{sgxvox}. Se identifican midiendo la celda en aire con un multímetro en la escala de mV, cuya entrada de 10~M$\Omega$ respeta la carga mínima de 10~k$\Omega$:
+\begin{enumerate}
+  \item Medir la tensión entre cada uno de los tres pares de contactos. El par que da de 9 a 13~mV es el de la señal.
+  \item Con la lectura positiva, la punta roja está en el cátodo (positivo) y la negra en el ánodo (negativo).
+  \item El tercer contacto está puenteado a uno de los otros dos si da 0~mV contra él, y no tiene conexión si no da una lectura estable. En los dos casos queda sin conectar.
+  \item Armar el cable con el cátodo en la punta del plug de 3,5~mm, el ánodo en la manga (masa de la placa) y el anillo libre.
+\end{enumerate}
+La resistencia se mide solo después de identificar la tensión, porque el óhmetro inyecta corriente en una celda que genera la suya y la lectura no es confiable.
