@@ -1,38 +1,141 @@
 % =============================================================================
-% CARRIL DE PROCESAMIENTO (fases 6 y 7 del roadmap). Sección planificada.
-%
-% Requisitos de la letra [consigna p. 8-9] y del manual [§9]:
-%   - GUI con distribución fija: franja de alarmas arriba (rojo alta, amarillo
-%     media), valores medidos a la izquierda, curvas de presión, flujo y volumen
-%     apiladas en el centro, comandos a la derecha (iniciar, detener, silenciar,
-%     límites de alarma), parámetros abajo (tocar, modificar, confirmar);
-%   - alarmas clínicas con los patrones de IEC 60601-1-8 por el parlante (GPIO18);
-%   - log JSON Lines con fecha, tick, origen, tipo, codigo, estado, detalle y
-%     usuario; prueba de integración con comparar_logs.py.
-% Propuestas de diseño ya pasadas a este carril: peso predicho y Vt sugerido de
-% 6 mL/kg (sección 2.2), presión de distensión resaltada sobre 15 cmH2O sin
-% alarma, confirmación explícita de Plím > 35 cmH2O, consumo de O2 estimado
-% (D-031), apagado suave (sección 5.5).
-% Lo que la sección 14 (IA) necesita de esta app: registro estructurado de las
-% curvas con frecuencia de muestreo y unidades declaradas, y una API.
+% CARRIL DE PROCESAMIENTO (fases 6 y 7 del roadmap).
+% Código en procesamiento/ (Python). Requisitos: consigna p. 8-9 y manual del banco,
+% sección 9. La previsión para IA se detalla en la sección 14 y en
+% procesamiento/PREVISION_IA.md.
 % =============================================================================
 \section{Módulo de Procesamiento}
 \label{sec:procesamiento}
 
-\pendiente{Sección a cargo del carril de procesamiento. Ver los comentarios del archivo \cod{secciones/09\_procesamiento.tex} para el contenido previsto.}
+El módulo de procesamiento corre en la Raspberry Pi~4. Muestra las curvas y los valores medidos, permite cambiar los parámetros, hace sonar las alarmas clínicas y registra la sesión. No participa del lazo de ventilación: si la Raspberry Pi falla, el control sigue ventilando con la última configuración válida y avisa con su buzzer de falla (sección~\ref{sec:protocolo}).
 
 \subsection{Arquitectura de la Aplicación}
-% Lenguaje, bibliotecas, hilos o procesos, manejo del puerto serie.
+
+La aplicación está escrita en Python~3, con PySide6 para la interfaz, pyqtgraph para las curvas y pyserial para el puerto serie. Se organiza en módulos con una responsabilidad cada uno (Cuadro~\ref{tab:modulos_proc}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{11.4cm}|}
+    \hline
+    \textbf{Módulo} & \textbf{Responsabilidad} \\
+    \hline
+    \cod{uart3} & Arma y decodifica las tramas del contrato UART3 y calcula el CRC16 \\
+    \hline
+    \cod{protocolo} & Valida el cuerpo de las tramas del banco que llegan dentro de las tramas D \\
+    \hline
+    \cod{enlace} & Único punto de contacto con el control: latido, cambios de parámetros y apagado \\
+    \hline
+    \cod{parametros}, \cod{calculos} & Rango y paso de los parámetros, peso predicho, \Vt sugerido, presión de distensión y consumo de \Ot \\
+    \hline
+    \cod{alarmas}, \cod{limites} & Alarmas vigentes, su recuperación desde el estado del control, el silencio y las reglas de cada alarma \\
+    \hline
+    \cod{sonido} & Patrones sonoros de IEC~60601-1-8 por PWM en GPIO18 \\
+    \hline
+    \cod{registro}, \cod{curvas} & Registro de la sesión y curvas en formato estructurado \\
+    \hline
+    \cod{api\_analisis} & Punto de conexión local para un módulo de análisis externo (sección~\ref{sec:ia}) \\
+    \hline
+    \cod{interfaz} & Pantalla: distribución, comandos, diálogos y estado del enlace \\
+    \hline
+    \cod{arduino\_falso} & Control simulado para el desarrollo: reproduce una corrida grabada y responde como el firmware \\
+    \hline
+  \end{tabular}
+  \caption{Módulos de la aplicación de procesamiento.}
+  \label{tab:modulos_proc}
+\end{table}
+
+La aplicación usa cuatro hilos. El hilo de la interfaz dibuja la pantalla y atiende al operador. El hilo del enlace lee el puerto serie cada 20~ms, contesta los latidos y es el único que escribe en el puerto; los pedidos de la pantalla le llegan por una cola, así que nunca hay dos escritores. Las tramas recibidas pasan a la interfaz mediante señales de Qt. Un tercer hilo toca los patrones sonoros y un cuarto atiende la API local de análisis. El puerto es la única configuración: \cod{/dev/serial0} con el Uno real o un \en{socket} local con el control simulado. Así, pasar de la simulación al hardware no cambia ningún otro código.
 
 \subsection{Interfaz Gráfica}
-% Captura de pantalla con la distribución que exige la letra; flujo de cambio
-% de parámetros con confirmación; ayudas clínicas (peso predicho, Vt sugerido).
+
+La pantalla, de 800$\times$480 píxeles y táctil, sigue la distribución que pide la consigna~\cite{consigna} (Figura~\ref{fig:interfaz}). Arriba está la franja de alarmas, que muestra la de mayor prioridad y cuántas más hay, junto al estado del enlace. A la izquierda se muestran los valores de la última respiración, y en el centro, las curvas de presión, flujo y volumen de los últimos 10~s, que cubren un ciclo completo a 6~rpm. A la derecha están los comandos, y abajo, los parámetros aplicados, que se tocan para cambiarlos.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{interfaz_procesamiento.png}
+  \caption{Interfaz de procesamiento con datos reales: corrida del caso sano del firmware de la fase~4, reproducida por el control simulado.}
+  \label{fig:interfaz}
+\end{figure}
+
+\textbf{Cambio de parámetros.} Al tocar un parámetro se abre un diálogo con botones $-$ y $+$ que solo permite valores en rango y en paso. Para el \Vt, el diálogo pide la talla y el sexo, calcula el peso predicho (ecuación~\ref{eq:peso_predicho}) y sugiere 6~mL/kg, redondeado a 10~mL, que el operador puede aceptar o modificar. Un \Plim por encima de 35~\cmA pide una confirmación adicional. Después, el cambio viaja al control con la secuencia de la sección~\ref{sec:protocolo}. Mientras no hay respuesta, los parámetros quedan bloqueados, y si el control rechaza el cambio o no contesta, la pantalla avisa.
+
+\textbf{Ayudas clínicas.} La presión de distensión (meseta menos PEEP) se resalta por encima de 15~\cmA, y el consumo de \Ot estimado, por encima de 6~L/min, con color y una marca. Ninguna de las dos es una alarma. Mientras la alarma de presión alta está activa, la pantalla avisa que el \Plim está limitando el volumen.
+
+\textbf{Comandos.} El contrato con el control no tiene órdenes de inicio ni de parada: el control ventila desde que se enciende y se detiene con el interruptor del equipo. Por eso, \emph{Iniciar} explica ese funcionamiento. \emph{Detener} envía la confirmación del fin de la ventilación cuando el control la espera, es decir, con el interruptor abierto, y en otro caso explica que hay que abrirlo. \emph{Límites de alarma} muestra la regla de cada alarma con los parámetros aplicados, tal como la implementa el firmware (sección~\ref{sec:alarmas}).
+
+\textbf{Apagado suave.} Cuando se abre el interruptor con la ventilación en curso, la pantalla pide confirmar el fin de la ventilación. Después, la Raspberry Pi cierra el registro, lo fuerza al disco y recién entonces confirma el apagado, con lo que el control corta la alimentación. Si a los 5~s sigue encendida, apaga el sistema operativo por su cuenta. Si se vuelve a cerrar el interruptor antes del corte, el apagado se cancela y el registro continúa en el mismo archivo.
+
+\textbf{Estado del enlace.} Si pasa más de 1~s sin medidas, la pantalla deja de mostrar curvas y valores, e indica si hay enlace sin medidas o si no llega nada del control. Las fallas técnicas que informa el control, como el \en{watchdog} o la válvula inspiratoria trabada, se muestran en un aviso aparte.
 
 \subsection{Alarmas Sonoras}
-% Patrones de IEC 60601-1-8 por prioridad, silencio y su duración.
+
+La pantalla no crea ni deduce alarmas: muestra las que envía el control, con el paso exacto de la trama L. Cada alarma se señala con color, forma (\cod{!!!}, \cod{!!} o \cod{!}, según la prioridad) y texto. Siguiendo IEC~60601-1-8~\cite{iec60601_1_8}, la prioridad alta se muestra en rojo titilando a 2~Hz, la media en amarillo a 0,5~Hz y la baja en cian fija. El parlante toca el patrón de la alarma vigente de mayor prioridad (Cuadro~\ref{tab:sonido}), con una onda cuadrada de 400~Hz generada por PWM en GPIO18. Esa frecuencia está dentro de los 150 a 1\,000~Hz que pide la norma, y sus armónicos impares dan cinco componentes entre 300 y 4\,000~Hz.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{5.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|}
+    \hline
+    \textbf{Prioridad} & \textbf{Pulsos} & \textbf{Pulso y separación} & \textbf{Repetición} \\
+    \hline
+    Alta & 10 (3 y 2, dos veces) & 150~ms (75 a 200) y 100~ms (50 a 125) & Cada 8,3~s (2,5 a 15~s) \\
+    \hline
+    Media & 3 & 200~ms (125 a 250) y 200~ms (125 a 250) & Cada 9,0~s (2,5 a 30~s) \\
+    \hline
+    Baja & 2 & 200~ms (125 a 250) y 200~ms (125 a 250) & Cada 20,6~s (más de 15~s) \\
+    \hline
+  \end{tabular}
+  \caption{Patrones de la alarma sonora. Entre paréntesis, los rangos de IEC~60601-1-8, que hay que confirmar con el texto de la norma.}
+  \label{tab:sonido}
+\end{table}
+
+El botón \emph{Silenciar 2~min} calla solo el parlante de la Raspberry Pi y solo para las alarmas que ya sonaban. La alarma se sigue viendo, marcada como silenciada, y una alarma nueva, o una que se resolvió y volvió, suena igual. El silencio no apaga el buzzer de falla del control, que no forma parte del contrato.
+
+Si la Raspberry Pi se conecta con una alarma ya activa, su trama L se perdió. En ese caso, la recupera de la máscara de alarmas del estado del control cuando la diferencia se mantiene durante cuatro estados seguidos (unos 2~s). Esa espera evita mostrar la falla de comunicación que el control resuelve apenas recibe los primeros latidos.
 
 \subsection{Registro de Eventos}
-% Formato del log, eventos que se registran, ejemplo de líneas.
+
+Cada sesión genera un archivo JSON Lines con los campos que pide el manual del banco~\cite{manualbanco}: fecha, paso del control, origen (control o procesamiento), tipo (usuario, alarma o técnico), código, estado, detalle y usuario, este último solo en las acciones del operador. Cada línea se escribe y se fuerza al disco en el momento, para que el registro sobreviva a un corte de energía. Se registran:
+
+\begin{itemize}
+  \item las alarmas, con el paso exacto de la trama L, y las recuperadas del estado del control;
+  \item los cambios de parámetros confirmados por el control, con su detalle, incluida la confirmación del \Plim y los datos del \Vt sugerido, y los cambios no confirmados con su motivo;
+  \item los eventos del control, los cambios del estado del equipo y las tramas descartadas por estar dañadas;
+  \item los cortes del enlace y de las medidas, el silencio de las alarmas y los pasos del apagado suave.
+\end{itemize}
+
+Estas líneas son de una corrida contra el control simulado, en la que el operador cambió el \Vt de 400 a 410~mL:
+
+\begin{center}
+\scriptsize
+\begin{minipage}{\linewidth}
+\begin{verbatim}
+{"fecha": "2026-11-27T23:54:16.539", "tick": null, "origen": "procesamiento",
+ "tipo": "tecnico", "codigo": "INICIO_SESION", "estado": null, "detalle": null,
+ "usuario": null}
+{"fecha": "2026-11-27T23:54:17.069", "tick": 0, "origen": "control",
+ "tipo": "tecnico", "codigo": "REINICIO", "estado": null,
+ "detalle": "inicio firmware", "usuario": null}
+{"fecha": "2026-11-27T23:54:18.292", "tick": 120, "origen": "procesamiento",
+ "tipo": "usuario", "codigo": "CAMBIO_PARAMETRO", "estado": null,
+ "detalle": {"vt_ml": [400, 410]}, "usuario": "operador"}
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+Además, las curvas se guardan en archivos CSV, a 25~muestras por segundo y con las unidades declaradas, junto con una fila por respiración. Esos archivos son la base de la previsión para inteligencia artificial de la sección~\ref{sec:ia}.
 
 \subsection{Prueba de Integración}
-% Montaje, corrida, salida de comparar_logs.py y su análisis.
+
+La aplicación tiene 196 pruebas automáticas. Cubren el contrato UART3, que produce los mismos bytes que la biblioteca de referencia del carril de firmware, el registro frente a la prueba de integración del banco y la interfaz, incluida una prueba que verifica que todo entra en 800$\times$480 en el peor caso. Además, se hicieron tres pruebas de integración:
+
+\begin{enumerate}
+  \item \textbf{Contra el firmware real compilado para PC} (versión 0.12.4), conectado al enlace en tiempo real. El enlace contestó todos los latidos sin falla de comunicación, y la prueba de control, sin latidos, sí la produjo a los 1,5~s. Un cambio de \Vt volvió aceptado, y la telemetría recibida por el enlace fue idéntica a la que el control envió al banco: 436 tramas.
+  \item \textbf{Banco, firmware compilado para PC y aplicación conectados}, con 20~ms de demora de lectura en el enlace. \cod{comparar\_logs.py} emparejó las seis alarmas y los dos cambios de parámetros, y terminó sin diferencias. Esta prueba mostró que el cambio debía registrarse con la fecha del pedido y no con la de la confirmación.
+  \item \textbf{Con el Uno físico} y un conversor USB a serie (CP2102), con el banco en modo ingeniería, el 26 y el 27 de noviembre. El operador vio las medidas en la aplicación. A 38\,400~baudios aparecieron fallas de comunicación intermitentes, que llevaron a bajar la velocidad a 19\,200 (sección~\ref{sec:protocolo}).
+\end{enumerate}
+
+Queda pendiente la prueba de integración completa con la Raspberry Pi y el conversor de niveles del esquema. En esa prueba hay que guardar el registro de procesamiento de cada corrida y cruzarlo con el del banco.
