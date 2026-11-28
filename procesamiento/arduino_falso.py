@@ -33,7 +33,13 @@ from uart3 import (
     armar_estado,
 )
 
-CORRIDA = "origin/firmware/fase4-control:resultados/wokwi09_ajuste4_sano_300s/banco_2026-11-20_102450_sano.jsonl"
+# Corrida "sano" del firmware 0.9-control-aj4 (fase 4), en resultados/ del repo desde que se integró en main.
+CORRIDA = str(
+    Path(__file__).resolve().parents[1]
+    / "resultados"
+    / "wokwi09_ajuste4_sano_300s"
+    / "banco_2026-11-20_102450_sano.jsonl"
+)
 PUERTO = 7000
 TICK_S = 0.010
 TICKS_ENTRE_S = 50  # un S cada 500 ms

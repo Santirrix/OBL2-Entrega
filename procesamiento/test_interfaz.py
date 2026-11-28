@@ -281,7 +281,7 @@ def test_de_punta_a_punta_con_el_arduino_falso(ventana: Ventana, app: QApplicati
     try:
         corrida = tramas_de_corrida(leer_corrida(CORRIDA))
     except (subprocess.CalledProcessError, FileNotFoundError):
-        pytest.skip("sin acceso a la rama firmware/fase4-control (hacer git fetch)")
+        pytest.skip("no está la corrida de la fase 4 en resultados/")
     with socket.create_server(("127.0.0.1", 0)) as servidor:
         threading.Thread(target=servir, args=(corrida, servidor), daemon=True).start()
         lector = Lector(f"socket://127.0.0.1:{servidor.getsockname()[1]}")

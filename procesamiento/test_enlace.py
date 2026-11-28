@@ -408,7 +408,7 @@ def test_corrida_real_de_agustina_completa_es_valida() -> None:
     try:
         lineas = leer_corrida(CORRIDA)
     except (subprocess.CalledProcessError, FileNotFoundError):
-        pytest.skip("sin acceso a la rama firmware/fase4-control (hacer git fetch)")
+        pytest.skip("no está la corrida de la fase 4 en resultados/")
     corrida = tramas_de_corrida(lineas)
     descartadas: list[tuple[str, str]] = []
     d = Decodificador(lambda datos, motivo: descartadas.append((datos, motivo)))

@@ -1,5 +1,4 @@
 import importlib.util
-import subprocess
 from pathlib import Path
 from types import ModuleType
 
@@ -9,8 +8,9 @@ from protocolo import CODIGOS_ALARMA
 from uart3 import DE_LA_RPI, Decodificador, armar_cambio, armar_d, armar_estado, armar_latido, crc16
 
 PARAM = {"vt_ml": 400, "fr_x10": 200, "ie_x10": 20, "peep_x10": 150, "plim_x10": 350, "fio2_pct": 100}
-# La biblioteca de referencia de Agustina (protocolo-procesamiento-v3.txt): se lee de su rama, no se copia.
-REFERENCIA = "origin/firmware/clinico-0121:firmware/simulacion/protocolo_procesamiento.py"
+# La biblioteca de referencia de Agustina (protocolo-procesamiento-v3.txt), en firmware/ del repo: se usa tal
+# cual, sin copiarla.
+REFERENCIA = Path(__file__).resolve().parents[1] / "firmware" / "simulacion" / "protocolo_procesamiento.py"
 
 
 def decodificar(datos: bytes) -> tuple[list[tuple[str, dict[str, object]]], list[tuple[str, str]]]:
@@ -97,13 +97,9 @@ def test_lee_tambien_lo_que_manda_la_rpi() -> None:
 
 @pytest.fixture(scope="module")
 def referencia(tmp_path_factory: pytest.TempPathFactory) -> ModuleType:
-    try:
-        codigo = subprocess.run(["git", "show", REFERENCIA], capture_output=True, encoding="utf-8", check=True).stdout
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        pytest.skip("sin acceso a la rama firmware/clinico-0121 (hacer git fetch)")
-    ruta = Path(tmp_path_factory.mktemp("referencia")) / "protocolo_procesamiento.py"
-    ruta.write_text(codigo, encoding="utf-8")
-    spec = importlib.util.spec_from_file_location("protocolo_procesamiento", ruta)
+    if not REFERENCIA.is_file():
+        pytest.skip(f"no está {REFERENCIA} (la referencia del carril de firmware)")
+    spec = importlib.util.spec_from_file_location("protocolo_procesamiento", REFERENCIA)
     assert spec and spec.loader
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)
