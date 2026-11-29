@@ -22,32 +22,38 @@ TEXTO = {".md", ".txt"}
 OMITIR_DIRS = {"__pycache__", ".pytest_cache", ".ruff_cache", "build", "registros", "node_modules", ".git"}
 OMITIR_SUFIJO_DIR = "-backups"  # KiCad backup folders (esquema_electrico-backups, ...)
 ORIGINAL_TAMBIEN = {"requirements.txt"}  # kept as .txt (for pip install -r) besides its PDF
+# This builder itself (only needed to make the ZIP) and the launcher, which goes in the top folder instead.
+OMITIR_ARCHIVOS = {"armar_entrega.py", "correr_interfaz.py"}
 OMITIR_EXT = {".pyc", ".exe", ".o", ".log", ".aux", ".toc", ".out", ".synctex.gz", ".fls", ".fdb_latexmk"}
 
-# (source in the repo, path inside the ZIP)
+# Lean delivery: the rest (tests, results, calibration data, history) is in the public GitHub repo cited by the report.
+# (source in the repo, path inside the ZIP, filename glob applied inside a folder)
+RAIZ = "OBL2 Acosta Crosa Opertti"  # the top folder inside the ZIP
 CONTENIDO = [
-    ("informe/latex/main.pdf", "01_informe/Informe_OBL2.pdf"),
-    ("informe/esquema_electrico", "02_esquema_electrico"),
-    ("ltspice", "03_ltspice"),
-    ("firmware/firmware_base", "04_firmware/firmware_base"),
-    ("firmware/tests", "04_firmware/tests"),
-    ("firmware/README.md", "04_firmware/README.md"),
-    ("firmware/ENSAYO_UART.md", "04_firmware/ENSAYO_UART.md"),
-    ("procesamiento", "05_procesamiento"),
-    ("protocolo-procesamiento-v3.txt", "06_protocolo/protocolo-procesamiento-v3.txt"),
-    ("dimensionado", "07_dimensionado"),
-    ("calibracion", "08_calibracion"),
-    ("equipo.json", "09_equipo/equipo.json"),
-    ("resultados/integracion_pc_20261128", "10_logs/integracion_pc_20261128"),
-    ("resultados/bateria0128_s3/resumen_bateria.json", "10_logs/bateria_0128/semilla3_resumen_bateria.json"),
-    ("resultados/bateria0128_s3/LEER_RESULTADO.txt", "10_logs/bateria_0128/semilla3_LEER_RESULTADO.txt"),
-    ("resultados/bateria0128_s4/resumen_bateria.json", "10_logs/bateria_0128/semilla4_resumen_bateria.json"),
-    ("resultados/bateria0128_s4/LEER_RESULTADO.txt", "10_logs/bateria_0128/semilla4_LEER_RESULTADO.txt"),
-    ("resultados/bateria0128_gases_s3/resumen_bateria.json", "10_logs/bateria_0128/gases_semilla3_resumen.json"),
-    ("resultados/bateria0128_gases_s4/resumen_bateria.json", "10_logs/bateria_0128/gases_semilla4_resumen.json"),
-    ("resultados/bateria0128_s3/prueba02_sano/captura_001.zip", "10_logs/bateria_0128/semilla3_sano_banco.zip"),
-    ("resultados/bateria0128_s3/prueba02_sdra/captura_001.zip", "10_logs/bateria_0128/semilla3_sdra_banco.zip"),
-    ("resultados/bateria0128_s3/prueba02_epoc/captura_001.zip", "10_logs/bateria_0128/semilla3_epoc_banco.zip"),
+    ("informe/latex/main.pdf", "OBL2 Acosta Crosa Opertti.pdf", "*"),
+    ("procesamiento/entrega/LEEME.pdf", "LEEME.pdf", "*"),  # how to run the app and load the firmware
+    ("procesamiento/correr_interfaz.py", "Correr Interfaz.py", "*"),  # one command from the top folder
+    ("informe/esquema_electrico/esquema_electrico.pdf", "Esquema Electrico KICAD.pdf", "*"),
+    ("informe/esquema_neumatico/esquema_neumatico.pdf", "Esquema Neumatico.pdf", "*"),
+    ("procesamiento/PINOUT.pdf", "PINOUT.pdf", "*"),  # rendered from PINOUT.md (tables, diagram)
+    ("protocolo-procesamiento-v3.txt", "Protocolo.pdf", "*"),
+    ("equipo.json", "equipo.json", "*"),
+    ("ltspice", "LTSpice", "*.asc"),
+    ("ltspice/esquema", "LTSpice/esquema", "*"),
+    # The Arduino IDE needs the sketch in a folder named like its .ino: Firmware/Firmware.ino
+    ("firmware/firmware_base", "Firmware", "*.[ch]*"),
+    ("firmware/firmware_base/firmware_base.ino", "Firmware/Firmware.ino", "*"),
+    ("procesamiento", "Interfaz", "*.py"),
+    ("procesamiento/requirements.txt", "Interfaz/requirements.txt", "*"),
+    # So the app runs from the ZIP: the bench's frame parser (protocolo.py imports it) and a run for arduino_falso.py
+    ("banco_pruebas_estudiantes/banco_pruebas/banco_lib", "Interfaz/banco_lib", "*.py"),
+    ("resultados/wokwi09_ajuste4_sano_300s/banco_2026-11-20_102450_sano.jsonl", "Interfaz/corrida_sano.jsonl", "*"),
+    # Required by the assignment (p. 11): the processing app's log and the bench log of the integration test.
+    *(
+        (f"resultados/integracion_pc_20261128/{caso}", f"Logs integracion/{caso}", patron)
+        for caso in ("sano", "sdra", "epoc")
+        for patron in ("banco_*.jsonl", "procesamiento/log_procesamiento_*.jsonl", "comparar.txt")
+    ),
 ]
 
 
@@ -70,16 +76,16 @@ def texto_a_pdf(origen: Path) -> bytes:
     return buffer.getvalue()
 
 
-def archivos(origen: Path):
+def archivos(origen: Path, patron: str = "*"):
     if origen.is_file():
         yield origen, Path()
         return
-    for f in sorted(origen.rglob("*")):
+    for f in sorted(origen.glob(patron)):  # only that folder: subfolders are listed on their own
         rel = f.relative_to(origen)
         carpetas = rel.parts[:-1]
         if any(c in OMITIR_DIRS or c.endswith(OMITIR_SUFIJO_DIR) for c in carpetas):
             continue
-        if f.is_file() and f.suffix.lower() not in OMITIR_EXT:
+        if f.is_file() and f.suffix.lower() not in OMITIR_EXT and f.name not in OMITIR_ARCHIVOS:
             yield f, rel
 
 
@@ -96,22 +102,24 @@ def main() -> int:
     destino.parent.mkdir(parents=True, exist_ok=True)
     convertidos = 0
     with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for fuente, dentro in CONTENIDO:
+        for fuente, dentro, patron in CONTENIDO:
             origen = REPO / fuente
-            if not origen.exists():
-                print("FALTA", fuente, file=sys.stderr)
+            lista = list(archivos(origen, patron)) if origen.exists() else []
+            if not lista:
+                print("FALTA", fuente, patron, file=sys.stderr)
                 return 1
-            for f, rel in archivos(origen):
-                nombre = Path(dentro) / rel if rel != Path() else Path(dentro)
+            for f, rel in lista:
+                nombre = Path(RAIZ) / dentro / rel if rel != Path() else Path(RAIZ) / dentro
                 if f.suffix.lower() in TEXTO:
-                    z.writestr(nombre.with_suffix(nombre.suffix + ".pdf").as_posix(), texto_a_pdf(f))
+                    pdf = nombre if nombre.suffix == ".pdf" else nombre.with_suffix(nombre.suffix + ".pdf")
+                    z.writestr(pdf.as_posix(), texto_a_pdf(f))
                     convertidos += 1
                     if f.name in ORIGINAL_TAMBIEN:
                         z.write(f, nombre.as_posix())
                 else:
                     z.write(f, nombre.as_posix())
         if a.video:  # already compressed: stored as is
-            z.write(a.video, f"11_video/video_integracion{a.video.suffix.lower()}", compress_type=zipfile.ZIP_STORED)
+            z.write(a.video, f"{RAIZ}/Video/video_integracion{a.video.suffix.lower()}", compress_type=zipfile.ZIP_STORED)
     tam = destino.stat().st_size
     with zipfile.ZipFile(destino) as z:
         malos = z.testzip()

@@ -39,8 +39,12 @@ from uart3 import (
 )
 
 # Corrida "sano" del firmware 0.9-control-aj4 (fase 4), en resultados/ del repo desde que se integró en main.
+# In the delivery ZIP the run sits next to this file; in the repo, under resultados/.
+_JUNTO = Path(__file__).resolve().parent / "corrida_sano.jsonl"
 CORRIDA = str(
-    Path(__file__).resolve().parents[1]
+    _JUNTO
+    if _JUNTO.is_file()
+    else Path(__file__).resolve().parents[1]
     / "resultados"
     / "wokwi09_ajuste4_sano_300s"
     / "banco_2026-11-20_102450_sano.jsonl"

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>LEEME</title>
+<style>
+  @page { size: A4; margin: 13mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.38; color: #1a1a1a; }
+  h1 { font-size: 17pt; margin: 0 0 2pt; }
+  .sub { color: #555; margin: 0 0 12pt; }
+  h2 { font-size: 12.5pt; margin: 10pt 0 3pt; border-bottom: 1px solid #bbb; padding-bottom: 2px; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f1f1f1; padding: 0 3px; }
+  pre { font-family: Consolas, monospace; font-size: 9.5pt; background: #f4f4f4; padding: 6px 9px; margin: 4pt 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; }
+  td { border: 1px solid #bbb; padding: 3px 6px; vertical-align: top; }
+  td:first-child { white-space: nowrap; font-family: Consolas, monospace; }
+  ol { padding-left: 18pt; margin: 4pt 0; } li { margin: 2pt 0; }
+</style></head><body>
+
+<h1>Respirador de emergencia: cómo correrlo</h1>
+<p class="sub">Obligatorio 2, Opción A · Santiago Acosta, Agustina Crosa, Mateo Opertti</p>
+
+<h2>Contenido</h2>
+<table>
+  <tr><td>OBL2 Acosta Crosa Opertti.pdf</td><td>Informe técnico.</td></tr>
+  <tr><td>Esquema Electrico KICAD.pdf</td><td>Esquema eléctrico (cinco hojas).</td></tr>
+  <tr><td>Esquema Neumatico.pdf</td><td>Esquema neumático.</td></tr>
+  <tr><td>PINOUT.pdf</td><td>Pines del Arduino Uno y de la Raspberry Pi, y el enlace entre ambos.</td></tr>
+  <tr><td>Protocolo.pdf</td><td>Protocolo UART entre el Uno y la Raspberry Pi.</td></tr>
+  <tr><td>equipo.json</td><td>Configuración del equipo que usa el banco de pruebas.</td></tr>
+  <tr><td>Logs integracion/</td><td>Prueba de integración (sano, SDRA, EPOC): registro del banco, registro de la interfaz y su comparación.</td></tr>
+  <tr><td>Video/</td><td>Video de la integración del Uno con la PC, que hace de Raspberry Pi.</td></tr>
+  <tr><td>Firmware/</td><td>Firmware del Arduino Uno.</td></tr>
+  <tr><td>Interfaz/</td><td>Aplicación de procesamiento (Raspberry Pi) y un Arduino simulado para probarla en una PC.</td></tr>
+  <tr><td>LTSpice/</td><td>Esquemáticos de LTspice del acondicionamiento.</td></tr>
+  <tr><td>Correr Interfaz.py</td><td>Abre la interfaz contra el Arduino simulado.</td></tr>
+</table>
+
+<h2>Interfaz en una PC</h2>
+<p>Requiere Python 3.11 o posterior. Desde esta carpeta:</p>
+<pre>pip install -r Interfaz/requirements.txt
+python "Correr Interfaz.py"</pre>
+<p>Se abre la pantalla con una corrida grabada de un paciente sano, de unos 5 minutos. Los parámetros se cambian tocando los recuadros de la fila inferior, y los datos del paciente, con <b>Paciente</b>. En la PC, <b>Iniciar</b> y <b>Detener</b> simulan el encendido y el apagado del equipo. El registro de eventos queda en <code>Interfaz/registros/</code>.</p>
+
+<h2>Interfaz en la Raspberry Pi</h2>
+<pre>python Interfaz/interfaz.py --puerto /dev/serial0 --pantalla-completa</pre>
+<p>La conexión con el Uno y la configuración de la Raspberry Pi están en <code>PINOUT.pdf</code> y en la sección 9 del informe.</p>
+
+<h2>Firmware en el Arduino Uno</h2>
+<ol>
+  <li>Abrir <code>Firmware/Firmware.ino</code> con el Arduino IDE. El IDE compila solos los <code>.cpp</code> y <code>.h</code> de esa carpeta, siempre que la carpeta se llame igual que el <code>.ino</code>. Por eso no hay que mover el <code>.ino</code> ni renombrar la carpeta.</li>
+  <li>Elegir la placa <b>Arduino Uno</b> y el puerto.</li>
+  <li>Subir el programa.</li>
+</ol>
+<p>El modo se elige en <code>configuracion.h</code>: <code>MODO_INGENIERIA 1</code> (como viene) para trabajar con el banco de pruebas de los docentes por USB, y <code>0</code> para el modo clínico con los sensores reales. El banco usa el <code>equipo.json</code> del grupo, descrito en el informe.</p>
+
+</body></html>
