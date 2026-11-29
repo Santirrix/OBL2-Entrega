@@ -50,6 +50,23 @@ def main():
                 '  wdt_enable(WDTO_500MS);':
                 '  // Interrupcion a1s (marca .noinit); reset al siguiente vencimiento.\n  wdt_enable(WDTO_1S);',
             },
+            # 0.12.8: alarma tecnica BAT_BAJA con la lectura de A3 que ya existia.
+            'modo_clinico.cpp':{
+                'static bool bateriaBaja=false;\nstatic uint8_t segundosBateria=0;\n':'',
+                '// Una vez por segundo: E OTRO BAT_BAJA=1/0 cuando la tension cruza el umbral BATERIA_SEGUNDOS lecturas seguidas.\n'
+                'static void vigilarBateria(uint32_t tick,uint32_t mv){\n'
+                '  const bool cruza=bateriaBaja ? mv>=BATERIA_NORMAL_MV : mv<BATERIA_BAJA_MV;\n'
+                '  segundosBateria=cruza ? segundosBateria+1 : 0;\n'
+                '  if(segundosBateria<BATERIA_SEGUNDOS)return;\n'
+                '  bateriaBaja=!bateriaBaja;segundosBateria=0;eventoClinico(tick,"BAT_BAJA",bateriaBaja ? 1:0);\n'
+                '}\n':'',
+                'falloTiempo=false;bateriaBaja=false;segundosBateria=0;':'falloTiempo=false;',
+                '  if(tick%100==0){\n'
+                '    const uint32_t mv=((uint32_t)bateria*20150u+511)/1023;\n'
+                '    eventoClinico(tick,"VBAT_MV",mv);vigilarBateria(tick,mv);\n'
+                '  }':
+                '  if(tick%100==0)eventoClinico(tick,"VBAT_MV",((uint32_t)bateria*20150u+511)/1023);',
+            },
         }.get(nombre,{})
         for nuevo,anterior in revertir.items():
             if contenido.count(nuevo)!=1:raise ValueError('Cambio 0.12.6 ausente/ambiguo: '+nombre)

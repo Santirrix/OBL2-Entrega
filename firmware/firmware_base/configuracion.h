@@ -2,11 +2,17 @@
 #ifndef MODO_INGENIERIA
 #define MODO_INGENIERIA 1
 #endif
-#define VERSION_CLINICA "0.12.7-vol"
+#define VERSION_CLINICA "0.12.8-vol"
 
 const int  VERSION_PROTOCOLO = 1;
 
 const char GRUPO[] = "GRUPO-A-C-O";
+
+// Bateria de plomo 12 V en A3 (divisor 100k/33k, fondo de escala 20,15 V). Alarma tecnica BAT_BAJA con
+// histeresis: se activa bajo 11,0 V y se resuelve sobre 11,5 V, cada una sostenida 5 s (5 lecturas de 1 s).
+const unsigned BATERIA_BAJA_MV = 11000;
+const unsigned BATERIA_NORMAL_MV = 11500;
+const unsigned char BATERIA_SEGUNDOS = 5;
 
 // Cambiar a true solo para el ensayo de bloqueo del watchdog.
 const bool ENSAYO_BLOQUEO_WATCHDOG = false;

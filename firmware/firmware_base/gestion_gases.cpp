@@ -98,7 +98,9 @@ void __attribute__((noinline)) GestionGases::paso(uint32_t tick,long pres,Actuad
   else i=(pendientes&1) ? 0 : 1;
   // Un sondeo nuevo no debe heredar la pendiente de la falla de hace30s.
   // La primera medida fresca arma la confirmacion; siguen siendo necesarias2.
-  if(tick-usados[i]>=espera && estados[i]!=GAS_NORMAL)hayPendiente[i]=false;
+  // 0.12.8: tambien con la linea NORMAL. Con FiO2 100 % el aire solo se usa en sondeos de un tick y la
+  // pendiente vieja (~1,0) diluia la nueva: a 1,2 bar la medida cruda era 0,60 y la filtrada 0,79.
+  if(tick-usados[i]>=espera)hayPendiente[i]=false;
   a.vaire=i==0;a.vo2=i==1;
 #if GASES_DIAGNOSTICO
  nuevoSondeo=1u<<i;

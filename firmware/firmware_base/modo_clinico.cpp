@@ -11,13 +11,22 @@ static AdquisicionSensores<SensoresUno> adquisicion(hardware);
 static PlanificadorClinico plan;
 static bool falloTiempo=false;
 static uint16_t errorTwiInformado=0;
+static bool bateriaBaja=false;
+static uint8_t segundosBateria=0;
 bool fallaPlanificadorClinico(){return falloTiempo;}
+// Una vez por segundo: E OTRO BAT_BAJA=1/0 cuando la tension cruza el umbral BATERIA_SEGUNDOS lecturas seguidas.
+static void vigilarBateria(uint32_t tick,uint32_t mv){
+  const bool cruza=bateriaBaja ? mv>=BATERIA_NORMAL_MV : mv<BATERIA_BAJA_MV;
+  segundosBateria=cruza ? segundosBateria+1 : 0;
+  if(segundosBateria<BATERIA_SEGUNDOS)return;
+  bateriaBaja=!bateriaBaja;segundosBateria=0;eventoClinico(tick,"BAT_BAJA",bateriaBaja ? 1:0);
+}
 static void detener(uint32_t tick){
   Actuadores segura{};segura.buzzer=1;buzzerBaseEquipo(true);aplicarActuadores(tick,segura);aplicarHardwareEquipo();
   if(!falloTiempo){falloTiempo=true;eventoClinico(tick,"TICK_10MS",1);}
 }
 void iniciarModoClinico(){
-  pinMode(2,INPUT);falloTiempo=false;
+  pinMode(2,INPUT);falloTiempo=false;bateriaBaja=false;segundosBateria=0;
   adquisicion.iniciar();iniciarSesionClinica();plan.iniciar(micros());
 }
 void atenderModoClinico(){
@@ -32,6 +41,9 @@ void atenderModoClinico(){
   if(hardware.errorDp()!=errorTwiInformado){
     errorTwiInformado=hardware.errorDp();eventoClinico(tick,"TWI_ERR",errorTwiInformado);
   }
-  if(tick%100==0)eventoClinico(tick,"VBAT_MV",((uint32_t)bateria*20150u+511)/1023);
+  if(tick%100==0){
+    const uint32_t mv=((uint32_t)bateria*20150u+511)/1023;
+    eventoClinico(tick,"VBAT_MV",mv);vigilarBateria(tick,mv);
+  }
 }
 #endif
