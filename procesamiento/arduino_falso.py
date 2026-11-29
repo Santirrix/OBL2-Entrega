@@ -9,6 +9,10 @@ Como el firmware (protocolo-procesamiento-v3.txt), manda las T, R, L, E y P dent
     python arduino_falso.py --corrida RUTA       # otro JSONL: archivo local o rama:ruta de git
     python arduino_falso.py --velocidad 5        # 5 veces más rápido que el tiempo real
     python arduino_falso.py --interruptor-abierto-en 20   # a los 20 s abren el interruptor (apagado suave)
+
+En el puerto siguiente (7001) escucha al "banco": una línea ABRIR abre el interruptor (como la mano del operador)
+y ENCENDER vuelve a encender el control después de un corte. Lo usa la interfaz en la PC para simular Detener e
+Iniciar; el Uno real no tiene nada de esto.
 """
 
 import argparse
@@ -16,6 +20,7 @@ import json
 import select
 import socket
 import subprocess
+import threading
 import time
 from collections.abc import Iterable
 from pathlib import Path
@@ -41,6 +46,7 @@ CORRIDA = str(
     / "banco_2026-11-20_102450_sano.jsonl"
 )
 PUERTO = 7000
+BANCO = 1  # el banco (ABRIR / ENCENDER) escucha en el puerto del enlace + 1
 TICK_S = 0.010
 TICKS_ENTRE_S = 50  # un S cada 500 ms
 # Lo que el firmware reenvía a la RPi (transmitirDatosProcesamiento): ni las A del banco ni la H.
@@ -154,15 +160,18 @@ def servir(
     de_la_rpi: list[tuple[str, dict[str, object]]] | None = None,
     interruptor_en: float | None = None,
     ventilando: bool = True,
-) -> None:
+    abrir: threading.Event | None = None,
+) -> bool:
     """Espera una conexión y manda la corrida respetando los ticks, con un S cada 500 ms.
 
     Lo que contesta la RPi se agrega a de_la_rpi, si se pasa. Con repetir, al terminar la corrida vuelve a
     empezar (como si el control se reiniciara: tick 0, P y REINICIO). Con interruptor_en, a esos segundos de la
-    corrida abren el interruptor; cuando una Q libera la alimentación, manda un último S y corta el enlace.
+    corrida abren el interruptor; abrir hace lo mismo cuando se activa (lo pide el banco). Cuando una Q libera
+    la alimentación, manda un último S y corta el enlace. True si terminó así, por el corte.
     """
     cliente, _ = servidor.accept()
     control, lector = Control(), Decodificador(largos=DE_LA_RPI)
+    cortada = False
 
     def cortar() -> None:
         """Corta después del último S, sin que se pierda: pyserial descarta lo que leyó en una lectura que termina
@@ -178,6 +187,7 @@ def servir(
 
     def esperar(hasta: float) -> None:
         """Espera hasta ese instante leyendo lo que mande la RPi. ConnectionError si se desconectó."""
+        nonlocal cortada
         while True:
             falta = hasta - time.monotonic()
             if select.select([cliente], [], [], max(falta, 0))[0]:
@@ -190,6 +200,7 @@ def servir(
                     if tipo == "B":
                         control.latido(campos, time.monotonic())
                     elif tipo in ("F", "Q") and control.confirmar(tipo, campos):
+                        cortada = True
                         cliente.sendall(control.snapshot())
                         cortar()
                         raise ConnectionError("el control cortó la alimentación")
@@ -207,8 +218,9 @@ def servir(
                 for k, tipo, campos in corrida:
                     while control.parametros and proximo_s <= k:
                         esperar(t0 + (proximo_s - k0) * TICK_S / velocidad)
-                        abrir = interruptor_en is not None and (proximo_s - k0) * TICK_S >= interruptor_en
-                        if abrir and not control.equipo & APAGADO_SOLICITADO:
+                        a_tiempo = interruptor_en is not None and (proximo_s - k0) * TICK_S >= interruptor_en
+                        pedido = a_tiempo or (abrir is not None and abrir.is_set())
+                        if pedido and not control.equipo & APAGADO_SOLICITADO:
                             control.abrir_interruptor(ventilando)
                         cliente.sendall(control.snapshot())
                         proximo_s += TICKS_ENTRE_S
@@ -219,8 +231,54 @@ def servir(
                     break
             while True:  # como un Uno real, no corta el enlace al terminar: espera a que la interfaz se desconecte
                 esperar(time.monotonic() + 1)
-        except OSError:  # la interfaz se desconectó
-            return
+        except OSError:  # la interfaz se desconectó o el control cortó la alimentación
+            return cortada
+
+
+class Banco:
+    """Lo que el operador le hace al equipo, pedido por la interfaz en la PC: abrir el interruptor y encender."""
+
+    def __init__(self) -> None:
+        self.abrir = threading.Event()
+        self.encendido = threading.Event()
+        self.encendido.set()
+
+    def orden(self, orden: str) -> bytes:
+        """ABRIR solo vale con el control encendido; ENCENDER, siempre. Devuelve la respuesta: OK o NO."""
+        if orden == "ABRIR" and self.encendido.is_set():
+            self.abrir.set()
+        elif orden == "ENCENDER":
+            self.encendido.set()
+        else:
+            return b"NO\n"
+        return b"OK\n"
+
+    def atender(self, servidor: socket.socket) -> None:
+        """Una línea por conexión (ABRIR o ENCENDER); contesta OK o NO. Corre en un hilo aparte."""
+        while True:
+            try:
+                cliente, _ = servidor.accept()
+            except OSError:  # cerraron el servidor del banco
+                return
+            with cliente:
+                cliente.settimeout(1)
+                try:
+                    orden = cliente.recv(64).decode("ascii", "replace").strip()
+                    cliente.sendall(self.orden(orden))
+                except OSError:
+                    pass
+
+
+def esperar_encendido(servidor: socket.socket, banco: Banco) -> None:
+    """Apagado (cortó la alimentación): no hay control que conteste, así que cierra cada conexión de la interfaz."""
+    servidor.settimeout(0.2)
+    while not banco.encendido.is_set():
+        try:
+            cliente, _ = servidor.accept()
+            cliente.close()
+        except TimeoutError:
+            pass
+    servidor.settimeout(None)
 
 
 if __name__ == "__main__":
@@ -235,15 +293,24 @@ if __name__ == "__main__":
 
     tramas = tramas_de_corrida(leer_corrida(args.corrida))
     duracion = (tramas[-1][0] - tramas[0][0]) * TICK_S / args.velocidad
+    banco = Banco()
+    servidor_banco = socket.create_server(("127.0.0.1", args.puerto + BANCO))
+    threading.Thread(target=banco.atender, args=(servidor_banco,), daemon=True).start()
     with socket.create_server(("127.0.0.1", args.puerto)) as servidor:
         repite = "una vez" if args.una_vez else "en bucle"
         print(f"Arduino falso en socket://127.0.0.1:{args.puerto}: {len(tramas)} tramas, {duracion:.0f} s, {repite}")
+        print(f"Banco (ABRIR / ENCENDER) en 127.0.0.1:{args.puerto + BANCO}")
         while True:  # como un Uno real: si la interfaz se desconecta, la vuelve a esperar (Ctrl+C para terminar)
-            servir(
+            esperar_encendido(servidor, banco)
+            banco.abrir.clear()
+            cortada = servir(
                 tramas,
                 servidor,
                 args.velocidad,
                 repetir=not args.una_vez,
                 interruptor_en=args.interruptor_abierto_en,
                 ventilando=not args.sin_ventilar,
+                abrir=banco.abrir,
             )
+            if cortada:  # cortó la alimentación: queda apagado hasta que el banco lo vuelva a encender
+                banco.encendido.clear()

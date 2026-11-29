@@ -11,12 +11,13 @@ from pathlib import Path
 import pytest
 from PySide6.QtCore import QCoreApplication, QEvent, QTimer
 from PySide6.QtGui import QFont, QFontDatabase
-from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
+from PySide6.QtWidgets import QApplication, QComboBox, QMessageBox, QSpinBox, QWidget
 
 from alarmas import S_PARA_CORREGIR, SILENCIO_S
-from arduino_falso import CORRIDA, leer_corrida, servir, tramas_de_corrida
+import interfaz
+from arduino_falso import CORRIDA, Banco, leer_corrida, servir, tramas_de_corrida
 from enlace import ACEPTADO, DESCONOCIDO, NO_ENVIADO, RECHAZADO, Apagado, Resultado
-from interfaz import ESTILO, DialogoParametro, Lector, Ventana
+from interfaz import ESTILO, DialogoPaciente, DialogoParametro, Lector, Ventana, texto_paciente
 from protocolo import armar, parsear
 from registro import Registro
 from uart3 import ALARMAS, APAGADO_SOLICITADO, ESPERA_FIN, Decodificador, armar_estado, armar_latido
@@ -210,16 +211,73 @@ def test_dialogo_no_deja_pasar_el_maximo(app: QApplication) -> None:
     destruir(d)
 
 
-def test_dialogo_vt_sugerido(app: QApplication) -> None:
-    d = DialogoParametro("vt_ml", 400)
-    d.talla.setValue(160)
-    d.sexo.setCurrentText("mujer")
-    assert "Peso predicho 52,4 kg" in d.sugerencia.text()
-    d._usar_sugerido()
-    assert d.valor == 310
+def test_dialogo_vt_sugerido_sale_del_paciente(app: QApplication) -> None:
+    d = DialogoParametro("vt_ml", 400, paciente=(160, "mujer"))
+    assert not d.findChildren(QSpinBox) and not d.findChildren(QComboBox)  # talla y sexo, solo en Paciente
+    assert d.sugerencia.text() == "Sugerido: 310 mL (6 mL/kg × 52,4 kg)"
+    d.usar.click()  # un toque: el valor del diálogo pasa a ser el sugerido (todavía no se manda nada)
+    assert d.valor == 310 and d.etiqueta.text() == "310 mL"
     d.accept()
     assert d.extra["vt_sugerido_ml"] == 310 and d.extra["peso_predicho_kg"] == 52.4
     destruir(d)
+
+
+def test_dialogo_vt_sin_paciente_no_sugiere(app: QApplication) -> None:
+    d = DialogoParametro("vt_ml", 400)
+    assert d.sugerencia.text() == "Cargá el paciente para ver la sugerencia" and not d.usar.isEnabled()
+    d._usar_sugerido()
+    d.accept()
+    assert d.valor == 400 and d.extra == {}
+    destruir(d)
+
+
+def test_dialogo_paciente_calcula_en_vivo(app: QApplication) -> None:
+    d = DialogoPaciente(170, "hombre")
+    assert d.calculo.text() == "Peso predicho 66,0 kg · Vt sugerido 400 mL"
+    for _ in range(5):
+        d.mas.click()
+    d.botones_sexo["mujer"].click()
+    assert (d.talla, d.sexo) == (175, "mujer") and not d.botones_sexo["hombre"].isChecked()
+    assert d.calculo.text() == "Peso predicho 66,1 kg · Vt sugerido 400 mL"
+    assert texto_paciente(175, "hombre") == "175 cm · H · 70,6 kg"
+    d.talla = 101
+    d.menos.click()
+    d.menos.click()
+    assert d.talla == 100 and not d.menos.isEnabled()  # no baja de 100 cm
+    destruir(d)
+
+
+def test_paciente_queda_en_la_ventana_en_el_log_y_en_el_dialogo_del_vt(
+    ventana: Ventana, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def aceptar_paciente(d: DialogoPaciente) -> int:
+        d.mas.click()  # 170 -> 171 cm
+        d.botones_sexo["mujer"].click()
+        return 1
+
+    monkeypatch.setattr(DialogoPaciente, "exec", aceptar_paciente)
+    ventana.boton_paciente.click()
+    assert (ventana.talla, ventana.sexo) == (171, "mujer")
+    assert ventana.boton_paciente.text() == "Paciente\n171 cm · M · 62,4 kg"
+    filas = [f["detalle"] for f in log(ventana) if f["codigo"] == "DATOS_PACIENTE"]
+    assert filas == [{"talla_cm": 171, "sexo": "mujer", "peso_predicho_kg": 62.4}]
+    ventana.guardar_paciente(171, "mujer")  # sin cambios no se vuelve a registrar
+    assert len([f for f in log(ventana) if f["codigo"] == "DATOS_PACIENTE"]) == 1
+    vistos: list[tuple[int, str] | None] = []
+
+    def usar_sugerido(d: DialogoParametro) -> int:
+        vistos.append(d.paciente)
+        d.usar.click()
+        d.accept()
+        return 1
+
+    enviados: list[dict[str, int]] = []
+    ventana.enviar_cambio = enviados.append
+    ventana.recibir(*P)
+    monkeypatch.setattr(DialogoParametro, "exec", usar_sugerido)
+    ventana._cambiar("vt_ml")
+    assert vistos == [(171, "mujer")] and enviados[-1]["vt_ml"] == 370
+    assert ventana.pendiente["vt_sugerido_ml"] == 370 and ventana.pendiente["talla_cm"] == 171
 
 
 def test_plim_mayor_a_35_pide_confirmacion(ventana: Ventana, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -648,6 +706,127 @@ def test_iniciar_y_detener_sin_espera_explican_y_no_mandan_nada(
     assert "al encender" in avisos[0] and "interruptor" in avisos[1]
     assert ventana.apagado.al_recibir_s(s) == b""  # ni F ni Q
     assert "FIN_VENTILACION" not in [f["codigo"] for f in log(ventana)]
+
+
+def test_en_la_rpi_iniciar_y_detener_siguen_igual_y_no_buscan_el_banco(
+    ventana: Ventana, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Sin simulación (la RPi, aunque el puerto de la prueba sea socket://) los textos son AYUDA_* y nada más."""
+
+    def sin_banco(*_: object) -> bool:
+        raise AssertionError("en la RPi no se le habla al banco")
+
+    avisos: list[str] = []
+    monkeypatch.setattr(interfaz, "pedir_al_banco", sin_banco)
+    monkeypatch.setattr(QMessageBox, "information", lambda *a: avisos.append(a[2]))
+    monkeypatch.setattr(QMessageBox, "question", sin_banco)
+    assert not ventana.simulacion
+    ventana.boton_iniciar.click()
+    ventana.boton_detener.click()
+    assert avisos == [interfaz.AYUDA_INICIAR, interfaz.AYUDA_DETENER]
+
+
+def test_es_simulacion_fuera_de_la_rpi_o_con_socket(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(interfaz, "en_raspberry", lambda: True)
+    assert not interfaz.es_simulacion("/dev/serial0") and interfaz.es_simulacion("socket://127.0.0.1:7000")
+    monkeypatch.setattr(interfaz, "en_raspberry", lambda: False)
+    assert interfaz.es_simulacion("COM3")
+
+
+def test_detener_simulado_sin_banco_registra_el_fin_y_avisa_que_sigue_ventilando(
+    ventana: Ventana, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Con el firmware real en la PC no hay interruptor que abrir: la F queda pedida, pero no sale sin el bit 4."""
+    preguntas, avisos = [], []
+    monkeypatch.setattr(interfaz, "pedir_al_banco", lambda *_: False)
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: preguntas.append(a[2]) or QMessageBox.StandardButton.Yes)
+    monkeypatch.setattr(QMessageBox, "information", lambda *a: avisos.append(a[2]))
+    ventana.simulacion = True
+    _, s = snapshot()
+    ventana.recibir("S", s)
+    ventana.boton_detener.click()
+    assert preguntas == [interfaz.SIMULA_DETENER_SIN_BANCO] and "detiene el respirador" in preguntas[0]
+    assert avisos == [interfaz.SIMULA_SIGUE_VENTILANDO] and "sigue ventilando" in avisos[0]
+    assert "FIN_VENTILACION" in [f["codigo"] for f in log(ventana)]
+    _, espera = snapshot(id_=2, equipo=APAGADO_SOLICITADO | ESPERA_FIN)
+    assert ventana.apagado.al_recibir_s(espera) == armar_latido("F", espera)  # pedida por el mismo camino
+    assert ventana.apagado.al_recibir_s(s) == b""  # pero el control no la pidió: no sale
+
+
+def test_detener_simulado_con_banco_abre_el_interruptor_y_confirma_cuando_el_control_pide_el_fin(
+    ventana: Ventana, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ordenes, preguntas = [], []
+    monkeypatch.setattr(interfaz, "pedir_al_banco", lambda _p, orden: ordenes.append(orden) or True)
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: preguntas.append(a[2]) or QMessageBox.StandardButton.Yes)
+    ventana.simulacion = True
+    ventana.recibir(*snapshot())
+    ventana.boton_detener.click()
+    assert ordenes == ["", "ABRIR"] and preguntas == [interfaz.SIMULA_DETENER]
+    assert "como si abrieras el interruptor" in preguntas[0]
+    assert "FIN_VENTILACION" not in [f["codigo"] for f in log(ventana)]  # todavía no lo pidió el control
+    _, s = snapshot(id_=2, equipo=APAGADO_SOLICITADO | ESPERA_FIN)
+    ventana.recibir("S", s)
+    assert len(preguntas) == 1  # ya lo confirmó al tocar Detener
+    assert ventana.apagado.al_recibir_s(s) == armar_latido("F", s)
+    assert "FIN_VENTILACION" in [f["codigo"] for f in log(ventana)] and not ventana.boton_detener.isEnabled()
+
+
+def test_iniciar_simulado_informa_y_con_el_control_apagado_ofrece_encenderlo(
+    ventana: Ventana, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ordenes, avisos, preguntas = [], [], []
+    monkeypatch.setattr(interfaz, "pedir_al_banco", lambda _p, orden: ordenes.append(orden) or True)
+    monkeypatch.setattr(QMessageBox, "information", lambda *a: avisos.append(a[2]))
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: preguntas.append(a[2]) or QMessageBox.StandardButton.Yes)
+    ventana.simulacion = True
+    ventana.boton_iniciar.click()  # ventilando: solo informa
+    assert avisos == [interfaz.SIMULA_INICIAR] and "ya está ventilando" in avisos[0] and ordenes == []
+    ventana.recibir(*snapshot(equipo=APAGADO_SOLICITADO))  # el control simulado se está apagando
+    ventana.boton_iniciar.click()
+    assert preguntas == [interfaz.SIMULA_ENCENDER] and ordenes == ["", "ENCENDER"]
+
+
+def test_pedir_al_banco_habla_con_el_banco_del_arduino_falso() -> None:
+    banco = Banco()
+    with socket.create_server(("127.0.0.1", 0)) as servidor:
+        threading.Thread(target=banco.atender, args=(servidor,), daemon=True).start()
+        puerto = f"socket://127.0.0.1:{servidor.getsockname()[1] - interfaz.BANCO}"  # el banco: enlace + 1
+        assert interfaz.pedir_al_banco(puerto, "") and not banco.abrir.is_set()
+        assert interfaz.pedir_al_banco(puerto, "ABRIR") and banco.abrir.is_set()
+        assert not interfaz.pedir_al_banco(puerto, "OTRA")
+    assert not interfaz.pedir_al_banco("/dev/serial0", "ABRIR")
+
+
+def test_de_punta_a_punta_detener_simulado_abre_el_interruptor_y_el_uno_corta(
+    ventana: Ventana, app: QApplication, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Arduino falso + banco: Detener -> interruptor abierto -> el control pide el fin -> F -> Q -> corte."""
+    banco = Banco()
+    monkeypatch.setattr(interfaz, "pedir_al_banco", lambda _p, orden: not orden or banco.orden(orden) == b"OK\n")
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.StandardButton.Yes)
+    t = trama("T", 0, 50, 100, 200, "I")[1]
+    corrida = [(0, *P), *((k, "T", {**t, "tick": k}) for k in range(4, 400, 4))]
+    with socket.create_server(("127.0.0.1", 0)) as servidor:
+        de_la_rpi: list[tuple[str, dict[str, object]]] = []
+        falso = threading.Thread(
+            target=servir, args=(corrida, servidor), kwargs={"de_la_rpi": de_la_rpi, "abrir": banco.abrir}, daemon=True
+        )
+        falso.start()
+        lector = Lector(f"socket://127.0.0.1:{servidor.getsockname()[1]}")
+        ventana.apagado, ventana.simulacion = lector.apagado, True
+        lector.trama.connect(ventana.recibir)
+        lector.iniciar()
+        QTimer.singleShot(700, ventana.boton_detener.click)
+        QTimer.singleShot(3000, app.quit)
+        app.exec()
+        assert lector.detener()
+        falso.join(timeout=3)
+    assert not falso.is_alive()  # el Uno cortó la alimentación
+    enviadas = [tipo for tipo, _ in de_la_rpi]
+    assert "F" in enviadas and "Q" in enviadas and enviadas.index("F") < enviadas.index("Q")
+    codigos = [f["codigo"] for f in log(ventana)]
+    assert "FIN_VENTILACION" in codigos and "APAGADO" in codigos and ventana.registro.cerrado
 
 
 def test_limites_de_alarma_con_los_parametros_aplicados_y_la_ultima_l(

@@ -1,7 +1,7 @@
 """Interfaz de la RPi: curvas, valores medidos, parámetros y alarmas (PDF de procesamiento).
 
 Distribución del enunciado: franja de alarmas arriba, valores medidos a la izquierda, curvas apiladas en el centro,
-comandos (iniciar, detener, silenciar y límites de alarma) a la derecha y parámetros en la fila de abajo.
+comandos (paciente, iniciar, detener, silenciar y límites de alarma) a la derecha y parámetros en la fila de abajo.
 
 Lo único que se configura es el puerto:
     python interfaz.py --puerto /dev/serial0                 # Uno real, en la RPi
@@ -12,6 +12,7 @@ Además guarda las curvas en CSV (curvas.py) y abre la API local de análisis en
 import argparse
 import math
 import os
+import socket
 import subprocess
 import sys
 import threading
@@ -20,13 +21,14 @@ from collections import deque
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pyqtgraph as pg
 import serial
 from PySide6.QtCore import QObject, Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QApplication,
-    QComboBox,
+    QButtonGroup,
     QDialog,
     QGridLayout,
     QHBoxLayout,
@@ -35,7 +37,6 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QSizePolicy,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
@@ -94,6 +95,34 @@ AYUDA_INICIAR = (
 AYUDA_DETENER = (
     "Para detener la ventilación, abrí el interruptor del equipo. El control sigue ventilando y pide la "
     "confirmación del fin: entonces este botón la envía."
+)
+# En la PC (simulación) los botones simulan la acción. El Arduino falso escucha al "banco" en el puerto del enlace + 1
+# (arduino_falso.Banco): ABRIR abre el interruptor y ENCENDER vuelve a encender el control después del corte.
+BANCO = 1
+SIMULA_INICIAR = (
+    "Simulación en la PC. En el equipo real, el respirador empieza a ventilar al encenderlo, con la última "
+    "configuración válida: no hay una orden de inicio desde la pantalla. En la simulación, el control ya está "
+    "ventilando desde que arrancó el banco o el firmware."
+)
+SIMULA_ENCENDER = (
+    SIMULA_INICIAR + "\n\nEl control simulado se apagó con Detener. ¿Lo volvés a encender, como si cerraras el "
+    "interruptor y prendieras el equipo?"
+)
+SIMULA_DETENER = (
+    "Simulación en la PC. En el equipo real, esto detiene el respirador: el paciente deja de ser ventilado y el "
+    "equipo no vuelve a ventilar hasta que se reinicie. Acá se simula como si abrieras el interruptor: el control "
+    "pide la confirmación del fin, la pantalla la manda (la F), el control deja de ventilar y corta la "
+    "alimentación. ¿Simulás el fin de la ventilación?"
+)
+SIMULA_DETENER_SIN_BANCO = (
+    "Simulación en la PC. En el equipo real, esto detiene el respirador: abrís el interruptor, el control pide la "
+    "confirmación del fin y este botón la manda (la F). Acá no se puede abrir el interruptor del control simulado: "
+    "el fin queda en el registro y la F queda pedida, pero el enlace solo la manda cuando el control la pide y el "
+    "firmware ignora una F fuera de esa espera, así que el control simulado sigue ventilando. ¿Registrás el fin igual?"
+)
+SIMULA_SIGUE_VENTILANDO = (
+    "Fin registrado. El control simulado sigue ventilando porque nadie abrió el interruptor: la F no sale hasta que "
+    "el control pida la confirmación del fin."
 )
 
 # Paleta por roles. Fondo oscuro: encandila menos en una sala de internación.
@@ -190,12 +219,92 @@ class Lector(QObject):
             self._parar.wait(1)
 
 
+TALLA_CM = (100, 250)  # el rango de la talla, igual en el diálogo del paciente y en el del Vt
+SEXO_CORTO = {"hombre": "H", "mujer": "M"}
+
+
+def texto_paciente(talla: int, sexo: str) -> str:
+    """La línea compacta del paciente, para el botón: «175 cm · H · 70,6 kg» (peso predicho)."""
+    return f"{talla} cm · {SEXO_CORTO[sexo]} · {fmt(peso_predicho_kg(talla, sexo), 1)} kg"
+
+
+class DialogoPaciente(QDialog):
+    """Talla y sexo del paciente, con botones grandes para el dedo. Muestra el peso predicho y el Vt sugerido.
+
+    No pide el peso real: la ventilación protectora usa el peso predicho por talla y sexo (PDF, sección 3).
+    """
+
+    def __init__(self, talla: int, sexo: str, padre: QWidget | None = None) -> None:
+        super().__init__(padre)
+        self.setWindowTitle("Paciente")
+        self.talla, self.sexo = talla, sexo
+        self.etiqueta = QLabel(alignment=Qt.AlignmentFlag.AlignCenter)
+        self.etiqueta.setObjectName("valor")
+        self.menos, self.mas = QPushButton("−"), QPushButton("+")
+        for boton, pasos in ((self.menos, -1), (self.mas, 1)):
+            boton.setMinimumSize(72, 72)
+            boton.setAutoRepeat(True)
+            boton.clicked.connect(lambda _=False, p=pasos: self._mover(p))
+        fila_talla = QHBoxLayout()
+        fila_talla.addWidget(self.menos)
+        fila_talla.addWidget(self.etiqueta, 1)
+        fila_talla.addWidget(self.mas)
+        self.botones_sexo: dict[str, QPushButton] = {}
+        grupo = QButtonGroup(self)  # exclusivo: uno de los dos queda marcado
+        fila_sexo = QHBoxLayout()
+        for valor in SEXO_CORTO:
+            boton = QPushButton(valor.capitalize(), checkable=True, checked=valor == sexo)
+            boton.setMinimumHeight(72)
+            boton.setStyleSheet(f"QPushButton:checked {{ border: 2px solid {RESALTE}; color: {RESALTE}; }}")
+            boton.toggled.connect(lambda marcado, v=valor: marcado and self._elegir(v))
+            grupo.addButton(boton)
+            fila_sexo.addWidget(boton)
+            self.botones_sexo[valor] = boton
+        self.calculo = QLabel(alignment=Qt.AlignmentFlag.AlignCenter)
+        cancelar, aceptar = QPushButton("Cancelar"), QPushButton("Aceptar")
+        cancelar.clicked.connect(self.reject)
+        aceptar.clicked.connect(self.accept)
+        acciones = QHBoxLayout()
+        acciones.addWidget(cancelar)
+        acciones.addWidget(aceptar)
+        layout = QVBoxLayout(self)
+        titulo = QLabel("Talla")
+        titulo.setObjectName("nombre")
+        layout.addWidget(titulo)
+        layout.addLayout(fila_talla)
+        titulo = QLabel("Sexo")
+        titulo.setObjectName("nombre")
+        layout.addWidget(titulo)
+        layout.addLayout(fila_sexo)
+        layout.addWidget(self.calculo)
+        layout.addLayout(acciones)
+        self._mover(0)
+
+    def _mover(self, pasos: int) -> None:
+        self.talla = min(max(self.talla + pasos, TALLA_CM[0]), TALLA_CM[1])
+        self.etiqueta.setText(f"{self.talla} cm")
+        self.menos.setEnabled(self.talla > TALLA_CM[0])
+        self.mas.setEnabled(self.talla < TALLA_CM[1])
+        self._calcular()
+
+    def _elegir(self, sexo: str) -> None:
+        self.sexo = sexo
+        self._calcular()
+
+    def _calcular(self) -> None:
+        peso = fmt(peso_predicho_kg(self.talla, self.sexo), 1)
+        self.calculo.setText(f"Peso predicho {peso} kg · Vt sugerido {vt_sugerido_ml(self.talla, self.sexo)} mL")
+
+
 class DialogoParametro(QDialog):
     """Cambia un parámetro con − y +: solo deja elegir valores en rango y en paso (PDF, sección 1)."""
 
-    def __init__(self, campo: str, valor: int, padre: QWidget | None = None) -> None:
+    def __init__(
+        self, campo: str, valor: int, padre: QWidget | None = None, paciente: tuple[int, str] | None = None
+    ) -> None:
+        """paciente: (talla, sexo) cargados con el botón Paciente, o None. El Vt sugerido sale de ahí."""
         super().__init__(padre)
-        self.campo, self.valor = campo, valor
+        self.campo, self.valor, self.paciente = campo, valor, paciente
         self.extra: dict[str, object] = {}  # datos del Vt sugerido para el log, si se usó
         self.setWindowTitle(f"Cambiar {NOMBRE_PARAMETRO[campo]}")
         self.etiqueta = QLabel(alignment=Qt.AlignmentFlag.AlignCenter)
@@ -218,40 +327,30 @@ class DialogoParametro(QDialog):
         layout = QVBoxLayout(self)
         layout.addLayout(fila)
         if campo == "vt_ml":
-            layout.addLayout(self._vt_sugerido())
+            self._vt_sugerido(layout)
         layout.addLayout(acciones)
         self._mover(0)
 
-    def _vt_sugerido(self) -> QVBoxLayout:
-        """PDF, sección 3: talla y sexo -> peso predicho -> Vt sugerido. El operador lo usa o no."""
-        self.talla = QSpinBox(suffix=" cm", minimum=100, maximum=250, value=170)
-        self.sexo = QComboBox()
-        self.sexo.addItems(["hombre", "mujer"])
-        self.sugerencia = QLabel()
-        self.sugerencia.setObjectName("nombre")
-        usar = QPushButton("Usar el Vt sugerido")
-        usar.clicked.connect(self._usar_sugerido)
-        self.talla.valueChanged.connect(self._sugerir)
-        self.sexo.currentTextChanged.connect(self._sugerir)
-        datos = QHBoxLayout()
-        datos.addWidget(QLabel("Talla"))
-        datos.addWidget(self.talla)
-        datos.addWidget(QLabel("Sexo"))
-        datos.addWidget(self.sexo)
-        caja = QVBoxLayout()
-        caja.addLayout(datos)
-        caja.addWidget(self.sugerencia)
-        caja.addWidget(usar)
-        self._sugerir()
-        return caja
-
-    def _sugerir(self) -> None:
-        talla, sexo = self.talla.value(), self.sexo.currentText()
-        peso = fmt(peso_predicho_kg(talla, sexo), 1)
-        self.sugerencia.setText(f"Peso predicho {peso} kg → Vt sugerido {vt_sugerido_ml(talla, sexo)} mL (6 mL/kg)")
+    def _vt_sugerido(self, layout: QVBoxLayout) -> None:
+        """PDF, sección 3: talla y sexo del paciente -> peso predicho -> Vt sugerido. El operador lo usa o no."""
+        self.sugerencia = QLabel(alignment=Qt.AlignmentFlag.AlignCenter)
+        self.usar = QPushButton("Usar sugerido")
+        self.usar.setMinimumHeight(72)
+        self.usar.clicked.connect(self._usar_sugerido)
+        if self.paciente is None:
+            self.sugerencia.setText("Cargá el paciente para ver la sugerencia")
+            self.usar.setEnabled(False)
+        else:
+            talla, sexo = self.paciente
+            peso = fmt(peso_predicho_kg(talla, sexo), 1)
+            self.sugerencia.setText(f"Sugerido: {vt_sugerido_ml(talla, sexo)} mL (6 mL/kg × {peso} kg)")
+        layout.addWidget(self.sugerencia)
+        layout.addWidget(self.usar)
 
     def _usar_sugerido(self) -> None:
-        self.valor = vt_sugerido_ml(self.talla.value(), self.sexo.currentText())
+        if self.paciente is None:
+            return
+        self.valor = vt_sugerido_ml(*self.paciente)
         self.extra = {"usado": True}
         self._mover(0)
 
@@ -263,8 +362,8 @@ class DialogoParametro(QDialog):
         self.mas.setEnabled(self.valor < maximo)
 
     def accept(self) -> None:
-        if self.extra:
-            self.extra = detalle_vt(self.talla.value(), self.sexo.currentText(), self.valor)
+        if self.extra and self.paciente is not None:
+            self.extra = detalle_vt(*self.paciente, self.valor)
         super().accept()
 
 
@@ -283,12 +382,14 @@ class Ventana(QMainWindow):
         apagar_sistema: Callable[[], None] = lambda: None,
         curvas: RegistroCurvas | None = None,
         analisis: EstadoAnalisis | None = None,
+        simulacion: bool = False,
     ) -> None:
         """enviar_cambio: Lector.pedir_cambio; el resultado vuelve por resultado_cambio(). apagado: Lector.apagado.
 
         apagar_sistema apaga la RPi si el control no corta la alimentación. Por defecto no hace nada (las pruebas
         nunca apagan la máquina): main() pasa apagar_sistema_operativo. curvas guarda las T y R en CSV y analisis
-        es lo que ve la API de análisis; los dos son opcionales (main() los crea).
+        es lo que ve la API de análisis; los dos son opcionales (main() los crea). simulacion: corre en la PC
+        (es_simulacion), y entonces Iniciar y Detener simulan la acción en vez de solo explicarla.
         """
         super().__init__()
         self.registro, self.sonido, self.puerto, self.hay_sonido = registro, sonido, puerto, hay_sonido
@@ -297,6 +398,10 @@ class Ventana(QMainWindow):
         self.texto_sugerencia, self.sugerencia_hasta = "", 0.0
         self.fin_confirmado = False  # el operador confirmó el fin de la ventilación (la F)
         self.esperando_fin = False  # el control espera esa confirmación (bits 3 y 4 del S)
+        self.simulacion = simulacion
+        self.fin_simulado = False  # simulación: el operador ya confirmó el fin y el banco abrió el interruptor
+        self.talla, self.sexo = 170, "hombre"  # del paciente: solo los carga el botón Paciente; de ahí sale el Vt
+        self.paciente_cargado = False  # sugerido. Hasta cargarlo, el diálogo del Vt no sugiere nada
         self.enviar_cambio = enviar_cambio
         self.apagado, self.apagar_sistema = apagado, apagar_sistema
         self.apagando = False  # el control pidió apagar (bit 3 del estado del equipo)
@@ -394,6 +499,8 @@ class Ventana(QMainWindow):
         self.columna_valores.setLayout(grilla)
 
         # Derecha: los comandos de acción.
+        self.boton_paciente = QPushButton("Paciente")
+        self.boton_paciente.clicked.connect(self._paciente)
         self.boton_iniciar = QPushButton("Iniciar")
         self.boton_iniciar.clicked.connect(self._iniciar)
         self.boton_detener = QPushButton("Detener")
@@ -405,7 +512,9 @@ class Ventana(QMainWindow):
         self.boton_limites.clicked.connect(self._lista_limites)
         comandos = QVBoxLayout()
         comandos.setContentsMargins(0, 0, 0, 0)
-        for boton in (self.boton_iniciar, self.boton_detener, self.boton_silencio, self.boton_limites):
+        for boton in (
+            self.boton_paciente, self.boton_iniciar, self.boton_detener, self.boton_silencio, self.boton_limites
+        ):
             comandos.addWidget(boton)
         comandos.addStretch(1)
         self.columna_comandos = QWidget()
@@ -550,6 +659,9 @@ class Ventana(QMainWindow):
             self._pintar_parametros()
         if equipo & ESPERA_FIN:
             self._pintar_detener(espera=True)
+            if self.fin_simulado and not self.fin_confirmado:  # ya lo confirmó al tocar Detener: sale la F
+                self.fin_simulado = False
+                self._mandar_fin()
             if not self.fin_confirmado:
                 self.texto_apagado.setText("Interruptor abierto ventilando: para apagar, tocá Detener y confirmá.")
             return
@@ -571,14 +683,43 @@ class Ventana(QMainWindow):
         self.boton_detener.setStyleSheet(f"border: 2px solid {RESALTE}; color: {RESALTE};" if espera else "")
 
     def _iniciar(self) -> None:
-        QMessageBox.information(self, "Iniciar", AYUDA_INICIAR)
+        if not self.simulacion:
+            QMessageBox.information(self, "Iniciar", AYUDA_INICIAR)
+            return
+        if not (self.apagando and pedir_al_banco(self.puerto, "")):  # solo se ofrece con el control simulado apagado
+            QMessageBox.information(self, "Iniciar (simulación)", SIMULA_INICIAR)
+            return
+        if QMessageBox.question(self, "Iniciar (simulación)", SIMULA_ENCENDER) == QMessageBox.StandardButton.Yes:
+            pedir_al_banco(self.puerto, "ENCENDER")  # el control vuelve a empezar: el S sin el bit 3 cancela el apagado
 
     def _detener(self) -> None:
         """Con el control esperando el fin (bits 3 y 4 del S), confirma y manda la F; si no, explica qué hacer."""
         if not self.esperando_fin:
+            if self.simulacion:
+                self._detener_simulado()
+                return
             QMessageBox.information(self, "Detener", AYUDA_DETENER)
             return
         self._confirmar_fin()
+
+    def _detener_simulado(self) -> None:
+        """En la PC: con el Arduino falso, el banco abre el interruptor y el fin se confirma recién cuando el control
+        lo pide (_seguir_apagado). Sin él (el firmware real en la PC tiene el interruptor fijo), solo se registra.
+        """
+        if self.fin_simulado or self.fin_confirmado:
+            return
+        hay_banco = pedir_al_banco(self.puerto, "")
+        pregunta = SIMULA_DETENER if hay_banco else SIMULA_DETENER_SIN_BANCO
+        if QMessageBox.question(self, "Detener (simulación)", pregunta) != QMessageBox.StandardButton.Yes:
+            return
+        if hay_banco and pedir_al_banco(self.puerto, "ABRIR"):
+            self.fin_simulado = True
+            self.texto_apagado.setText("Simulación: se abrió el interruptor, esperando que el control pida el fin…")
+            self.panel_apagado.show()
+            return
+        self.registro.escribir(self.ultimo_tick, "procesamiento", "usuario", "FIN_VENTILACION")
+        self.apagado.pedir_fin()  # el enlace la manda solo si el control la pide (bits 3 y 4 del S)
+        QMessageBox.information(self, "Detener (simulación)", SIMULA_SIGUE_VENTILANDO)
 
     def _confirmar_fin(self) -> None:
         pregunta = (
@@ -587,6 +728,9 @@ class Ventana(QMainWindow):
         )
         if QMessageBox.question(self, "Fin de la ventilación", pregunta) != QMessageBox.StandardButton.Yes:
             return
+        self._mandar_fin()
+
+    def _mandar_fin(self) -> None:
         self.registro.escribir(self.ultimo_tick, "procesamiento", "usuario", "FIN_VENTILACION")
         self.apagado.pedir_fin()
         self.fin_confirmado = True
@@ -662,7 +806,8 @@ class Ventana(QMainWindow):
             fallas = [n for b, n in enumerate(EQUIPO) if (self.equipo & ~BITS_APAGADO) >> b & 1]
             if fallas:
                 avisos.append("⚠ Equipo: " + ", ".join(fallas))
-        if not self.hay_sonido:  # que nunca pase desapercibido: las alarmas no van a sonar
+        # En la RPi, que nunca pase desapercibido: las alarmas no van a sonar. En la PC no hay buzzer por diseño.
+        if not self.hay_sonido and not self.simulacion:
             avisos.append("⚠ Sin sonido de alarma: no hay PWM (¿fuera de la RPi o falta el overlay?)")
         ahora = time.monotonic()
         if self.texto_sugerencia and ahora < self.sugerencia_hasta:
@@ -776,9 +921,24 @@ class Ventana(QMainWindow):
         self._pintar_alarmas()
 
     def _cambiar(self, campo: str) -> None:
-        dialogo = DialogoParametro(campo, self.parametros[campo], self)
+        paciente = (self.talla, self.sexo) if self.paciente_cargado else None
+        dialogo = DialogoParametro(campo, self.parametros[campo], self, paciente)
         if dialogo.exec() and dialogo.valor != self.parametros[campo]:
             self.solicitar_cambio({campo: dialogo.valor}, dialogo.extra)
+
+    def _paciente(self) -> None:
+        dialogo = DialogoPaciente(self.talla, self.sexo, self)
+        if dialogo.exec():
+            self.guardar_paciente(dialogo.talla, dialogo.sexo)
+
+    def guardar_paciente(self, talla: int, sexo: str) -> None:
+        """Guarda talla y sexo, los muestra en el botón Paciente y los registra (DATOS_PACIENTE) si cambiaron."""
+        if self.paciente_cargado and (talla, sexo) == (self.talla, self.sexo):
+            return
+        self.talla, self.sexo, self.paciente_cargado = talla, sexo, True
+        self.boton_paciente.setText(f"Paciente\n{texto_paciente(talla, sexo)}")
+        detalle = {"talla_cm": talla, "sexo": sexo, "peso_predicho_kg": round(peso_predicho_kg(talla, sexo), 1)}
+        self.registro.escribir(self.ultimo_tick, "procesamiento", "usuario", "DATOS_PACIENTE", detalle=detalle)
 
     def solicitar_cambio(self, nuevos: dict[str, int], extra: dict[str, object]) -> dict[str, object] | None:
         """Valida, pide la confirmación del Plím > 35 si hace falta y manda el cambio al control.
@@ -833,6 +993,34 @@ def apagar_sistema_operativo() -> None:
         subprocess.run(["systemctl", "poweroff"], check=False)
 
 
+def en_raspberry() -> bool:
+    try:
+        return "Raspberry Pi" in Path("/proc/device-tree/model").read_text(encoding="ascii", errors="ignore")
+    except OSError:
+        return False
+
+
+def es_simulacion(puerto: str) -> bool:
+    """Simulación: fuera de la RPi, o con el Arduino falso o el firmware en la PC (socket://)."""
+    return puerto.startswith("socket://") or not en_raspberry()
+
+
+def pedir_al_banco(puerto: str, orden: str) -> bool:
+    """Le manda una orden (ABRIR o ENCENDER) al banco del Arduino falso, en el puerto del enlace + 1. True si contestó
+    OK. Con la orden vacía solo prueba si el banco está. Siempre False si el puerto no es socket://."""
+    if not puerto.startswith("socket://"):
+        return False
+    try:
+        url = urlsplit(puerto)
+        with socket.create_connection((url.hostname, url.port + BANCO), timeout=0.5) as banco:
+            if not orden:
+                return True
+            banco.sendall(f"{orden}\n".encode())
+            return banco.recv(16).startswith(b"OK")
+    except (OSError, TypeError, ValueError):  # sin banco, o un puerto sin host o sin número
+        return False
+
+
 def silencio(_encendido: bool) -> None:
     """Salida de sonido fuera de la RPi (o sin el overlay de PWM)."""
 
@@ -854,6 +1042,7 @@ def main() -> None:
         salida, hay_sonido = PwmSysfs(), True
     except OSError:
         salida, hay_sonido = silencio, False
+    simulacion = es_simulacion(args.puerto)
     lector = Lector(args.puerto)
     registro = Registro(args.registros, args.usuario)
     curvas = RegistroCurvas(args.registros, registro.ruta.stem.removeprefix("log_procesamiento_"))
@@ -865,9 +1054,10 @@ def main() -> None:
         hay_sonido,
         enviar_cambio=lector.pedir_cambio,
         apagado=lector.apagado,
-        apagar_sistema=apagar_sistema_operativo,
+        apagar_sistema=(lambda: None) if simulacion else apagar_sistema_operativo,  # en la PC no se apaga la PC
         curvas=curvas,
         analisis=analisis,
+        simulacion=simulacion,
     )
     servidor = None
     if not args.sin_api:

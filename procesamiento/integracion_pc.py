@@ -227,7 +227,7 @@ def gui(a: argparse.Namespace) -> int:
     curvas = RegistroCurvas(a.registros, registro.ruta.stem.removeprefix("log_procesamiento_"))
     ventana = interfaz.Ventana(
         registro, Sonido(interfaz.silencio), puerto, False, enviar_cambio=lector.pedir_cambio,
-        apagado=lector.apagado, apagar_sistema=lambda: None, curvas=curvas, analisis=None,
+        apagado=lector.apagado, apagar_sistema=lambda: None, curvas=curvas, analisis=None, simulacion=True,
     )  # fmt: skip
     ventana.resize(800, 480)
     lector.trama.connect(ventana.recibir)
@@ -273,6 +273,25 @@ def gui(a: argparse.Namespace) -> int:
         QTimer.singleShot(300, en_dialogo)
         ventana._cambiar("plim_x10")
 
+    def cargar_paciente(talla: int, sexo: str) -> None:
+        """Opens the real Paciente dialog, steps the height with its + / − buttons, picks the sex and accepts."""
+
+        def en_dialogo() -> None:
+            dialogo = QApplication.activeModalWidget()
+            boton = dialogo.mas if talla > dialogo.talla else dialogo.menos
+            for _ in range(200):
+                if dialogo.talla == talla:
+                    break
+                boton.click()
+            dialogo.botones_sexo[sexo].click()
+            dialogo.grab().save(str(capturas / "paciente_dialogo.png"))
+            anotar(f"paciente: {dialogo.talla} cm, {dialogo.sexo}; {dialogo.calculo.text()!r}; se toca Aceptar")
+            dialogo.accept()
+
+        anotar("paciente: se toca el boton Paciente")
+        QTimer.singleShot(300, en_dialogo)
+        ventana._paciente()
+
     def captura(nombre: str) -> None:
         # --ocultar-aviso-pwm: the PC has no RPi PWM, so its warning line is left out of the screenshot only
         texto, visible = ventana.aviso.text(), ventana.aviso.isVisible()
@@ -288,6 +307,7 @@ def gui(a: argparse.Namespace) -> int:
 
     if a.acciones == "plim":
         no, si = QMessageBox.StandardButton.No, QMessageBox.StandardButton.Yes
+        QTimer.singleShot(60_000, lambda: cargar_paciente(175, "hombre"))
         QTimer.singleShot(150_000, lambda: cambiar_plim(400, no, "plim40_cancelado"))
         QTimer.singleShot(170_000, lambda: cambiar_plim(400, si, "plim40_confirmado"))
         QTimer.singleShot(200_000, lambda: captura("pantalla_plim40"))
@@ -314,7 +334,7 @@ def main() -> int:
     ap.add_argument("--juego", default="prueba02")
     ap.add_argument("--semilla", type=int, default=3)
     ap.add_argument("--puerto", type=int, default=7010)
-    ap.add_argument("--acciones", default="ninguna", choices=("ninguna", "plim"))
+    ap.add_argument("--acciones", default="ninguna", choices=("ninguna", "plim"), help="plim: patient 175 cm at 60 s, then Plim changes")
     ap.add_argument("--ocultar-aviso-pwm", action="store_true", help="leave the no-PWM warning out of the screenshots")
     a = ap.parse_args()
     if a.gui:
