@@ -1,6 +1,13 @@
 import pytest
 
-from calculos import consumo_o2_lmin, detalle_vt, driving_pressure_cmh2o, peso_predicho_kg, vt_sugerido_ml
+from calculos import (
+    consumo_o2_lmin,
+    detalle_vt,
+    driving_pressure_cmh2o,
+    peso_predicho_kg,
+    volumen_minuto_lmin,
+    vt_sugerido_ml,
+)
 
 # Basada en una trama R real (firmware 0.9-control-aj4, corrida sano); vte_ml cambiado de 0 a 390.
 R = {
@@ -46,6 +53,13 @@ def test_detalle_vt() -> None:
 def test_driving_pressure() -> None:
     assert driving_pressure_cmh2o(R | {"pmeseta_x10": 250, "peep_x10": 50}) == 20.0
     assert driving_pressure_cmh2o(R | {"pmeseta_x10": None}) is None
+
+
+def test_volumen_minuto() -> None:
+    # 390 mL · 20 rpm = 7,8 L/min
+    assert volumen_minuto_lmin(R) == pytest.approx(7.8)
+    assert volumen_minuto_lmin(R | {"vte_ml": None}) is None
+    assert volumen_minuto_lmin(R | {"fr_x10": None}) is None
 
 
 def test_consumo_o2() -> None:

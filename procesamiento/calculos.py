@@ -35,6 +35,12 @@ def driving_pressure_cmh2o(r: dict[str, int | None]) -> float | None:
     return None if meseta is None or peep is None else (meseta - peep) / 10
 
 
+def volumen_minuto_lmin(r: dict[str, int | None]) -> float | None:
+    """Exhaled minute volume of an R frame, VTe·FR/1000, in L/min. None if a field is missing."""
+    vte, fr = r["vte_ml"], r["fr_x10"]
+    return None if vte is None or fr is None else vte * (fr / 10) / 1000
+
+
 def consumo_o2_lmin(r: dict[str, int | None]) -> float | None:
     """(Vt + 1,5·(Ppico − PEEP))·f·(FiO2 − 0,21)/0,79 con los valores de una trama R, en L/min."""
     campos = (r["vti_ml"], r["ppico_x10"], r["peep_x10"], r["fr_x10"], r["fio2_pct"])

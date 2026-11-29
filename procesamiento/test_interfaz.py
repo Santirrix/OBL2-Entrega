@@ -122,6 +122,38 @@ def test_valores_no_disponibles_se_muestran_con_guion(ventana: Ventana) -> None:
     assert ventana.valores["VTe"].text() == "—"
     assert ventana.valores["VTi"].text() == "397"  # los enteros, sin decimales
     assert ventana.valores["ΔP"].text() == "—"  # sin meseta no se calcula
+    assert ventana.valores["Vol. min."].text() == "—"  # sin VTe no se calcula
+
+
+def test_inicio_ventilacion_se_registra_una_vez_con_el_primer_s(ventana: Ventana) -> None:
+    ventana.recibir(*snapshot())
+    ventana.recibir(*snapshot(id_=2))
+    inicios = [f for f in log(ventana) if f["codigo"] == "INICIO_VENTILACION"]
+    assert len(inicios) == 1
+    assert (inicios[0]["origen"], inicios[0]["tipo"]) == ("control", "usuario")
+
+
+def test_sin_inicio_ventilacion_si_el_primer_s_llega_apagando(ventana: Ventana) -> None:
+    ventana.recibir(*snapshot(equipo=1 << 3))  # bit 3: apagado solicitado
+    assert "INICIO_VENTILACION" not in [f["codigo"] for f in log(ventana)]
+
+
+def test_bateria_baja_del_control_es_alarma_media(ventana: Ventana) -> None:
+    ventana.recibir(*trama("E", 600, "OTRO", "VBAT_MV=10240"))
+    ventana.recibir(*trama("E", 600, "OTRO", "BAT_BAJA=1"))
+    assert "Batería baja" in ventana.banner.text()
+    assert ventana.sonido.prioridades[-1] == "M"
+    alarma = next(f for f in log(ventana) if f["tipo"] == "alarma")
+    assert (alarma["codigo"], alarma["estado"], alarma["tick"]) == ("BAT_BAJA", "activa", 600)
+    assert alarma["detalle"]["valor"] == 10240
+    ventana.recibir(*trama("E", 1300, "OTRO", "BAT_BAJA=0"))
+    assert ventana.banner.text() == "Sin alarmas"
+    assert ventana.sonido.prioridades[-1] is None
+
+
+def test_volumen_minuto_en_pantalla(ventana: Ventana) -> None:
+    ventana.recibir(*trama("R", 400, 300, 250, 50, 400, 395, 200, 100))
+    assert ventana.valores["Vol. min."].text() == "7,9"  # 395 mL · 20 rpm
 
 
 def test_driving_pressure_alta_se_resalta(ventana: Ventana) -> None:

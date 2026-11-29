@@ -51,6 +51,7 @@ from calculos import (
     detalle_vt,
     driving_pressure_cmh2o,
     peso_predicho_kg,
+    volumen_minuto_lmin,
     vt_sugerido_ml,
 )
 from curvas import RegistroCurvas
@@ -80,6 +81,8 @@ AVISO_RECHAZO_TARDE = (
     "Siguen los parámetros que se ven en pantalla."
 )
 BATERIA = "VBAT_MV="  # el firmware clínico manda E OTRO "VBAT_MV=<mV>" cada 1 s
+BATERIA_BAJA = "BAT_BAJA="  # desde 0.12.8: E OTRO "BAT_BAJA=1/0", la alarma técnica que decide el control
+UMBRAL_BATERIA_MV = 11000  # BATERIA_BAJA_MV de configuracion.h, solo para el log
 VERSION_CLINICA = "CLINICO_10MS "  # el firmware clínico avisa su versión al arrancar: E OTRO "CLINICO_10MS 0.12.1-twi"
 SUGERENCIA_S = 120  # una sugerencia del módulo de análisis se ve 2 minutos (o hasta la siguiente)
 # El contrato UART3 v3 no tiene órdenes de inicio ni de parada: el control ventila desde que se enciende, y para
@@ -112,6 +115,7 @@ NOMBRE_ALARMA = {
     "GAS_FALLA": "Falla de gas",
     "ALIM_FALLA": "Falla de red eléctrica",
     "COM_FALLA": "Falla de comunicación",
+    "BAT_BAJA": "Batería baja",
 }
 NOMBRE_PARAMETRO = {"vt_ml": "Vt", "fr_x10": "FR", "ie_x10": "I:E", "peep_x10": "PEEP", "plim_x10": "Plím", "fio2_pct": "FiO2"}  # fmt: skip
 
@@ -307,6 +311,7 @@ class Ventana(QMainWindow):
         self.firmware = "—"
         self.evento = ""
         self.equipo = 0  # bits del estado del equipo del último S
+        self.ventilacion_iniciada = False  # INICIO_VENTILACION ya quedó en el registro
         self.bateria_mv: int | None = None
         self.x: deque[float] = deque(maxlen=VENTANA_S * 25)
         self.y = {clave: deque(maxlen=VENTANA_S * 25) for clave in CURVAS}
@@ -372,6 +377,7 @@ class Ventana(QMainWindow):
             "VTi": "VTi (mL)",
             "VTe": "VTe (mL)",
             "FR": "FR (rpm)",
+            "Vol. min.": "Vol. min. (L/min)",
             "FiO2": "FiO2 (%)",
             "ΔP": "ΔP (cmH2O)",
             "Consumo O2": "Cons. O2 (L/min)",
@@ -477,14 +483,30 @@ class Ventana(QMainWindow):
             if c["codigo"] == "OTRO" and texto.startswith(BATERIA) and texto.removeprefix(BATERIA).isdigit():
                 self.bateria_mv = int(texto.removeprefix(BATERIA))  # va aparte: cada 1 s taparía los eventos
                 return
+            if c["codigo"] == "OTRO" and texto in (BATERIA_BAJA + "1", BATERIA_BAJA + "0"):
+                self._bateria_baja(int(c["tick"]), texto.endswith("1"))
             self.evento = f"{c['codigo']}: {c['texto']} (tick {c['tick']})"
             if c["codigo"] == "OTRO" and str(c["texto"]).startswith(VERSION_CLINICA):
                 self.firmware = str(c["texto"]).removeprefix(VERSION_CLINICA)
                 if self.analisis is not None:
                     self.analisis.actualizar(firmware=self.firmware)
 
+    def _bateria_baja(self, tick: int, activa: bool) -> None:
+        """The controller's technical low-battery alarm, shown and logged like an L of medium priority."""
+        alarma = {"tick": tick, "codigo": "BAT_BAJA", "prioridad": "M", "estado": 1 if activa else 0,
+                  "valor": self.bateria_mv, "limite": UMBRAL_BATERIA_MV}  # fmt: skip
+        self.alarmas.procesar(alarma)
+        self.registro.alarma(alarma)
+        self.sonido.actualizar(prioridad_sonora(self.alarmas))
+        self._pintar_alarmas()
+
     def _estado_del_control(self, s: dict[str, object]) -> None:
         """Lo que el S cuenta además de los parámetros: las alarmas activas y el estado del equipo."""
+        if not self.ventilacion_iniciada and not int(s["equipo"]) & APAGADO_SOLICITADO:
+            # The controller ventilates from the moment the switch closes; the first S is when we learn it.
+            self.ventilacion_iniciada = True
+            detalle = {"motivo": "primer S del control ventilando (ventila desde que se cierra el interruptor)"}
+            self.registro.escribir(self.ultimo_tick, "control", "usuario", "INICIO_VENTILACION", detalle=detalle)
         corregidas = self.alarmas.con_mascara(int(s["alarmas"]))
         for codigo, estado in corregidas:
             detalle = {"codigo": codigo, "motivo": "la máscara del S no coincide con las tramas L recibidas"}
@@ -597,6 +619,7 @@ class Ventana(QMainWindow):
             "VTi": fmt(r["vti_ml"]),
             "VTe": fmt(r["vte_ml"]),
             "FR": fmt(x10(r["fr_x10"]), 1),
+            "Vol. min.": fmt(volumen_minuto_lmin(r), 1),
             "FiO2": fmt(r["fio2_pct"]),
             "ΔP": fmt(dp, 1),
             "Consumo O2": fmt(consumo, 1),
