@@ -50,12 +50,12 @@ La aplicación usa cuatro hilos. El hilo de la interfaz dibuja la pantalla y ati
 
 \subsection{Interfaz Gráfica}
 
-La pantalla, de 800$\times$480 píxeles y táctil, sigue la distribución que pide la consigna~\cite{consigna} (Figura~\ref{fig:interfaz}). Arriba está la franja de alarmas, que muestra la de mayor prioridad y cuántas más hay, junto al estado del enlace. A la izquierda se muestran los valores de la última respiración, y en el centro, las curvas de presión, flujo y volumen de los últimos 10~s, que cubren un ciclo completo a 6~rpm. A la derecha están los comandos, y abajo, los parámetros aplicados, que se tocan para cambiarlos.
+La pantalla, de 800$\times$480 píxeles y táctil, sigue la distribución que pide la consigna~\cite{consigna} (Figura~\ref{fig:interfaz}). Arriba está la franja de alarmas, que muestra la de mayor prioridad y cuántas más hay, junto al estado del enlace. A la izquierda se muestran los valores de la última respiración: presión pico, meseta, PEEP, volúmenes inspirado y espirado, frecuencia, volumen minuto, \FiO, presión de distensión y consumo de \Ot. El volumen minuto es el espirado por la frecuencia, $\dot V_E = \mathit{VT_e} \cdot f / 1000$ en L/min. En el centro están las curvas de presión, flujo y volumen de los últimos 10~s, que cubren un ciclo completo a 6~rpm. A la derecha están los comandos, y abajo, los parámetros aplicados, que se tocan para cambiarlos.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.9\linewidth]{interfaz_procesamiento.png}
-  \caption{Interfaz de procesamiento con datos reales: corrida del caso sano del firmware de la fase~4, reproducida por el control simulado.}
+  \caption{Interfaz de procesamiento durante la integración en PC con el \en{firmware} 0.12.8 y el banco (paciente sano, \Plim recién llevado a 40~\cmA con su confirmación). La captura se tomó en la PC; se ocultó el aviso de falta de PWM, que solo aparece fuera de la Raspberry Pi.}
   \label{fig:interfaz}
 \end{figure}
 
@@ -71,7 +71,7 @@ La pantalla, de 800$\times$480 píxeles y táctil, sigue la distribución que pi
 
 \subsection{Alarmas Sonoras}
 
-La pantalla no crea ni deduce alarmas: muestra las que envía el control, con el paso exacto de la trama L. Cada alarma se señala con color, forma (\cod{!!!}, \cod{!!} o \cod{!}, según la prioridad) y texto. Siguiendo IEC~60601-1-8~\cite{iec60601_1_8}, la prioridad alta se muestra en rojo titilando a 2~Hz, la media en amarillo a 0,5~Hz y la baja en cian fija. El parlante toca el patrón de la alarma vigente de mayor prioridad (Cuadro~\ref{tab:sonido}), con una onda cuadrada de 400~Hz generada por PWM en GPIO18. Esa frecuencia está dentro de los 150 a 1\,000~Hz que pide la norma, y sus armónicos impares dan cinco componentes entre 300 y 4\,000~Hz.
+La pantalla no crea ni deduce alarmas: muestra las que envía el control, con el paso exacto de la trama L. La batería baja llega en una trama E (\cod{BAT\_BAJA=1} o \cod{=0}, sección~\ref{sec:alarmas}) y la pantalla la trata como una alarma media más, con la última tensión recibida como valor. Cada alarma se señala con color, forma (\cod{!!!}, \cod{!!} o \cod{!}, según la prioridad) y texto. Siguiendo IEC~60601-1-8~\cite{iec60601_1_8}, la prioridad alta se muestra en rojo titilando a 2~Hz, la media en amarillo a 0,5~Hz y la baja en cian fija. El parlante toca el patrón de la alarma vigente de mayor prioridad (Cuadro~\ref{tab:sonido}), con una onda cuadrada de 400~Hz generada por PWM en GPIO18. Esa frecuencia está dentro de los 150 a 1\,000~Hz que pide la norma, y sus armónicos impares dan cinco componentes entre 300 y 4\,000~Hz.
 
 \begin{table}[H]
   \centering
@@ -88,7 +88,7 @@ La pantalla no crea ni deduce alarmas: muestra las que envía el control, con el
     Baja & 2 & 200~ms (125 a 250) y 200~ms (125 a 250) & Cada 20,6~s (más de 15~s) \\
     \hline
   \end{tabular}
-  \caption{Patrones de la alarma sonora. Entre paréntesis, los rangos de IEC~60601-1-8, que hay que confirmar con el texto de la norma.}
+  \caption{Patrones de la alarma sonora. Entre paréntesis, los rangos de IEC~60601-1-8, tomados de fuentes secundarias que resumen la norma; el grupo no tuvo acceso a su texto.}
   \label{tab:sonido}
 \end{table}
 
@@ -101,6 +101,7 @@ Si la Raspberry Pi se conecta con una alarma ya activa, su trama L se perdió. E
 Cada sesión genera un archivo JSON Lines con los campos que pide el manual del banco~\cite{manualbanco}: fecha, paso del control, origen (control o procesamiento), tipo (usuario, alarma o técnico), código, estado, detalle y usuario, este último solo en las acciones del operador. Cada línea se escribe y se fuerza al disco en el momento, para que el registro sobreviva a un corte de energía. Se registran:
 
 \begin{itemize}
+  \item el inicio de la ventilación (\cod{INICIO\_VENTILACION}), al llegar el primer estado del control. El control ventila desde que se cierra el interruptor y no tiene una orden de inicio, así que el primer estado es el primer momento en que la Raspberry Pi lo sabe;
   \item las alarmas, con el paso exacto de la trama L, y las recuperadas del estado del control;
   \item los cambios de parámetros confirmados por el control, con su detalle, incluida la confirmación del \Plim y los datos del \Vt sugerido, y los cambios no confirmados con su motivo;
   \item los eventos del control, los cambios del estado del equipo y las tramas descartadas por estar dañadas;
@@ -126,16 +127,27 @@ Estas líneas son de una corrida contra el control simulado, en la que el operad
 \end{minipage}
 \end{center}
 
-Además, las curvas se guardan en archivos CSV, a 25~muestras por segundo y con las unidades declaradas, junto con una fila por respiración. Esos archivos son la base de la previsión para inteligencia artificial de la sección~\ref{sec:ia}.
+Las curvas se guardan aparte, en archivos CSV, a 25~muestras por segundo y con las unidades declaradas, junto con una fila por respiración. Esos archivos son la base de la previsión para inteligencia artificial de la sección~\ref{sec:ia}.
+
+\subsection{Puesta en Marcha en la Raspberry Pi}
+
+Los pasos para correr la aplicación en la Raspberry Pi~4 con Raspberry Pi OS Bookworm están escritos, pero todavía no se probaron en la placa:
+\begin{itemize}
+  \item en \cod{/boot/firmware/config.txt} se habilita la UART (\cod{enable\_uart=1}), se desactiva el Bluetooth, que en la Pi~4 ocupa la UART de GPIO14 y GPIO15 (\cod{dtoverlay=disable-bt}), se habilita el PWM de GPIO18 para la alarma (\cod{dtoverlay=pwm,pin=18,func=2}) y se apaga el audio analógico, que usa el mismo periférico (\cod{dtparam=audio=off}). Con \cod{raspi-config} se saca la consola de Linux de la UART, para que el Uno no reciba el \en{login};
+  \item las dependencias se instalan en un entorno virtual con \cod{requirements.txt}, o desde apt si pip no encuentra PySide6 para aarch64;
+  \item la interfaz arranca con el escritorio (\cod{--puerto /dev/serial0 --pantalla-completa}), en el \cod{autostart} de labwc o de LXDE, según la imagen. Cuanto antes arranque, menos suena el buzzer de COM\_FALLA del control;
+  \item para el apagado, el usuario de la sesión tiene que poder ejecutar \cod{systemctl poweroff} sin contraseña; si logind no lo permite, hace falta una regla de polkit.
+\end{itemize}
 
 \subsection{Prueba de Integración}
 
-La aplicación tiene 196 pruebas automáticas. Cubren el contrato UART3, que produce los mismos bytes que la biblioteca de referencia del carril de firmware, el registro frente a la prueba de integración del banco y la interfaz, incluida una prueba que verifica que todo entra en 800$\times$480 en el peor caso. Además, se hicieron tres pruebas de integración:
+La aplicación tiene 201 pruebas automáticas. Cubren el contrato UART3, que produce los mismos bytes que la biblioteca de referencia del carril de firmware, el registro frente a la prueba de integración del banco y la interfaz, incluida una prueba que verifica que todo entra en 800$\times$480 en el peor caso. Las pruebas de integración fueron cuatro:
 
 \begin{enumerate}
   \item \textbf{Contra el firmware real compilado para PC} (versión 0.12.4), conectado al enlace en tiempo real. El enlace contestó todos los latidos sin falla de comunicación, y la prueba de control, sin latidos, sí la produjo a los 1,5~s. Un cambio de \Vt volvió aceptado, y la telemetría recibida por el enlace fue idéntica a la que el control envió al banco: 436 tramas.
   \item \textbf{Banco, firmware compilado para PC y aplicación conectados}, con 20~ms de demora de lectura en el enlace. \cod{comparar\_logs.py} emparejó las seis alarmas y los dos cambios de parámetros, y terminó sin diferencias. Esta prueba mostró que el cambio debía registrarse con la fecha del pedido y no con la de la confirmación.
-  \item \textbf{Con el Uno físico} y un conversor USB a serie (CP2102), con el banco en modo ingeniería, el 26 y el 27 de noviembre. El operador vio las medidas en la aplicación. A 38\,400~baudios aparecieron fallas de comunicación intermitentes, que llevaron a bajar la velocidad a 19\,200 (sección~\ref{sec:protocolo}).
+  \item \textbf{Con el Uno físico} y un conversor USB a serie (CP2102), con el banco en modo ingeniería, el 26 y el 27 de noviembre. El operador vio las medidas en la aplicación. A 38\,400~baudios aparecieron fallas de comunicación intermitentes, que llevaron a bajar la velocidad a 19\,200 (sección~\ref{sec:protocolo}). Esta integración está filmada en el video que acompaña la entrega: como el enlace es una UART, el conversor USB a UART deja que la PC haga de Raspberry Pi (sección~\ref{sec:resultados_integracion}).
+  \item \textbf{Banco, \en{firmware} 0.12.8 compilado para PC y aplicación, en tiempo real}, el 28 y el 29 de noviembre, con \cod{procesamiento/integracion\_pc.py}. El banco original corre a 10~ms por \en{tick}, el \en{firmware} recibe sus tramas y le contesta, y los bytes de UART3 van y vienen por un \en{socket} con la aplicación, que es la misma que corre en la Raspberry Pi. Los resultados están en la sección~\ref{sec:resultados_integracion}.
 \end{enumerate}
 
-Queda pendiente la prueba de integración completa con la Raspberry Pi y el conversor de niveles del esquema. En esa prueba hay que guardar el registro de procesamiento de cada corrida y cruzarlo con el del banco.
+La Raspberry Pi no estuvo disponible, así que ninguna de estas pruebas usó la placa ni el conversor de niveles del esquema (sección~\ref{sec:alcance}).

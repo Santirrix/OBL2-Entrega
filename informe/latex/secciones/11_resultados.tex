@@ -18,7 +18,7 @@ Los resultados de esta sección salen del informe automático del banco y de su 
 
 \subsection{Condiciones de las Corridas}
 
-Las corridas finales usan la versión congelada 0.12.4-vol, en modo ingeniería, con el juego de sensores \cod{prueba02} y 300~s simulados por caso. La batería \cod{firmware/tests/bateria\_final.py} corre 34 casos: los tres pacientes publicados, tres pacientes adicionales, un caso limitado por presión y, para cada paciente publicado, cada uno de los eventos del banco y una secuencia de dos eventos encadenados. Los eventos se aplican en tiempos distintos de los de prueba (60,0; 60,21; 60,37; 60,74 y 61,13~s), y cada uno se revierte con \cod{fin\_evento} 30~s después. La batería completa se corrió con las semillas 3 y 4, en la PC, con el \en{sketch} compilado para escritorio y conectado al banco. Los 68 casos terminaron en FIN y sin criterios incumplidos. Con la versión vigente, 0.12.7, se repitió la batería y dio otra vez 34 de 34.
+Las corridas finales usan la versión congelada 0.12.4-vol, en modo ingeniería, con el juego de sensores \cod{prueba02} y 300~s simulados por caso. La batería \cod{firmware/tests/bateria\_final.py} corre 34 casos: los tres pacientes publicados, tres pacientes adicionales, un caso limitado por presión y, para cada paciente publicado, cada uno de los eventos del banco y una secuencia de dos eventos encadenados. Los eventos se aplican en tiempos distintos de los de prueba (60,0; 60,21; 60,37; 60,74 y 61,13~s), y cada uno se revierte con \cod{fin\_evento} 30~s después. La batería completa se corrió con las semillas 3 y 4, en la PC, con el \en{sketch} compilado para escritorio y conectado al banco. Los 68 casos terminaron en FIN y sin criterios incumplidos. Con la versión 0.12.7 se repitió la batería y dio otra vez 34 de 34.
 
 Los pacientes adicionales tienen $R = 7$ y $C = 35$ (\cod{adicional1}), $R = 18$ y $C = 45$ (\cod{adicional2}) y $R = 3$ y $C = 80$ (\cod{adicional3}), con las unidades del Cuadro~\ref{tab:pacientes}. Sirven para mostrar que el control no está ajustado solo a los tres pacientes publicados.
 
@@ -54,9 +54,20 @@ El Cuadro~\ref{tab:resultados_base} reúne los casos sin eventos de la semilla~3
     \cod{limite\_presion} & 400/20/1:2/15/100 & 241,9 & $-$43~\% & 34,5 & 27,3 & 15,0 & 0,0 & 98,3 \\
     \hline
   \end{tabular}
-  \caption{Casos sin eventos, \en{firmware} 0.12.4-vol, semilla 3. Presiones en \cmA, \FiO en \%, \Plim de 35~\cmA en todos los casos.}
+  \caption{Casos sin eventos, \en{firmware} 0.12.8-vol (idénticos con 0.12.4-vol), semilla 3. Presiones en \cmA, \FiO en \%, \Plim de 35~\cmA en todos los casos.}
   \label{tab:resultados_base}
 \end{table}
+
+La Figura~\ref{fig:curvas_base} muestra 10~s de presión, flujo y volumen pulmonar de los tres pacientes publicados, a partir de los 100~s de cada corrida. El volumen pulmonar incluye el que queda en el pulmón con la PEEP. En el sano el flujo inspiratorio es continuo, de unos 89~L/min, y la entrega termina antes del tiempo inspiratorio, con la pausa a continuación. En el SDRA y en el EPOC la entrega es pulsada, y en el EPOC el flujo espiratorio todavía no llegó a cero cuando empieza la inspiración siguiente, lo que corresponde a la auto-PEEP medida.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{curvas_sano.png}\hfill
+  \includegraphics[width=0.49\linewidth]{curvas_sdra.png}\\[4pt]
+  \includegraphics[width=0.49\linewidth]{curvas_epoc.png}
+  \caption{Presión en la vía aérea, flujo del paciente y volumen pulmonar real del banco entre los 100 y los 110~s, con el \en{firmware} 0.12.8-vol y la semilla~3. Datos de los \cod{muestras\_*.csv} de las capturas del banco, que en el ZIP de la entrega están en \cod{10\_logs/bateria\_0128/semilla3\_*\_banco.zip}.}
+  \label{fig:curvas_base}
+\end{figure}
 
 En los 928 ciclos evaluados de los seis casos con volumen exigible (las dos semillas), el volumen real quedó dentro de $\pm$10~mL del ajustado, con un máximo de 9,9~mL. El error del volumen espirado que informa el \en{firmware} quedó dentro de la tolerancia del banco, $\pm$(4~mL $+$ 15~\%), en todos los ciclos, con un máximo de 10,7~mL. Los errores máximos del pico y de la meseta informados fueron de 0,25 y 0,52~\cmA, frente a una tolerancia de $\pm$(2~\cmA $+$ 4~\%).
 
@@ -66,7 +77,7 @@ En los 928 ciclos evaluados de los seis casos con volumen exigible (las dos semi
 
 \textbf{Resultado.} El volumen medio fue de 400,5~mL, con un error máximo de 3,1~mL. La meseta de 23,3~\cmA cumple la regla~A y la presión de distensión, de 8,2~\cmA, la regla~C. La PEEP real fue de 15,1~\cmA, con 0,1~\cmA de auto-PEEP, y la \FiO se estabilizó en 35~s. La única alarma fue una PAW\_BAJA a los 4,2~s, resuelta a los 10,2~s. Corresponde a la primera respiración, que empieza con el circuito todavía sin la PEEP: su pico fue de 15,9~\cmA, por debajo de PEEP~$+$~3, y el detector de desconexión la tomó como tal. Ocurre dentro de los cinco ciclos que el banco descarta, pero el banco la lista como no explicada. El consumo de oxígeno fue de 8,8~L/min, por encima de los 6~L/min de RMVS001 Gas~1d (sección~\ref{sec:rmvs}).
 
-\textbf{Modificación propuesta.} Inhibir PAW\_BAJA en la primera respiración de la sesión, o empezar a ventilar recién cuando la PEEP medida llegue a la ajustada. Así se evita una alarma alta falsa en cada encendido, que en el uso real acostumbra al operador a ignorarla. Además, por el consumo, se propone que la interfaz muestre el consumo estimado de \Ot y que el valor por defecto de la \FiO se revise con criterio clínico.
+\textbf{Modificación propuesta.} Inhibir PAW\_BAJA en la primera respiración de la sesión, o empezar a ventilar recién cuando la PEEP medida llegue a la ajustada. Así se evita una alarma alta falsa en cada encendido, que en el uso real acostumbra al operador a ignorarla. Por el consumo, se propone también que la interfaz muestre el consumo estimado de \Ot y que el valor por defecto de la \FiO se revise con criterio clínico.
 
 \subsection{SDRA con Complacencia Baja}
 
@@ -128,7 +139,26 @@ Las causas y las demoras se explican así:
   \item \textbf{Falla de alimentación.} D2 cambia y ALIM\_FALLA se activa a los 0,1~s, la persistencia del modo ingeniería, y se resuelve 1~s después de que vuelve la red.
 \end{itemize}
 
-En los eventos encadenados (aumento de resistencia y, 5~s después, caída de \Ot), las dos alarmas se activaron y se resolvieron cada una por su lado, con demoras parecidas a las de los eventos aislados.
+En los eventos encadenados (aumento de resistencia y, 5~s después, caída de \Ot), las dos alarmas se activaron y se resolvieron cada una por su lado, con demoras parecidas a las de los eventos aislados. La Figura~\ref{fig:curvas_eventos} muestra ese caso con la semilla~4: al multiplicarse la resistencia por cinco, el control pasa a la entrega pulsada y el pico queda debajo de 35~\cmA, con unos 313~mL por respiración, y al revertirse el evento vuelve a la entrega continua. La caída de \Ot no cambia las curvas, porque la línea de aire sigue reponiendo el reservorio.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{curvas_eventos.png}
+  \caption{Paciente sano con eventos encadenados: aumento de la resistencia por cinco a los 60,21~s, caída de \Ot a los 65,53~s y reversión de cada uno 30~s después (\en{firmware} 0.12.8-vol, semilla~4).}
+  \label{fig:curvas_eventos}
+\end{figure}
+
+La Figura~\ref{fig:curvas_aislados} muestra cuatro eventos aislados del paciente sano. En la desconexión, la presión cae a cero y el volumen pulmonar se vacía en 1~s; el control sigue ventilando y, al reconectar, vuelve a la PEEP en dos o tres respiraciones. En la fuga, la compensación de PEEP abre V\_INSP en pulsos durante unos 5~s y sostiene la presión cerca de 15~\cmA. Cuando deja de compensar, con PAW\_BAJA activa, la presión espiratoria cae a 1 o 2~\cmA y cada respiración llega a unos 10~\cmA, con unos 250~mL de variación de volumen, hasta que la fuga se revierte. La caída del aire no cambia las curvas, porque con \FiO de 100~\% el reservorio se repone con oxígeno, y la falla de alimentación tampoco, porque el equipo sigue con la batería.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{curvas_sano_desconexion.png}\hfill
+  \includegraphics[width=0.49\linewidth]{curvas_sano_fuga.png}\\[4pt]
+  \includegraphics[width=0.49\linewidth]{curvas_sano_caida_aire.png}\hfill
+  \includegraphics[width=0.49\linewidth]{curvas_sano_falla_alimentacion.png}
+  \caption{Paciente sano con eventos aislados: desconexión, fuga con $R = 20$, caída del aire a 0~bar y falla de alimentación. Cada evento se revierte 30~s después (\en{firmware} 0.12.8-vol, semilla~3).}
+  \label{fig:curvas_aislados}
+\end{figure}
 
 \textbf{Modificación propuesta.} La demora de la fuga en el EPOC, de 15 a 16~s, es la más larga, porque depende de tres respiraciones compensadas. Una detección por la diferencia entre el volumen inspirado y el espirado de cada ciclo, que el control ya mide, la anticiparía. Hoy está prevista solo como sugerencia del análisis externo (sección~\ref{sec:ia}).
 
@@ -138,13 +168,24 @@ El manual pide evaluar cómo afecta al volumen la resolución de un \en{tick}~\c
 
 \subsection{Comunicación con el Banco}
 
-En los 68 casos de escritorio no hubo plazos vencidos, tramas inválidas, tramas A atrasadas ni reinicios, y la telemetría fue de 25 tramas T por segundo (7\,500 en 300~s). Esas corridas, sin embargo, no prueban el plazo físico de 10~ms, porque el banco espera cada respuesta. En el Uno físico con el banco (Cuadro~\ref{tab:integracion_fisica}), los plazos vencidos fueron de 13 a 39 en 30\,000, es decir, como máximo el 0,13~\%, frente al 5~\% que admite el banco.
+En los 68 casos de escritorio no hubo plazos vencidos, tramas inválidas, tramas A atrasadas ni reinicios, y la telemetría fue de 25 tramas T por segundo (7\,500 en 300~s). Esas corridas, sin embargo, no prueban el plazo físico de 10~ms, porque el banco espera cada respuesta. Wokwi tampoco lo prueba: el banco se conecta al Uno simulado por RFC2217 (\cod{banco\_wokwi.py} con \cod{rfc2217://localhost:4000}), y las corridas en tiempo real del 18 de noviembre terminaron en SIN\_RESPUESTA, así que en Wokwi se usó el modo \cod{--rapido}, que comprueba la secuencia y el intercambio de tramas pero no los tiempos. En el Uno físico con el banco (Cuadro~\ref{tab:integracion_fisica}), los plazos vencidos fueron de 13 a 39 en 30\,000, es decir, como máximo el 0,13~\%, frente al 5~\% que admite el banco.
 
 \subsection{Integración con el Módulo de Procesamiento}
 \label{sec:resultados_integracion}
 
-El 27 de noviembre se probó el Uno real conectado al banco por USB y a la aplicación de procesamiento por UART3, con un conversor USB-serie CP2102 en lugar de la Raspberry Pi y la aplicación corriendo en la misma PC (sección~\ref{sec:procesamiento}). El Cuadro~\ref{tab:integracion_fisica} resume las corridas de 300~s con la interfaz conectada, con el \en{firmware} 0.12.5. En las tres, \cod{comparar\_logs.py} no encontró alarmas faltantes ni discordantes entre el registro del banco y el de la aplicación, que es lo que verifica esa herramienta (sección~
-ef{sec:procesamiento}).
+\textbf{Primera jornada física (26 de noviembre).} El 26 de noviembre se cargó la versión 0.12.4 en el Uno físico, conectado al banco por USB, con la semilla~3. Las corridas de 300~s del sano, el SDRA y el EPOC llegaron a FIN con telemetría de 25~Hz, sin reinicios y sin tramas inválidas recibidas por el banco, pero con problemas que dejaron la aceptación física abierta:
+\begin{itemize}
+  \item plazos vencidos de 168, 151 y 108 en 30\,000 (0,56, 0,50 y 0,36~\%), dentro del 5~\% del banco;
+  \item ciclos fuera de $\pm$10~mL: 19 de 94 en el sano, 6 de 94 en el SDRA y 2 de 54 en el EPOC;
+  \item tres muestras por encima de \Plim en el SDRA (hasta 35,68~\cmA) y tres en el EPOC (hasta 36,13~\cmA), con \Plim en 35. Todas coinciden con una trama A vencida y con V\_INSP abierta en el \en{tick} anterior;
+  \item GAS\_FALLA sin falla programada: 2 en el sano y 8 en el SDRA y en el EPOC, todas resueltas;
+  \item la PAW\_BAJA de arranque del sano, sin justificar todavía.
+\end{itemize}
+El reinicio por \en{watchdog} se aprobó solo en forma parcial, por USB. Estas observaciones guiaron la jornada siguiente.
+
+\textbf{Segunda jornada (27 de noviembre).} El 27 de noviembre se probó el Uno real conectado al banco por USB y a la aplicación de procesamiento por UART3, con un conversor USB-serie CP2102 en lugar de la Raspberry Pi y la aplicación corriendo en la misma PC (sección~\ref{sec:procesamiento}). El Cuadro~\ref{tab:integracion_fisica} resume las corridas de 300~s con la interfaz conectada, con el \en{firmware} 0.12.5. En las tres, \cod{comparar\_logs.py} no encontró alarmas faltantes ni discordantes entre el registro del banco y el de la aplicación, que es lo que verifica esa herramienta (sección~\ref{sec:procesamiento}).
+
+La entrega incluye un video de esta integración, en la carpeta \cod{11\_video} del archivo comprimido. Muestra el Uno conectado a la PC, que hace de Raspberry Pi. Como el enlace con la Raspberry Pi es una UART, un conversor USB a UART (el CP2102) ocupa su lugar sin cambios en el \en{firmware}, y la aplicación de procesamiento corre en la PC con el mismo código que en la placa.
 
 \begin{table}[H]
   \centering
@@ -172,6 +213,29 @@ La jornada encontró tres fallas, que se corrigieron en las versiones 0.12.6 y 0
   \item \textbf{Buzzer encendido al terminar el banco.} Se apaga al recibir la trama X.
 \end{itemize}
 
+Con la versión 0.12.7, la batería final completa (\cod{bateria\_final.py}) terminó sin criterios incumplidos: 34 de 34 casos del banco, 13 de 13 pruebas unitarias, 5 de 5 clínicas, 8 de 8 del enlace y 14 de 14 de regresión. El grupo de gases (\cod{--grupo gases}) tenía un caso incumplido, \cod{sano\_degradada\_aire}: con \FiO de 100~\% y el regulador de aire en 1,2~bar, la degradación no se detectaba.
+
+\subsection{Versión 0.12.8}
+\label{sec:resultados_0128}
+
+La versión 0.12.8 corrige esa detección y agrega la alarma de batería baja (secciones~\ref{sec:firmware} y~\ref{sec:alarmas}). Se verificó el 28 de noviembre, en la PC, con estas corridas:
+\begin{itemize}
+  \item la batería final completa con las semillas 3 y 4: 34 de 34 casos en cada una, más 13 de 13 pruebas unitarias, 5 de 5 clínicas, 8 de 8 del enlace y 14 de 14 de regresión;
+  \item el grupo de gases con las semillas 3 y 4: 22 de 22 en cada una. \cod{sano\_degradada\_aire} activó GAS\_FALLA a los 27,4 y 26,3~s del evento y la resolvió 13,1 y 14,1~s después del fin;
+  \item las pruebas de \cod{firmware/tests} con pytest, 143 aprobadas y 1 omitida, igual que con 0.12.7, y la guarda \cod{test\_presion\_conservada.py}, con 66 fuentes sin cambios no deliberados;
+  \item la prueba nueva \cod{probar\_bateria\_a3.py}, con 3 de 3 casos: con 10,24~V sostenidos, \cod{BAT\_BAJA=1} salió a los 4~s y \cod{BAT\_BAJA=0}, 4~s después de volver a 11,82~V; una caída de 3~s no la activó, y sin caída no hubo aviso.
+\end{itemize}
+
+En los 68 casos de las dos semillas, los archivos de ciclos de 0.12.8 son idénticos byte por byte a los de 0.12.4, y las demoras de las alarmas coinciden: el cambio del sondeo solo actúa cuando una línea quedó 30~s sin usarse y la degradación aparece en ese sondeo. Por eso los Cuadros~\ref{tab:resultados_base} y~\ref{tab:eventos} valen para las dos versiones. Las curvas de esta sección son de las corridas de 0.12.8.
+
 También en esa jornada la velocidad de UART3 pasó de 38\,400 a 19\,200~baudios, porque la UART temporizada perdía latidos con el USB cargado (sección~\ref{sec:protocolo}). Con 19\,200 se probaron también la pérdida de latidos (COM\_FALLA a 1,5~s, recuperación 1,0~s después de volver los latidos), el rechazo de cambios inválidos, el reenvío de un cambio repetido y la recuperación de las alarmas activas al reabrir la interfaz.
 
-\pendiente{Falta la corrida de integración con la Raspberry Pi 4 real y el conversor de niveles del esquema, con el registro de procesamiento de cada corrida cruzado con el del banco, y la batería de 34 casos con un segundo juego de sensores (\cod{lote02} u otro) y con los escenarios de \cod{Diseño/escenarios\_variantes.json}. Tampoco se generaron todavía las figuras de presión, flujo y volumen de cada escenario a partir de \cod{muestras\_*.csv}.}
+\subsection{Integración en PC del 28 y el 29 de Noviembre}
+
+Los registros de la jornada física del 27 de noviembre quedaron en una carpeta que no se versionó y no están ni en el repositorio ni en la PC de procesamiento. Por eso la integración se repitió el 28 y el 29 de noviembre en la PC, con el \en{firmware} 0.12.8 compilado para escritorio, el banco original en tiempo real y la aplicación de procesamiento conectada por un \en{socket} (sección~\ref{sec:procesamiento}). No es una prueba en hardware: no participan el Uno, el CP2102 ni la Raspberry Pi. Cada corrida guarda el registro del banco, el registro de la aplicación y la salida de \cod{comparar\_logs.py} en \cod{10\_logs/integracion\_pc\_20261128/} del ZIP de la entrega (\cod{resultados/integracion\_pc\_20261128/} en el repositorio).
+
+En la corrida del paciente sano, de 300~s, con una desconexión a los 100~s y su reversión a los 130~s, no hubo plazos vencidos, tramas inválidas ni reinicios. \cod{comparar\_logs.py} emparejó los 4 cambios de estado de alarma, con una demora media de 9~ms y máxima de 31~ms entre el banco y la aplicación, y los 2 cambios de parámetros con sus tramas P. El registro de la aplicación empieza con \cod{INICIO\_VENTILACION}. Esa corrida se hizo tres veces por fallas del guion de prueba, no del equipo: en la primera las capturas salieron sin texto, y en la segunda la aplicación se cerró 2~s antes que el banco, dejó de mandar latidos y el control activó COM\_FALLA en el último medio segundo. Las dos quedaron guardadas aparte.
+
+En esa misma corrida se probó la confirmación del \Plim por encima de 35~\cmA, con los diálogos reales de la aplicación manejados por un guion. A los 150~s se pidió un \Plim de 40~\cmA y la pantalla mostró «Plím de 40 cmH2O requiere confirmación: supera 35 cmH2O. ¿Confirmás el cambio?». Se contestó que no, y el cambio no se envió ni se registró. A los 170~s se repitió el pedido y se confirmó: el control lo aplicó y el registro guardó \cod{CAMBIO\_PARAMETRO} con \cod{plim\_confirmado}. A los 215~s el \Plim volvió a 35~\cmA, sin confirmación, como corresponde.
+
+Las otras dos corridas, de 300~s, fueron el SDRA con una fuga ($R = 20$) entre los 100 y los 130~s y el EPOC con la resistencia multiplicada por cinco en el mismo intervalo. Las dos terminaron sin plazos vencidos, tramas inválidas ni reinicios, y \cod{comparar\_logs.py} emparejó los 2 cambios de estado de alarma de cada una, con demoras máximas de 15 y 29~ms.

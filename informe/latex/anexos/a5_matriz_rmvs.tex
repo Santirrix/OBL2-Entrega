@@ -9,7 +9,7 @@
 \addcontentsline{toc}{section}{Anexo 5: Matriz de Cumplimiento RMVS001}
 \label{anexo:matriz}
 
-La matriz compara el diseño con RMVS001 v4.0~\cite{rmvs}. El método y los estados se explican en la sección~\ref{sec:rmvs}. La columna \emph{Sim.} indica si el requisito se puede verificar con el banco (Sí, Parcial o No). ``Contr.~mín.'' indica que la evidencia es del controlador mínimo con el que el carril de diseño verificó la neumática, y no del \en{firmware}. ``Fw'' indica las corridas del \en{firmware} 0.12.4-vol de la sección~\ref{sec:resultados}.
+La matriz compara el diseño con RMVS001 v4.0~\cite{rmvs}. El método y los estados se explican en la sección~\ref{sec:rmvs}. La columna \emph{Sim.} indica si el requisito se puede verificar con el banco (Sí, Parcial o No). ``Contr.~mín.'' indica que la evidencia es del controlador mínimo con el que el carril de diseño verificó la neumática, y no del \en{firmware}. ``Fw'' indica las corridas del \en{firmware} 0.12.8-vol de la sección~\ref{sec:resultados}, cuyos ciclos y demoras de alarma son idénticos a los de 0.12.4-vol.
 
 \begin{landscape}
 \footnotesize
@@ -95,7 +95,7 @@ La matriz compara el diseño con RMVS001 v4.0~\cite{rmvs}. El método y los esta
   \hline
   Infec. 5 & Humidificador & Could & No & Gas seco & No \\
   \hline
-  Mon 1a & Alarma por falla de gas o de electricidad & Must & Sí & Fw: GAS\_FALLA en 0,9 a 1,2~s y ALIM\_FALLA en 0,1~s (Cuadro~\ref{tab:eventos}) & Cumple \\
+  Mon 1a & Alarma por falla de gas o de electricidad & Must & Sí & Fw: GAS\_FALLA en 0,9 a 1,2~s ante la caída de una línea, hasta unos 30~s ante la degradación del aire con \FiO 100~\%, y ALIM\_FALLA en 0,1~s (Cuadro~\ref{tab:eventos}); batería baja desde 0.12.8, probada en PC & Cumple \\
   \hline
   Mon 1b & Alarma con la máquina apagada en ventilación mandatoria & Must & No & Apagado suave (D-060): el control espera la confirmación del fin de la ventilación. No hay alarma ante la pérdida total de energía & Cumple por diseño \\
   \hline

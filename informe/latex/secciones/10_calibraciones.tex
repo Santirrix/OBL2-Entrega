@@ -57,4 +57,8 @@ Con \cod{lote01} se midieron 75,29~L/min de aire y 71,37~L/min de \Ot, y con \co
 
 Solo hace falta con el equipo real: el banco convierte la orden del piloto en presión sin error~\cite{manualbanco}. El procedimiento previsto es medir la presión del regulador E/P con dos órdenes y ajustar las constantes de \cod{calibracion\_piloto.h} para que la orden 255 dé 75~\cmA y la 0, la presión mínima. Como el equipo no se construye, el archivo conserva los valores nominales 0 y 255.
 
-\pendiente{Falta confirmar con el equipo los criterios provisionales ($\pm$3~\% y $\pm$3 puntos) y repetir la validación de jeringa y celda con las constantes de \cod{prueba02} regeneradas el 19/11 a las 13:24. Las corridas de validación revisadas corresponden al encabezado anterior; la matriz de control del congelamiento (sección~\ref{sec:resultados}) sí usa las constantes vigentes.}
+\subsection{Validación de las Constantes Vigentes de \cod{prueba02}}
+
+Las constantes de \cod{prueba02} se regeneraron el 19 de noviembre con los registros de ajuste de las 13:13 a las 13:24, y se validaron con una corrida nueva de jeringa y de celda, con la semilla~3 y sin volver a ajustar. Las 18 emboladas cumplieron el criterio de $\pm$3~\%, con un error máximo de volumen de 1~mL (0,1~\%) en las tramas T. Las mesetas de \Ot dieron medias de 20,947, 100,013 y 20,937~\%, con un error máximo de 0,10 puntos. Las dos corridas terminaron en FIN, sin plazos vencidos, tramas inválidas, tramas A atrasadas ni reinicios. El encabezado activo coincide byte por byte con el generado para \cod{prueba02}, y es el que usa la matriz de control del congelamiento (sección~\ref{sec:resultados}).
+
+Los criterios de aceptación, $\pm$3~\% por embolada y $\pm$3 puntos de \Ot, los propuso el carril de \en{firmware} a partir de la tolerancia del banco y no salen de una norma. Los dos juegos los cumplen con holgura: en el peor caso, 0,2~\% de volumen y 0,17 puntos de \Ot (sección~\ref{sec:resultados}).

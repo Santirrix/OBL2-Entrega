@@ -92,4 +92,4 @@ Las funciones de análisis solo sugieren: nunca comandan el control, y el operad
   \item un mensaje inválido, demasiado grande o con parámetros fuera de rango se rechaza y no llega a la pantalla.
 \end{itemize}
 
-Esta etapa tiene dos límites. La API no tiene autenticación, lo que alcanza mientras escuche solo en la propia Raspberry Pi; si alguna vez se expone a la red, hay que agregar autenticación y cifrado. Además, las curvas se registran a 25~Hz, la frecuencia de la telemetría del control. Para analizar formas de onda finas, como las asincronías, haría falta más frecuencia, y eso cambia el presupuesto del enlace UART3 (sección~\ref{sec:protocolo}).
+Esta etapa tiene dos límites. La API no tiene autenticación, lo que alcanza mientras escuche solo en la propia Raspberry Pi; si alguna vez se expone a la red, hay que agregar autenticación y cifrado. El otro límite es que las curvas se registran a 25~Hz, la frecuencia de la telemetría del control. Para analizar formas de onda finas, como las asincronías, haría falta más frecuencia, y eso cambia el presupuesto del enlace UART3 (sección~\ref{sec:protocolo}).

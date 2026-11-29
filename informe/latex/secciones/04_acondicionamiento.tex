@@ -3,12 +3,12 @@
 \section{Sensores y Acondicionamiento de Señales}
 \label{sec:acondicionamiento}
 
-En esta sección se justifica qué señales necesitan acondicionamiento propio y se presentan su diseño y su simulación en LTspice. El ADC del Arduino Uno es de 10~bits con referencia de 5~V, es decir, 4,888~mV por cuenta.
+Solo algunas señales necesitan acondicionamiento propio; su diseño se verificó en LTspice. El ADC del Arduino Uno es de 10~bits con referencia de 5~V, es decir, 4,888~mV por cuenta.
 
 \subsection{Señales y Criterio de Acondicionamiento}
 \label{sec:senales}
 
-En el siguiente cuadro se detallan las señales que lee el módulo de control, su rango de uso en cuentas del ADC y la etapa que agrega el grupo. El sensor de flujo se comunica por el bus serie de dos hilos \en{Inter-Integrated Circuit} (I\textsuperscript{2}C), y los filtros son pasabajos de una resistencia y un capacitor (RC).
+El Cuadro~\ref{tab:senales} detalla las señales que lee el módulo de control, su rango de uso en cuentas del ADC y la etapa que agrega el grupo. El sensor de flujo se comunica por el bus serie de dos hilos \en{Inter-Integrated Circuit} (I\textsuperscript{2}C), y los filtros son pasabajos de una resistencia y un capacitor (RC).
 
 \begin{table}[H]
   \centering
@@ -33,7 +33,7 @@ En el siguiente cuadro se detallan las señales que lee el módulo de control, s
   \label{tab:senales}
 \end{table}
 
-En el Cuadro~\ref{tab:senales} se ve que solo la celda de oxígeno lleva ganancia propia. Los MPX ya integran amplificación y compensación térmica y ocupan casi todo el rango del ADC~\cite{mpx5010,mpx5100}, y el SDP810 es digital~\cite{sdp8xx}. La celda, en cambio, sin ganancia ocuparía unas 2 cuentas en todo el rango en aire. También se simularon los filtros de los MPX, porque el retardo de la presión condiciona el corte predictivo.
+Solo la celda de oxígeno lleva ganancia propia. Los MPX ya integran amplificación y compensación térmica y ocupan casi todo el rango del ADC~\cite{mpx5010,mpx5100}, y el SDP810 es digital~\cite{sdp8xx}. La celda, en cambio, sin ganancia ocuparía unas 2 cuentas en todo el rango en aire. También se simularon los filtros de los MPX, porque el retardo de la presión condiciona el corte predictivo.
 
 \subsection{Celda de Oxígeno}
 \label{sec:celda_o2}
@@ -51,7 +51,7 @@ El efecto de la presión en la vía aérea llega al +6,8~\% en un pico de 70~\cm
   \mathrm{FiO_2} = L \cdot \frac{P_{\mathrm{atm,nom}}}{P_{\mathrm{atm,nom}} + P_{\mathrm{aw}}}
   \label{eq:compensacion_o2}
 \end{equation}
-Donde $L$ es la lectura calibrada, $P_{\mathrm{atm,nom}} = 1013{,}25$~hPa y $P_{\mathrm{aw}}$ está en hPa. La señal de la celda llega filtrada, por lo que el \en{firmware} aplica a la presión el mismo filtro en forma digital: sin esa réplica, la \FiO salta hasta un 2,2~\% en cada bajada de presión, y con ella el error queda debajo del 0,2~\%. La presión atmosférica y la temperatura no se compensan. La calibración en aire absorbe la primera, la celda compensa la segunda, y el banco no varía ninguna de las dos. El presupuesto de error se presenta en el Cuadro~\ref{tab:presupuesto_o2}.
+Donde $L$ es la lectura calibrada, $P_{\mathrm{atm,nom}} = 1013{,}25$~hPa y $P_{\mathrm{aw}}$ está en hPa. La señal de la celda llega filtrada, por lo que el \en{firmware} aplica a la presión el mismo filtro en forma digital: sin esa réplica, la \FiO salta hasta un 2,2~\% en cada bajada de presión, y con ella el error queda debajo del 0,2~\%. La presión atmosférica y la temperatura no se compensan. La calibración en aire absorbe la primera, la celda compensa la segunda, y el banco no varía ninguna de las dos. En un equipo construido, un BMP280 o un BME280 en el mismo bus I\textsuperscript{2}C daría las dos; no se incluyó porque sería código que el banco no permite probar. El presupuesto de error se presenta en el Cuadro~\ref{tab:presupuesto_o2}.
 
 \begin{table}[H]
   \centering
@@ -87,7 +87,7 @@ Donde $R_o = 470~\Omega$ es la resistencia serie de salida del operacional. El c
 
 \subsubsection{Operacional y Ganancia Fija}
 
-Una cuenta equivale a 76~\textmu V en la entrada, y cualquier operacional de deriva cero tiene menos de 15~\textmu V de \en{offset}. Se eligió el AD8628 porque tiene modelo en LTspice, encapsulado SOIC-8 (\en{Small Outline Integrated Circuit}), soldable a mano, y entrada y salida a los rieles con 5~V~\cite{ad8628}. Las alternativas son el OPA333 y el MCP6V01, ambas importadas. Se descartó el TL081 de plaza, porque su \en{offset} de hasta 15~mV daría cerca de 1~V a la salida. La ganancia es fija, sin potenciómetro. La calibración en dos puntos absorbe la diferencia entre celdas, un potenciómetro podría desajustarse con la vibración, y una ganancia conocida permite rechazar una celda que en aire dé menos de 8~mV o más de 14~mV.
+Una cuenta equivale a 76~\textmu V en la entrada, y cualquier operacional de deriva cero tiene menos de 15~\textmu V de \en{offset}. Se eligió el AD8628 porque tiene modelo en LTspice, encapsulado SOIC-8 (\en{Small Outline Integrated Circuit}), soldable a mano, y entrada y salida a los rieles con 5~V~\cite{ad8628}. Las alternativas son el OPA333 y el MCP6V01, ambas importadas. El MCP6002 y el LMC6482, que también servían, no se consiguieron en plaza. Se descartó el TL081 de plaza, porque su \en{offset} de hasta 15~mV daría cerca de 1~V a la salida. La ganancia es fija, sin potenciómetro. La calibración en dos puntos absorbe la diferencia entre celdas, un potenciómetro podría desajustarse con la vibración, y una ganancia conocida permite rechazar una celda que en aire dé menos de 8~mV o más de 14~mV.
 
 \subsubsection{Verificación en LTspice}
 
@@ -107,9 +107,9 @@ La celda se modeló como una fuente de Thévenin de 10~k$\Omega$, un supuesto qu
   \label{fig:o2_dc_ac}
 \end{figure}
 
-Analizando la Figura~\ref{fig:o2_dc_ac}, se observa que la ganancia total es de 63,76, menor que 64,4 por el divisor entre la fuente de la celda y la resistencia de 1~M$\Omega$. La celda gastada da 0,542~V y el peor caso, 4,470~V, sin saturar, ya que la saturación llega recién con 80~mV de entrada. La frecuencia de corte es de 3,23~Hz, con 0,05~dB de atenuación a 20~rpm y 26~dB a 50~Hz. Además, en un análisis de Monte Carlo de 200 corridas, la ganancia varió entre 62,7 y 64,9 y el peor caso entre 4,40 y 4,55~V, sin saturar en ninguna.
+En la Figura~\ref{fig:o2_dc_ac}, la ganancia total es de 63,76, menor que 64,4 por el divisor entre la fuente de la celda y la resistencia de 1~M$\Omega$. La celda gastada da 0,542~V y el peor caso, 4,470~V, sin saturar, ya que la saturación llega recién con 80~mV de entrada. La frecuencia de corte es de 3,23~Hz, con 0,05~dB de atenuación a 20~rpm y 26~dB a 50~Hz. En un análisis de Monte Carlo de 200 corridas, la ganancia varió entre 62,7 y 64,9 y el peor caso entre 4,40 y 4,55~V, sin saturar en ninguna.
 
-A continuación, la Figura~\ref{fig:o2_tran} muestra un cambio de \FiO de 21 a 100~\% y de vuelta, con la presión oscilando entre 10 y 30~\cmA y 10~mV de interferencia de 50~Hz en el cable:
+La Figura~\ref{fig:o2_tran} muestra un cambio de \FiO de 21 a 100~\% y de vuelta, con la presión oscilando entre 10 y 30~\cmA y 10~mV de interferencia de 50~Hz en el cable:
 
 \begin{figure}[H]
   \centering
@@ -118,7 +118,7 @@ A continuación, la Figura~\ref{fig:o2_tran} muestra un cambio de \FiO de 21 a 1
   \label{fig:o2_tran}
 \end{figure}
 
-La salida fue de 0,842~V y 4,008~V, frente a 0,8415~V y 4,0074~V calculados a mano. De la ondulación de 73,9~mV con 100~\%, 72,6~mV se deben a la presión, que compensa la Ecuación~\ref{eq:compensacion_o2}, y solo 1,3~mV (0,27 cuentas) a la interferencia. A partir de estos resultados, puede concluirse que el acondicionamiento cubre el rango de la celda sin saturar y que la interferencia de la red queda por debajo de una cuenta.
+La salida fue de 0,842~V y 4,008~V, frente a 0,8415~V y 4,0074~V calculados a mano. De la ondulación de 73,9~mV con 100~\%, 72,6~mV se deben a la presión, que compensa la Ecuación~\ref{eq:compensacion_o2}, y solo 1,3~mV (0,27 cuentas) a la interferencia, que queda así por debajo de una cuenta.
 
 \subsection{Transductores de Presión}
 \label{sec:mpx}
@@ -134,7 +134,7 @@ Como la presión puede subir 11,1~\cmA por \en{tick}, cada milisegundo de retard
   \label{fig:mpx_tran_paw}
 \end{figure}
 
-Analizando la Figura~\ref{fig:mpx_tran_paw}, se observa que, con 1~k$\Omega$, el retardo total es de 0,55~ms, con un error de 0,62~\cmA al final de la rampa, frente a 1,03~\cmA con 4,7~k$\Omega$. La ondulación del multiplexor es de 18~\textmu V. En el reservorio, la pendiente leída en un vaciado fue de $-100{,}2$~kPa/s, frente a $-100$~kPa/s reales. Para conservar este retardo, el \en{firmware} no debe promediar a lo largo del \en{tick}, ya que eso agregaría 5,5~\cmA. Si promedia, debe hacerlo con 2 a 4 conversiones al final del \en{tick}.
+En la Figura~\ref{fig:mpx_tran_paw}, con 1~k$\Omega$ el retardo total es de 0,55~ms, con un error de 0,62~\cmA al final de la rampa, frente a 1,03~\cmA con 4,7~k$\Omega$. La ondulación del multiplexor es de 18~\textmu V. En el reservorio, la pendiente leída en un vaciado fue de $-100{,}2$~kPa/s, frente a $-100$~kPa/s reales. Para conservar este retardo, el \en{firmware} no debe promediar a lo largo del \en{tick}, ya que eso agregaría 5,5~\cmA. Si promedia, debe hacerlo con 2 a 4 conversiones al final del \en{tick}.
 
 \subsection{Sensor de Flujo}
 \label{sec:sdp810}
@@ -167,4 +167,4 @@ En modo ingeniería, la capa de sensores convierte cada valor del banco en las c
   \label{tab:transferencias}
 \end{table}
 
-Con estas transferencias, una celda de 9 a 13~mV da entre 117 y 170 cuentas en aire. En el reservorio, una línea abierta sube unas 12 cuentas por \en{tick}, así que la cuantización de $\pm$1 cuenta pesa un $\pm$8~\% en un solo \en{tick}. Esa es la razón para filtrar la pendiente.
+Con estas transferencias, una celda de 9 a 13~mV da entre 117 y 170 cuentas en aire. En el reservorio, una línea abierta sube unas 12 cuentas por \en{tick}, así que la cuantización de $\pm$1 cuenta pesa un $\pm$8~\% en un solo \en{tick}, y por eso la pendiente se filtra.

@@ -1,7 +1,7 @@
 % =============================================================================
 % CARRIL DE FIRMWARE (fases 2 y 4 del roadmap).
 % Redactada a partir de documentacion/firmware/ (README, avances, notas) y de
-% las fuentes de firmware/firmware_base/ (versión 0.12.7).
+% las fuentes de firmware/firmware_base/ (versión 0.12.8).
 %
 % Lo que exige la letra [consigna p. 8 y 10] y el manual del banco [§3.3, §4, §10.1]:
 %   - control en tiempo real del mezclador (llenado del reservorio y proporción
@@ -25,7 +25,7 @@
 \section{Firmware del Módulo de Control}
 \label{sec:firmware}
 
-El \en{firmware} corre en el Arduino Uno (ATmega328P a 16~MHz~\cite{atmega}) y hace todo lo que tiene que ver con la ventilación: lee los sensores, decide en cada paso de 10~ms qué válvulas abrir, calcula las mediciones de cada respiración, detecta las alarmas y protege al equipo ante fallas. Se desarrolló en etapas, con una versión identificada en cada una (campo \cod{fw} de la trama H del banco), desde la base de comunicación (0.4) hasta la versión vigente, 0.12.7. La versión 0.12.4 se congeló el 26 de noviembre como base de la integración con el módulo de procesamiento; las tres posteriores corrigen fallas encontradas en el ensayo con el Uno físico (sección~\ref{sec:resultados_integracion}).
+El \en{firmware} corre en el Arduino Uno (ATmega328P a 16~MHz~\cite{atmega}) y hace todo lo que tiene que ver con la ventilación: lee los sensores, decide en cada paso de 10~ms qué válvulas abrir, calcula las mediciones de cada respiración, detecta las alarmas y protege al equipo ante fallas. Se desarrolló en etapas, con una versión identificada en cada una (campo \cod{fw} de la trama H del banco), desde la base de comunicación (0.4) hasta la versión vigente, 0.12.8. La misma trama H lleva el identificador del grupo, \cod{GRUPO-A-C-O}, que coincide con el campo \cod{grupo} de \cod{equipo.json}. La versión 0.12.4 se congeló el 26 de noviembre como base de la integración con el módulo de procesamiento; las cuatro posteriores parten de ella. De la 0.12.5 a la 0.12.7 se corrigieron fallas encontradas en el ensayo con el Uno físico (sección~\ref{sec:resultados_integracion}), y la 0.12.8 corrige la detección de la degradación del aire y agrega la alarma de batería baja.
 
 \subsection{Arquitectura y Modos de Operación}
 
@@ -37,7 +37,7 @@ El lazo principal no bloquea. En cada vuelta atiende la recepción, avanza el co
   \item \textbf{Clínico} (\cod{MODO\_INGENIERIA=0}): un planificador propio genera el \en{tick} de 10~ms con \cod{micros()}, lee el ADC y el sensor de flujo por I\textsuperscript{2}C y escribe las salidas en los pines del esquema eléctrico (sección~\ref{sec:pines}). Si se pierde un intervalo entero, o la adquisición y el control cruzan el plazo del siguiente, el \en{firmware} no recupera el atraso con ráfagas: cierra las válvulas, pone el piloto en 0, hace sonar el buzzer y emite \cod{E OTRO TICK\_10MS}, y la falla queda enclavada hasta el reinicio.
 \end{itemize}
 
-Los dos modos comparten el mismo núcleo: lo único que cambia es de dónde salen las lecturas y adónde van las órdenes. El perfil que se guarda en el repositorio es el clínico, con los parámetros por defecto del diseño (400~mL, 20~rpm, I:E 1:2, PEEP 15~\cmA, \Plim 35~\cmA y \FiO 100~\%); los perfiles de banco los genera un script de preparación.
+Los dos modos comparten el mismo núcleo: lo único que cambia es de dónde salen las lecturas y adónde van las órdenes. El repositorio guarda el modo ingeniería (\cod{MODO\_INGENIERIA} en 1 en \cod{configuracion.h}). El perfil clínico se habilita al compilar con esa constante en 0 y usa los parámetros por defecto del diseño (400~mL, 20~rpm, I:E 1:2, PEEP 15~\cmA, \Plim 35~\cmA y \FiO 100~\%). Los perfiles de banco los genera un script de preparación.
 
 \subsection{Capa de Sensores y Actuadores}
 
@@ -85,11 +85,13 @@ La misma medición de la velocidad de llenado sirve para detectar la falla de ga
   \item por debajo de 0,30, la línea pasa a \emph{bloqueada} y se ventila con la otra;
   \item por encima de 0,90, vuelve a \emph{normal}. GAS\_FALLA se resuelve cuando las dos líneas están normales.
 \end{itemize}
-Cada cambio de estado exige dos mediciones seguidas. Desde la versión 0.12.6, la medición cruda del \en{tick} también tiene que estar bajo el umbral: así, una trama A que el banco recibió tarde no se confunde con una falla (sección~\ref{sec:resultados_integracion}). La línea que no se usó en 30~s se abre un \en{tick} para sondearla. Mientras GAS\_FALLA está activa, el mezclador vuelve al reparto calibrado y espera 30~s después de resolverse antes de volver a corregir con la celda.
+Cada cambio de estado exige dos mediciones seguidas. Desde la versión 0.12.6, la medición cruda del \en{tick} también tiene que estar bajo el umbral: así, una trama A que el banco recibió tarde no se confunde con una falla (sección~\ref{sec:resultados_integracion}). La línea que no se usó en 30~s se abre un \en{tick} para sondearla. Desde la versión 0.12.8, cada sondeo arranca el filtro con su propia medición. Antes arrancaba con la pendiente del sondeo anterior: con \FiO de 100~\% el aire se usa solo en sondeos, y con el regulador en 1,2~bar la medición cruda de 0,60 quedaba en 0,79 después del filtro, por encima del umbral, así que la degradación no se detectaba. Mientras GAS\_FALLA está activa, el mezclador vuelve al reparto calibrado y espera 30~s después de resolverse antes de volver a corregir con la celda.
 
 \subsection{Supervisión, \en{Watchdog} y Buzzer de Falla}
 
 El \en{watchdog} del ATmega328P está configurado a 500~ms desde la versión 0.12.6 (antes, 1~s en dos etapas). Si el lazo se cuelga, el Uno se reinicia en alrededor de 1~s. Al arrancar, el \en{firmware} reconoce que la causa fue el \en{watchdog} por una marca en una variable \cod{.noinit}, que sobrevive al reinicio. Entonces emite \cod{E WATCHDOG}, fija el bit correspondiente en la trama S y deja sonar el buzzer de D7 en forma continua.
+
+En modo clínico, el \en{firmware} lee la batería en A3 una vez por segundo, con el divisor de 100/33~k$\Omega$ (fondo de escala de 20,15~V), y manda la tensión en una trama \cod{E OTRO VBAT\_MV}. Desde la versión 0.12.8 también decide la alarma técnica de batería baja: con cinco lecturas seguidas por debajo de 11,0~V emite \cod{E OTRO BAT\_BAJA=1}, y con cinco lecturas seguidas por encima de 11,5~V, \cod{BAT\_BAJA=0}. Entre la caída y el aviso pasan de 4 a 5~s. La histéresis y las cinco lecturas evitan que la alarma oscile cuando la tensión ronda el umbral. En modo ingeniería no hay batería, porque la trama S del banco no la incluye.
 
 El buzzer del control está reservado a las fallas del sistema: \en{watchdog}, V\_INSP trabada, falla del sensor de flujo, plazo de 10~ms vencido en modo clínico, pérdida de tramas en la cola del enlace y COM\_FALLA. Las alarmas clínicas suenan en la Raspberry Pi (sección~\ref{sec:procesamiento}). Así, si la Raspberry Pi se cuelga, el control sigue ventilando y avisa con su propio buzzer.
 
@@ -120,4 +122,4 @@ El Cuadro~\ref{tab:memoria_fw} resume la memoria usada en las versiones medidas,
 
 En la fase~2, con 300 muestras de la trama de diagnóstico, la RAM libre instantánea fue de 1\,421~bytes y la función de control tardó entre 0 y 12~$\mu$s por \en{tick}, sin contar la comunicación. Ese valor es de una versión temprana, sin el control de volumen. En el Uno físico conectado al banco, con la versión 0.12.5, los plazos vencidos fueron de 13 a 39 en 30\,000~\en{ticks}, es decir, de 0,04 a 0,13~\%, muy por debajo del 5~\% que admite el banco (sección~\ref{sec:resultados_integracion}).
 
-\pendiente{Falta medir el tiempo de ejecución por \en{tick} de la versión vigente en el Uno físico (adquisición, control y comunicación) y la pila mínima en ventilación. En Wokwi y en la PC no se pueden medir con validez.}
+Para la versión 0.12.8 se compiló el \en{firmware} con el \cod{avr-gcc} 7.3 del núcleo AVR 1.8.6 de Arduino, antes y después de los cambios. El perfil clínico creció 116~bytes de programa y 10 de RAM, por la alarma de batería, y el de ingeniería no cambió. Los valores absolutos de esa compilación no se comparan con los del Cuadro~\ref{tab:memoria_fw}, que salen de la placa \cod{obl2:avr:uno}. El tiempo de ejecución por \en{tick} y la pila mínima en el Uno físico no se midieron (sección~\ref{sec:alcance}).

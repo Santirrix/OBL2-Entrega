@@ -7,8 +7,8 @@
 % de procesamiento (RPi, pantalla) la aporta ese carril.
 % Columnas: ref., cant., componente, modelo, proveedor, precio (fecha), plazo,
 % alternativa, compatibilidad con O2 (neumática), crítico.
-% Aclarar: plazos supuestos por tipo de proveedor; "A cotizar" donde no hay
-% precio publicado; el equipo no se compra (lista como documento).
+% Plazos supuestos por tipo de proveedor; precios de plaza del 19/11/2026 y
+% precios de referencia "(ref.)" del 29/11/2026; el equipo no se compra.
 % Probablemente en longtable y con \small o \footnotesize, en landscape.
 % =============================================================================
 \section*{Anexo 2: Lista de Materiales}
@@ -20,7 +20,7 @@ La lista reúne los componentes del equipo en tres partes: la electrónica (incl
 Los criterios de compra fueron los siguientes:
 \begin{itemize}
   \item \textbf{Proveedor.} Los componentes electrónicos se buscaron primero en tres tiendas de Montevideo (electronica.uy, Fable y Bertoni y Robotec); si no estaban, se buscó un equivalente de plaza que cumpliera lo que pide el circuito, y si tampoco había, se eligió Digi-Key. Las válvulas y la neumática se piden a los distribuidores de Montevideo (Seler para SMC y Temac para Festo y Bürkert), y el regulador E/P, al fabricante en Estados Unidos.
-  \item \textbf{Precio.} Es el publicado el 19/11/2026, en pesos uruguayos (\$) o en dólares (USD). Se supone que el ``\$'' de electronica.uy es en pesos, porque la tienda no lo aclara. Donde no hay precio publicado (Digi-Key no deja leer sus páginas y los distribuidores cotizan por correo) dice \emph{A cotizar}.
+  \item \textbf{Precio.} Es el publicado el 19/11/2026, en pesos uruguayos (\$) o en dólares (USD). Se supone que el ``\$'' de electronica.uy es en pesos, porque la tienda no lo aclara. Donde la tienda de plaza no publica precio, o el distribuidor cotiza por correo, la celda lleva un precio de referencia en dólares, marcado \emph{(ref.)}, que se explica al final del anexo.
   \item \textbf{Plazo.} Es un supuesto por tipo de proveedor: plaza en stock, 1 a 3~días; distribuidor de Montevideo por cotización, 1 a 4~semanas; importación por \en{courier}, 2 a 3~semanas; pedido especial de fábrica (preajuste o limpieza para \Ot), 4 a 8~semanas.
   \item \textbf{Crítico.} Sin la pieza no se ventila, no se detecta una falla o no se cumple un requisito \en{must}, o su plazo es largo. Cada componente crítico tiene una alternativa.
 \end{itemize}
@@ -34,44 +34,44 @@ Los criterios de compra fueron los siguientes:
 \subsubsection*{Alimentación y control}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.98cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{6.80cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{3.47cm}|>{\raggedright\arraybackslash}p{1.75cm}|}
   \hline
-  \textbf{Ref.} & \textbf{Componente} & \textbf{Modelo (esquema)} & \textbf{Se compra} & \textbf{Precio 19/\allowbreak{}11} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Crítico} \\
+  \textbf{Ref.} & \textbf{Componente} & \textbf{Modelo (esquema)} & \textbf{Se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Crítico} \\
   \hline
   \endfirsthead
   \hline
-  \textbf{Ref.} & \textbf{Componente} & \textbf{Modelo (esquema)} & \textbf{Se compra} & \textbf{Precio 19/\allowbreak{}11} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Crítico} \\
+  \textbf{Ref.} & \textbf{Componente} & \textbf{Modelo (esquema)} & \textbf{Se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Crítico} \\
   \hline
   \endhead
-  PS101 & Fuente con cargador y UPS, 13,8 V 100 W & Mean Well PSC-100A-C & Digi-Key (no se encontró en plaza) & A cotizar & 2--3 semanas & PSC-100A (sin gabinete) + caja & \textbf{Sí} \\
+  PS101 & Fuente con cargador y UPS, 13,8 V 100 W & Mean Well PSC-100A-C & Digi-Key (no se encontró en plaza) & US\$ 45,39 (ref.) & 2--3 semanas & PSC-100A (sin gabinete) + caja & \textbf{Sí} \\
   \hline
   BT101 & Batería VRLA 12 V 9 Ah (carga $\geq$ 2,5 A) & Ritar RT1290 & Kaise 12 V 9 Ah, Fable y Bertoni. Equivalente en tensión y capacidad; \textbf{falta confirmar} con su hoja que admite 2,5 A de carga & USD 42 & 1--3 días & Ritar RT1290 por un distribuidor; Yuasa NP12-12 (no la NP7-12) & \textbf{Sí} \\
   \hline
-  PS102 & DC/\allowbreak{}DC aislado 5 V 5 A & Mean Well SD-25A-5 & Digi-Key & A cotizar & 2--3 semanas & SD-50A-5; RSD-30G-5 & Sí (RPi) \\
+  PS102 & DC/\allowbreak{}DC aislado 5 V 5 A & Mean Well SD-25A-5 & Digi-Key & US\$ 36,84 (ref.) & 2--3 semanas & SD-50A-5; RSD-30G-5 & Sí (RPi) \\
   \hline
-  PS103 & DC/\allowbreak{}DC aislado 24 V 1,1 A (riel de las válvulas y del E/\allowbreak{}P), ajustado a 23,5 V con su preset & Mean Well SD-25A-24 & Digi-Key & A cotizar & 2--3 semanas & SD-50A-24 (misma serie, 50 W; confirmar) & \textbf{Sí} (las tres válvulas y el E/\allowbreak{}P) \\
+  PS103 & DC/\allowbreak{}DC aislado 24 V 1,1 A (riel de las válvulas y del E/\allowbreak{}P), ajustado a 23,5 V con su preset & Mean Well SD-25A-24 & Digi-Key & US\$ 25,50 (ref.) & 2--3 semanas & SD-50A-24 (misma serie, 50 W; confirmar) & \textbf{Sí} (las tres válvulas y el E/\allowbreak{}P) \\
   \hline
-  Q101 & MOSFET P del apagado suave, en el lado alto del bus (7.7) & IRF4905PbF & Digi-Key. Agregado el 20/\allowbreak{}11; no se buscó en las tiendas de plaza & A cotizar & 2--3 semanas & IRF4905SPbF (la misma pastilla en D\textsuperscript{2}PAK), o un MOSFET P con Vds $\geq$ 30 V, Vgs $\pm$20 V y $\leq$ 20 m$\Omega$ con $-$10 V & \textbf{Sí} (sin él no hay bus) \\
+  Q101 & MOSFET P del apagado suave, en el lado alto del bus (7.7) & IRF4905PbF & Digi-Key. Agregado el 20/\allowbreak{}11; no se buscó en las tiendas de plaza & US\$ 3,70 (ref.) & 2--3 semanas & IRF4905SPbF (la misma pastilla en D\textsuperscript{2}PAK), o un MOSFET P con Vds $\geq$ 30 V, Vgs $\pm$20 V y $\leq$ 20 m$\Omega$ con $-$10 V & \textbf{Sí} (sin él no hay bus) \\
   \hline
   U101 & Regulador lineal de 9 V & L7809CV & 7809 TO-220, electronica.uy o Fable y Bertoni & \$40 /\allowbreak{} USD 0,85 & 1--3 días & MC7809CTG (Digi-Key) & Sí \\
   \hline
-  A201 & Arduino Uno R3 & Arduino A000066 & Tarjeta UNO R3 THT, electronica.uy. Es un clon con ATmega328P DIP; \textbf{falta confirmar} que su regulador de 5 V da $\geq$ 800 mA & A cotizar & 1--3 días & Original A000066 (Digi-Key) & \textbf{Sí} \\
+  A201 & Arduino Uno R3 & Arduino A000066 & Tarjeta UNO R3 THT, electronica.uy. Es un clon con ATmega328P DIP; \textbf{falta confirmar} que su regulador de 5 V da $\geq$ 800 mA & US\$ 27,60 (ref., original A000066) & 1--3 días & Original A000066 (Digi-Key) & \textbf{Sí} \\
   \hline
   Q201--Q203 & MOSFET N de nivel lógico & IRLZ44NPBF & IRLZ44N TO-220, electronica.uy & \$80 & 1--3 días & IRLB8721PBF (Digi-Key) & \textbf{Sí} \\
   \hline
-  D201--D203 & Diodo de rueda libre & UF4007 & 1N4007 (no hay UF4007 en plaza), electronica.uy o Fable y Bertoni. Sirve: con la válvula se conmuta unas pocas veces por segundo, así que la recuperación lenta no pesa & A cotizar & 1--3 días & UF4007 (Digi-Key) & Sí \\
+  D201--D203 & Diodo de rueda libre & UF4007 & 1N4007 (no hay UF4007 en plaza), electronica.uy o Fable y Bertoni. Sirve: con la válvula se conmuta unas pocas veces por segundo, así que la recuperación lenta no pesa & US\$ 0,20 c/u (ref., 1N4007) & 1--3 días & UF4007 (Digi-Key) & Sí \\
   \hline
-  U202 & Operacional doble & LM358B & LM358BIDR, Digi-Key. El LM358 clásico de plaza no alcanza: con la escala del MD3100, 75 cmH2O piden 7,4 V de orden, y el clásico garantiza solo 6,5 V con el bus en 9,5 V (\textasciitilde{}66 cmH2O) & A cotizar & 2--3 semanas & LM358P, electronica.uy (\$70), o LM358N, Fable y Bertoni, con ese límite al final de la batería; OPA2171AID & Sí \\
+  U202 & Operacional doble & LM358B & LM358BIDR, Digi-Key. El LM358 clásico de plaza no alcanza: con la escala del MD3100, 75 cmH2O piden 7,4 V de orden, y el clásico garantiza solo 6,5 V con el bus en 9,5 V (\textasciitilde{}66 cmH2O) & US\$ 0,21 (ref.) & 2--3 semanas & LM358P, electronica.uy (\$70), o LM358N, Fable y Bertoni, con ese límite al final de la batería; OPA2171AID & Sí \\
   \hline
-  Q102, Q204 & MOSFET N del buzzer de falla y de la retención de la alimentación (7.7) & BSS138 & 2N7000 TO-92, electronica.uy. Su compuerta se maneja con 5 V; según la tienda, tiene unos 5 $\Omega$ de Rds(on), lo que con 25 mA da \textasciitilde{}0,13 V de caída (\textbf{confirmar con su hoja}) & A cotizar & 1--3 días & BSS138 (Digi-Key) & Sí \\
+  Q102, Q204 & MOSFET N del buzzer de falla y de la retención de la alimentación (7.7) & BSS138 & 2N7000 TO-92, electronica.uy. Su compuerta se maneja con 5 V; según la tienda, tiene unos 5 $\Omega$ de Rds(on), lo que con 25 mA da \textasciitilde{}0,13 V de caída (\textbf{confirmar con su hoja}) & US\$ 0,50 c/u (ref.) & 1--3 días & BSS138 (Digi-Key) & Sí \\
   \hline
-  Q401, Q402 & MOSFET N del conversor de nivel & BSS138 & Digi-Key. No hay equivalente en plaza: la compuerta va a 3,3 V y el 2N7000 tiene un Vgs(th) de hasta 3 V & A cotizar & 2--3 semanas & 2N7002 no sirve aquí (Vgs(th) de hasta 2,5 V) & Sí \\
+  Q401, Q402 & MOSFET N del conversor de nivel & BSS138 & Digi-Key. No hay equivalente en plaza: la compuerta va a 3,3 V y el 2N7000 tiene un Vgs(th) de hasta 3 V & US\$ 0,29 c/u (ref.) & 2--3 semanas & 2N7002 no sirve aquí (Vgs(th) de hasta 2,5 V) & Sí \\
   \hline
   BZ201 & Módulo buzzer activo 5 V & KY-012 & electronica.uy, MK0077 & \$120 & 1--3 días & Buzzer activo de 5 V suelto, con el mismo cableado & Sí \\
   \hline
-  Q403 & MOSFET N de 2,5 V & AO3400A & Digi-Key. No hay equivalente en plaza que tenga Rds(on) garantizado con la compuerta a 3,3 V & A cotizar & 2--3 semanas & Si2302CDS (Digi-Key) & Sí \\
+  Q403 & MOSFET N de 2,5 V & AO3400A & Digi-Key. No hay equivalente en plaza que tenga Rds(on) garantizado con la compuerta a 3,3 V & US\$ 0,46 (ref.) & 2--3 semanas & Si2302CDS (Digi-Key) & Sí \\
   \hline
   LS401 & Parlante 40 mm 8 $\Omega$ 0,5 W & --- & electronica.uy, A3246 & \$70 & 1--3 días & Cualquier parlante de 8 $\Omega$ $\geq$ 0,25 W & \textbf{Sí} (alarma clínica) \\
   \hline
-  R407 & Resistencia 27 $\Omega$ \textbf{1 W} & --- & Digi-Key. Los kits de 1 W de la tienda local no traen 27 $\Omega$ & A cotizar & 2--3 semanas & --- & No \\
+  R407 & Resistencia 27 $\Omega$ \textbf{1 W} & --- & Digi-Key. Los kits de 1 W de la tienda local no traen 27 $\Omega$ & US\$ 0,08 (ref.) & 2--3 semanas & --- & No \\
   \hline
   D401 & Schottky & 1N5819 & electronica.uy & \$20 & 1--3 días & SS14 & No \\
   \hline
@@ -89,15 +89,15 @@ Los criterios de compra fueron los siguientes:
   \textbf{Ref.} & \textbf{Componente} & \textbf{Modelo (esquema)} & \textbf{Se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Crítico} \\
   \hline
   \endhead
-  U301 & Operacional de deriva cero & AD8628ARZ & Digi-Key & A cotizar & 2--3 semanas & OPA333AID; MCP6V01-E/\allowbreak{}SN (D-036) & \textbf{Sí} \\
+  U301 & Operacional de deriva cero & AD8628ARZ & Digi-Key & US\$ 3,15 (ref.) & 2--3 semanas & OPA333AID; MCP6V01-E/\allowbreak{}SN (D-036) & \textbf{Sí} \\
   \hline
-  U302 & Transductor de presión de vía aérea & MPX5010DP & Digi-Key & A cotizar & 2--3 semanas & MPXV5010DP & \textbf{Sí} \\
+  U302 & Transductor de presión de vía aérea & MPX5010DP & Digi-Key & US\$ 15,50 (ref.) & 2--3 semanas & MPXV5010DP & \textbf{Sí} \\
   \hline
-  U303 & Transductor de presión del reservorio & MPX5100DP & Digi-Key & A cotizar & 2--3 semanas & MPXV5100DP & \textbf{Sí} \\
+  U303 & Transductor de presión del reservorio & MPX5100DP & Digi-Key & US\$ 27,80 (ref.) & 2--3 semanas & MPXV5100DP & \textbf{Sí} \\
   \hline
-  U304 & Sensor de presión diferencial & SDP810-500Pa & Digi-Key & A cotizar & 2--3 semanas & SDP800-500Pa & \textbf{Sí} \\
+  U304 & Sensor de presión diferencial & SDP810-500Pa & Digi-Key & US\$ 27,23 (ref.) & 2--3 semanas & SDP800-500Pa & \textbf{Sí} \\
   \hline
-  Celda & Celda galvánica de O2 & SGX-VOX (importada, 5 a 8 semanas) & Digi-Key (confirmar el modelo; si no lo tiene, distribuidor de SGX) & A cotizar & 5--8 semanas (importada) & AOX; una de repuesto & \textbf{Sí} \\
+  Celda & Celda galvánica de O2 & SGX-VOX (importada, 5 a 8 semanas) & Digi-Key (confirmar el modelo; si no lo tiene, distribuidor de SGX) & US\$ 60,93 (ref.) & 5--8 semanas (importada) & AOX; una de repuesto & \textbf{Sí} \\
   \hline
 \end{longtable}
 
@@ -111,45 +111,45 @@ Los criterios de compra fueron los siguientes:
   \textbf{Ref.} & \textbf{Componente} & \textbf{Se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Por qué ese modelo} & \textbf{Alternativa} & \textbf{Crítico} \\
   \hline
   \endhead
-  Y201, Y202 (V\_\allowbreak{}O2, V\_\allowbreak{}AIRE) & Solenoide 2/\allowbreak{}2 NC de acción directa, 24 V CC. Uso con O2: \textbf{supuesto} (el catálogo no lo lista; R8-08) & \textbf{SMC VX214BAA}: versión "para vacío medio" (VX2$\square$4), que el catálogo da también para uso con presión y con aire (nota 2). Se elige esa variante por su cuerpo de latón C37 (D-055): la VX210, para aire, tiene cuerpo de aluminio o de resina; G1/\allowbreak{}8, orificio de 3 mm, latón C37, juntas FKM, \textbf{sin aceite de fábrica} ("desengrase y lavado de las piezas en contacto con el fluido", pág. 35), fuga $\leq$ 10$^{-}$\textsuperscript{6} Pa$\cdot$m\textsuperscript{3}/\allowbreak{}s, 0--0,6 MPa, bobina de 24 V CC con cable (código A, tensión estándar), 4,5 W. \textbf{En plaza:} Seler (distribuidor exclusivo de SMC), por cotización. \textbf{Confirmar con Seler:} precio y plazo. catálogo SMC VX21/\allowbreak{}22/\allowbreak{}23, págs. 3, 10 y 11; copia en datasheets/\allowbreak{}SMC\_\allowbreak{}VX21-22-23\_\allowbreak{}catalogo.pdf & A cotizar & 1--4 semanas (Seler; si no hay stock, importación de SMC) & Se consigue en plaza y tiene hoja completa. Su C = 1,05 dm\textsuperscript{3}/\allowbreak{}(s$\cdot$bar) y b = 0,68 (pág. 10): en serie con el oído de 1,70 mm, la línea entrega como mucho 0,1 \% menos que en el banco (D-059, fase8\_\allowbreak{}esquema\_\allowbreak{}neumatico.md 2.1). Los 0,6 MPa cubren el regulador (2,5 bar) y, si el regulador falla abierto, la red del hospital (4,5 bar). La bobina de 24 V se alimenta de PS103 (24 V $\pm$ 1 \%, 4.1). "Sin aceite" no es "limpia para O2": se inspecciona y, si hace falta, se limpia con PL-O2-01 (fase8\_\allowbreak{}esquema\_\allowbreak{}neumatico.md 3.3 y 4). \textbf{El catálogo no lista el O2 entre los fluidos aplicables} ("Air, Water, Oil, Steam" y vacío medio, pág. 1). El uso con hasta 100 \% de O2 es un \textbf{supuesto} apoyado en los materiales (latón y FKM) y en PL-O2-01. \textbf{Preguntar a Seler} si SMC tiene una versión para O2 & \textbf{Bürkert 6013, versión analítica de 24 V CC, art. 137828}: G1/\allowbreak{}8, 2,5 mm, 0--10 bar, latón y FKM, sin aceite ni grasa (DS6013, pág. 20); kv 0,16, pierde hasta 3,9 \%. Su bobina es de \textbf{8 W} (DS6013, pág. 20), no de 4,5 W: con el E/\allowbreak{}P también en PS103 (26/\allowbreak{}11), dos abiertas a la vez llevan PS103 al 85 \% y las tres, al 116 \%, por encima de su corriente nominal. Si se usara, PS103 pasaría a la SD-50A-24. En el presupuesto, 0,85 $\times$ 8 /\allowbreak{} 0,75 = 9,1 W, apenas más que la cota de 8,8 W (4.2 y 4.3; R8-16). Declara "neutral gases", no O2. El conector se pide aparte (tipo 2518). En plaza por Temac, por cotización; afuera por Bürkert USA. Hoja DS6013. \textbf{Preguntar a Temac:} precio y plazo de la 137828 y del conector 2518 & \textbf{Sí} \\
+  Y201, Y202 (V\_\allowbreak{}O2, V\_\allowbreak{}AIRE) & Solenoide 2/\allowbreak{}2 NC de acción directa, 24 V CC. Uso con O2: \textbf{supuesto} (el catálogo no lo lista; R8-08) & \textbf{SMC VX214BAA}: versión "para vacío medio" (VX2$\square$4), que el catálogo da también para uso con presión y con aire (nota 2). Se elige esa variante por su cuerpo de latón C37 (D-055): la VX210, para aire, tiene cuerpo de aluminio o de resina; G1/\allowbreak{}8, orificio de 3 mm, latón C37, juntas FKM, \textbf{sin aceite de fábrica} ("desengrase y lavado de las piezas en contacto con el fluido", pág. 35), fuga $\leq$ 10$^{-}$\textsuperscript{6} Pa$\cdot$m\textsuperscript{3}/\allowbreak{}s, 0--0,6 MPa, bobina de 24 V CC con cable (código A, tensión estándar), 4,5 W. \textbf{En plaza:} Seler (distribuidor exclusivo de SMC), por cotización. \textbf{Confirmar con Seler:} precio y plazo. catálogo SMC VX21/\allowbreak{}22/\allowbreak{}23, págs. 3, 10 y 11; copia en datasheets/\allowbreak{}SMC\_\allowbreak{}VX21-22-23\_\allowbreak{}catalogo.pdf & US\$ 46,75 c/u (ref., VX214BA) & 1--4 semanas (Seler; si no hay stock, importación de SMC) & Se consigue en plaza y tiene hoja completa. Su C = 1,05 dm\textsuperscript{3}/\allowbreak{}(s$\cdot$bar) y b = 0,68 (pág. 10): en serie con el oído de 1,70 mm, la línea entrega como mucho 0,1 \% menos que en el banco (D-059, fase8\_\allowbreak{}esquema\_\allowbreak{}neumatico.md 2.1). Los 0,6 MPa cubren el regulador (2,5 bar) y, si el regulador falla abierto, la red del hospital (4,5 bar). La bobina de 24 V se alimenta de PS103 (24 V $\pm$ 1 \%, 4.1). "Sin aceite" no es "limpia para O2": se inspecciona y, si hace falta, se limpia con PL-O2-01 (fase8\_\allowbreak{}esquema\_\allowbreak{}neumatico.md 3.3 y 4). \textbf{El catálogo no lista el O2 entre los fluidos aplicables} ("Air, Water, Oil, Steam" y vacío medio, pág. 1). El uso con hasta 100 \% de O2 es un \textbf{supuesto} apoyado en los materiales (latón y FKM) y en PL-O2-01. \textbf{Preguntar a Seler} si SMC tiene una versión para O2 & \textbf{Bürkert 6013, versión analítica de 24 V CC, art. 137828}: G1/\allowbreak{}8, 2,5 mm, 0--10 bar, latón y FKM, sin aceite ni grasa (DS6013, pág. 20); kv 0,16, pierde hasta 3,9 \%. Su bobina es de \textbf{8 W} (DS6013, pág. 20), no de 4,5 W: con el E/\allowbreak{}P también en PS103 (26/\allowbreak{}11), dos abiertas a la vez llevan PS103 al 85 \% y las tres, al 116 \%, por encima de su corriente nominal. Si se usara, PS103 pasaría a la SD-50A-24. En el presupuesto, 0,85 $\times$ 8 /\allowbreak{} 0,75 = 9,1 W, apenas más que la cota de 8,8 W (4.2 y 4.3; R8-16). Declara "neutral gases", no O2. El conector se pide aparte (tipo 2518). En plaza por Temac, por cotización; afuera por Bürkert USA. Hoja DS6013. \textbf{Preguntar a Temac:} precio y plazo de la 137828 y del conector 2518 & \textbf{Sí} \\
   \hline
-  Y203 (V\_\allowbreak{}INSP) & Solenoide 2/\allowbreak{}2 NC de acción directa, 24 V CC, paso mayor que el orificio equivalente & \textbf{SMC VX214FAA}: misma versión, G1/\allowbreak{}4, orificio de 5 mm, latón C37, FKM, sin aceite de fábrica, 0--0,2 MPa, 24 V CC con cable (código A), 4,5 W. \textbf{En plaza:} Seler, por cotización. \textbf{Confirmar con Seler:} precio y plazo. catálogo SMC VX21/\allowbreak{}22/\allowbreak{}23, págs. 3, 10 y 11 & A cotizar & 1--4 semanas (Seler; si no hay stock, importación de SMC) & Es de acción directa: abre con 0 bar de diferencia. Su C = 2,20 dm\textsuperscript{3}/\allowbreak{}(s$\cdot$bar) y b = 0,39 (pág. 10) dejan pasar 226 L/\allowbreak{}min solos; el conjunto se completa con una restricción OR3 de 2,85 mm (D-053). Los 0,2 MPa casi duplican los 1,033 bar del reservorio en la peor falla (línea trabada y RV1 en +5 \%, D-063; hasta el 20/\allowbreak{}11, 0,975 bar). Usa la misma bobina (tamaño 1) que Y201 e Y202: un solo repuesto. La VX224 de 4 mm también sirve, pero gasta 7 W & \textbf{Bürkert 6013, versión analítica de 24 V CC, art. 137832}: G1/\allowbreak{}4, 4 mm, 0--1,5 bar, latón y FKM, sin aceite ni grasa (DS6013, pág. 20); kv 0,30, con OR3 de 3,35 mm. Bobina de 8 W (ver Y201). Conector aparte (tipo 2518). En plaza por Temac, por cotización; afuera por Bürkert USA. \textbf{Preguntar a Temac:} precio y plazo de la 137832 y del conector 2518 & \textbf{Sí} \\
+  Y203 (V\_\allowbreak{}INSP) & Solenoide 2/\allowbreak{}2 NC de acción directa, 24 V CC, paso mayor que el orificio equivalente & \textbf{SMC VX214FAA}: misma versión, G1/\allowbreak{}4, orificio de 5 mm, latón C37, FKM, sin aceite de fábrica, 0--0,2 MPa, 24 V CC con cable (código A), 4,5 W. \textbf{En plaza:} Seler, por cotización. \textbf{Confirmar con Seler:} precio y plazo. catálogo SMC VX21/\allowbreak{}22/\allowbreak{}23, págs. 3, 10 y 11 & US\$ 46,75 (ref.) & 1--4 semanas (Seler; si no hay stock, importación de SMC) & Es de acción directa: abre con 0 bar de diferencia. Su C = 2,20 dm\textsuperscript{3}/\allowbreak{}(s$\cdot$bar) y b = 0,39 (pág. 10) dejan pasar 226 L/\allowbreak{}min solos; el conjunto se completa con una restricción OR3 de 2,85 mm (D-053). Los 0,2 MPa casi duplican los 1,033 bar del reservorio en la peor falla (línea trabada y RV1 en +5 \%, D-063; hasta el 20/\allowbreak{}11, 0,975 bar). Usa la misma bobina (tamaño 1) que Y201 e Y202: un solo repuesto. La VX224 de 4 mm también sirve, pero gasta 7 W & \textbf{Bürkert 6013, versión analítica de 24 V CC, art. 137832}: G1/\allowbreak{}4, 4 mm, 0--1,5 bar, latón y FKM, sin aceite ni grasa (DS6013, pág. 20); kv 0,30, con OR3 de 3,35 mm. Bobina de 8 W (ver Y201). Conector aparte (tipo 2518). En plaza por Temac, por cotización; afuera por Bürkert USA. \textbf{Preguntar a Temac:} precio y plazo de la 137832 y del conector 2518 & \textbf{Sí} \\
   \hline
-  U203 & Regulador electrónico de presión con lazo interno, mando 0--10 V & \textbf{Marsh Bellofram MD3100} (línea médica de la familia T3110), a Marsh Medical (Newell, Virginia Occidental, EE. UU.) por cotización: customerRFQ@\allowbreak{}marshbellofram.com. Código según la tabla del T3110: \textbf{1 0 T E 0 W 040 D 0 0 00} + \textbf{versión de falla hacia abajo} (especial, se pide aparte). Ficha MD3100 y hoja T3110/\allowbreak{}T3120, copias en datasheets/\allowbreak{}MarshBellofram\_\allowbreak{}MD3100.pdf y datasheets/\allowbreak{}MarshBellofram\_\allowbreak{}T3110\_\allowbreak{}T3120.pdf & A cotizar & 4--8 semanas (versión especial de fábrica: falla hacia abajo) & En Digi-Key no hay ninguno de rango bajo. Desde el 26/\allowbreak{}11 se pide en la versión estándar de 15--24 V CC y se alimenta de +V\_\allowbreak{}VALV (PS103 en 23,5 V), sin fuente extra; hasta entonces se pedía con la opción de 12 V CC, alimentada del bus. Su entrada de 10 k$\Omega$ es la que supone el circuito. Con 0--40 inH2O, la orden 255 sigue dando 75 cmH2O sin tocar la ganancia. Con la versión de falla hacia abajo, un corte total ventea el piloto. Exactitud $\pm$0,5 \% FS, con llenado y venteo de 35 L/\allowbreak{}min. Es de línea médica y se puede pedir limpio para O2 & Clippard Cordis CPC-CFE-BB-AP0.00P2.00 (clippard.com; $\pm$0,9 cmH2O y 15--24 V, que +V\_\allowbreak{}VALV ahora da, pero necesita un venteo aparte); SMC ITV0010 por Seler (12--15 V, pero $\pm$10 cmH2O) & \textbf{Sí} \\
+  U203 & Regulador electrónico de presión con lazo interno, mando 0--10 V & \textbf{Marsh Bellofram MD3100} (línea médica de la familia T3110), a Marsh Medical (Newell, Virginia Occidental, EE. UU.) por cotización: customerRFQ@\allowbreak{}marshbellofram.com. Código según la tabla del T3110: \textbf{1 0 T E 0 W 040 D 0 0 00} + \textbf{versión de falla hacia abajo} (especial, se pide aparte). Ficha MD3100 y hoja T3110/\allowbreak{}T3120, copias en datasheets/\allowbreak{}MarshBellofram\_\allowbreak{}MD3100.pdf y datasheets/\allowbreak{}MarshBellofram\_\allowbreak{}T3110\_\allowbreak{}T3120.pdf & US\$ 504,99 (ref., equivalente 961-085-000) & 4--8 semanas (versión especial de fábrica: falla hacia abajo) & En Digi-Key no hay ninguno de rango bajo. Desde el 26/\allowbreak{}11 se pide en la versión estándar de 15--24 V CC y se alimenta de +V\_\allowbreak{}VALV (PS103 en 23,5 V), sin fuente extra; hasta entonces se pedía con la opción de 12 V CC, alimentada del bus. Su entrada de 10 k$\Omega$ es la que supone el circuito. Con 0--40 inH2O, la orden 255 sigue dando 75 cmH2O sin tocar la ganancia. Con la versión de falla hacia abajo, un corte total ventea el piloto. Exactitud $\pm$0,5 \% FS, con llenado y venteo de 35 L/\allowbreak{}min. Es de línea médica y se puede pedir limpio para O2 & Clippard Cordis CPC-CFE-BB-AP0.00P2.00 (clippard.com; $\pm$0,9 cmH2O y 15--24 V, que +V\_\allowbreak{}VALV ahora da, pero necesita un venteo aparte); SMC ITV0010 por Seler (12--15 V, pero $\pm$10 cmH2O) & \textbf{Sí} \\
   \hline
 \end{longtable}
 
 \subsubsection*{Protecciones, conectores y pasivos}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{5.52cm}|>{\raggedright\arraybackslash}p{8.48cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|}
   \hline
-  \textbf{Ref.} & \textbf{Componente} & \textbf{Se compra} & \textbf{Precio 19/\allowbreak{}11} & \textbf{Plazo} & \textbf{Crítico} \\
+  \textbf{Ref.} & \textbf{Componente} & \textbf{Se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Crítico} \\
   \hline
   \endfirsthead
   \hline
-  \textbf{Ref.} & \textbf{Componente} & \textbf{Se compra} & \textbf{Precio 19/\allowbreak{}11} & \textbf{Plazo} & \textbf{Crítico} \\
+  \textbf{Ref.} & \textbf{Componente} & \textbf{Se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Crítico} \\
   \hline
   \endhead
   J101 + F101 & Entrada IEC C14 con portafusible 5$\times$20 e interruptor (10 A 250 V CA), fusible T 2 A 250 V & Conector PAC405, electronica.uy. La tienda local solo muestra fusibles rápidos, así que el fusible T 2 A se compra en Digi-Key & \$180 & 1--3 días (el fusible T, 2--3 semanas) & No \\
   \hline
-  F102 & Fusible automotriz 7,5 A y portafusible & Digi-Key (no se encontró en las tres tiendas) & A cotizar & 2--3 semanas & No \\
+  F102 & Fusible automotriz tipo ATO de 7,5 A y portafusible & Digi-Key (no se encontró en las tres tiendas) & US\$ 0,55 + 6,08 (ref.: fusible + portafusible) & 2--3 semanas & No \\
   \hline
-  F103, F104 & Fusibles 5$\times$20: 3,15 A lento (F103, delante de PS103) y 4 A lento (F104, delante de PS102). Lentos por la corriente de arranque de los convertidores, que la hoja SD-25 no da (\textbf{supuesto}) & Portafusible de chasis MF-528, electronica.uy. Fusibles en Digi-Key (la tienda local no muestra 3,15 A ni lentos) & A cotizar & 2--3 semanas & No \\
+  F103, F104 & Fusibles 5$\times$20: 3,15 A lento (F103, delante de PS103) y 4 A lento (F104, delante de PS102). Lentos por la corriente de arranque de los convertidores, que la hoja SD-25 no da (\textbf{supuesto}) & Portafusible de chasis MF-528, electronica.uy. Fusibles en Digi-Key (la tienda local no muestra 3,15 A ni lentos) & US\$ 0,29 y 1,53 los fusibles; 5,93 c/u el portafusible (ref.) & 2--3 semanas & No \\
   \hline
-  SW101 & Interruptor de encendido \textbf{DPST de señal} (dos polos; corta \textasciitilde{}5 mA y 0,13 mA a $\leq$ 14 V CC). Desde el 20/\allowbreak{}11 ya no lleva la corriente del bus (7.7) & Digi-Key & A cotizar & 2--3 semanas & No \\
+  SW101 & Interruptor de encendido \textbf{DPST de señal} (dos polos; corta \textasciitilde{}5 mA y 0,13 mA a $\leq$ 14 V CC). Desde el 20/\allowbreak{}11 ya no lleva la corriente del bus (7.7) & Digi-Key & US\$ 8,30 (ref.) & 2--3 semanas & No \\
   \hline
-  FB301, FB302 & Ferrita 600 $\Omega$ a 100 MHz & Digi-Key & A cotizar & 2--3 semanas & No \\
+  FB301, FB302 & Ferrita 600 $\Omega$ a 100 MHz & Digi-Key & US\$ 0,47 c/u (ref., ferrita SMD 1206) & 2--3 semanas & No \\
   \hline
-  J301--J303 & Jack de 3,5 mm, plug y cable apantallado de 3 conductores & Jack y plug en la categoría jack de electronica.uy; los que aparecieron son aéreos, falta uno de panel. Cable en Digi-Key & A cotizar & 1--3 días (el cable, 2--3 semanas) & No \\
+  J301--J303 & Jack de 3,5 mm, plug y cable apantallado de 3 conductores & Jack y plug en la categoría jack de electronica.uy; los que aparecieron son aéreos, falta uno de panel. Cable en Digi-Key & US\$ 2,38 c/u el jack, 6,87 c/u el plug, 1,51 el pie de cable (ref.) & 1--3 días (el cable, 2--3 semanas) & No \\
   \hline
-  R2181, R2182, C206 & Divisor de +V\_\allowbreak{}VALV a D12: 100 k$\Omega$ 1 \%, 22 k$\Omega$ 1 \%, 100 nF X7R (7.6) & Igual que los demás pasivos & A cotizar & 1--3 días & No \\
+  R2181, R2182, C206 & Divisor de +V\_\allowbreak{}VALV a D12: 100 k$\Omega$ 1 \%, 22 k$\Omega$ 1 \%, 100 nF X7R (7.6) & Igual que los demás pasivos & US\$ 0,10 c/u las R, 0,25 el C (ref.) & 1--3 días & No \\
   \hline
-  C105 & Arranque suave de Q101: 2,2 $\mu$F, \textbf{film de poliéster, $\geq$ 50 V} (no cerámico X7R: pierde capacidad con 14 V de continua) (7.7) & Digi-Key. Agregado el 20/\allowbreak{}11; no se buscó en plaza & A cotizar & 2--3 semanas & No: sin él, el equipo enciende igual, pero con un pico que puede disparar la protección de la PSC-100A \\
+  C105 & Arranque suave de Q101: 2,2 $\mu$F, \textbf{film de poliéster, $\geq$ 50 V} (no cerámico X7R: pierde capacidad con 14 V de continua) (7.7) & Digi-Key. Agregado el 20/\allowbreak{}11; no se buscó en plaza & US\$ 0,80 (ref.) & 2--3 semanas & No: sin él, el equipo enciende igual, pero con un pico que puede disparar la protección de la PSC-100A \\
   \hline
-  R101--R104, C104 & Apagado suave: 100 k$\Omega$, 4,7 k$\Omega$, 1 k$\Omega$ y 1 M$\Omega$ al 1 \%, 1 $\mu$F X7R (7.7) & Igual que los demás pasivos & A cotizar & 1--3 días & No \\
+  R101--R104, C104 & Apagado suave: 100 k$\Omega$, 4,7 k$\Omega$, 1 k$\Omega$ y 1 M$\Omega$ al 1 \%, 1 $\mu$F X7R (7.7) & Igual que los demás pasivos & US\$ 0,10 c/u las R, 1,05 el C (ref.) & 1--3 días & No \\
   \hline
-  R2191, R2192, C207 & Entrada de SW101 a D11: 1 k$\Omega$, 10 k$\Omega$, 100 nF X7R (7.7) & Igual que los demás pasivos & A cotizar & 1--3 días & No \\
+  R2191, R2192, C207 & Entrada de SW101 a D11: 1 k$\Omega$, 10 k$\Omega$, 100 nF X7R (7.7) & Igual que los demás pasivos & US\$ 0,10 c/u las R, 0,25 el C (ref.) & 1--3 días & No \\
   \hline
-  Pasivos & R al 1 \% donde se indica, C cerámicos X7R & Resistivos de electronica.uy; lo que falte, Digi-Key & A cotizar & 1--3 días & No \\
+  Pasivos & R al 1 \% donde se indica, C cerámicos X7R & Resistivos de electronica.uy; lo que falte, Digi-Key & US\$ 0,10 c/u las R, 0,25 c/u los C (ref.) & 1--3 días & No \\
   \hline
 \end{longtable}
 
@@ -157,106 +157,106 @@ Los criterios de compra fueron los siguientes:
 \subsubsection*{Líneas de gas (cantidad por equipo)}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{2.59cm}|>{\raggedright\arraybackslash}p{2.27cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{2.15cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|}
   \hline
-  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio 19/\allowbreak{}11} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
+  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
   \hline
   \endfirsthead
   \hline
-  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio 19/\allowbreak{}11} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
+  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
   \hline
   \endhead
-  --- & 2 & Manguera de entrada y conector & Manguera para O2 de soldadura (ISO 3821), con el conector de la toma del hospital & Casas de soldadura; el conector, proveedor de gases medicinales & A cotizar & 1--3 días & Manguera médica ISO 5359 con sonda o NIST, de un proveedor de gases medicinales & Hecha para O2; se limpia por dentro (paso 4) & Plaza & Sí \\
+  --- & 2 & Manguera de entrada y conector & Manguera para O2 de soldadura (ISO 3821), con el conector de la toma del hospital & Casas de soldadura; el conector, proveedor de gases medicinales & US\$ 33,65 la manguera y 5,16 c/u el conector (ref.) & 1--3 días & Manguera médica ISO 5359 con sonda o NIST, de un proveedor de gases medicinales & Hecha para O2; se limpia por dentro (paso 4) & Plaza & Sí \\
   \hline
-  F1 & 1 & Trampa de agua 5 $\mu$m, línea de O2 & Filtro de inoxidable 316 con purga manual y FKM, serie inoxidable de Parker/\allowbreak{}Watts & Distribuidor de Parker del exterior (PF501, MFCP) & A cotizar & 2--3 semanas & SMC AF20 con vaso metálico, limpiado (no recomendado: cuerpo de aluminio) & Inoxidable y FKM [A21]; limpieza completa & Exterior & \textbf{Sí} \\
+  F1 & 1 & Trampa de agua 5 $\mu$m, línea de O2 & Filtro de inoxidable 316 con purga manual y FKM, serie inoxidable de Parker/\allowbreak{}Watts & Distribuidor de Parker del exterior (PF501, MFCP) & US\$ 296,10 (ref.) & 2--3 semanas & SMC AF20 con vaso metálico, limpiado (no recomendado: cuerpo de aluminio) & Inoxidable y FKM [A21]; limpieza completa & Exterior & \textbf{Sí} \\
   \hline
-  F2 & 1 & Coalescente 0,3 $\mu$m, línea de O2 & Parker PF501 (inoxidable, 0,3 $\mu$m, FKM, purga manual) & Ídem & A cotizar & 2--3 semanas & Ídem, con SMC AFM20 & Ídem & Exterior & \textbf{Sí} \\
+  F2 & 1 & Coalescente 0,3 $\mu$m, línea de O2 & Parker PF501 (inoxidable, 0,3 $\mu$m, FKM, purga manual) & Ídem & US\$ 485,35 (ref.) & 2--3 semanas & Ídem, con SMC AFM20 & Ídem & Exterior & \textbf{Sí} \\
   \hline
-  F3 & 1 & Trampa de agua 5 $\mu$m, línea de aire & SMC AF20 con vaso metálico (opción 2) & Seler: seler.com.uy & A cotizar & 1--4 semanas & Festo MS4-LF (Temac) & Solo aire, antes de CV2. Aluminio, NBR; sin grasa (paso 2) & Plaza & Sí \\
+  F3 & 1 & Trampa de agua 5 $\mu$m, línea de aire & SMC AF20 con vaso metálico (opción 2) & Seler: seler.com.uy & US\$ 23,75 (ref.) & 1--4 semanas & Festo MS4-LF (Temac) & Solo aire, antes de CV2. Aluminio, NBR; sin grasa (paso 2) & Plaza & Sí \\
   \hline
-  F4 & 1 & Coalescente 0,3 $\mu$m, línea de aire & SMC AFM20 con vaso metálico & Seler & A cotizar & 1--4 semanas & Festo MS4-LFM (Temac) & Ídem & Plaza & Sí \\
+  F4 & 1 & Coalescente 0,3 $\mu$m, línea de aire & SMC AFM20 con vaso metálico & Seler & US\$ 56,65 (ref.) & 1--4 semanas & Festo MS4-LFM (Temac) & Ídem & Plaza & Sí \\
   \hline
   PR1, PR2 & 2 & Regulador & Regulador de oxígeno para soldadura de latón (ISO 2503), p. ej. Famabras FRG-116-N: entrada W21,8$\times$1/\allowbreak{}14, salida 9/\allowbreak{}16-18 UNF & Casas de soldadura; Mercado Libre (por buscador) & \$1.500--5.000 (rango de los avisos de reguladores de O2 vistos por buscador) & 1--3 días & Regulador de línea (segunda etapa) para O2 de GCE o Harris por un distribuidor de gases & Hecho y armado para O2 & Plaza & \textbf{Sí} \\
   \hline
-  --- & 2 & Adaptador de entrada al regulador & Tuerca W21,8 a la conexión de la manguera & Casas de soldadura & A cotizar & 1--3 días & Adaptador mecanizado de latón & Latón & Plaza & Sí \\
+  --- & 2 & Adaptador de entrada al regulador & Tuerca W21,8 a la conexión de la manguera & Casas de soldadura & US\$ 9,62 c/u (ref., CGA-540) & 1--3 días & Adaptador mecanizado de latón & Latón & Plaza & Sí \\
   \hline
-  CV1, CV2 & 2 & Antirretorno & Antirretorno de gas ISO 5175-2 de latón, 9/\allowbreak{}16-18 UNF, para O2 & Casas de soldadura & A cotizar & 1--3 días & WITT (latón, limpio según EIGA 33), importado & Diseñado y limpiado para O2 (hoja WITT) & Plaza & \textbf{Sí} \\
+  CV1, CV2 & 2 & Antirretorno & Antirretorno de gas ISO 5175-2 de latón, 9/\allowbreak{}16-18 UNF, para O2 & Casas de soldadura & US\$ 183,37 c/u (ref.) & 1--3 días & WITT (latón, limpio según EIGA 33), importado & Diseñado y limpiado para O2 (hoja WITT) & Plaza & \textbf{Sí} \\
   \hline
-  PG1, PG2 & 2 & Manómetro 0--4 bar & Manómetro para O2 "sin aceite", Ø 50 mm, rosca 1/\allowbreak{}4 (\textbf{supuesto} de rango) & Casas de soldadura & A cotizar & 1--3 días & Manómetro seco de latón de un distribuidor de gases (no de glicerina: \textbf{supuesto}, la glicerina es un orgánico que no conviene en O2) & Rotulado para O2 & Plaza & No \\
+  PG1, PG2 & 2 & Manómetro 0--4 bar & Manómetro para O2 "sin aceite", Ø 50 mm, rosca 1/\allowbreak{}4 (\textbf{supuesto} de rango) & Casas de soldadura & US\$ 32,00 c/u (ref.) & 1--3 días & Manómetro seco de latón de un distribuidor de gases (no de glicerina: \textbf{supuesto}, la glicerina es un orgánico que no conviene en O2) & Rotulado para O2 & Plaza & No \\
   \hline
   OR1, OR2 & 2 + repuestos & Oído de garrafa de 0,8 mm, agrandado a 1,7 mm & Oído de latón de cocina de garrafa, nuevo & Mercado Libre (por buscador); ferreterías & \$240 el juego de 4 (Super Gas) & 1--3 días & Restricción mecanizada en latón & Latón; desbarbado y limpieza completa & Plaza & \textbf{Sí} \\
   \hline
-  --- & 1 & Mechas de 1,70 mm (oídos) y de 2,80 /\allowbreak{} 2,85 /\allowbreak{} 2,90 mm (OR3) & HSS, métrica & Ferreterías & A cotizar & 1--3 días & --- & --- & Plaza & No \\
+  --- & 1 & Mechas de 1,70 mm (oídos) y de 2,80 /\allowbreak{} 2,85 /\allowbreak{} 2,90 mm (OR3) & HSS, métrica & Ferreterías & US\$ 1,65 c/u (ref.) & 1--3 días & --- & --- & Plaza & No \\
   \hline
-  OR3 & 1 & Restricción inspiratoria Ø 2,85 mm inicial (D-053) & Niple o tapón ciego de latón G1/\allowbreak{}4, perforado & Seler o Temac (niple); ferretería (mecha) & A cotizar & 1--7 días & Restricción mecanizada en tornería & Latón; desbarbado y limpieza completa & Plaza & \textbf{Sí} \\
+  OR3 & 1 & Restricción inspiratoria Ø 2,85 mm inicial (D-053) & Niple o tapón ciego de latón G1/\allowbreak{}4, perforado & Seler o Temac (niple); ferretería (mecha) & US\$ 1,89 (ref.) & 1--7 días & Restricción mecanizada en tornería & Latón; desbarbado y limpieza completa & Plaza & \textbf{Sí} \\
   \hline
-  --- & \textasciitilde{}3 m & Caño de cobre 3/\allowbreak{}8" ACR & Rollo de refrigeración & Casas de refrigeración, Refricom & \$2.295--3.090 el rollo de 15 m de 1/\allowbreak{}4" (por buscador); el de 3/\allowbreak{}8" a cotizar & 1--3 días & PTFE 8$\times$6 (SMC TL0806, Seler) & Cobre [A21]; limpieza completa & Plaza & Sí \\
+  --- & \textasciitilde{}3 m & Caño de cobre 3/\allowbreak{}8" ACR & Rollo de refrigeración & Casas de refrigeración, Refricom & \$2.295--3.090 el rollo de 15 m de 1/\allowbreak{}4" (por buscador); el de 3/\allowbreak{}8" en 15 m (50 pies), US\$ 71,99 (ref.) & 1--3 días & PTFE 8$\times$6 (SMC TL0806, Seler) & Cobre [A21]; limpieza completa & Plaza & Sí \\
   \hline
-  --- & 1 lote & Racores flare 3/\allowbreak{}8" y adaptadores 9/\allowbreak{}16 UNF, G1/\allowbreak{}8, G1/\allowbreak{}4 y 1/\allowbreak{}8 NPT & Latón & Casas de refrigeración (flare); Seler o Temac (G y NPT) & A cotizar & 1--7 días & Racores de compresión de latón & Latón; limpieza completa & Plaza & Sí \\
+  --- & 1 lote & Racores flare 3/\allowbreak{}8" y adaptadores 9/\allowbreak{}16 UNF, G1/\allowbreak{}8, G1/\allowbreak{}4 y 1/\allowbreak{}8 NPT & Latón & Casas de refrigeración (flare); Seler o Temac (G y NPT) & US\$ 4,19 c/u (ref.) & 1--7 días & Racores de compresión de latón & Latón; limpieza completa & Plaza & Sí \\
   \hline
 \end{longtable}
 
 \subsubsection*{Reservorio y alivios}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{2.74cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{2.51cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|}
   \hline
-  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio 19/\allowbreak{}11} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
+  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
   \hline
   \endfirsthead
   \hline
-  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio 19/\allowbreak{}11} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
+  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
   \hline
   \endhead
   T1 & 1 & Termo de acero inoxidable de 1 L & Doble pared, interior AISI 304, p. ej. Discovery 1 L o Tramontina 1 L & Mercado Libre (por buscador); bazares & \$699--2.390 según la marca (por buscador; Tramontina \$1.999) & 1--3 días & Otro termo de inoxidable de 1--1,5 L (rehacer dimensionado.py --volumen-medido) & Inoxidable de pared fina a < 0,21 MPa [A21]; prueba de 1,6 bar (D-066) & Plaza & \textbf{Sí} \\
   \hline
-  --- & 1 & Tapón metálico con pasamuros & Disco de latón o inoxidable mecanizado, 5 pasamuros G1/\allowbreak{}4, junta de silicona o FKM & Tornería (\textbf{supuesto}) & A cotizar & 1--2 semanas & Tapón roscado metálico de otro termo de inoxidable con la misma boca, perforado para los pasamuros (\textbf{supuesto}: se elige con el termo en la mano) & Latón o inoxidable; FKM & Plaza & \textbf{Sí} \\
+  --- & 1 & Tapón metálico con pasamuros & Disco de latón o inoxidable mecanizado, 5 pasamuros G1/\allowbreak{}4, junta de silicona o FKM & Tornería (\textbf{supuesto}) & US\$ 27,11 c/u los pasamuros (ref.) & 1--2 semanas & Tapón roscado metálico de otro termo de inoxidable con la misma boca, perforado para los pasamuros (\textbf{supuesto}: se elige con el termo en la mano) & Latón o inoxidable; FKM & Plaza & \textbf{Sí} \\
   \hline
-  RV1 & 1 & Alivio del reservorio 0,865 bar $\pm$5 \% (D-063) & \textbf{Generant VRV} de latón, 1/\allowbreak{}4", sello de Viton, preajuste de fábrica a 12,5 psig, opción Cleaned \& packed for Oxygen Service (página) & Generant (EE. UU.), por cotización & A cotizar & 4--8 semanas (\textbf{supuesto}) & Circle Seal serie 500 de latón, asiento de Viton, $\pm$5 \% (catálogo); Circle Seal L500 ajustada en un banco (sin tolerancia publicada). Swagelok RL3 -SC11 \textbf{descartada} ($\pm$0,2 bar) & Latón y FKM; comprarla limpia para O2 & Exterior & \textbf{Sí} \\
+  RV1 & 1 & Alivio del reservorio 0,865 bar $\pm$5 \% (D-063) & \textbf{Generant VRV} de latón, 1/\allowbreak{}4", sello de Viton, preajuste de fábrica a 12,5 psig, opción Cleaned \& packed for Oxygen Service (página) & Generant (EE. UU.), por cotización & US\$ 57,00 (ref., VRVH) & 4--8 semanas (\textbf{supuesto}) & Circle Seal serie 500 de latón, asiento de Viton, $\pm$5 \% (catálogo); Circle Seal L500 ajustada en un banco (sin tolerancia publicada). Swagelok RL3 -SC11 \textbf{descartada} ($\pm$0,2 bar) & Latón y FKM; comprarla limpia para O2 & Exterior & \textbf{Sí} \\
   \hline
-  RV2 & 1 & Alivio del circuito 76 cmH2O $\pm$5 \% (D-064) & \textbf{Circle Seal serie 500}, popoff de 1/\allowbreak{}4" con deflector (\textbf{D500-2M}), latón, asiento de Viton, preajuste de fábrica a 1,08 psig (catálogo) & Circle Seal Controls (EE. UU.), por cotización & A cotizar & 4--8 semanas (\textbf{supuesto}) & Circle Seal L500 a 1,08 psig (sin tolerancia publicada; ajustada en un banco, 5.4) & Latón y FKM; limpieza completa (PL-O2-01) & Exterior & \textbf{Sí (RMVS Vent 3d, Must)} \\
+  RV2 & 1 & Alivio del circuito 76 cmH2O $\pm$5 \% (D-064) & \textbf{Circle Seal serie 500}, popoff de 1/\allowbreak{}4" con deflector (\textbf{D500-2M}), latón, asiento de Viton, preajuste de fábrica a 1,08 psig (catálogo) & Circle Seal Controls (EE. UU.), por cotización & US\$ 26,94 (ref., equivalente) & 4--8 semanas (\textbf{supuesto}) & Circle Seal L500 a 1,08 psig (sin tolerancia publicada; ajustada en un banco, 5.4) & Latón y FKM; limpieza completa (PL-O2-01) & Exterior & \textbf{Sí (RMVS Vent 3d, Must)} \\
   \hline
 \end{longtable}
 
 \subsubsection*{Línea piloto}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{3.08cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{2.17cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|}
   \hline
-  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio 19/\allowbreak{}11} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
+  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
   \hline
   \endfirsthead
   \hline
-  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio 19/\allowbreak{}11} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
+  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
   \hline
   \endhead
-  PR3, PR4 & 2 & Reductor de precisión 0--2 bar & Regulador miniatura de cuerpo metálico, rango $\leq$ 2 bar (SMC serie IR o ARJ; \textbf{modelo y material a confirmar} con Seler) & Seler & A cotizar & 1--4 semanas & Festo LRP/\allowbreak{}LRMA (Temac) & PR4 ve O2: cuerpo de latón o inoxidable; si es de aluminio, no sirve & Plaza & \textbf{Sí} \\
+  PR3, PR4 & 2 & Reductor de precisión 0--2 bar & Regulador miniatura de cuerpo metálico, rango $\leq$ 2 bar (SMC serie IR o ARJ; \textbf{modelo y material a confirmar} con Seler) & Seler & US\$ 67,20 c/u (ref.) & 1--4 semanas & Festo LRP/\allowbreak{}LRMA (Temac) & PR4 ve O2: cuerpo de latón o inoxidable; si es de aluminio, no sirve & Plaza & \textbf{Sí} \\
   \hline
-  V2 & 1 & Válvula selectora & SMC VR1210F-01 (G1/\allowbreak{}8). Una hoja de SMC la da en latón niquelado con NBR; distribuidores la listan en aluminio: \textbf{confirmar} & Seler & A cotizar & 1--4 semanas & Festo OS-1/\allowbreak{}8 (Temac), confirmando el material & Latón y NBR en una rama de $\leq$ 1,2 bar & Plaza & \textbf{Sí} \\
+  V2 & 1 & Válvula selectora & SMC VR1210F-01 (G1/\allowbreak{}8). Una hoja de SMC la da en latón niquelado con NBR; distribuidores la listan en aluminio: \textbf{confirmar} & Seler & US\$ 14,39 (ref.) & 1--4 semanas & Festo OS-1/\allowbreak{}8 (Temac), confirmando el material & Latón y NBR en una rama de $\leq$ 1,2 bar & Plaza & \textbf{Sí} \\
   \hline
   U203 & 1 & Regulador E/\allowbreak{}P & Marsh Bellofram MD3100 & Ver 12.3 de fase8\_\allowbreak{}esquema\_\allowbreak{}electrico.md & --- & --- & --- & \textbf{Pedirlo limpio para O2} (la hoja lo ofrece), porque ahora puede recibir O2 & Exterior & \textbf{Sí} \\
   \hline
-  --- & 2 m & Tubo PTFE 6$\times$4 para la rama piloto & SMC TL0604 & Seler & A cotizar & 1--4 semanas & Festo PTFE (Temac) & PTFE [N09] & Plaza & No \\
+  --- & 2 m & Tubo PTFE 6$\times$4 para la rama piloto & SMC TL0604 & Seler & US\$ 15,25/m (ref.) & 1--4 semanas & Festo PTFE (Temac) & PTFE [N09] & Plaza & No \\
   \hline
-  --- & 1 & Cinta de PTFE apta para O2 (NPT del MD3100) & Cinta de PTFE de alta densidad especificada para O2 & Exterior (en plaza, solo si su hoja lo dice) & A cotizar & 2--3 semanas & Adaptadores NPT con junta tórica de FKM en la cara & [A21] 5.2.3.7 & Exterior & No \\
+  --- & 1 & Cinta de PTFE apta para O2 (NPT del MD3100) & Cinta de PTFE de alta densidad especificada para O2 & Exterior (en plaza, solo si su hoja lo dice) & US\$ 6,39 (ref.) & 2--3 semanas & Adaptadores NPT con junta tórica de FKM en la cara & [A21] 5.2.3.7 & Exterior & No \\
   \hline
 \end{longtable}
 
 \subsubsection*{Circuito del paciente y sensores proximales}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.98cm}|>{\raggedright\arraybackslash}p{2.07cm}|>{\raggedright\arraybackslash}p{1.82cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{2.88cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{1.75cm}|}
   \hline
-  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio 19/\allowbreak{}11} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
+  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
   \hline
   \endfirsthead
   \hline
-  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio 19/\allowbreak{}11} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
+  \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Modelo} & \textbf{Dónde se compra} & \textbf{Precio} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Compatibilidad con O2} & \textbf{Origen} & \textbf{Crítico} \\
   \hline
   \endhead
-  --- /\allowbreak{} V1 & 1 por paciente & Circuito de una rama de 22 mm con válvula espiratoria activa y línea de control & Intersurgical, circuito de 22 mm con válvula espiratoria y línea de monitoreo, 1,6 m (cat. 5183010, ficha GUDID) o equivalente & Distribuidor de insumos médicos, por cotización & A cotizar & 1--4 semanas & Circuito de una rama con válvula espiratoria de otra marca (Philips/\allowbreak{}ResMed); \textbf{confirmar} que la línea sea de pilotaje de la válvula & Descartable médico & Plaza (distribuidor) o exterior & \textbf{Sí} \\
+  --- /\allowbreak{} V1 & 1 por paciente & Circuito de una rama de 22 mm con válvula espiratoria activa y línea de control & Intersurgical, circuito de 22 mm con válvula espiratoria y línea de monitoreo, 1,6 m (cat. 5183010, ficha GUDID) o equivalente & Distribuidor de insumos médicos, por cotización & US\$ 19,75 c/u (ref.) & 1--4 semanas & Circuito de una rama con válvula espiratoria de otra marca (Philips/\allowbreak{}ResMed); \textbf{confirmar} que la línea sea de pilotaje de la válvula & Descartable médico & Plaza (distribuidor) o exterior & \textbf{Sí} \\
   \hline
-  FS1 & 1 por paciente + repuestos & Sensor de flujo proximal & Hamilton Medical 281637 (adulto/\allowbreak{}pediátrico, de un solo uso, 188 cm) & Distribuidor de Hamilton Medical; la consigna lo da como disponible en plaza [C p. 7] & A cotizar & 1--2 semanas & Hamilton 282049 (260 cm) & Descartable médico (PSU, tubos de PVC) & Plaza & \textbf{Sí} \\
+  FS1 & 1 por paciente + repuestos & Sensor de flujo proximal & Hamilton Medical 281637 (adulto/\allowbreak{}pediátrico, de un solo uso, 188 cm) & Distribuidor de Hamilton Medical; la consigna lo da como disponible en plaza [C p. 7] & US\$ 220,00 c/u (ref.) & 1--2 semanas & Hamilton 282049 (260 cm) & Descartable médico (PSU, tubos de PVC) & Plaza & \textbf{Sí} \\
   \hline
-  F5 & 1 por paciente & Filtro antibacteriano/\allowbreak{}viral (HMEF) de 22 mm & Provisto aparte (RMVS) & Distribuidor médico & A cotizar & 1--7 días & Filtro bacteriano/\allowbreak{}viral de 22 mm descartable de otra marca, con resistencia $\leq$ \textasciitilde{}2 cmH2O a 30 L/\allowbreak{}min (\textbf{supuesto}: a confirmar con el distribuidor) & Descartable médico & Plaza & Sí \\
+  F5 & 1 por paciente & Filtro antibacteriano/\allowbreak{}viral (HMEF) de 22 mm & Provisto aparte (RMVS) & Distribuidor médico & US\$ 2,99 c/u (ref.) & 1--7 días & Filtro bacteriano/\allowbreak{}viral de 22 mm descartable de otra marca, con resistencia $\leq$ \textasciitilde{}2 cmH2O a 30 L/\allowbreak{}min (\textbf{supuesto}: a confirmar con el distribuidor) & Descartable médico & Plaza & Sí \\
   \hline
-  --- & 1 & T de 22 mm para la celda de O2 & Adaptador de celda O2 de 22 mm (M16$\times$1) & Distribuidor médico o de SGX & A cotizar & 2--3 semanas & T mecanizada en latón con rosca M16$\times$1 & Latón o plástico médico & Exterior & Sí \\
+  --- & 1 & T de 22 mm para la celda de O2 & Adaptador de celda O2 de 22 mm (M16$\times$1) & Distribuidor médico o de SGX & US\$ 17,29 (ref., T de 15 mm) & 2--3 semanas & T mecanizada en latón con rosca M16$\times$1 & Latón o plástico médico & Exterior & Sí \\
   \hline
-  --- & 1 & Conector de salida macho de 22 mm (ISO 5356-1), metálico & Latón o inoxidable & Tornería o distribuidor médico & A cotizar & 1--2 semanas & Conector cónico de 22 mm metálico de repuesto de un equipo de anestesia (distribuidor médico) & Latón o inoxidable & Plaza & Sí \\
+  --- & 1 & Conector de salida macho de 22 mm (ISO 5356-1), metálico & Latón o inoxidable & Tornería o distribuidor médico & US\$ 2,99 (ref., de plástico) & 1--2 semanas & Conector cónico de 22 mm metálico de repuesto de un equipo de anestesia (distribuidor médico) & Latón o inoxidable & Plaza & Sí \\
   \hline
-  --- & 1 m & Tubo de silicona 3 mm DI (MPX5100DP y MPX5010DP) & Grado médico o alimentario & Plaza (electronica.uy o insumos médicos) & A cotizar & 1--3 días & Tubo de PTFE con adaptadores & Silicona a baja presión [N09] & Plaza & No \\
+  --- & 1 m & Tubo de silicona 3 mm DI (MPX5100DP y MPX5010DP) & Grado médico o alimentario & Plaza (electronica.uy o insumos médicos) & US\$ 2,42 el pie (ref.) & 1--3 días & Tubo de PTFE con adaptadores & Silicona a baja presión [N09] & Plaza & No \\
   \hline
 \end{longtable}
 
@@ -274,13 +274,34 @@ El conversor de niveles (Q401, Q402), la etapa que maneja el parlante (Q403, R40
   \textbf{Ref.} & \textbf{Cant.} & \textbf{Componente} & \textbf{Requisito} & \textbf{Proveedor} & \textbf{Precio} & \textbf{Plazo} & \textbf{Alternativa} & \textbf{Crítico} \\
   \hline
   \endhead
-  J402 & 1 & Raspberry Pi 4 Modelo B & UART en GPIO14/15, PWM en GPIO18 y Raspberry Pi OS Bookworm (sección~\ref{sec:procesamiento}) & A definir & A cotizar & A definir & Raspberry Pi 5, con el mismo encabezado de 40 pines (a verificar) & \textbf{Sí} \\
+  J402 & 1 & Raspberry Pi 4 Modelo B, 4~GB & UART en GPIO14/15, PWM en GPIO18 y Raspberry Pi OS Bookworm (sección~\ref{sec:procesamiento}) & Revendedor oficial & US\$ 100 (lista) & A definir & Raspberry Pi 5, con el mismo encabezado de 40 pines (a verificar) & \textbf{Sí} \\
   \hline
-  --- & 1 & Pantalla táctil & 800$\times$480 píxeles, táctil, compatible con la Raspberry Pi 4 & A definir & A cotizar & A definir & --- & \textbf{Sí} \\
+  --- & 1 & Pantalla táctil oficial de Raspberry Pi de 7'' (DSI) & 800$\times$480 píxeles, táctil, compatible con la Raspberry Pi 4 & Revendedor oficial & US\$ 60 (lista) & A definir & Pantalla HDMI de 7'' con táctil USB & \textbf{Sí} \\
   \hline
-  --- & 1 & Tarjeta microSD & Para el sistema operativo, la aplicación y los registros & A definir & A cotizar & A definir & --- & \textbf{Sí} \\
+  --- & 1 & Tarjeta microSD de 32~GB, clase A1 & Para el sistema operativo, la aplicación y los registros & A definir & US\$ 31,79 (ref.) & A definir & Cualquier microSD A1 de 16~GB o más & \textbf{Sí} \\
   \hline
 \end{longtable}
 \end{landscape}
 
-\pendiente{Falta elegir el modelo de la pantalla táctil y la memoria de la Raspberry Pi 4 y de la microSD, y buscar proveedor, precio y plazo de las tres piezas del módulo de procesamiento con el mismo criterio que el resto de la lista. Ningún documento del repositorio los tiene.}
+Las tres piezas del módulo de procesamiento se eligieron por lo que pide la sección~\ref{sec:procesamiento}: 4~GB de memoria alcanzan para la interfaz con PySide6, la pantalla oficial de 7'' tiene exactamente los 800$\times$480 píxeles de la consigna y se conecta por DSI, sin ocupar los pines del enlace, y la microSD de clase A1 tiene el rendimiento de escritura aleatoria que necesita el registro, que se fuerza al disco en cada línea. Los precios de la Raspberry Pi y de la pantalla son los de lista del fabricante, sin impuestos, aranceles ni envío: US\$ 100 para la Pi~4 de 4~GB según su ficha de abril de 2026~\cite{rpi4brief}, que subió desde los US\$ 60 de diciembre de 2025, y US\$ 60 para la pantalla~\cite{rpidisplay}. La microSD no tiene precio de lista del fabricante; el de la lista es el de una SanDisk Ultra de 32~GB A1 en Staples. Ninguna de las tres piezas se cotizó en Uruguay, y los plazos quedan sin definir, porque el equipo no se construye (sección~\ref{sec:alcance}).
+
+\subsection*{Precios de Referencia}
+
+Los precios marcados \emph{(ref.)} se consultaron el 29/11/2026 en distribuidores de Estados Unidos: Digi-Key, Mouser, Future Electronics, Symmetry Electronics, SparkFun y TME para la electrónica; la tienda en línea de SMC en Estados Unidos (smcpneumatics.com), Motion, Zoro, Benchmark Tooling, SP Spareparts, Airgas y Global Test Supply para la neumática; PennCare, Wellbefore, Maxtec y DOTmed para los insumos médicos. Son precios por unidad, en dólares, sin impuestos, aranceles ni envío, y en varios casos salen de buscadores de precios (Octopart, Findchips), así que pueden no ser los vigentes. No reemplazan la cotización en Uruguay. Algunos ejemplos: la celda SGX-VOX en Digi-Key (\url{https://www.digikey.com/en/products/detail/amphenol-sgx-sensortech/SGX-VOX/15816407}), la VX214FAA en SMC (\url{https://www.smcpneumatics.com/VX214FAA.html}) y el circuito Intersurgical 5183010 en PennCare (\url{https://www.penncare.net/product/ventilator-circuit-intersurgical-22mm-w-monitoring-line-swivel-elbow/}), que se vende en cajas de 20 a US\$~395.
+
+Para varias piezas no se encontró un precio publicado del modelo exacto, y la celda lleva el de la pieza equivalente más cercana:
+\begin{itemize}
+  \item \textbf{U203 (MD3100).} Marsh Bellofram lo cotiza solo a pedido. El precio es el del transductor E/P 961-085-000 de la misma marca (1--9~V, 3--15~psi) en Zoro, que no es de línea médica.
+  \item \textbf{Y201 e Y202.} Es el de la VX214BA en la tienda de SMC, la misma válvula sin el sufijo de la bobina.
+  \item \textbf{A201.} No se encontró el precio del clon de electronica.uy; es el del Uno original A000066 en SparkFun.
+  \item \textbf{RV1 y RV2.} Generant publica en dólares la serie VRVH, no la VRV, y Circle Seal cotiza la serie 500 a pedido. Para RV2 el precio es el de una válvula de alivio de latón de 1/4'' de otra marca (TOPRING, en Motion).
+  \item \textbf{F1, F3 y F4.} El PF504 de la referencia trae elemento de 20~\textmu{}m; el de 5~\textmu{}m cambia una letra del código. El AF20 es la variante con rosca NPT y vaso metálico, y el AFM20, una variante obsoleta de la tienda de SMC cuyo vaso hay que confirmar.
+  \item \textbf{CV1 y CV2.} Es el del arrestallamas de latón para O2 con antirretorno incorporado de Airgas (9/16-18), que hace más que el antirretorno pedido.
+  \item \textbf{Adaptador de entrada.} No se encontró la tuerca W21,8; es el del par tuerca y espiga CGA-540 de Airgas, la conexión de los reguladores de O2 en Estados Unidos.
+  \item \textbf{Manguera y conector de entrada.} Es el de una manguera doble de soldadura de 1/4'' y 25~pies, grado T (Interstate, en Zoro), y el del conector DISS de O2 con espiga de 1/4'' de Precision Medical (PartsSource); el conector de la toma del hospital depende de la norma que use cada hospital.
+  \item \textbf{Tapón con pasamuros, T de la celda y conector de salida.} Son piezas de tornería o de pedido. Se tomaron el pasamuros de latón Weatherhead 1873X4X4 (sin el mecanizado del disco), la T de 15~mm de Maxtec (no se encontró una de 22~mm con precio) y un conector recto de 22~mm de plástico (Salter Labs), porque no se encontró uno metálico con precio.
+  \item \textbf{FB301 y FB302.} No apareció una ferrita de 600~$\Omega$ de inserción con precio; es el de la Würth 74279221601, de montaje superficial (1206).
+  \item \textbf{FS1.} Hamilton no publica precio. Es el de un sensor 281637 suelto en DOTmed; el fabricante lo vende en cajas de 10.
+  \item \textbf{OR3, PR3 y PR4.} El tapón de latón es un Legris BSPP de Zoro, cuyo tamaño no figura en el aviso, y el regulador IR1000 es una variante anterior que SMC todavía lista a US\$~67,20.
+\end{itemize}
+Los precios de plaza en pesos del 19/11/2026 no cambiaron. El anexo no suma un total, porque mezcla pesos y dólares y precios por unidad, por juego y por metro.

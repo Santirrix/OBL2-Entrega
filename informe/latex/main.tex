@@ -40,6 +40,7 @@
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
+\usepackage{xurl}                    % \url corta en cualquier carácter: las URL largas no salen del margen
 
 \hypersetup{
   pdftitle={Respirador Mecánico de Emergencia en Modo Volumen Controlado},
@@ -50,7 +51,16 @@
 \widowpenalty=10000
 \clubpenalty=10000
 \displaywidowpenalty=10000
+\interlinepenalty=10000   % ningún párrafo se corta entre dos páginas
+\raggedbottom             % el espacio sobrante queda al pie, sin estirar el texto
 \emergencystretch=3em
+% Índice: más ancho para los números de subsección de dos dígitos (11.10, 11.12...)
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.5em}{2.1em}{}{}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{3.2em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{4.7em}{4.2em}}
+\makeatother
 \tolerance=2000
 \pretolerance=1000
 

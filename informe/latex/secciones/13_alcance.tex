@@ -19,8 +19,8 @@
 %     únicos de falla, sin alarma de pérdida total de energía, apagado suave
 %     dependiente del firmware, con V_INSP trabada y paciente ocluido la presión
 %     llega a 82,3 cmH2O hasta que actúan D-065 o el watchdog (RV2 sola no la
-%     limita; sección 3.3.3), el firmware 0.12.7 no lee la batería en A3 (el
-%     divisor está, pero no avisa la batería baja cerca de 11 V), sin humidificación, temperatura y Patm no
+%     limita; sección 3.3.3), la alarma de batería de A3 (0.12.8) probada solo
+%     en PC, sin humidificación, temperatura y Patm no
 %     medidas, retardo de los tubos no modelado, sin ensayos EMC ni IEC 60601-1;
 %   - supuestos del control: los aporta el carril de firmware;
 %   - qué falta para el pulmón de prueba: construcción, limpieza PL-O2-01,
@@ -33,7 +33,7 @@
 \section{Alcance y Limitaciones}
 \label{sec:alcance}
 
-El respirador es un diseño académico y no está destinado al uso en pacientes. No se construyó: nada se compró, limpió, midió ni ensayó con gas real. Toda la verificación se hizo en simulación con el banco de pruebas y, para el enlace entre módulos, con el Arduino Uno físico conectado al banco y a una PC. Esta sección delimita qué cubre esa verificación y qué falta para un ensayo con un pulmón de prueba.
+El respirador es un diseño académico y no está destinado al uso en pacientes. No se construyó: nada se compró, limpió, midió ni ensayó con gas real. Toda la verificación se hizo en simulación con el banco de pruebas y, para el enlace entre módulos, con el Arduino Uno físico conectado al banco y a una PC.
 
 \subsection{Alcance de la Validación en Simulación}
 
@@ -67,11 +67,14 @@ El control supone además que el circuito y el reservorio están despresurizados
   \item \textbf{Puntos únicos de falla.} La fuente y el convertidor de 24~V de las válvulas son puntos únicos de falla, y no hay alarma ante la pérdida total de energía.
   \item \textbf{Apagado suave dependiente del \en{firmware}.} La retención de la alimentación la libera el control; si el \en{firmware} está colgado, la libera recién el reinicio por \en{watchdog}.
   \item \textbf{V\_INSP trabada abierta.} Con el paciente ocluido, la presión llega a 82,3~\cmA, porque RV2 sola no la limita (sección~\ref{sec:componentes_neumaticos}). La bajan la reacción del \en{firmware} (D-065), que pone el piloto en 0, o el reinicio por \en{watchdog}. Ese caso se ensayó solo en el banco, no con la válvula real.
-  \item \textbf{Batería sin supervisión.} El divisor de A3 está en el esquema, pero el \en{firmware} 0.12.7 no lo lee, así que no avisa la batería baja cerca de 11~V.
+  \item \textbf{Batería baja probada solo en la PC.} Desde la versión 0.12.8 el \en{firmware} avisa la batería baja (sección~\ref{sec:alarmas}), pero esa alarma se probó en la PC, con la capa de hardware simulada del modo clínico, y no con una batería real en A3. El banco no simula la batería, así que en modo ingeniería la alarma no se puede ejercitar.
   \item \textbf{Gas y ambiente.} No hay humidificación, y la temperatura y la presión atmosférica no se miden.
   \item \textbf{Normas.} No se hicieron ensayos de compatibilidad electromagnética ni de seguridad según IEC~60601-1~\cite{iec60601_1}.
-  \item \textbf{Fallas pendientes del \en{firmware}.} La degradación parcial de la línea de aire con \FiO de 100~\% (regulador en 1,2~bar) no se detecta: con esa \FiO el aire se usa solo en los sondeos, y la pendiente medida, 0,79 de la calibrada, queda por encima del umbral de 0,70. Además, mientras nadie tiene abierto el puerto USB, las tramas H del arranque se acumulan, y el banco las cuenta como reinicios o tramas inválidas al abrirlo. La ventilación no se ve afectada, pero sí el informe del banco.
-  \item \textbf{Módulo de procesamiento.} La aplicación no se probó todavía en la Raspberry Pi 4: falta confirmar las dependencias, los permisos del PWM del sonido y el arranque automático (sección~\ref{sec:procesamiento}).
+  \item \textbf{Degradación del aire detectada en un sondeo.} Con \FiO de 100~\% y el regulador de aire en 1,2~bar, la versión 0.12.8 detecta la degradación en el primer sondeo posterior, a los 27,4~s con la semilla~3 y a los 26,3~s con la semilla~4. Los sondeos son cada 30~s, así que la demora puede llegar a unos 30~s, por debajo de los 60~s del banco pero lejos de la detección inmediata de las otras combinaciones.
+  \item \textbf{Tramas H acumuladas en el puerto.} No se corrigió que, mientras nadie tiene abierto el puerto USB, las tramas H del arranque se acumulen y el banco las cuente como reinicios o tramas inválidas al abrirlo. La ventilación no se ve afectada, pero sí el informe del banco.
+  \item \textbf{Módulo de procesamiento sin la Raspberry Pi.} La aplicación no se probó en la Raspberry Pi 4 ni con el conversor de niveles del esquema: la placa no estuvo disponible. Las integraciones se hicieron en la PC, con el Uno físico y un CP2102 el 26 y el 27 de noviembre, y con el \en{firmware} 0.12.8 compilado para la PC el 28 y el 29 de noviembre (sección~\ref{sec:resultados_integracion}). El video de la entrega muestra la integración con el Uno y la PC en el lugar de la Raspberry Pi. Las dependencias en aarch64, los permisos del PWM del sonido y el arranque automático no se verificaron en la placa (sección~\ref{sec:procesamiento}).
+  \item \textbf{Tiempos en el Uno físico.} El tiempo de ejecución por \en{tick} de la versión vigente y la pila mínima en ventilación no se midieron en el Uno, y en Wokwi o en la PC no se pueden medir con validez. El margen de tiempo se estimó con los plazos vencidos de la jornada física, de 0,04 a 0,13~\%, y el de memoria, con el compilador (sección~\ref{sec:firmware}).
+  \item \textbf{Un solo juego de sensores en la batería final.} La batería final se corrió con \cod{prueba02}. \cod{lote01} no tiene la calibración de \Ot por ADC que exige \cod{bateria\_final.py}, y los escenarios variantes de \cod{Diseño/escenarios\_variantes.json} no están en el repositorio. La robustez frente a pacientes distintos se probó con los tres pacientes adicionales y con eventos en tiempos distintos de los publicados (sección~\ref{sec:resultados}).
 \end{itemize}
 
 \subsection{Pasos para un Ensayo con Pulmón de Prueba}
