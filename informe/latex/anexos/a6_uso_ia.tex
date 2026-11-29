@@ -9,13 +9,14 @@
 % de los carriles de firmware y procesamiento. Tono neutro e impersonal.
 % =============================================================================
 \section*{Anexo 6: Uso de Herramientas de Inteligencia Artificial}
+\phantomsection
 \addcontentsline{toc}{section}{Anexo 6: Uso de Herramientas de Inteligencia Artificial}
 \label{anexo:ia}
 
 La consigna permite usar herramientas de inteligencia artificial generativa siempre que se cite la herramienta y la forma de uso, y que el grupo verifique lo generado~\cite{consigna}. Cada carril llevó su propio registro. Este anexo resume qué se usó, para qué y cómo se verificó, en el Cuadro~\ref{tab:uso_ia}.
 
 {\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.6cm}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{4.5cm}|>{\raggedright\arraybackslash}p{4.5cm}|}
   \caption{Uso de herramientas de inteligencia artificial por carril.}
   \label{tab:uso_ia} \\
   \hline
@@ -26,13 +27,13 @@ La consigna permite usar herramientas de inteligencia artificial generativa siem
   \textbf{Carril} & \textbf{Herramienta} & \textbf{Uso} & \textbf{Verificación} \\
   \hline
   \endhead
-  Diseño y documentación & Claude (claude.ai) y Claude Code & Plan de trabajo del grupo por fases; lectura de la consigna, del manual del banco y de RMVS001; apoyo en el dimensionado y en los scripts de verificación con el simulador; búsqueda de componentes, hojas de datos y proveedores; revisiones de las fases 1 y 8 y revisión final, que solo proponen correcciones; redacción de documentos & Simulador del banco sin modificar (\cod{verificacion\_banco.py}), simulaciones de LTspice, chequeos del esquema y del \en{netlist}, contraste con las hojas de datos y con la norma, y decisión final del carril en cada propuesta. El registro (entradas IA-001 a IA-021) separa lo que verificó la herramienta de lo que verificó el grupo \\
+  Diseño y documentación & Claude (claude.ai) y Claude Code & Plan de trabajo del grupo por fases; lectura de la consigna, del manual del banco y de RMVS001; apoyo en el dimensionado y en los scripts de verificación con el simulador; búsqueda de componentes, hojas de datos y proveedores; revisiones de las fases 1 y 8 y revisión final, que solo proponen correcciones; redacción de documentos & Simulador del banco sin modificar (\path{verificacion_banco.py}), simulaciones de LTspice, chequeos del esquema y del \en{netlist}, contraste con las hojas de datos y con la norma, y decisión final del carril en cada propuesta. El registro (entradas IA-001 a IA-021) separa lo que verificó la herramienta de lo que verificó el grupo \\
   \hline
   \en{Firmware} & Codex (ChatGPT) & Estudio de los documentos y del código del banco; organización del \en{firmware} en módulos; código, pruebas de escritorio y verificadores; análisis de los registros del banco; guías y comandos de los ensayos, incluida la jornada física. La versión 0.12.8 (sondeo de la línea de gas y alarma de batería) se hizo con Claude Code &Ejecución de las pruebas por el carril, en Windows, en Wokwi y con el Uno físico; verificadores automáticos con huellas SHA-256 de fuentes y capturas; pruebas negativas para evitar aprobaciones sin evidencia; revisión del estado de Git antes de cada cierre. Las observaciones físicas (sonido, tensiones, curvas) no se atribuyen a la herramienta. La 0.12.8 se verificó con la batería final completa con dos semillas, el grupo de gases, el pytest del \en{firmware}, la guarda de fuentes protegidas y una prueba nueva de la batería en A3 \\
   \hline
   Procesamiento & Claude Code & Código de la aplicación de la Raspberry Pi (interfaz, enlace UART3, registro, sonido, API de análisis) y sus pruebas; análisis de la compatibilidad con el \en{firmware}; redacción de las secciones~\ref{sec:protocolo} y~\ref{sec:procesamiento} & 201 pruebas automáticas; contraste con la referencia del protocolo del carril de \en{firmware}; el \en{firmware} real compilado en la PC contra el enlace (436 tramas idénticas); corridas con el banco y \cod{comparar\_logs.py}; ensayo con el Uno físico \\
   \hline
-  Informe & Claude Code & Redacción de las secciones~\ref{sec:firmware}, \ref{sec:alarmas} y~\ref{sec:calibraciones} a~\ref{sec:conclusiones} y de los Anexos~2 y~4 a~6, a partir de los documentos de los tres carriles, de las fuentes del \en{firmware} y de los registros del banco; conversión de las listas de materiales a tablas & Cada número se tomó de un archivo del repositorio (informes y ciclos del banco, coeficientes de calibración, fuentes del \en{firmware}); lo que no estaba en el repositorio se declaró como limitación en la sección~\ref{sec:alcance}. La revisión de cada sección le corresponde al integrante de su carril \\
+  Informe & Claude Code y Codex & Redacción de las secciones~\ref{sec:firmware}, \ref{sec:alarmas} y~\ref{sec:calibraciones} a~\ref{sec:conclusiones} y de los Anexos~2 y~4 a~6, a partir de los documentos de los tres carriles, de las fuentes del \en{firmware} y de los registros del banco; conversión de las listas de materiales a tablas & Cada número se tomó de un archivo del repositorio (informes y ciclos del banco, coeficientes de calibración, fuentes del \en{firmware}); lo que no estaba en el repositorio se declaró como limitación en la sección~\ref{sec:alcance}. El aporte revisado del carril de firmware se integró con Codex, conservando los originales físicos y diferenciando sus resultados de las corridas de escritorio. La revisión de cada sección corresponde al integrante de su carril \\
   \hline
 \end{longtable}
 }

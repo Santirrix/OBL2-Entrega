@@ -1,0 +1,1989 @@
+{
+  "zip": "C:\\Users\\agust\\Downloads\\integracion_fisica_20261127.zip",
+  "sha256": "b370b1385990d7ff3abf1c75fff32756466583b8bb7cb84e5ea0c62e7bc80eb1",
+  "integridad_crc": "OK",
+  "archivos": [
+    {
+      "ruta": "integracion_20261127/LEEME.md",
+      "bytes": 7519,
+      "comprimido": 3668,
+      "sha256": "67f76351693f327855f234f326652d628393f15cb2cb71647efc3aff400c30da"
+    },
+    {
+      "ruta": "integracion_20261127/resumen_corridas.csv",
+      "bytes": 3501,
+      "comprimido": 1339,
+      "sha256": "2e4c3728993e1c317387b42c0d63e7cebb7e56fb568bd7234aae86b55599dea7"
+    },
+    {
+      "ruta": "integracion_20261127/humo_sano30/banco_stdout.txt",
+      "bytes": 2641,
+      "comprimido": 1307,
+      "sha256": "7c673efd76c560cf563ee8972bae6ca7c4bdffc2a689d2cf788df6e01e266ff7"
+    },
+    {
+      "ruta": "integracion_20261127/humo_sano30/comparar.txt",
+      "bytes": 745,
+      "comprimido": 401,
+      "sha256": "40819eee07f11b014cf03472f20d1c260763835d3dcfe8b5d4d5cb182530ac2f"
+    },
+    {
+      "ruta": "integracion_20261127/humo_sano30/corrida.json",
+      "bytes": 2340,
+      "comprimido": 580,
+      "sha256": "764419acb2782fc7cabab0a8159ec32d4efca9c1c38e9bbdb178d6b1dfc0bc3e"
+    },
+    {
+      "ruta": "integracion_20261127/humo_sano30/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/humo_sano30/banco/banco_2026-11-27_182639_sano.jsonl",
+      "bytes": 1195150,
+      "comprimido": 134242,
+      "sha256": "ed8064737ae2ffe53778a76e5db35254b8c5a5f826163c35b15d182dd7945f5d"
+    },
+    {
+      "ruta": "integracion_20261127/humo_sano30/banco/ciclos_2026-11-27_182639_sano.csv",
+      "bytes": 964,
+      "comprimido": 362,
+      "sha256": "a022a0a437a0f99f4caa9e25a647ac7cfa3aa51a91c063321198c65508af4280"
+    },
+    {
+      "ruta": "integracion_20261127/humo_sano30/banco/informe_2026-11-27_182639_sano.txt",
+      "bytes": 1887,
+      "comprimido": 1092,
+      "sha256": "4d7f363acd6d4884323b159078fff4bb82c26a9cabbeb4d194f30d09ccd6e986"
+    },
+    {
+      "ruta": "integracion_20261127/humo_sano30/banco/muestras_2026-11-27_182639_sano.csv",
+      "bytes": 360345,
+      "comprimido": 96737,
+      "sha256": "b5f5150882d8fa8be2946bf2018020d800158d71cff3c2541e59365211fc946b"
+    },
+    {
+      "ruta": "integracion_20261127/humo_sano30/procesamiento/ciclos_2026-11-27_182634.csv",
+      "bytes": 619,
+      "comprimido": 258,
+      "sha256": "28d60a5dd035f76a0bb6fffe31890ceca804214370bc217bac1a299ac8502b87"
+    },
+    {
+      "ruta": "integracion_20261127/humo_sano30/procesamiento/curvas_2026-11-27_182634.csv",
+      "bytes": 37911,
+      "comprimido": 9540,
+      "sha256": "eb359a2f4ca2edf49da5ab530928c6f71deb0179ef774ad1937fa95363eeecf4"
+    },
+    {
+      "ruta": "integracion_20261127/humo_sano30/procesamiento/curvas_2026-11-27_182634.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "b9918133002639048c8b812f5d0eb38ceed2210a6d57fad65410b58e5331fbf3"
+    },
+    {
+      "ruta": "integracion_20261127/humo_sano30/procesamiento/log_procesamiento_2026-11-27_182634.jsonl",
+      "bytes": 1787,
+      "comprimido": 342,
+      "sha256": "4e5bc5d70f564c7226b2b47303bd315d719a3b64b07682cd62c59bd1795327d7"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/banco_stdout.txt",
+      "bytes": 2745,
+      "comprimido": 1361,
+      "sha256": "5f2e66cf4c4e88888a8dd3ac251a8d276d312dc1ce712ed4cf9e4cef55ec6fb1"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/comparar.txt",
+      "bytes": 657,
+      "comprimido": 351,
+      "sha256": "06abfd1796adfe5c1c650e4562145b5faae218681b4651f7941957b5ff1ffdc0"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/corrida.json",
+      "bytes": 3173,
+      "comprimido": 806,
+      "sha256": "2e12ab032b3562e404953f739fbdb16ce7204eea137682a56ed881a9e0451c47"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/intermediario.jsonl",
+      "bytes": 53708,
+      "comprimido": 4486,
+      "sha256": "cbca50c59801755b97a64a71ab5d7fd39fcc988900f643372bd6c79deccaf333"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/intermediario_stdout.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/plan_intermediario.json",
+      "bytes": 280,
+      "comprimido": 143,
+      "sha256": "a8b0572089c1ebc37e27444edf995ce5ec1f355a4863e5e776d45326bdfc1eb5"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/banco/banco_2026-11-27_190543_epoc.jsonl",
+      "bytes": 1996441,
+      "comprimido": 216155,
+      "sha256": "d028402d8432b6334176660898e98e42988107c33d075b7bf6e84e5f8b0d3fc8"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/banco/ciclos_2026-11-27_190543_epoc.csv",
+      "bytes": 927,
+      "comprimido": 387,
+      "sha256": "df852e0eb89eefe7ea05fb0b95a5934edbec97d625edfd3b7c25f9dcdd4932b3"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/banco/informe_2026-11-27_190543_epoc.txt",
+      "bytes": 1847,
+      "comprimido": 1062,
+      "sha256": "6c8a9f75cab1326b61d443cc4c0a331e73f2a1b484bfe0394a3e65f6b28d80ae"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/banco/muestras_2026-11-27_190543_epoc.csv",
+      "bytes": 589999,
+      "comprimido": 158580,
+      "sha256": "55fef22235cd21d97874d721a45c86d75beebfb269068026e3b0a7d8169645ab"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/procesamiento/ciclos_2026-11-27_190537.csv",
+      "bytes": 556,
+      "comprimido": 236,
+      "sha256": "be99e7b5d54a59c8accd5ea4133ee8a2b7d2c87e55fab75ad2f0921348a74b26"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/procesamiento/curvas_2026-11-27_190537.csv",
+      "bytes": 62786,
+      "comprimido": 15776,
+      "sha256": "bca4f364692492f8be41397e10405c13fcefde210befc9df5a1e67b2f4efa230"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/procesamiento/curvas_2026-11-27_190537.json",
+      "bytes": 1067,
+      "comprimido": 437,
+      "sha256": "6aff9d0335ed0f30cf5c544f80bfe1315f06407ab7aac22ea2cbc614f67ab510"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b/procesamiento/log_procesamiento_2026-11-27_190537.jsonl",
+      "bytes": 1542,
+      "comprimido": 280,
+      "sha256": "9879ef682219bafc1d1c2c0a8c0ab9ee57fb209dc03e37ab8b7c89fabb6286af"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/banco_stdout.txt",
+      "bytes": 2642,
+      "comprimido": 1308,
+      "sha256": "1370e7da9eb23d410f47ea81bac2651574093b0a2a728e0d2fa44fc9303092c9"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/comparar.txt",
+      "bytes": 663,
+      "comprimido": 354,
+      "sha256": "e6931ec0b18f41980f13a374b95fcee579a999c5ed05ed11d78db0e3342a22a8"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/corrida.json",
+      "bytes": 3194,
+      "comprimido": 814,
+      "sha256": "48db607c5ef52455250e202ed1a43c4baba05897dbd5d59c44ae90e27458106b"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/intermediario.jsonl",
+      "bytes": 54817,
+      "comprimido": 4571,
+      "sha256": "17ab55b450d5fc465f8a90bd282f71d84bdd0cc26b52dd7c10495c0118a753a8"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/intermediario_stdout.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/plan_intermediario.json",
+      "bytes": 280,
+      "comprimido": 143,
+      "sha256": "a8b0572089c1ebc37e27444edf995ce5ec1f355a4863e5e776d45326bdfc1eb5"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/banco/banco_2026-11-27_192154_epoc.jsonl",
+      "bytes": 1989029,
+      "comprimido": 216079,
+      "sha256": "4c226e48caee1d3c18820cf5100d71fc112b82fee1fb6a66008fc226ecc5d042"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/banco/ciclos_2026-11-27_192154_epoc.csv",
+      "bytes": 923,
+      "comprimido": 394,
+      "sha256": "e53219672609a72048ebab539be33a8618f3e689daebdf747c394788a74bd6bb"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/banco/informe_2026-11-27_192154_epoc.txt",
+      "bytes": 1803,
+      "comprimido": 1037,
+      "sha256": "0d3a2fa9ea63c3a3c0162238d1346828528cd336c05b92e96140cc55a334440d"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/banco/muestras_2026-11-27_192154_epoc.csv",
+      "bytes": 590834,
+      "comprimido": 158718,
+      "sha256": "5747ddaa98b6d9ff36e7f55d544b8f825d45af2f8de63cac41b4b661b7880aa4"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/procesamiento/ciclos_2026-11-27_192148.csv",
+      "bytes": 556,
+      "comprimido": 235,
+      "sha256": "9f163961271ef9b4a7f76462eb660c10b9f176cc0399db6f875fb4d8b63bec30"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/procesamiento/curvas_2026-11-27_192148.csv",
+      "bytes": 62782,
+      "comprimido": 15794,
+      "sha256": "779b835e204c1bda2cb40028bef1f58e313296857ea451187e1dff105e1d61e0"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/procesamiento/curvas_2026-11-27_192148.json",
+      "bytes": 1067,
+      "comprimido": 437,
+      "sha256": "d4a965f8c9bd1536fe7067933ecdad080a1c1cff3668491364e36c8b08402b28"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_b_r2/procesamiento/log_procesamiento_2026-11-27_192148.jsonl",
+      "bytes": 1672,
+      "comprimido": 365,
+      "sha256": "bd16386572f2e51742ddd6e393621081aa1844c1f07f4de8c07d645addb9ee1e"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/banco_stdout.txt",
+      "bytes": 2700,
+      "comprimido": 1339,
+      "sha256": "cea97a898090d1b7d624d0486cee914663d60423e62014a301487c5fcc9bbf94"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/comparar.txt",
+      "bytes": 657,
+      "comprimido": 351,
+      "sha256": "967d47e15ca2d930882252064db237602458e342303b8b5f20ff58e9f0330357"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/corrida.json",
+      "bytes": 3143,
+      "comprimido": 796,
+      "sha256": "1033144faeabcdd3d2411ad3ed0a701d6b710b511ceb76161e6775ba9ee63575"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/intermediario.jsonl",
+      "bytes": 44702,
+      "comprimido": 3779,
+      "sha256": "904a0c42f4fa256cb7119e622b75d7dd9777ae051dc680f52f93b3e2e42cdf6d"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/intermediario_stdout.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/plan_intermediario.json",
+      "bytes": 130,
+      "comprimido": 101,
+      "sha256": "c1745e19365e49204e7051f8772e00166df4ede176a5f75f4ebcad3c4558aef4"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/banco/banco_2026-11-27_190702_epoc.jsonl",
+      "bytes": 1595194,
+      "comprimido": 173306,
+      "sha256": "43209cbf6282c3a6bb9736daa9e2917fca04c69e35c77b7cdd89ee3c310695f2"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/banco/ciclos_2026-11-27_190702_epoc.csv",
+      "bytes": 762,
+      "comprimido": 339,
+      "sha256": "a86ef39d5c27103e5578b3a9d35b833d99c4e76fcb44a3020aa4bfba82eb0fda"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/banco/informe_2026-11-27_190702_epoc.txt",
+      "bytes": 1802,
+      "comprimido": 1038,
+      "sha256": "a054cf9871bb47bc38b6993e2a0917c3e697712e24c402a369635bd5600f5d3c"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/banco/muestras_2026-11-27_190702_epoc.csv",
+      "bytes": 472323,
+      "comprimido": 127082,
+      "sha256": "887f2f8b96fed4f70d7bb4188fd38fe3cd5f380eb099f030e55550174c7eabc3"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/procesamiento/ciclos_2026-11-27_190656.csv",
+      "bytes": 436,
+      "comprimido": 200,
+      "sha256": "9e3f2d3135377084f3324488bc84efd2e23ef31e04ff9091d140e5b853f93f5b"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/procesamiento/curvas_2026-11-27_190656.csv",
+      "bytes": 50163,
+      "comprimido": 12683,
+      "sha256": "135e5915de84499828abf1853ce00d9339aa78917dc74cdb84d2aa664ae38b02"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/procesamiento/curvas_2026-11-27_190656.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "52675643e071645d2202e8b1930513557f4a7b0f6be67480d442fa8e7391f0b3"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c/procesamiento/log_procesamiento_2026-11-27_190656.jsonl",
+      "bytes": 1366,
+      "comprimido": 252,
+      "sha256": "c427d1e07b486d5d61cd9cb64fb2139ebc608e7c34005fdb81926d7fa59992e3"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/banco_stdout.txt",
+      "bytes": 2640,
+      "comprimido": 1305,
+      "sha256": "00f46c766fe0fcd560ce88cf7184f241ae30b76c4733da15440c21e5b231f4f8"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/comparar.txt",
+      "bytes": 663,
+      "comprimido": 352,
+      "sha256": "57403e724b51561626f427fb30670acd8594b0bf480af449950e2f339975bff3"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/corrida.json",
+      "bytes": 3187,
+      "comprimido": 801,
+      "sha256": "955c78a7064b94b4037bc8383bc01165e9d1620db8fbf623ea22ea1cdde68d9e"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/intermediario.jsonl",
+      "bytes": 44705,
+      "comprimido": 3733,
+      "sha256": "dfb5de4b98fe0bb4ef551ad9163aa47520e6e59f6731d3a389718b72d802f3ca"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/intermediario_stdout.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/plan_intermediario.json",
+      "bytes": 130,
+      "comprimido": 101,
+      "sha256": "c1745e19365e49204e7051f8772e00166df4ede176a5f75f4ebcad3c4558aef4"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/banco/banco_2026-11-27_192312_epoc.jsonl",
+      "bytes": 1589179,
+      "comprimido": 173483,
+      "sha256": "1ad4c13a01226bee554932304fecaab5715cef982f059c5e414cd5012bc3fb26"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/banco/ciclos_2026-11-27_192312_epoc.csv",
+      "bytes": 762,
+      "comprimido": 334,
+      "sha256": "dbee6f5889f3e99b4deeff5d73dcdeb259fa69caeb4d5a467149145a98f0a8c4"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/banco/informe_2026-11-27_192312_epoc.txt",
+      "bytes": 1801,
+      "comprimido": 1035,
+      "sha256": "c2fffca0bd93ab02e9277cf030c916c8cf3581a54d77cfe628002ae978bf1468"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/banco/muestras_2026-11-27_192312_epoc.csv",
+      "bytes": 471207,
+      "comprimido": 127101,
+      "sha256": "a5b8dc2f522416bcbdd4ec695bf51bdff3fec8cf9f938f0fd3b182b626ea7bc6"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/procesamiento/ciclos_2026-11-27_192306.csv",
+      "bytes": 436,
+      "comprimido": 199,
+      "sha256": "21293571434345ba1a34544a9e521862e4f638528c8b9a1c23f394b2fc11bbd3"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/procesamiento/curvas_2026-11-27_192306.csv",
+      "bytes": 50197,
+      "comprimido": 12607,
+      "sha256": "a6e8995abe121bd99354a2fcb89498e5dd2d899172e06715ad36dad03765dbd1"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/procesamiento/curvas_2026-11-27_192306.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "541712b6ada55188ad5df452a7e72e8b620f90faeb8098af6c5ff76e5205506b"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_c_r2/procesamiento/log_procesamiento_2026-11-27_192306.jsonl",
+      "bytes": 1366,
+      "comprimido": 247,
+      "sha256": "badbe13b3b727f72eb30a5af9413f7e63b6064ade370733780576c7b6e36e2ca"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/banco_stdout.txt",
+      "bytes": 2926,
+      "comprimido": 1439,
+      "sha256": "4719ef3f88af44c78210f67fb1ace1456f89a0f18d15321bd7a52fe0151917c9"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/comparar.txt",
+      "bytes": 739,
+      "comprimido": 401,
+      "sha256": "0ce558a248790e9034c3090086678318cd34c931dacd3fef1612e50ea9613ef7"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/corrida.json",
+      "bytes": 3156,
+      "comprimido": 806,
+      "sha256": "206d6456a1c6680eda545763c81afd63b85119f931463c1110aa6c4509dc1fbf"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/intermediario.jsonl",
+      "bytes": 58485,
+      "comprimido": 4998,
+      "sha256": "79c38bc984c7c37a3a41b5d89b65f25fad56927933a197ac34a79879f3a09ef3"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/intermediario_stdout.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/plan_intermediario.json",
+      "bytes": 237,
+      "comprimido": 142,
+      "sha256": "3c71b53945e2b4119e315536a998618642d70bd050d2260c7207d91687b892fc"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/banco/banco_2026-11-27_190814_epoc.jsonl",
+      "bytes": 2193998,
+      "comprimido": 238288,
+      "sha256": "10bef3a8bb24f33b7cd31df3b6b4da0d76706563aa04d782fa6a996fa0d08179"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/banco/ciclos_2026-11-27_190814_epoc.csv",
+      "bytes": 1021,
+      "comprimido": 390,
+      "sha256": "ced24622626dc640af945416d8f42acdc264584f06a9e6ee2e32e01ef8f1be8a"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/banco/informe_2026-11-27_190814_epoc.txt",
+      "bytes": 2028,
+      "comprimido": 1135,
+      "sha256": "6bd1cba8268559e65666edeaf27e3ee0863b5bb8471ccc587e1a2553dd4cdf88"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/banco/muestras_2026-11-27_190814_epoc.csv",
+      "bytes": 650557,
+      "comprimido": 174714,
+      "sha256": "3ee4a9418b75252c55ac119d471d5610f2c95fa2f76d081dc6e2ae8952b3d484"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/procesamiento/ciclos_2026-11-27_190808.csv",
+      "bytes": 676,
+      "comprimido": 263,
+      "sha256": "baa48815d604dd19032f56eadadef73699c8b4c09846088299d4811d51619c2a"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/procesamiento/curvas_2026-11-27_190808.csv",
+      "bytes": 69095,
+      "comprimido": 16913,
+      "sha256": "a02d9ce9d2e8ee9bde4e412c0496fa2fb644e7cf36b46a348fdf4a8a20acba09"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/procesamiento/curvas_2026-11-27_190808.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "72fae4572df3f16095c71ba5dce32f94827d067b9b830e7102bac033d929f354"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d/procesamiento/log_procesamiento_2026-11-27_190808.jsonl",
+      "bytes": 2391,
+      "comprimido": 389,
+      "sha256": "10587663e445370be5de943cbe7841c06c9afe53ea495981a9b71d5c83569b3a"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/banco_stdout.txt",
+      "bytes": 2823,
+      "comprimido": 1377,
+      "sha256": "7b6bdd5756c3c695b03e4a40582e103671f49ffd2c6622cb60697e1e04081592"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/comparar.txt",
+      "bytes": 745,
+      "comprimido": 403,
+      "sha256": "3fe612326df1d1ab6c76191e904bc0276b79a402d9381c2c7a4aada80de766d4"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/corrida.json",
+      "bytes": 3200,
+      "comprimido": 830,
+      "sha256": "f0c3a03bb28ad972b172c5c8756179f2dbc4611cf4e77492df22525c5ff05653"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/intermediario.jsonl",
+      "bytes": 59646,
+      "comprimido": 5030,
+      "sha256": "b16fc16ae7a8ecb57b2ff6ef8ed0c402929c7b681f19841b0e4803e5862ab5c1"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/intermediario_stdout.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/plan_intermediario.json",
+      "bytes": 237,
+      "comprimido": 142,
+      "sha256": "3c71b53945e2b4119e315536a998618642d70bd050d2260c7207d91687b892fc"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/banco/banco_2026-11-27_192411_epoc.jsonl",
+      "bytes": 2189240,
+      "comprimido": 238241,
+      "sha256": "9c1c61630d512dcfefb9ac131f238465d2e7d8a792f452b85f6a91555ead7ddd"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/banco/ciclos_2026-11-27_192411_epoc.csv",
+      "bytes": 1021,
+      "comprimido": 390,
+      "sha256": "ced24622626dc640af945416d8f42acdc264584f06a9e6ee2e32e01ef8f1be8a"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/banco/informe_2026-11-27_192411_epoc.txt",
+      "bytes": 1984,
+      "comprimido": 1109,
+      "sha256": "784b25081889058c110f788a619d83d1cef918dd20703fec97f44ce7991c6fcc"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/banco/muestras_2026-11-27_192411_epoc.csv",
+      "bytes": 650557,
+      "comprimido": 174710,
+      "sha256": "0dad227f670d753c772633bee0ce8b1a45538057d169293d26c0e011c95d4699"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/procesamiento/ciclos_2026-11-27_192402.csv",
+      "bytes": 676,
+      "comprimido": 261,
+      "sha256": "97bccabbb9dbce97ba76b551d37395f7a7e7a0248f540b83ae049c2515e575fb"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/procesamiento/curvas_2026-11-27_192402.csv",
+      "bytes": 69138,
+      "comprimido": 16931,
+      "sha256": "7afc10ed958aed7532e17ae2e7701b4a05beef2bd1995336e36e336346ee0ee9"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/procesamiento/curvas_2026-11-27_192402.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "b9d483887616a76108483f577a5b34632c42610a9c656561b8d1bc21f2d217e2"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_d_r2/procesamiento/log_procesamiento_2026-11-27_192402.jsonl",
+      "bytes": 2560,
+      "comprimido": 372,
+      "sha256": "219616b2e4fd6fb1c2891ad17134ad34c0a051e7c894772ec4343916a8f6c5c9"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/banco_stdout.txt",
+      "bytes": 3812,
+      "comprimido": 1669,
+      "sha256": "9951ca4e9613cb12389fcf08e3cbdcb930b9ad2914eed93ee420afad588b868e"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/comparar_log_procesamiento_2026-11-27_191049.txt",
+      "bytes": 889,
+      "comprimido": 469,
+      "sha256": "e71611d5b1811b28a4fe5f8a4b557aa56159ca21412df8b58a36f0d7a8cca652"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/comparar_log_procesamiento_2026-11-27_191144.txt",
+      "bytes": 854,
+      "comprimido": 458,
+      "sha256": "23c1f71186d91314d13f66c1ac9f1b50278012ed96b64ce726c7579c2c3a1d7a"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/comparar_union_log_procesamiento.txt",
+      "bytes": 813,
+      "comprimido": 442,
+      "sha256": "1f6b40a1d67738b7e28a0402ac5952c4c81a69502174f46a6245d18b207ac96d"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/corrida.json",
+      "bytes": 4822,
+      "comprimido": 839,
+      "sha256": "d4f4da0aa9c1cf88fa9f566190307d01dd18ae76447fcc73aad3685e127b0aa7"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/interfaz_2.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/banco/banco_2026-11-27_191054_epoc.jsonl",
+      "bytes": 4366672,
+      "comprimido": 468960,
+      "sha256": "abfa663ad38d9e274cfceea7666076f197be0b82b8ddb1ab2cabe12086efb55a"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/banco/ciclos_2026-11-27_191054_epoc.csv",
+      "bytes": 1957,
+      "comprimido": 687,
+      "sha256": "f05021a6482d29c7b69dcc394485edaa3b46f8c4ad115bd558b994431eeb2963"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/banco/informe_2026-11-27_191054_epoc.txt",
+      "bytes": 2590,
+      "comprimido": 1289,
+      "sha256": "123bfc31653fdb3573533319a34034627bb6f1b1e2e60fb620133428f70d1bd4"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/banco/muestras_2026-11-27_191054_epoc.csv",
+      "bytes": 1297395,
+      "comprimido": 349123,
+      "sha256": "d05451a9272ba2dc8fa208dfeacb907d2e6536410300f397904a1d2cfe6747d4"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/procesamiento/ciclos_2026-11-27_191049.csv",
+      "bytes": 490,
+      "comprimido": 225,
+      "sha256": "acf5f3961e3b2f3e7d0b2962daf7e90f1630bf6d98c185da13beaaf5c014c5a3"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/procesamiento/ciclos_2026-11-27_191144.csv",
+      "bytes": 789,
+      "comprimido": 283,
+      "sha256": "35c40fc45bd8158ec8f6151188167b7e8dd2672fab330e6f534ec1f44c087387"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/procesamiento/curvas_2026-11-27_191049.csv",
+      "bytes": 48144,
+      "comprimido": 11694,
+      "sha256": "173d46f2cd9b29ae8118d9df873be010176d7293e40ed4ddadc1ce2cd02d7946"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/procesamiento/curvas_2026-11-27_191049.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "7d6fffd8f11de9581dd14a64192cc9a7332f69124d1a5ad16f8260895ca980ed"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/procesamiento/curvas_2026-11-27_191144.csv",
+      "bytes": 75971,
+      "comprimido": 17860,
+      "sha256": "780db1b37c1919314d42cdd02a8b27e0d8b0d208441b293a25df4e87172d6ea9"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/procesamiento/curvas_2026-11-27_191144.json",
+      "bytes": 1067,
+      "comprimido": 437,
+      "sha256": "9ecf523284183a8399a88e4f0139d92b3979dc18755a9e1c40cb96d053eeff05"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/procesamiento/log_procesamiento_2026-11-27_191049.jsonl",
+      "bytes": 1403,
+      "comprimido": 304,
+      "sha256": "659dd0a335fac7249ae954feae54dc07f1fc5a0701ef43cac77400dfb33c7928"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/procesamiento/log_procesamiento_2026-11-27_191144.jsonl",
+      "bytes": 1640,
+      "comprimido": 468,
+      "sha256": "00d6cc854ffed23e6decafeb9ee7122add0cad71aa07617f1992d2d6fe8d431d"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e/procesamiento/union_log_procesamiento.jsonl",
+      "bytes": 3043,
+      "comprimido": 566,
+      "sha256": "1f3e2f963f15ecef7d0c31211cdfc91bd8c42468f0ec27ad13459425b3cf2492"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/banco_stdout.txt",
+      "bytes": 3752,
+      "comprimido": 1636,
+      "sha256": "0474b493838cd22af341a76bf8102b95f7fbb83cb55749a3172790a671011a77"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/comparar_log_procesamiento_2026-11-27_192615.txt",
+      "bytes": 895,
+      "comprimido": 471,
+      "sha256": "45cf6f959928e2b6fac25100a0b49ef2037e74cf86f9fd0bad905971cf7dea8d"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/comparar_log_procesamiento_2026-11-27_192711.txt",
+      "bytes": 860,
+      "comprimido": 460,
+      "sha256": "dd8e4d8bed649e003c5fed760b60d2f5d2b2417dce679551c50eb670cecf696d"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/comparar_union_log_procesamiento.txt",
+      "bytes": 819,
+      "comprimido": 444,
+      "sha256": "3bb47e9f0621a63b7ba3e3a266c8633d126feced98d3c8850e73b2fa5f8e1a38"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/corrida.json",
+      "bytes": 4785,
+      "comprimido": 785,
+      "sha256": "bcdea930b9b1c6b04445aca02620b22082e7162ee70301559b85d2aad2f34b7a"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/interfaz_2.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/banco/banco_2026-11-27_192621_epoc.jsonl",
+      "bytes": 4372213,
+      "comprimido": 471719,
+      "sha256": "be7a598d85e264f941f4bd48b8904c4b7676ca3a80bab6d5561afbf26e9f403b"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/banco/ciclos_2026-11-27_192621_epoc.csv",
+      "bytes": 1955,
+      "comprimido": 675,
+      "sha256": "630c07bcc47b86c80d9984e04ac8299a39959a2c55bd0aa85f1563f07f82b799"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/banco/informe_2026-11-27_192621_epoc.txt",
+      "bytes": 2589,
+      "comprimido": 1286,
+      "sha256": "ff734fb5418c40296c35751b8d1b6226b1e7ad19f661de1d2074d9c2ca2d947f"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/banco/muestras_2026-11-27_192621_epoc.csv",
+      "bytes": 1299419,
+      "comprimido": 350958,
+      "sha256": "fa8efe31c84bd4271427bf31ca0c7c6a12458c4d106d3586db635a22813e7824"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/procesamiento/ciclos_2026-11-27_192615.csv",
+      "bytes": 490,
+      "comprimido": 226,
+      "sha256": "ba58ea20c103e7d60e83dd566c9a4c3347267ec3c56f25c630c548e8a054e2c7"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/procesamiento/ciclos_2026-11-27_192711.csv",
+      "bytes": 789,
+      "comprimido": 265,
+      "sha256": "0a5b3eb2a1dc653ad9a18480a0547c6416cd76bb1f9883afbea9764b4589664a"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/procesamiento/curvas_2026-11-27_192615.csv",
+      "bytes": 48957,
+      "comprimido": 11939,
+      "sha256": "3192b50e753bb35385e921f95113d7d4c4d642435300d9a38042b8b0a84ae54c"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/procesamiento/curvas_2026-11-27_192615.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "f0847e731c77ad34eed7edc74b64f938caef467f41b1dfc71a8d17c4bb96570f"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/procesamiento/curvas_2026-11-27_192711.csv",
+      "bytes": 76388,
+      "comprimido": 17802,
+      "sha256": "a00379069f37440d9cfde18b2bcd11f6dd97f6298875eb80b963a5fc4e581cec"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/procesamiento/curvas_2026-11-27_192711.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "35a077a09d0c5bc2c895cb0f5ac90bd0ad9a62f5687bbd6b99d1dad4bbd59758"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/procesamiento/log_procesamiento_2026-11-27_192615.jsonl",
+      "bytes": 1401,
+      "comprimido": 305,
+      "sha256": "935deec37ad8f66b86ebad0faff565b936dc334ee04eeb73f8295cec087da2a6"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/procesamiento/log_procesamiento_2026-11-27_192711.jsonl",
+      "bytes": 1964,
+      "comprimido": 543,
+      "sha256": "7529c8c0bcf885918d78e36728bf85671ded2dca43bb1af14633bfdc86ad541b"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_e_r2/procesamiento/union_log_procesamiento.jsonl",
+      "bytes": 3365,
+      "comprimido": 640,
+      "sha256": "57ff20e41fe5b9c0312aeba4b63d70d025f06e9fe4bc42e91d5177e7f4d53845"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/banco_stdout.txt",
+      "bytes": 2653,
+      "comprimido": 1316,
+      "sha256": "5434b3778af9f507e10497d8fe4882ea9d6dd2bfd56307fc20f5c2ef828491f0"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/comparar.txt",
+      "bytes": 574,
+      "comprimido": 311,
+      "sha256": "5d8b86ee8319974de426281a9607a54e5f76b60b7e3b51fcf59588dc43d015e5"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/corrida.json",
+      "bytes": 3132,
+      "comprimido": 778,
+      "sha256": "af15ac33892f9b9357fa73018507ea930d9a9175d1230836a4e5181c4a4cbd88"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/intermediario.jsonl",
+      "bytes": 89887,
+      "comprimido": 7795,
+      "sha256": "c915010c8b67df67ce00bf9527a3aae1705a2b5f37e9db65c16af6881a12daa9"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/intermediario_stdout.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/plan_intermediario.json",
+      "bytes": 44,
+      "comprimido": 41,
+      "sha256": "eb19784245286a61bcd2e815acc9eee0eda1b04feda75ac30fd12cac91b87b3b"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/banco/banco_2026-11-27_190939_epoc.jsonl",
+      "bytes": 1784640,
+      "comprimido": 190863,
+      "sha256": "91b67446e5379b2b6592658cb48e7ded28d30a93ebbc798bc6987f7338128caf"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/banco/ciclos_2026-11-27_190939_epoc.csv",
+      "bytes": 853,
+      "comprimido": 340,
+      "sha256": "99ec72e79338130d34ce2031452954d224d35cf57449a2f7fdea36a40e7d6f5f"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/banco/informe_2026-11-27_190939_epoc.txt",
+      "bytes": 1755,
+      "comprimido": 1014,
+      "sha256": "957f015be9d4681a637ef75c6df13c31a56bb4d768c57a7b7476618ce27fb8e2"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/banco/muestras_2026-11-27_190939_epoc.csv",
+      "bytes": 529591,
+      "comprimido": 139918,
+      "sha256": "9db77640113007d150fefb68a08881ca2463d5a733a7284fb2e3e5092db155f7"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/procesamiento/ciclos_2026-11-27_190933.csv",
+      "bytes": 376,
+      "comprimido": 175,
+      "sha256": "4914fb10d785a6dd8d70f56bb515548bd5918358136b5932806745f373a3645f"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/procesamiento/curvas_2026-11-27_190933.csv",
+      "bytes": 36810,
+      "comprimido": 9146,
+      "sha256": "44346882bdb43d224f2f9cfc492e941f68a4122e09cb777ef2debce44b407afd"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/procesamiento/curvas_2026-11-27_190933.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "5231dd7fc3f40e5d6aa5d5df9b5093150ae1af8a67452d5e47a3322ab9439d61"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f/procesamiento/log_procesamiento_2026-11-27_190933.jsonl",
+      "bytes": 1711,
+      "comprimido": 276,
+      "sha256": "a442c562ee4844c7d2f2fb0fce96cbc6eab118d3b9be52ad5db332352b550ace"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/banco_stdout.txt",
+      "bytes": 2593,
+      "comprimido": 1283,
+      "sha256": "cc3c90cdf7028d953fa3de3d0e7a0d5154fc8c62caca2e17e4c924da13f5f5bc"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/comparar.txt",
+      "bytes": 580,
+      "comprimido": 313,
+      "sha256": "f7a3ee9486257d0c96ea064241c0c159b34ba063eb3be7cedd8a628a9cee486b"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/corrida.json",
+      "bytes": 3187,
+      "comprimido": 810,
+      "sha256": "ec1be5f309d1ab640a67eee4670229a970af87d8ddbd471f10c84b6573143785"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/intermediario.jsonl",
+      "bytes": 89462,
+      "comprimido": 7762,
+      "sha256": "8c12288a376630d9d81d0e28adf47141e0ef7ae54b1ac823e35b0936be2068fd"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/intermediario_stdout.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/plan_intermediario.json",
+      "bytes": 44,
+      "comprimido": 41,
+      "sha256": "eb19784245286a61bcd2e815acc9eee0eda1b04feda75ac30fd12cac91b87b3b"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/banco/banco_2026-11-27_192521_epoc.jsonl",
+      "bytes": 1789349,
+      "comprimido": 194079,
+      "sha256": "91482eccb6f243060077f08452d5d2f46f1673be50ddd23d437e3845bd6a0d6f"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/banco/ciclos_2026-11-27_192521_epoc.csv",
+      "bytes": 852,
+      "comprimido": 353,
+      "sha256": "1611a949a48dcfe738d9442be4a7a79981c83f6a12bfe8dff87391469f618ff5"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/banco/informe_2026-11-27_192521_epoc.txt",
+      "bytes": 1754,
+      "comprimido": 1013,
+      "sha256": "071d6a9cc2e6fab2417a18daf80a310485ea1cd9c3f9f0a01d3a4c5ef8c4c9f1"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/banco/muestras_2026-11-27_192521_epoc.csv",
+      "bytes": 530877,
+      "comprimido": 142523,
+      "sha256": "ef7140b964f041260c784d965775a3adcf96ba959824cb9ecba4f4881552cb7a"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/procesamiento/ciclos_2026-11-27_192516.csv",
+      "bytes": 376,
+      "comprimido": 183,
+      "sha256": "a2ad0cb37ed311fa66f82851e713eb382a80a8170ddd34a3190131a3b013ed35"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/procesamiento/curvas_2026-11-27_192516.csv",
+      "bytes": 37479,
+      "comprimido": 9497,
+      "sha256": "8e55590890ad0d0ae06f6d8224c2ed625f1a0df76f30a828e71093093bf8a700"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/procesamiento/curvas_2026-11-27_192516.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "3d54a0616cc1f7bd262f6ae5c151b39bac751cd9ae931d9f1db4d40a6f516f58"
+    },
+    {
+      "ruta": "integracion_20261127/matriz_f_r2/procesamiento/log_procesamiento_2026-11-27_192516.jsonl",
+      "bytes": 1709,
+      "comprimido": 273,
+      "sha256": "7941e4b9a55eeb7c224c93a235222b3288fe6a756c1c190b2153e8f99a592324"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300/banco_stdout.txt",
+      "bytes": 3342,
+      "comprimido": 1385,
+      "sha256": "d9cec8f5b4cc20c396969ecb98539989a9edb835daaddf42dad1917dc41f491f"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300/comparar.txt",
+      "bytes": 582,
+      "comprimido": 313,
+      "sha256": "a53bd879b83e9029ac9212791e3861b10cdb9834bb414ec4115039a30a3ba8c6"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300/corrida.json",
+      "bytes": 2347,
+      "comprimido": 590,
+      "sha256": "5307cef423e9f5fc210908df958f6f0f90094490f0195397d3271dc0c19f0416"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300/banco/banco_2026-11-27_184206_epoc.jsonl",
+      "bytes": 18734337,
+      "comprimido": 1358590,
+      "sha256": "30b48fe4d8ee3e6df8064ee4808c7476e682c02c13438d155820d1cd9b1d3ce5"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300/banco/ciclos_2026-11-27_184206_epoc.csv",
+      "bytes": 5209,
+      "comprimido": 1124,
+      "sha256": "ecf18ce4e44af73451fffe81c735f88189960daf9d0ccdb079d3f9e6a37ce969"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300/banco/informe_2026-11-27_184206_epoc.txt",
+      "bytes": 1763,
+      "comprimido": 1023,
+      "sha256": "4c1ef04790b6f4568240b9d042d6131136c0c04ebd64a773f5b25209e45e2484"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300/banco/muestras_2026-11-27_184206_epoc.csv",
+      "bytes": 3615883,
+      "comprimido": 962875,
+      "sha256": "40ad4211a2af4150307d8e6a7c4fe0b28bb95d6176fc4134457c3b6bac873acf"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300/procesamiento/ciclos_2026-11-27_184155.csv",
+      "bytes": 3656,
+      "comprimido": 802,
+      "sha256": "ae9af9bde739aea6682fb3e99b5e6628f95c50f88bb9a2441fde0d08852325d7"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300/procesamiento/curvas_2026-11-27_184155.csv",
+      "bytes": 389291,
+      "comprimido": 88350,
+      "sha256": "7700d5491bff4b9816b84b0fd4aad86303853ea847efffcc6927c9761a6dad7d"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300/procesamiento/curvas_2026-11-27_184155.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "3cdc9f1aebf2918c81b4c3f753405cc96574a8a7158e3956cda19dbb3f6575e8"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300/procesamiento/log_procesamiento_2026-11-27_184155.jsonl",
+      "bytes": 1368,
+      "comprimido": 252,
+      "sha256": "a127d1c2c80b1c6fac0a5a2a3a0b270b90468c8296d0844c6430fc138cfa7375"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r2/banco_stdout.txt",
+      "bytes": 3417,
+      "comprimido": 1425,
+      "sha256": "dd3ed49b4ee92769fa575f0adb47344aa75e61a0a167875594b2f7e1f9c6d2fd"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r2/comparar.txt",
+      "bytes": 588,
+      "comprimido": 314,
+      "sha256": "0298bcb906357c18cc0d58dce0eb506eac1545aa76a9abdf428a4d78e51035ef"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r2/corrida.json",
+      "bytes": 2525,
+      "comprimido": 663,
+      "sha256": "d8ad997542031343e7e294a0775a85fa20581e413e4717aa864096f7e658cabb"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r2/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r2/banco/banco_2026-11-27_184807_epoc.jsonl",
+      "bytes": 11992439,
+      "comprimido": 1297296,
+      "sha256": "636a13d28e4d432cf3996ffa8e8fcac0f3d5e9e61762f390726baae6cd47af4a"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r2/banco/ciclos_2026-11-27_184807_epoc.csv",
+      "bytes": 5214,
+      "comprimido": 1100,
+      "sha256": "76bc1ca0921318e53e39d8fc66fc747454e9f29d059bd2262bf861f52f6f0110"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r2/banco/informe_2026-11-27_184807_epoc.txt",
+      "bytes": 1761,
+      "comprimido": 1022,
+      "sha256": "7dc6db7c140662b7946cefebff0e06ad3843c7d9daee9cae3949d1ce3603fd2f"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r2/banco/muestras_2026-11-27_184807_epoc.csv",
+      "bytes": 3610172,
+      "comprimido": 960430,
+      "sha256": "daa8852f4cfde319cc7564b8168c3ae6bda9864a3df3773089036e1687a9ad97"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r2/procesamiento/ciclos_2026-11-27_184801.csv",
+      "bytes": 3656,
+      "comprimido": 790,
+      "sha256": "59daeaef38992e207b7ed5e8c3abe3159530183f813198a860c45fd4f02beb2b"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r2/procesamiento/curvas_2026-11-27_184801.csv",
+      "bytes": 388808,
+      "comprimido": 87554,
+      "sha256": "563b42e043db94be97e8e40876b84d2905c5ea9d4c6f8daa211bdf61f3904e27"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r2/procesamiento/curvas_2026-11-27_184801.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "7824accea8048065e3f651ed1ed41281763da44ff9c89703909649634b9be532"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r2/procesamiento/log_procesamiento_2026-11-27_184801.jsonl",
+      "bytes": 1681,
+      "comprimido": 367,
+      "sha256": "65fd495c3feb7e3f35a7e5cbb23e716730d41e152285f5266cea9a4757bae23b"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r3/banco_stdout.txt",
+      "bytes": 3347,
+      "comprimido": 1383,
+      "sha256": "127722ed8208734517b588ad8816b930a3035e6aeb51b234d0160ed9a4378119"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r3/comparar.txt",
+      "bytes": 588,
+      "comprimido": 314,
+      "sha256": "dff648ba807e841749bc87569f999f1543bad93b156974a59260aed500b83a42"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r3/corrida.json",
+      "bytes": 2631,
+      "comprimido": 709,
+      "sha256": "c8bc88aabd89dd49de9ee9758ffbb2203607f334ccdc8c0de656ced05856c187"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r3/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r3/banco/banco_2026-11-27_185434_epoc.jsonl",
+      "bytes": 12001256,
+      "comprimido": 1300397,
+      "sha256": "692b85fbb1e730f683e3c91b9c3ec6a47d20109d8a327bbe18992d292c393acc"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r3/banco/ciclos_2026-11-27_185434_epoc.csv",
+      "bytes": 5209,
+      "comprimido": 1126,
+      "sha256": "d184eb314b50581f25c9ab2f49d963dd81e9626bdb2e11115da044f39a161f1a"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r3/banco/informe_2026-11-27_185434_epoc.txt",
+      "bytes": 1759,
+      "comprimido": 1018,
+      "sha256": "31e5f2f95fc5b7eb8f988323beab3c1f0d38130793db678f50addf08d302c674"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r3/banco/muestras_2026-11-27_185434_epoc.csv",
+      "bytes": 3615896,
+      "comprimido": 962942,
+      "sha256": "d605cac52d18ef1cdb8f1313427863f212a028a0483dcde8319d632bae5bb420"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r3/procesamiento/ciclos_2026-11-27_185428.csv",
+      "bytes": 3656,
+      "comprimido": 805,
+      "sha256": "9e32d408523955d469b7409ac6ecf2844d664092bf96bbd959e60941712062ac"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r3/procesamiento/curvas_2026-11-27_185428.csv",
+      "bytes": 389291,
+      "comprimido": 88269,
+      "sha256": "233ad7c4b35b3aa4fe96fc8d3e139c2751a33c1bf8c8a01ef5a40d0e5061e53e"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r3/procesamiento/curvas_2026-11-27_185428.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "159d537359263069caf0b5fab9f9f74da74c28debc55463f61f0e737724a0fee"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_epoc300_r3/procesamiento/log_procesamiento_2026-11-27_185428.jsonl",
+      "bytes": 1367,
+      "comprimido": 254,
+      "sha256": "bdaf80b49a0e262f859de6c21f2764e566e0c0344ef284c3f9ddf0ee5cd893a5"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sano300/banco_stdout.txt",
+      "bytes": 3464,
+      "comprimido": 1430,
+      "sha256": "f3807d4a038a159d4fcb8350ba8e8fc29014ff2615ffe8907c8c56fdfdb20937"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sano300/comparar.txt",
+      "bytes": 747,
+      "comprimido": 402,
+      "sha256": "e840e845931769970540244855394b60e13b9508189eecb844f9682801221470"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sano300/corrida.json",
+      "bytes": 2347,
+      "comprimido": 586,
+      "sha256": "59dd4aaa15afa6edf779836f0774305f8b0e6d0ec4795c37315e2f3904fb7c22"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sano300/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sano300/banco/banco_2026-11-27_182732_sano.jsonl",
+      "bytes": 12093566,
+      "comprimido": 1350528,
+      "sha256": "e66d9f2a98190befb082d69f9538ab0fc961d1b37e77377227d3afbe87332e41"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sano300/banco/ciclos_2026-11-27_182732_sano.csv",
+      "bytes": 9029,
+      "comprimido": 1523,
+      "sha256": "2183d20dd6da6b796d4b99cec63ee472ffd6657000ccec05b6660c10405989b0"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sano300/banco/informe_2026-11-27_182732_sano.txt",
+      "bytes": 1878,
+      "comprimido": 1085,
+      "sha256": "54a893f2cece7e93ec0fcfd09f858bd2b91bc0478ba6c99170e50311c4a3b7c2"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sano300/banco/muestras_2026-11-27_182732_sano.csv",
+      "bytes": 3700418,
+      "comprimido": 980684,
+      "sha256": "a2785795a6293635f49a2ccf393d12431b99ebab5e8f1ec04124944eb8038ad4"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sano300/procesamiento/ciclos_2026-11-27_182726.csv",
+      "bytes": 6250,
+      "comprimido": 1236,
+      "sha256": "13a75dc88232c2a13f520a049d32d4f0fb474742498882aabc2eb9d8f65f4867"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sano300/procesamiento/curvas_2026-11-27_182726.csv",
+      "bytes": 393992,
+      "comprimido": 85552,
+      "sha256": "2e39063b8624dcd4f586b33866d5c777dd4e53d6d3d9ce30c4f43ca7339cee34"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sano300/procesamiento/curvas_2026-11-27_182726.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "bd2cd081d673d70625e25937ced54b07df23e489a6a9aebec23e87155f109f6e"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sano300/procesamiento/log_procesamiento_2026-11-27_182726.jsonl",
+      "bytes": 2698,
+      "comprimido": 553,
+      "sha256": "290314dbdc2fca1c1358d9874396a8342e0be6fd4eaf8c14a71ad53c3520b7ba"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sdra300/banco_stdout.txt",
+      "bytes": 3521,
+      "comprimido": 1433,
+      "sha256": "1d2eb0f3b45ac6cc4fa9c30f38d239b481c780788b13e24340d62885af823902"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sdra300/comparar.txt",
+      "bytes": 582,
+      "comprimido": 312,
+      "sha256": "b9d3e576d4f23810f5c1c02821632a628cee0e947e63e77b9747edc413f713b3"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sdra300/corrida.json",
+      "bytes": 2347,
+      "comprimido": 591,
+      "sha256": "ff2e077255d6776960149947a1c17381cb98d9d1e0b144364a70374a7fdd9afc"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sdra300/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sdra300/banco/banco_2026-11-27_183506_sdra.jsonl",
+      "bytes": 12079766,
+      "comprimido": 1373562,
+      "sha256": "b65a65cee71b39e1ce6396827d872a3bd0b3c252e901165548184424793e44c8"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sdra300/banco/ciclos_2026-11-27_183506_sdra.csv",
+      "bytes": 8885,
+      "comprimido": 1563,
+      "sha256": "a4f2b88f35261b845ad426bfb05b2367c761c29b2b80c53df70301cec5b4907d"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sdra300/banco/informe_2026-11-27_183506_sdra.txt",
+      "bytes": 1943,
+      "comprimido": 1072,
+      "sha256": "413d3d8ed1dc34ba9021fe0ecb6935a11e35b550fb2d8dc07c423b27a99bc36e"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sdra300/banco/muestras_2026-11-27_183506_sdra.csv",
+      "bytes": 3677013,
+      "comprimido": 994323,
+      "sha256": "0d0812aebb9d63b492eba0868c840450c8137a0f3c48e1219513b3d35dfb0eef"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sdra300/procesamiento/ciclos_2026-11-27_183501.csv",
+      "bytes": 6134,
+      "comprimido": 1253,
+      "sha256": "46c9207dec959b119395f257468030eacb0ed40c613329564d903a291863d4f3"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sdra300/procesamiento/curvas_2026-11-27_183501.csv",
+      "bytes": 391097,
+      "comprimido": 84183,
+      "sha256": "2362cc53c672c2c5c7e0c78f1da2b7a2e04c594d164f678bb6f67f831905f7f3"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sdra300/procesamiento/curvas_2026-11-27_183501.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "daba3eba304176aa54bd5795b5db2ad0378fff43e6db5ec4920818ff1b276534"
+    },
+    {
+      "ruta": "integracion_20261127/pf04_sdra300/procesamiento/log_procesamiento_2026-11-27_183501.jsonl",
+      "bytes": 2083,
+      "comprimido": 327,
+      "sha256": "1a39c8d9b41587c875788225ba4fe1b377333d6b5bb0fa8710dc092e2b9a1a33"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_post_watchdog_sano30/banco_stdout.txt",
+      "bytes": 2683,
+      "comprimido": 1322,
+      "sha256": "ca959e5a4dd89b7c3715c8c6edd032ce3e7dcd604de98d3fb5923a7d57b01218"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_post_watchdog_sano30/comparar.txt",
+      "bytes": 773,
+      "comprimido": 411,
+      "sha256": "a7dbdbdc4170277cf61a45ab744f63f642b7ab02f379fa0312a701a8780eccbc"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_post_watchdog_sano30/corrida.json",
+      "bytes": 2547,
+      "comprimido": 635,
+      "sha256": "3a1b9b5bb0e52b51fc0787783a3cc3b5261ed74ef4ce2d3610fbaf6b9a71be6b"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_post_watchdog_sano30/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_post_watchdog_sano30/banco/banco_2026-11-27_191924_sano.jsonl",
+      "bytes": 1195151,
+      "comprimido": 134391,
+      "sha256": "5c09a3a836493cba7a91e87f9db0a2de58e188010577c774f099ad17fde36491"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_post_watchdog_sano30/banco/ciclos_2026-11-27_191924_sano.csv",
+      "bytes": 964,
+      "comprimido": 362,
+      "sha256": "a022a0a437a0f99f4caa9e25a647ac7cfa3aa51a91c063321198c65508af4280"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_post_watchdog_sano30/banco/informe_2026-11-27_191924_sano.txt",
+      "bytes": 1887,
+      "comprimido": 1094,
+      "sha256": "fb63e7fc53635fd3d2fe46318c1759aee0354428c2fd79a3a576631d6fa8bbcb"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_post_watchdog_sano30/banco/muestras_2026-11-27_191924_sano.csv",
+      "bytes": 360345,
+      "comprimido": 96738,
+      "sha256": "7eafede5ece361c9a385a04a45eed599d14c2c83c29991701b9abc7b440f6588"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_post_watchdog_sano30/procesamiento/ciclos_2026-11-27_191918.csv",
+      "bytes": 619,
+      "comprimido": 252,
+      "sha256": "267073cd22d6be3cfc9e55ddfa3a399399bdd0b853b16f0a4458043f7f255458"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_post_watchdog_sano30/procesamiento/curvas_2026-11-27_191918.csv",
+      "bytes": 37911,
+      "comprimido": 9481,
+      "sha256": "2f4dfd07060f7b2dfc55a703b7ef71876bce9fa8026c3786a501ac168edb9230"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_post_watchdog_sano30/procesamiento/curvas_2026-11-27_191918.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "37dbd3aca3f4efefd9f918cb5fe6b1b710ffd71e3ffdfc51d691f1184cb6fc22"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_post_watchdog_sano30/procesamiento/log_procesamiento_2026-11-27_191918.jsonl",
+      "bytes": 1787,
+      "comprimido": 335,
+      "sha256": "5466b42a045a5251ff47f05d0e085f843a6ff162657a46602f201972a459972f"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_watchdog0127/banco_stdout.txt",
+      "bytes": 2833,
+      "comprimido": 1406,
+      "sha256": "49cee2f48652c68fc5c02c2f342cc81c0e49eed60f3fe48575cfd34000a68f5c"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_watchdog0127/comparar.txt",
+      "bytes": 837,
+      "comprimido": 439,
+      "sha256": "ff54d875a441a0b20c7b359d1d8765b4912a24940384818a4c3c9b5f59c254f7"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_watchdog0127/corrida.json",
+      "bytes": 2589,
+      "comprimido": 688,
+      "sha256": "97debbdc465e3ab76650ff81e9574c9cea67069f5b260aff03ce400530d3f1c9"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_watchdog0127/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_watchdog0127/banco/banco_2026-11-27_191512_sano.jsonl",
+      "bytes": 1182027,
+      "comprimido": 126301,
+      "sha256": "ac41517311b1e122e1d4b599a68f4f6212937e03015490e5c24db0da1dabb3ce"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_watchdog0127/banco/ciclos_2026-11-27_191512_sano.csv",
+      "bytes": 954,
+      "comprimido": 371,
+      "sha256": "9b95a1b0dd11b57041e1db2181e85f79dcc1b344728f1bda6a73510aae44032f"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_watchdog0127/banco/informe_2026-11-27_191512_sano.txt",
+      "bytes": 2061,
+      "comprimido": 1185,
+      "sha256": "8db4dae545e04a225f3b4098f46b2ebe0248e0c1273699a3976dd386aedcfd99"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_watchdog0127/banco/muestras_2026-11-27_191512_sano.csv",
+      "bytes": 353820,
+      "comprimido": 91473,
+      "sha256": "310b0c191e613934269e071be4fa28e9e2ad8b181bf7be37692cc1fb48814fbc"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_watchdog0127/procesamiento/ciclos_2026-11-27_191506.csv",
+      "bytes": 558,
+      "comprimido": 235,
+      "sha256": "cd61e1a7a969fa7994ea2f637ca46eb0e3bd3c59c268c26add18a28f5907ab5f"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_watchdog0127/procesamiento/curvas_2026-11-27_191506.csv",
+      "bytes": 35905,
+      "comprimido": 9038,
+      "sha256": "5adb354661bd9975c14bdcdaedc6a6287d30df5b826f19cd7b56061666bc7ef9"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_watchdog0127/procesamiento/curvas_2026-11-27_191506.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "bcdd7b06e99c64344da442110e28284843acdbbd121ca442c90786a64fc4e865"
+    },
+    {
+      "ruta": "integracion_20261127/pf06_watchdog0127/procesamiento/log_procesamiento_2026-11-27_191506.jsonl",
+      "bytes": 2893,
+      "comprimido": 514,
+      "sha256": "f0dc56d13ac81cf663d6533ce1ea65d29320fe10f796410a16e10b63f7c7d266"
+    },
+    {
+      "ruta": "integracion_20261127/v0127_epoc120_fuga/banco_stdout.txt",
+      "bytes": 3952,
+      "comprimido": 1561,
+      "sha256": "109e9e213607c5da9de3dd5141ecf116b3dcccb3d8e606eda69ff2a8b965a078"
+    },
+    {
+      "ruta": "integracion_20261127/v0127_epoc120_fuga/comparar.txt",
+      "bytes": 759,
+      "comprimido": 405,
+      "sha256": "75eaaa808d614441bd445ef1cff7cbd4f8c85db2e9c135d81cb1d862dab0d435"
+    },
+    {
+      "ruta": "integracion_20261127/v0127_epoc120_fuga/corrida.json",
+      "bytes": 2636,
+      "comprimido": 685,
+      "sha256": "2560a184307be1e99597bd4ec9189b8395dd671a89d1de3a04b50d3a846014ad"
+    },
+    {
+      "ruta": "integracion_20261127/v0127_epoc120_fuga/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/v0127_epoc120_fuga/banco/banco_2026-11-27_190005_epoc.jsonl",
+      "bytes": 4776175,
+      "comprimido": 516290,
+      "sha256": "91c797c8f6f0ae66b0ae05b3212e38113cf73385e6cfd0289ce12a0dc8fdb6b2"
+    },
+    {
+      "ruta": "integracion_20261127/v0127_epoc120_fuga/banco/ciclos_2026-11-27_190005_epoc.csv",
+      "bytes": 2124,
+      "comprimido": 741,
+      "sha256": "e01574f1686af95206443780efb6810203d395442b2c580592e510e604ee1f32"
+    },
+    {
+      "ruta": "integracion_20261127/v0127_epoc120_fuga/banco/informe_2026-11-27_190005_epoc.txt",
+      "bytes": 2768,
+      "comprimido": 1209,
+      "sha256": "4a8933371e4f1c10cb21e68968d41514de21b8a22d6b10bc7117e5895de19e3b"
+    },
+    {
+      "ruta": "integracion_20261127/v0127_epoc120_fuga/banco/muestras_2026-11-27_190005_epoc.csv",
+      "bytes": 1424403,
+      "comprimido": 382935,
+      "sha256": "dc0700d906ab71ec6b2a3934cbaa5052aa30a094efe0493e3898dbdc8b88e01d"
+    },
+    {
+      "ruta": "integracion_20261127/v0127_epoc120_fuga/procesamiento/ciclos_2026-11-27_185959.csv",
+      "bytes": 1444,
+      "comprimido": 459,
+      "sha256": "e8e40bd51f20f3c824e227e11f8525d232384a5061cbdecfd308468aab16fe7b"
+    },
+    {
+      "ruta": "integracion_20261127/v0127_epoc120_fuga/procesamiento/curvas_2026-11-27_185959.csv",
+      "bytes": 152119,
+      "comprimido": 35820,
+      "sha256": "c7fd286571f23d3ab16cb418ba7464402ef85c6c394836135964e570d91d1cac"
+    },
+    {
+      "ruta": "integracion_20261127/v0127_epoc120_fuga/procesamiento/curvas_2026-11-27_185959.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "15b7f0c6971e81b251ec35986e548e6d685fff40bd826681d90884e4226d8cc3"
+    },
+    {
+      "ruta": "integracion_20261127/v0127_epoc120_fuga/procesamiento/log_procesamiento_2026-11-27_185959.jsonl",
+      "bytes": 1787,
+      "comprimido": 348,
+      "sha256": "6049f40eec72adb1c5a3b35210b192358c6822c48a232bc21f29899ecb2ed846"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/banco_stdout.txt",
+      "bytes": 2711,
+      "comprimido": 1331,
+      "sha256": "cde09c2fc7dbaa5c6a3f7b8042cf7098cd68d51f75e55100d53a3b743ff705ec"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/comparar.txt",
+      "bytes": 858,
+      "comprimido": 453,
+      "sha256": "68636692c56217539d3b272697f73f8a032d6c524f1990075e8d5622897e1cb2"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/corrida.json",
+      "bytes": 2244,
+      "comprimido": 559,
+      "sha256": "a943aa453716fde99e2667dd431ef071208b96c7e922a895de85d26892350ced"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/DESCARTADA.txt",
+      "bytes": 273,
+      "comprimido": 200,
+      "sha256": "3d0955d63ad6380dc9b90cb3fb23de39b6041d342c1edcc5890b93fdddafe7b9"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/banco/banco_2026-11-27_182419_sano.jsonl",
+      "bytes": 1195517,
+      "comprimido": 134471,
+      "sha256": "2f674b57ac11db678d05f6ab55c4dce394b1d94bd516c44712db14affea20379"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/banco/ciclos_2026-11-27_182419_sano.csv",
+      "bytes": 964,
+      "comprimido": 362,
+      "sha256": "a022a0a437a0f99f4caa9e25a647ac7cfa3aa51a91c063321198c65508af4280"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/banco/informe_2026-11-27_182419_sano.txt",
+      "bytes": 2007,
+      "comprimido": 1141,
+      "sha256": "6521b6d90e906a23f3ca10ca2a0dcd74f7e87afdd2353ade3dfa6624de5268f2"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/banco/muestras_2026-11-27_182419_sano.csv",
+      "bytes": 360345,
+      "comprimido": 96765,
+      "sha256": "345f899d15934260d7e705ffd828a6686de46cc60939fd154fdc046476f0d4d3"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/procesamiento/ciclos_2026-11-27_182419.csv",
+      "bytes": 566,
+      "comprimido": 236,
+      "sha256": "5fa8099669abbc2731376d576a82de6e17bd84646fcfd06697286a6d906dd1d0"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/procesamiento/curvas_2026-11-27_182419.csv",
+      "bytes": 31239,
+      "comprimido": 7877,
+      "sha256": "93c9d6795b7e38f0f1387f470e6146b129bdcad5c3f7babfbcaad6676105e345"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/procesamiento/curvas_2026-11-27_182419.json",
+      "bytes": 1067,
+      "comprimido": 437,
+      "sha256": "5c1b5169b6f1b6491734921664def33156efb219f1f2674035ea9f4ee4fb7917"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/humo_sano30/procesamiento/log_procesamiento_2026-11-27_182419.jsonl",
+      "bytes": 1635,
+      "comprimido": 459,
+      "sha256": "615c09cee75d4b6734afcda29022fa5b471ec04511f84c8de7dd0448ce846612"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/banco_stdout.txt",
+      "bytes": 2653,
+      "comprimido": 1321,
+      "sha256": "5cff763685fbaa748a4f7175f7be0aedef46ec5e2d4c752987cd790b1b4cc1b6"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/comparar.txt",
+      "bytes": 574,
+      "comprimido": 312,
+      "sha256": "6814750fcabbbd67f4d8d6a4ac39fe77739aced235fd216f4faf49dcb818f012"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/corrida.json",
+      "bytes": 3174,
+      "comprimido": 812,
+      "sha256": "03e6f68b9143ae9ce7a0f57f29adb841fb9414bf96f78ed32a4d76809daacec4"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/DESCARTADA.txt",
+      "bytes": 178,
+      "comprimido": 141,
+      "sha256": "5cf5b5044c0bc60f8bd1efd32794141172e354f45c8e4237c1cbe07613c82114"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/intermediario.jsonl",
+      "bytes": 52279,
+      "comprimido": 4187,
+      "sha256": "26a5143dab3242def0fa0ed388277b758319c3b8f3113be64664194931901956"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/intermediario_stdout.txt",
+      "bytes": 974,
+      "comprimido": 437,
+      "sha256": "96c9de9ae8e6b6bc3ca11d6918126d80695e054fcdae526d6959163ae9285a57"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/plan_intermediario.json",
+      "bytes": 280,
+      "comprimido": 143,
+      "sha256": "a8b0572089c1ebc37e27444edf995ce5ec1f355a4863e5e776d45326bdfc1eb5"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/banco/banco_2026-11-27_190251_epoc.jsonl",
+      "bytes": 1984822,
+      "comprimido": 212534,
+      "sha256": "1e35e73c8a2b95efb10ce9d84f0f3fffd243c415d70e1ae3f481d0a0529b78dc"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/banco/ciclos_2026-11-27_190251_epoc.csv",
+      "bytes": 934,
+      "comprimido": 371,
+      "sha256": "ee01c13eb7cc28e9f4421d8bc4ec0f55865fa6c4367b17fa4794a2eebdf8a80f"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/banco/informe_2026-11-27_190251_epoc.txt",
+      "bytes": 1755,
+      "comprimido": 1018,
+      "sha256": "1eb57cebea2a4d71b890692c4d1868683ca8d3e55740ab0b871be4c4f9c95b7c"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/banco/muestras_2026-11-27_190251_epoc.csv",
+      "bytes": 589535,
+      "comprimido": 155950,
+      "sha256": "710c019f40338af8eb7b3a83ab131f141ec3582a0443a58acffc280dae28bcd5"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/procesamiento/ciclos_2026-11-27_190244.csv",
+      "bytes": 616,
+      "comprimido": 246,
+      "sha256": "c02999be245550f94636cbf9fc69b50be4a100b6fcd6a05e60bb00cd637a7801"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/procesamiento/curvas_2026-11-27_190244.csv",
+      "bytes": 62153,
+      "comprimido": 15328,
+      "sha256": "71ce190149ea7376e8536493673ebaefdad07087af509fe54f0f557b54b39a36"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/procesamiento/curvas_2026-11-27_190244.json",
+      "bytes": 1067,
+      "comprimido": 437,
+      "sha256": "107de26e801ae316c857498d101480aaa25174c2a604ff2ba802945e5e7e3367"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b/procesamiento/log_procesamiento_2026-11-27_190244.jsonl",
+      "bytes": 1368,
+      "comprimido": 254,
+      "sha256": "f60fe197916e9aacf078c0b67a8bfd46f6417f56863f23b79e63d43eeef2e71f"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/banco_stdout.txt",
+      "bytes": 2584,
+      "comprimido": 1280,
+      "sha256": "55bafa2e8f65081269846fe84ea031a59ca247652a9ff2c0ed961a25a50ed064"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/comparar.txt",
+      "bytes": 574,
+      "comprimido": 311,
+      "sha256": "0438fc0994390aa1285bae5cda49d22e71371e9436d793c4f1c47a09cbee2927"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/corrida.json",
+      "bytes": 3169,
+      "comprimido": 793,
+      "sha256": "36654a032fa632f70a39e2d404fdca34592df95201f7154825fc4800a5ef3892"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/DESCARTADA.txt",
+      "bytes": 233,
+      "comprimido": 167,
+      "sha256": "dab8e028fd53674b55920cddd652f78d440cb7268ea2bd2e2f268449ec466416"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/interfaz_1.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/intermediario.jsonl",
+      "bytes": 53674,
+      "comprimido": 4573,
+      "sha256": "13b11ed1276300e3b0e9a1afa69d765f4da74c5b72672a9f4d9944161591f4cc"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/intermediario_stdout.txt",
+      "bytes": 0,
+      "comprimido": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/plan_intermediario.json",
+      "bytes": 280,
+      "comprimido": 143,
+      "sha256": "a8b0572089c1ebc37e27444edf995ce5ec1f355a4863e5e776d45326bdfc1eb5"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/banco/banco_2026-11-27_190416_epoc.jsonl",
+      "bytes": 1988918,
+      "comprimido": 215905,
+      "sha256": "5d0a6c0451f976efc26ee43544a5b43e49805cd1b38867768890fddf28c4e057"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/banco/ciclos_2026-11-27_190416_epoc.csv",
+      "bytes": 936,
+      "comprimido": 372,
+      "sha256": "8d7cdb975d7da81800916d60e1ab2b7991a6364947890349a1fe810319f369c2"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/banco/informe_2026-11-27_190416_epoc.txt",
+      "bytes": 1754,
+      "comprimido": 1013,
+      "sha256": "d06fbbf070b2dd28870835710173c987921e78dee8b0e8db987d68f6d55acbb7"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/banco/muestras_2026-11-27_190416_epoc.csv",
+      "bytes": 590724,
+      "comprimido": 158570,
+      "sha256": "43c5a1faf022bfa8552bdb98a3822f68e42992ba14a31492258ef0ef178b253b"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/procesamiento/ciclos_2026-11-27_190410.csv",
+      "bytes": 616,
+      "comprimido": 253,
+      "sha256": "8b75e4afc17fa76fc386dffc0469c8652da564b7725d6cd8fcc34710bf859a28"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/procesamiento/curvas_2026-11-27_190410.csv",
+      "bytes": 62808,
+      "comprimido": 15429,
+      "sha256": "115733f79a232ba0014c93d6557fee92dc58ca4ea555c830ecc45c42f9192c54"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/procesamiento/curvas_2026-11-27_190410.json",
+      "bytes": 1067,
+      "comprimido": 436,
+      "sha256": "04835d432e43589d6836ac9c96c4905efa56841d0f1d557d5c58829f0e6a5083"
+    },
+    {
+      "ruta": "integracion_20261127/_descartadas/matriz_b_2/procesamiento/log_procesamiento_2026-11-27_190410.jsonl",
+      "bytes": 1366,
+      "comprimido": 253,
+      "sha256": "964b551373592c3c0be80d533474ba039a22142df1240acdf4a053af1f2b78a4"
+    },
+    {
+      "ruta": "integracion_20261127/_firmware/fw_epoc.json",
+      "bytes": 864,
+      "comprimido": 471,
+      "sha256": "e61035126c287644d5ebe9468b6fd689a4e694a5bcae877c93234204ad676336"
+    },
+    {
+      "ruta": "integracion_20261127/_firmware/fw_sano.json",
+      "bytes": 714,
+      "comprimido": 404,
+      "sha256": "3105812e94d7e4f4cc3022327e0cdd6f239fa083d576c86d9191f30393c959c9"
+    },
+    {
+      "ruta": "integracion_20261127/_firmware/fw_sano_watchdog.json",
+      "bytes": 1195,
+      "comprimido": 562,
+      "sha256": "83e9c6f1b6aeeb4fc770cf729ce072d35b33fc3fdef5f3d802f5e310bb2b2019"
+    },
+    {
+      "ruta": "integracion_20261127/_firmware/fw_sdra.json",
+      "bytes": 865,
+      "comprimido": 471,
+      "sha256": "609c66df4a8afd92148e4ee6c196e7be18aea59e9b292aada2a36e67f58981f3"
+    },
+    {
+      "ruta": "integracion_20261127/_firmware/final_placa/fw_sano.json",
+      "bytes": 866,
+      "comprimido": 468,
+      "sha256": "9dd45bf19fb54118db1c311e4ed2b5aa862e0e7a84e77c718dc7611b71bc0bd9"
+    },
+    {
+      "ruta": "integracion_20261127/_firmware/matrices_r2/fw_epoc.json",
+      "bytes": 712,
+      "comprimido": 404,
+      "sha256": "dd98374ca26aa9c02a4349973d7b5a50e04e216f52b76a48bc0f1dd959b78c4d"
+    },
+    {
+      "ruta": "integracion_20261127/_firmware/post_watchdog/fw_sano.json",
+      "bytes": 1011,
+      "comprimido": 506,
+      "sha256": "a9e8d3c01bc8852b374eaab7418db8730de1b043513686a9a816d11c820cc65d"
+    },
+    {
+      "ruta": "integracion_20261127/_herramientas_ensayo/corrida.py",
+      "bytes": 7745,
+      "comprimido": 2928,
+      "sha256": "4126d73f856f648e0300c3d19e7037dc736f7ccbc600974138ef2b2aa2a7b3b6"
+    },
+    {
+      "ruta": "integracion_20261127/_herramientas_ensayo/fw.py",
+      "bytes": 5049,
+      "comprimido": 2232,
+      "sha256": "29ad684a3d6b8a6dd5844a495bbea9ca17e40bbab0d524ca91905f5302ecb3f6"
+    },
+    {
+      "ruta": "integracion_20261127/_herramientas_ensayo/intermediario.py",
+      "bytes": 9971,
+      "comprimido": 3271,
+      "sha256": "49764bc97e09b2d49a13099059e6a2c4cc4eb8ea24c745886de5c4990f448050"
+    },
+    {
+      "ruta": "integracion_20261127/_herramientas_ensayo/resumen.py",
+      "bytes": 2236,
+      "comprimido": 1080,
+      "sha256": "3d727bee1921e5a50a250ee85ae3c89ea4a2b8c6553be90e04c9d00254d26417"
+    },
+    {
+      "ruta": "integracion_20261127/_herramientas_ensayo/planes/matriz_b.json",
+      "bytes": 277,
+      "comprimido": 139,
+      "sha256": "413596110f11ab58274bc4e1fff79f14e8c43cf4fb362c0f3dfc752c758d8b53"
+    },
+    {
+      "ruta": "integracion_20261127/_herramientas_ensayo/planes/matriz_c.json",
+      "bytes": 128,
+      "comprimido": 99,
+      "sha256": "a3feabffae9206cfb4f084f8c7c0c21b9069e03e4963b0ad6e6d5449e01dc462"
+    },
+    {
+      "ruta": "integracion_20261127/_herramientas_ensayo/planes/matriz_d.json",
+      "bytes": 233,
+      "comprimido": 139,
+      "sha256": "4f83f8922d5c619b53b92bdc5651df1632845c3007646fbd678f791aad19ab8a"
+    },
+    {
+      "ruta": "integracion_20261127/_herramientas_ensayo/planes/matriz_f.json",
+      "bytes": 43,
+      "comprimido": 40,
+      "sha256": "99d437eaf2fe84f8c60efb082f128dc9eb7580e0c85bed6ce0140d2f72286cd0"
+    }
+  ],
+  "cantidad_archivos": 330,
+  "bytes_zip": 19548983
+}

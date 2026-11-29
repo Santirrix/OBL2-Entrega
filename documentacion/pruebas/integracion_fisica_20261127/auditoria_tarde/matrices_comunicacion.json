@@ -1,0 +1,344 @@
+{
+  "B": {
+    "ok": true,
+    "caso": "matriz_b_r2",
+    "resultado": "N,N,K; revisiones0,0,1; ultimo VT410; una P nueva; pasos/limites rechazados sin aplicar",
+    "C": [
+      {
+        "fecha": "2026-11-27T19:22:06.965",
+        "t": 10.026,
+        "dir": ">uno",
+        "tipo": "C",
+        "inyectada": true,
+        "etiqueta": "B1_vt405_paso_invalido",
+        "contra_s": 66,
+        "params": {
+          "vt_ml": 405,
+          "fr_x10": 120,
+          "ie_x10": 30,
+          "peep_x10": 50,
+          "plim_x10": 350,
+          "fio2_pct": 40
+        }
+      },
+      {
+        "fecha": "2026-11-27T19:22:17.032",
+        "t": 20.093,
+        "dir": ">uno",
+        "tipo": "C",
+        "inyectada": true,
+        "etiqueta": "B2_plim800_fuera_de_rango",
+        "contra_s": 86,
+        "params": {
+          "vt_ml": 400,
+          "fr_x10": 120,
+          "ie_x10": 30,
+          "peep_x10": 50,
+          "plim_x10": 800,
+          "fio2_pct": 40
+        }
+      },
+      {
+        "fecha": "2026-11-27T19:22:27.450",
+        "t": 30.511,
+        "dir": ">uno",
+        "tipo": "C",
+        "inyectada": true,
+        "etiqueta": "B3_vt410_valido",
+        "contra_s": 107,
+        "params": {
+          "vt_ml": 410,
+          "fr_x10": 120,
+          "ie_x10": 30,
+          "peep_x10": 50,
+          "plim_x10": 350,
+          "fio2_pct": 40
+        }
+      }
+    ],
+    "K_N": [
+      {
+        "fecha": "2026-11-27T19:22:07.021",
+        "t": 10.082,
+        "dir": "uno>",
+        "tipo": "N",
+        "campos": {
+          "id": 66,
+          "revision": 0,
+          "alarmas": 0,
+          "equipo": 0,
+          "vt_ml": 400,
+          "fr_x10": 120,
+          "ie_x10": 30,
+          "peep_x10": 50,
+          "plim_x10": 350,
+          "fio2_pct": 40,
+          "crc": 49395
+        },
+        "descartada": null
+      },
+      {
+        "fecha": "2026-11-27T19:22:17.067",
+        "t": 20.128,
+        "dir": "uno>",
+        "tipo": "N",
+        "campos": {
+          "id": 86,
+          "revision": 0,
+          "alarmas": 0,
+          "equipo": 0,
+          "vt_ml": 400,
+          "fr_x10": 120,
+          "ie_x10": 30,
+          "peep_x10": 50,
+          "plim_x10": 350,
+          "fio2_pct": 40,
+          "crc": 29832
+        },
+        "descartada": null
+      },
+      {
+        "fecha": "2026-11-27T19:22:27.495",
+        "t": 30.556,
+        "dir": "uno>",
+        "tipo": "K",
+        "campos": {
+          "id": 107,
+          "revision": 1,
+          "alarmas": 0,
+          "equipo": 0,
+          "vt_ml": 410,
+          "fr_x10": 120,
+          "ie_x10": 30,
+          "peep_x10": 50,
+          "plim_x10": 350,
+          "fio2_pct": 40,
+          "crc": 27043
+        },
+        "descartada": null
+      }
+    ],
+    "alcance": "Comandos inyectados por intermediario; no valida pulsaciones de la GUI ni confirmacion manual Plim>35"
+  },
+  "C": {
+    "ok": true,
+    "caso": "matriz_c_r2",
+    "resultado": "C repetida dos veces, tresK con mismoid/revision1, unaP nueva; aplicacion idempotente",
+    "C": [
+      {
+        "fecha": "2026-11-27T19:23:24.249",
+        "t": 10.012,
+        "dir": ">uno",
+        "tipo": "C",
+        "inyectada": true,
+        "etiqueta": "C1_vt420",
+        "contra_s": 66,
+        "params": {
+          "vt_ml": 420,
+          "fr_x10": 120,
+          "ie_x10": 30,
+          "peep_x10": 50,
+          "plim_x10": 350,
+          "fio2_pct": 40
+        }
+      },
+      {
+        "fecha": "2026-11-27T19:23:24.738",
+        "t": 10.502,
+        "dir": ">uno",
+        "tipo": "C",
+        "inyectada": true,
+        "repetida": true,
+        "etiqueta": "C1_vt420"
+      },
+      {
+        "fecha": "2026-11-27T19:23:25.245",
+        "t": 11.009,
+        "dir": ">uno",
+        "tipo": "C",
+        "inyectada": true,
+        "repetida": true,
+        "etiqueta": "C1_vt420"
+      }
+    ],
+    "K": [
+      {
+        "fecha": "2026-11-27T19:23:24.295",
+        "t": 10.058,
+        "dir": "uno>",
+        "tipo": "K",
+        "campos": {
+          "id": 66,
+          "revision": 1,
+          "alarmas": 0,
+          "equipo": 0,
+          "vt_ml": 420,
+          "fr_x10": 120,
+          "ie_x10": 30,
+          "peep_x10": 50,
+          "plim_x10": 350,
+          "fio2_pct": 40,
+          "crc": 52114
+        },
+        "descartada": null
+      },
+      {
+        "fecha": "2026-11-27T19:23:24.787",
+        "t": 10.551,
+        "dir": "uno>",
+        "tipo": "K",
+        "campos": {
+          "id": 66,
+          "revision": 1,
+          "alarmas": 0,
+          "equipo": 0,
+          "vt_ml": 420,
+          "fr_x10": 120,
+          "ie_x10": 30,
+          "peep_x10": 50,
+          "plim_x10": 350,
+          "fio2_pct": 40,
+          "crc": 52114
+        },
+        "descartada": null
+      },
+      {
+        "fecha": "2026-11-27T19:23:25.293",
+        "t": 11.056,
+        "dir": "uno>",
+        "tipo": "K",
+        "campos": {
+          "id": 66,
+          "revision": 1,
+          "alarmas": 0,
+          "equipo": 0,
+          "vt_ml": 420,
+          "fr_x10": 120,
+          "ie_x10": 30,
+          "peep_x10": 50,
+          "plim_x10": 350,
+          "fio2_pct": 40,
+          "crc": 52114
+        },
+        "descartada": null
+      }
+    ],
+    "limite": "La herramienta no filtra K; prueba retransmision deliberada, no perdida real de K por la GUI"
+  },
+  "D": {
+    "ok": true,
+    "caso": "matriz_d_r2",
+    "resultado": "COM1,0,1,0; C durante falla rechazada; B a1Hz no recupera; se mantiene inspiracion",
+    "transiciones": [
+      {
+        "estado": 1,
+        "tick": 1153,
+        "hora": "2026-11-27T19:24:24.838",
+        "t_pc": 11.528,
+        "desde_ultimo_B_s": 1.538
+      },
+      {
+        "estado": 0,
+        "tick": 1455,
+        "hora": "2026-11-27T19:24:27.855",
+        "t_pc": 14.545,
+        "desde_ultimo_B_s": 0.034
+      },
+      {
+        "estado": 1,
+        "tick": 2653,
+        "hora": "2026-11-27T19:24:39.834",
+        "t_pc": 26.524,
+        "desde_ultimo_B_s": 1.531
+      },
+      {
+        "estado": 0,
+        "tick": 3704,
+        "hora": "2026-11-27T19:24:50.348",
+        "t_pc": 37.038,
+        "desde_ultimo_B_s": 0.045
+      }
+    ],
+    "primer_B_normal_tras_supresion": [
+      {
+        "fecha": "2026-11-27T19:24:26.803",
+        "t": 13.493,
+        "dir": ">uno",
+        "tipo": "B",
+        "campos": {
+          "id": 73,
+          "crc_s": 35093
+        },
+        "descartada": null
+      },
+      {
+        "fecha": "2026-11-27T19:24:49.334",
+        "t": 36.024,
+        "dir": ">uno",
+        "tipo": "B",
+        "campos": {
+          "id": 118,
+          "crc_s": 60068
+        },
+        "descartada": null
+      }
+    ],
+    "recuperacion_desde_primer_B_normal_s": [
+      1.0519999999999996,
+      1.0139999999999958
+    ],
+    "inspiracion_ticks_en_ventanas_fallo": [
+      25,
+      51
+    ]
+  },
+  "E": {
+    "ok_funcional": true,
+    "historial_completo": false,
+    "caso": "matriz_e_r2",
+    "resultado": "Recupera VT_BAJO activa sin inventar tick original; falta L COM_FALLA activa mientras GUI cerrada",
+    "desde_primera_T_nueva_hasta_recuperacion_s": 1.727,
+    "primera_T_nueva": {
+      "fecha": "2026-11-27T19:27:13.912",
+      "tick": "4992",
+      "t_s": "49.92",
+      "paw_cmh2o": "4.0",
+      "flujo_lmin": "0.0",
+      "vol_ml": "382",
+      "fase": "E"
+    },
+    "recuperacion": {
+      "fecha": "2026-11-27T19:27:15.639",
+      "tick": 5148,
+      "origen": "procesamiento",
+      "tipo": "tecnico",
+      "codigo": "ALARMA_SIN_HISTORIAL",
+      "estado": "activa",
+      "detalle": {
+        "codigo": "VT_BAJO",
+        "motivo": "la máscara del S no coincide con las tramas L recibidas"
+      },
+      "usuario": null
+    },
+    "faltante": [
+      {
+        "codigo": "COM_FALLA",
+        "estado": "activa",
+        "limite": 1500,
+        "prioridad": "A",
+        "tick": 4053,
+        "valor": 1501
+      }
+    ]
+  },
+  "F": {
+    "ok_funcional": true,
+    "curvas_completas": false,
+    "caso": "matriz_f_r2",
+    "resultado": "SIN_MEDIDAS y DATOS_OK con heartbeat vivo; hueco deT/R coincide exactamente con la inyeccion",
+    "sin_medidas_demora_s": 1.472,
+    "datos_ok_tras_fin_bloqueo_s": 0.23099999999999987,
+    "T_suprimidas": 375,
+    "R_suprimidas": 3
+  }
+}

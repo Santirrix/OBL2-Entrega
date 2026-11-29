@@ -1,0 +1,36 @@
+{"ensayo": "humo_sano30", "fecha": "2026-11-27T18:26:45.736", "k_recepcion": 416, "trama": "L", "tick": 416, "codigo": "PAW_BAJA", "prioridad": "A", "estado": 1, "valor": 159, "limite": 120}
+{"ensayo": "humo_sano30", "fecha": "2026-11-27T18:26:51.737", "k_recepcion": 1016, "trama": "L", "tick": 1016, "codigo": "PAW_BAJA", "prioridad": "A", "estado": 0, "valor": 294, "limite": 120}
+{"ensayo": "humo_sano30", "fecha": "2026-11-27T18:26:41.574", "k_recepcion": 0, "trama": "E", "tick": 0, "codigo": "REINICIO", "texto": "boot"}
+{"ensayo": "matriz_b_r2", "fecha": "2026-11-27T19:21:56.904", "k_recepcion": 0, "trama": "E", "tick": 0, "codigo": "REINICIO", "texto": "boot"}
+{"ensayo": "matriz_c_r2", "fecha": "2026-11-27T19:23:14.202", "k_recepcion": 0, "trama": "E", "tick": 0, "codigo": "REINICIO", "texto": "boot"}
+{"ensayo": "matriz_d_r2", "fecha": "2026-11-27T19:24:24.809", "k_recepcion": 1154, "trama": "L", "tick": 1153, "codigo": "COM_FALLA", "prioridad": "A", "estado": 1, "valor": 1500, "limite": 1500}
+{"ensayo": "matriz_d_r2", "fecha": "2026-11-27T19:24:27.830", "k_recepcion": 1456, "trama": "L", "tick": 1455, "codigo": "COM_FALLA", "prioridad": "A", "estado": 0, "valor": 0, "limite": 1500}
+{"ensayo": "matriz_d_r2", "fecha": "2026-11-27T19:24:39.812", "k_recepcion": 2654, "trama": "L", "tick": 2653, "codigo": "COM_FALLA", "prioridad": "A", "estado": 1, "valor": 1500, "limite": 1500}
+{"ensayo": "matriz_d_r2", "fecha": "2026-11-27T19:24:50.317", "k_recepcion": 3704, "trama": "L", "tick": 3704, "codigo": "COM_FALLA", "prioridad": "A", "estado": 0, "valor": 0, "limite": 1500}
+{"ensayo": "matriz_d_r2", "fecha": "2026-11-27T19:24:13.273", "k_recepcion": 0, "trama": "E", "tick": 0, "codigo": "REINICIO", "texto": "boot"}
+{"ensayo": "matriz_e_r2", "fecha": "2026-11-27T19:26:59.739", "k_recepcion": 3615, "trama": "L", "tick": 3614, "codigo": "VT_BAJO", "prioridad": "M", "estado": 1, "valor": 19, "limite": 320}
+{"ensayo": "matriz_e_r2", "fecha": "2026-11-27T19:27:04.126", "k_recepcion": 4053, "trama": "L", "tick": 4053, "codigo": "COM_FALLA", "prioridad": "A", "estado": 1, "valor": 1501, "limite": 1500}
+{"ensayo": "matriz_e_r2", "fecha": "2026-11-27T19:27:14.710", "k_recepcion": 5112, "trama": "L", "tick": 5111, "codigo": "COM_FALLA", "prioridad": "A", "estado": 0, "valor": 0, "limite": 1500}
+{"ensayo": "matriz_e_r2", "fecha": "2026-11-27T19:27:54.740", "k_recepcion": 9115, "trama": "L", "tick": 9114, "codigo": "VT_BAJO", "prioridad": "M", "estado": 0, "valor": 407, "limite": 360}
+{"ensayo": "matriz_e_r2", "fecha": "2026-11-27T19:26:23.594", "k_recepcion": 0, "trama": "E", "tick": 0, "codigo": "REINICIO", "texto": "boot"}
+{"ensayo": "matriz_f_r2", "fecha": "2026-11-27T19:25:23.960", "k_recepcion": 0, "trama": "E", "tick": 0, "codigo": "REINICIO", "texto": "boot"}
+{"ensayo": "pf04_epoc300_r3", "fecha": "2026-11-27T18:54:36.278", "k_recepcion": 0, "trama": "E", "tick": 0, "codigo": "REINICIO", "texto": "boot"}
+{"ensayo": "pf04_sano300", "fecha": "2026-11-27T18:27:38.246", "k_recepcion": 416, "trama": "L", "tick": 416, "codigo": "PAW_BAJA", "prioridad": "A", "estado": 1, "valor": 159, "limite": 120}
+{"ensayo": "pf04_sano300", "fecha": "2026-11-27T18:27:44.246", "k_recepcion": 1016, "trama": "L", "tick": 1016, "codigo": "PAW_BAJA", "prioridad": "A", "estado": 0, "valor": 294, "limite": 120}
+{"ensayo": "pf04_sano300", "fecha": "2026-11-27T18:27:34.083", "k_recepcion": 0, "trama": "E", "tick": 0, "codigo": "REINICIO", "texto": "boot"}
+{"ensayo": "pf04_sdra300", "fecha": "2026-11-27T18:35:08.599", "k_recepcion": 0, "trama": "E", "tick": 0, "codigo": "REINICIO", "texto": "boot"}
+{"ensayo": "pf04_sdra300", "fecha": "2026-11-27T18:36:22.843", "k_recepcion": 7424, "trama": "E", "tick": 7424, "codigo": "TRAMA_INVALIDA", "texto": "cantidad=1"}
+{"ensayo": "pf04_sdra300", "fecha": "2026-11-27T18:38:31.129", "k_recepcion": 20253, "trama": "E", "tick": 20249, "codigo": "TRAMA_INVALIDA", "texto": "cantidad=2"}
+{"ensayo": "pf04_sdra300", "fecha": "2026-11-27T18:38:31.142", "k_recepcion": 20254, "trama": "E", "tick": 20254, "codigo": "TRAMA_INVALIDA", "texto": "cantidad=1"}
+{"ensayo": "pf04_sdra300", "fecha": "2026-11-27T18:38:59.632", "k_recepcion": 23103, "trama": "E", "tick": 23103, "codigo": "TRAMA_INVALIDA", "texto": "cantidad=1"}
+{"ensayo": "pf06_post_watchdog_sano30", "fecha": "2026-11-27T19:19:30.674", "k_recepcion": 416, "trama": "L", "tick": 416, "codigo": "PAW_BAJA", "prioridad": "A", "estado": 1, "valor": 159, "limite": 120}
+{"ensayo": "pf06_post_watchdog_sano30", "fecha": "2026-11-27T19:19:36.675", "k_recepcion": 1016, "trama": "L", "tick": 1016, "codigo": "PAW_BAJA", "prioridad": "A", "estado": 0, "valor": 294, "limite": 120}
+{"ensayo": "pf06_post_watchdog_sano30", "fecha": "2026-11-27T19:19:26.511", "k_recepcion": 0, "trama": "E", "tick": 0, "codigo": "REINICIO", "texto": "boot"}
+{"ensayo": "pf06_watchdog0127", "fecha": "2026-11-27T19:15:21.423", "k_recepcion": 673, "trama": "L", "tick": 673, "codigo": "PAW_BAJA", "prioridad": "A", "estado": 1, "valor": 158, "limite": 120}
+{"ensayo": "pf06_watchdog0127", "fecha": "2026-11-27T19:15:27.423", "k_recepcion": 1273, "trama": "L", "tick": 1273, "codigo": "PAW_BAJA", "prioridad": "A", "estado": 0, "valor": 302, "limite": 120}
+{"ensayo": "pf06_watchdog0127", "fecha": "2026-11-27T19:15:14.691", "k_recepcion": 0, "trama": "E", "tick": 0, "codigo": "REINICIO", "texto": "boot"}
+{"ensayo": "pf06_watchdog0127", "fecha": "2026-11-27T19:15:16.761", "k_recepcion": 207, "trama": "E", "tick": 207, "codigo": "WATCHDOG", "texto": "wdt"}
+{"ensayo": "pf06_watchdog0127", "fecha": "2026-11-27T19:15:16.773", "k_recepcion": 208, "trama": "E", "tick": 208, "codigo": "TRAMA_INVALIDA", "texto": "cantidad=1"}
+{"ensayo": "v0127_epoc120_fuga", "fecha": "2026-11-27T19:00:58.739", "k_recepcion": 5115, "trama": "L", "tick": 5114, "codigo": "VT_BAJO", "prioridad": "M", "estado": 1, "valor": 27, "limite": 320}
+{"ensayo": "v0127_epoc120_fuga", "fecha": "2026-11-27T19:01:43.740", "k_recepcion": 9614, "trama": "L", "tick": 9614, "codigo": "VT_BAJO", "prioridad": "M", "estado": 0, "valor": 405, "limite": 360}
+{"ensayo": "v0127_epoc120_fuga", "fecha": "2026-11-27T19:00:07.595", "k_recepcion": 0, "trama": "E", "tick": 0, "codigo": "REINICIO", "texto": "boot"}

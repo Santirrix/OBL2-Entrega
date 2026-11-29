@@ -1,0 +1,32 @@
+\definecolor{fwazul}{HTML}{176283}
+\definecolor{fwgris}{HTML}{EAF0F3}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,>=Stealth,
+  bloque/.style={draw=fwazul,rounded corners=2pt,fill=fwgris,
+    text width=3.8cm,minimum height=1.3cm,align=center,font=\footnotesize\linespread{1}\selectfont},
+  enlace/.style={->,line width=.65pt,draw=fwazul},
+  nota/.style={font=\scriptsize\linespread{1}\selectfont,align=center,fill=white,inner sep=2pt}]
+\node[bloque] (banco) at (0,6.8) {Banco Python por USB\\Modo ingeniería\\\cod{S}, tick de 10 ms};
+\node[bloque] (sensores) at (0,4.5) {ADC / SDP810 I\textsuperscript{2}C\\Modo clínico\\Planificador de 10 ms};
+\node[bloque] (capa) at (4.7,6.8) {Capa de sensores\\Cero / ADC / filtros\\Flujo / Paw / O\textsubscript{2}};
+\node[bloque] (control) at (4.7,4.5) {Control respiratorio\\Entrega / pausa\\Espiración / mezcla\\Predictor de presión};
+\node[bloque] (protecciones) at (4.7,2.2) {Protecciones\\Válvula / riel / apagado\\Validez de medidas};
+\node[bloque] (salidas) at (4.7,-.1) {Adaptador de salidas\\\cod{A} al banco / GPIO / PWM\\Buzzer y retención};
+\node[bloque] (config) at (9.4,6.8) {Configuración atómica\\6 parámetros / revisión\\Último estado válido};
+\node[bloque] (alarmas) at (9.4,4.5) {Alarmas y resúmenes\\Persistencias\\Inhibiciones / \cod{T/R/L/E/P}};
+\node[bloque] (uart) at (9.4,.8) {UART3 por software\\Heartbeat / CRC / cola\\Aplicación externa};
+\node[bloque] (supervision) at (0,1.8) {Supervisión\\Watchdog / reset\\Buzzer técnico persistente};
+\draw[enlace] (banco)--(capa);
+\draw[enlace] (sensores.east)--++(.5,0)|-(capa.south west);
+\draw[enlace] (capa)--(control);
+\draw[enlace] (control)--(protecciones);
+\draw[enlace] (protecciones)--(salidas);
+\draw[enlace] (config.west)--++(-.45,0)|-(control.north east);
+\draw[enlace] (control.east)--(alarmas.west);
+\draw[enlace] (alarmas)--(uart);
+\draw[enlace] (uart.east)--++(.55,0)|-(config.east);
+\draw[enlace] (supervision)--(protecciones);
+\draw[enlace] (protecciones.east)--++(.45,0)|-(alarmas.south west);
+\draw[enlace] (salidas.west)--(-2.35,-.1)|-(banco.west);
+\node[nota] at (0,3.25) {Salidas: USB en ingeniería;\\GPIO/PWM en clínico};
+\end{tikzpicture}

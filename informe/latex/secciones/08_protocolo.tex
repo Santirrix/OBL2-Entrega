@@ -75,3 +75,51 @@ Las tramas de datos llevan el paso de 10~ms del control (\en{tick}), que la Rasp
 La pantalla muestra siempre los parámetros aplicados que informa el control, nunca los pedidos. El cambio se registra con la fecha y el paso del pedido, y recién cuando el control lo acepta. Así, el registro coincide con la trama P que el control envía al banco, como verifica \cod{comparar\_logs.py}.
 
 \textbf{Pérdida del enlace.} En el control, la pérdida dispara COM\_FALLA, como ya se describió. En la Raspberry Pi, si pasa más de 1~s sin tramas de presión, flujo y volumen, la pantalla deja de mostrar curvas y valores para que nadie lea datos viejos como si fueran actuales, y distingue si siguen llegando los S, en cuyo caso hay enlace pero no hay medidas, o si no llega nada. Al reconectarse, recupera de la máscara del S las alarmas que se activaron mientras no había enlace, porque su trama L se perdió. Esas alarmas se marcan \emph{sin historial}, ya que el S no informa cuándo empezaron.
+
+\subsection{Enlace USB con el Banco de Pruebas}\label{sec:usb_banco}
+Se conserva el contrato común del manual, a 250000 bit/s, 8N1\cite{manualbanco}:
+\begin{verbatim}
+$TIPO,campo1,...,campoN*CC\n
+CC = XOR de los bytes ASCII del cuerpo, sin '$' ni '*'.
+\end{verbatim}
+El checksum tiene dos dígitos hexadecimales. El máximo es de 64 caracteres
+sin el terminador de línea. Se aceptan solamente campos y
+cantidades previstas; los enteros se analizan con detección de desbordamiento,
+sin aceptar campos vacíos como cero. La línea tiene longitud acotada y el
+parser conserva fragmentos hasta completar LF. Ante exceso se descarta hasta
+el siguiente delimitador y luego se recupera. La prueba de sesión ejercita
+tramas válidas, incompletas, campos faltantes, CRC/XOR inválido, exceso de
+longitud, recuperación, cierre y nueva sesión.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|F{1.0cm}|F{1.7cm}|F{8.4cm}|F{2.6cm}|}
+\hline Tipo & Dirección & Campos del cuerpo, en orden & Periodicidad\\\hline\endfirsthead
+\hline Tipo & Dirección & Campos del cuerpo, en orden & Periodicidad\\\hline\endhead
+H & Uno $\to$ banco & proto, grupo, firmware & Cada 500 ms sin sesión.\\\hline
+K & Banco $\to$ Uno & proto, dt\_ms, escala\_dp & Negocia sesión; se exige dt=10.\\\hline
+S & Banco $\to$ Uno & tick, dp, paw\_mv, pres\_mv, o2\_uv, din & 100 Hz.\\\hline
+A & Uno $\to$ banco & tick, vo2, vaire, vinsp, piloto, buzzer & Una por S; primera salida del tick.\\\hline
+P & Uno $\to$ banco & tick, VT, FRx10, IEx10, PEEPx10, Plímx10, FiO\textsubscript{2} & Configuración aplicada.\\\hline
+T & Uno $\to$ banco & tick, Pawx10, Qx10, volumen\_mL, fase & Cada cuatro ticks: 25 Hz.\\\hline
+R & Uno $\to$ banco & tick, picox10, mesetax10, PEEPx10, VTi, VTe, FRx10, FiO\textsubscript{2} & Por ciclo completo.\\\hline
+L & Uno $\to$ banco & tick, código, prioridad, estado, valor, límite & Transición activa/resuelta.\\\hline
+E & Uno $\to$ banco & tick, código, texto & Reinicio o evento técnico.\\\hline
+D & Uno $\to$ banco & tick, texto de diagnóstico & Perfiles auxiliares; no sustituye L/E.\\\hline
+X & Banco $\to$ Uno & tick, motivo & Fin de sesión.\\\hline
+\noalign{\vskip 6pt}
+\caption{Mensajes USB1. ``x10'' representa décimas; dp usa la escala negociada.}\\
+
+\end{longtable}
+\endgroup
+VINSP, V\textsubscript{O2}, V\textsubscript{aire} y buzzer son binarios; piloto
+está entre 0 y 255. Las fases son I, P y E. Un campo vacío se conserva vacío
+en todo el recorrido, especialmente meseta y VTe inválidos. Al recibir X se
+cierra la sesión; un nuevo K reinicia los estados de sesión sin eliminar una
+causa persistente de watchdog. X también limpia la solicitud
+de buzzer de la última muestra, para no conservar un sonido obsoleto después
+de FIN. Las causas independientes de watchdog y COM siguen teniendo prioridad.
+
+El banco necesita A antes del tick siguiente. Si no llega en plazo, mantiene
+los actuadores anteriores\cite{manualbanco}. Por eso se prioriza A antes de
+telemetría, diagnósticos y UART secundaria. El porcentaje admisible de plazos
+vencidos del banco no garantiza, por sí solo, que presión y VT cumplan en cada ciclo.

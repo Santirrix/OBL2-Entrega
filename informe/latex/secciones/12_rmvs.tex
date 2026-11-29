@@ -54,7 +54,11 @@ El Cuadro~\ref{tab:resumen_rmvs} resume los 62 renglones de la matriz del Anexo~
   \label{tab:resumen_rmvs}
 \end{table}
 
-Todos los requisitos de ventilación y de alarmas que el banco puede probar se cumplen con el \en{firmware} congelado. Los incumplimientos y parciales que quedan son estos:
+En las corridas de escritorio se cumplen los criterios de ventilación y
+alarmas evaluados por el banco. Los estados de esta matriz se refieren a ese
+entorno o al diseño, según se indica; no equivalen a una aceptación completa
+del enlace físico. La incidencia de SDRA con el Uno está registrada en la
+sección~\ref{sec:resultados_integracion}. Los incumplimientos y parciales que quedan son estos:
 \begin{itemize}
   \item \textbf{Gas~1d, consumo de \Ot (\en{must}).} Con los valores por defecto (\FiO de 100~\%, 400~mL y 20~rpm) el consumo medido fue de 8,8~L/min, por encima de 6~L/min. La propia especificación admite que ese límite se relaje si el suministro de oxígeno está asegurado. Se mitiga bajando la \FiO cuando la clínica lo permite: con ese volumen minuto, el consumo queda por debajo de 6~L/min con una \FiO de un 74~\% o menos.
   \item \textbf{Gas~1a, mangueras (\en{must}).} Se eligió manguera de soldadura ISO~3821 (D-055); la alternativa de uso médico ISO~5359 figura en la lista de materiales.
