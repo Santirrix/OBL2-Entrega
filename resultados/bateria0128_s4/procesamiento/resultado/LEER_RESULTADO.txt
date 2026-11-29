@@ -1,0 +1,2 @@
+APROBADO: enlace8/8; regresion14/14; CRC, T/R/L/E/P y campos vacios correctos.
+Wokwi y plazo oficial en placa: verificaciones separadas.

@@ -1,0 +1,12 @@
+PRUEBA DE INTEGRACIÓN – COMPARACIÓN DE LOGS
+============================================================
+Banco: C:\Users\mateo\Documents\GitHub\Biomed\OBL2-Entrega\resultados\integracion_pc_20261128\sano\banco_2026-11-29_005739_sano.jsonl
+Procesamiento: C:\Users\mateo\Documents\GitHub\Biomed\OBL2-Entrega\resultados\integracion_pc_20261128\sano\procesamiento\log_procesamiento_2026-11-29_005736.jsonl
+
+ALARMAS: 4 cambios de estado informados por el módulo de control
+  Registradas correctamente: 4
+  Demora banco → procesamiento: media 9 ms, máxima 31 ms
+  (la demora solo es válida si el banco y el módulo de procesamiento tienen la hora sincronizada)
+
+CAMBIOS DE PARÁMETROS: 2 en procesamiento, 2 tramas P posteriores a la inicial en el banco
+

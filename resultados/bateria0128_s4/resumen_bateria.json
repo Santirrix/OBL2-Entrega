@@ -1,0 +1,3881 @@
+{
+  "ok": true,
+  "estado": "APROBADO",
+  "release": "0.12.8-vol",
+  "grupo": "completa",
+  "modo_banco": "ingenieria; H 0.12.8-vol",
+  "perfil_activo_modificado": false,
+  "juegos": [
+    "prueba02"
+  ],
+  "semilla": 4,
+  "duracion_por_caso_s": 300,
+  "casos": 34,
+  "aprobados": 34,
+  "unidades": 13,
+  "clinico": "5/5",
+  "enlace": "8/8",
+  "regresiones": "14/14",
+  "wokwi": null,
+  "errores": [],
+  "resultados": [
+    {
+      "ok": true,
+      "caso": {
+        "id": "sano",
+        "escenario": "sano",
+        "parametros": [
+          400,
+          200,
+          20,
+          150,
+          350,
+          100
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 3.3999999999999773,
+      "pico_real_max_cmh2o": 30.251,
+      "error_fio2_final_max_pp": 0.20000000000000284,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 158,
+          "limite": 120
+        },
+        {
+          "tick": 1123,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 299,
+          "limite": 120
+        }
+      ],
+      "eventos": [],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [
+        "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+      ],
+      "precision": {
+        "ok": true,
+        "captura": "C:\\Users\\mateo\\Documents\\GitHub\\Biomed\\OBL2-Entrega\\resultados\\bateria0128_s4\\prueba02_sano\\captura_001\\banco_2026-11-28_215500_sano.jsonl",
+        "sha256_captura": "09c6e3d29e7106bd9749f3617d5fa847d9930ccc30d021ec170ae0e297270850",
+        "firmware": "0.12.8-vol",
+        "escenario": "sano",
+        "paciente": {
+          "descripcion": "Adulto sin patolog\u00eda pulmonar, sedado",
+          "sexo": "M",
+          "talla_cm": 175,
+          "r": 5,
+          "c": 50
+        },
+        "parametros": {
+          "tick": 0,
+          "vt_ml": 400,
+          "fr_x10": 200,
+          "ie_x10": 20,
+          "peep_x10": 150,
+          "plim_x10": 350,
+          "fio2_pct": 100
+        },
+        "duracion_s": 300.0,
+        "ciclos_completos": 99,
+        "ciclos_descartados": 5,
+        "ciclos_evaluados": 94,
+        "metricas": {
+          "vte": {
+            "ok": true,
+            "estados": {
+              "OK": 94
+            },
+            "error_abs_max": 8.199999999999989,
+            "ciclo_peor_error": 79,
+            "tolerancia_en_peor_error": 63.97
+          },
+          "pico": {
+            "ok": true,
+            "estados": {
+              "OK": 94
+            },
+            "error_abs_max": 0.2519999999999989,
+            "ciclo_peor_error": 56,
+            "tolerancia_en_peor_error": 3.20592
+          },
+          "meseta": {
+            "ok": true,
+            "estados": {
+              "OK": 94
+            },
+            "error_abs_max": 0.15000000000000213,
+            "ciclo_peor_error": 33,
+            "tolerancia_en_peor_error": 2.934
+          }
+        },
+        "plazos_vencidos": 0,
+        "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T"
+      },
+      "captura_sha256": "09c6e3d29e7106bd9749f3617d5fa847d9930ccc30d021ec170ae0e297270850",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "0adaf3d87723d74c59b7dc3f407d73f5c7f55df6846f6221caf9fa3c524efe86",
+        "miembros": {
+          "banco_2026-11-28_215500_sano.jsonl": "09c6e3d29e7106bd9749f3617d5fa847d9930ccc30d021ec170ae0e297270850",
+          "ciclos_2026-11-28_215500_sano.csv": "17916f295d18a8c076d5d779f21247fd4ef994b50b523d93697ca1238db4f2b0",
+          "informe_2026-11-28_215500_sano.txt": "dd4ab2a5ff3cb6a021d425f2f3a14df9122b4843902db5676671141dfc561adc",
+          "muestras_2026-11-28_215500_sano.csv": "03fcad6343c6852b528dc4b23d77da6cd1bfb2c4654ce4048b37d13c6daf7c10",
+          "precision.csv": "49f670731307a9eb4467d6898529ea3f6ec9ba81870a4d173b1681d321eea4fb",
+          "precision.json": "39a43971ec5d0b09d97de53b96aa9ba803bbcdca6980aaafe5d2f4c5d425861b",
+          "resultado.json": "205132bec75194fc56a638be7cd0cfc645f169ad80a9579a28c7a75f4496e78a"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sdra",
+        "escenario": "sdra",
+        "parametros": [
+          300,
+          200,
+          20,
+          100,
+          350,
+          60
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 8.300000000000011,
+      "pico_real_max_cmh2o": 33.572,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [],
+      "eventos": [],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "precision": {
+        "ok": true,
+        "captura": "C:\\Users\\mateo\\Documents\\GitHub\\Biomed\\OBL2-Entrega\\resultados\\bateria0128_s4\\prueba02_sdra\\captura_001\\banco_2026-11-28_215511_sdra.jsonl",
+        "sha256_captura": "01c8e29a746c490541e42c46c77cefe5dfafb5e5d81f0f1c9c01c74cb5c4826d",
+        "firmware": "0.12.8-vol",
+        "escenario": "sdra",
+        "paciente": {
+          "descripcion": "SDRA moderado, complacencia baja",
+          "sexo": "F",
+          "talla_cm": 165,
+          "r": 10,
+          "c": 20
+        },
+        "parametros": {
+          "tick": 0,
+          "vt_ml": 300,
+          "fr_x10": 200,
+          "ie_x10": 20,
+          "peep_x10": 100,
+          "plim_x10": 350,
+          "fio2_pct": 60
+        },
+        "duracion_s": 300.0,
+        "ciclos_completos": 99,
+        "ciclos_descartados": 5,
+        "ciclos_evaluados": 94,
+        "metricas": {
+          "vte": {
+            "ok": true,
+            "estados": {
+              "OK": 94
+            },
+            "error_abs_max": 5.600000000000023,
+            "ciclo_peor_error": 69,
+            "tolerancia_en_peor_error": 48.01
+          },
+          "pico": {
+            "ok": true,
+            "estados": {
+              "OK": 94
+            },
+            "error_abs_max": 0.22299999999999898,
+            "ciclo_peor_error": 86,
+            "tolerancia_en_peor_error": 3.31692
+          },
+          "meseta": {
+            "ok": true,
+            "estados": {
+              "OK": 94
+            },
+            "error_abs_max": 0.1930000000000014,
+            "ciclo_peor_error": 34,
+            "tolerancia_en_peor_error": 2.99572
+          }
+        },
+        "plazos_vencidos": 0,
+        "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T"
+      },
+      "captura_sha256": "01c8e29a746c490541e42c46c77cefe5dfafb5e5d81f0f1c9c01c74cb5c4826d",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "b4de21ac661892c39a597c285beb191aa212ab53678a90dc79c66af54d49f1c4",
+        "miembros": {
+          "banco_2026-11-28_215511_sdra.jsonl": "01c8e29a746c490541e42c46c77cefe5dfafb5e5d81f0f1c9c01c74cb5c4826d",
+          "ciclos_2026-11-28_215511_sdra.csv": "9be4fa4135113157548d33812a5a739b001041684cb980d163c05b044840c24e",
+          "informe_2026-11-28_215511_sdra.txt": "31e9492a7b2b627d2046144f00de02973d28f3fb37610a28b1c3fd5754a7cfe2",
+          "muestras_2026-11-28_215511_sdra.csv": "734fd2895bfead4025a69743b4cc6dc52f5e95aa46f7437f5edd166144633894",
+          "precision.csv": "c09f6addeb16f3b411ef488013f35fcdbaa2507e7aa04b964cfc22279073c2fe",
+          "precision.json": "2e89a3805486d2864ae2997ad516053666d7c8dd5d4fd68dcdd775176ab035b7",
+          "resultado.json": "5107e418df992d28b04c4e38289a646d985cf90a077b8aa936fd3fb8c7a169f5"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "epoc",
+        "escenario": "epoc",
+        "parametros": [
+          400,
+          120,
+          30,
+          50,
+          350,
+          40
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 59,
+      "ciclos_evaluados": 54,
+      "error_vt_max_ml": 9.199999999999989,
+      "pico_real_max_cmh2o": 32.616,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [],
+      "eventos": [],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "precision": {
+        "ok": true,
+        "captura": "C:\\Users\\mateo\\Documents\\GitHub\\Biomed\\OBL2-Entrega\\resultados\\bateria0128_s4\\prueba02_epoc\\captura_001\\banco_2026-11-28_215521_epoc.jsonl",
+        "sha256_captura": "6c0aa13217a0a0c8cdeaba2f1f79e1b6f126bcc1abebd9573dd44fb17ccd8754",
+        "firmware": "0.12.8-vol",
+        "escenario": "epoc",
+        "paciente": {
+          "descripcion": "EPOC exacerbado, resistencia alta",
+          "sexo": "M",
+          "talla_cm": 170,
+          "r": 25,
+          "c": 60
+        },
+        "parametros": {
+          "tick": 0,
+          "vt_ml": 400,
+          "fr_x10": 120,
+          "ie_x10": 30,
+          "peep_x10": 50,
+          "plim_x10": 350,
+          "fio2_pct": 40
+        },
+        "duracion_s": 300.0,
+        "ciclos_completos": 59,
+        "ciclos_descartados": 5,
+        "ciclos_evaluados": 54,
+        "metricas": {
+          "vte": {
+            "ok": true,
+            "estados": {
+              "OK": 54
+            },
+            "error_abs_max": 5.699999999999989,
+            "ciclo_peor_error": 36,
+            "tolerancia_en_peor_error": 62.845
+          },
+          "pico": {
+            "ok": true,
+            "estados": {
+              "OK": 54
+            },
+            "error_abs_max": 0.16100000000000136,
+            "ciclo_peor_error": 14,
+            "tolerancia_en_peor_error": 3.29756
+          },
+          "meseta": {
+            "ok": true,
+            "estados": {
+              "OK": 54
+            },
+            "error_abs_max": 0.35800000000000054,
+            "ciclo_peor_error": 9,
+            "tolerancia_en_peor_error": 2.53432
+          }
+        },
+        "plazos_vencidos": 0,
+        "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T"
+      },
+      "captura_sha256": "6c0aa13217a0a0c8cdeaba2f1f79e1b6f126bcc1abebd9573dd44fb17ccd8754",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "a7c79b6b8efac311eb9eb2db1cc732499e4a63eac7b79e55d3f25da347830d0d",
+        "miembros": {
+          "banco_2026-11-28_215521_epoc.jsonl": "6c0aa13217a0a0c8cdeaba2f1f79e1b6f126bcc1abebd9573dd44fb17ccd8754",
+          "ciclos_2026-11-28_215521_epoc.csv": "7c895dba465c76b7379b0c5d598dd9a2c0de4ea94e326e78be1d082f2c3dcea7",
+          "informe_2026-11-28_215521_epoc.txt": "b171e82e73c1439c492f52aa9d19d152f5c61f25faf74fab86b0d11413ff3011",
+          "muestras_2026-11-28_215521_epoc.csv": "3340f772d82bb267decc002ebcb2e8f7729743ecb5a9bbc1ade736897488fb63",
+          "precision.csv": "dbe53a53b1e2333f87aa093d236b9a0a2d8cb7c3d26d3be0721d3d9e79f97f04",
+          "precision.json": "4de81317d498c77ff009f853a9a752f657f6b41574663c1bc807379639257321",
+          "resultado.json": "e05c5d40f4bda100e527d303795bf7b31d68d8cb42d4da2f75c0ff323c4f1cf7"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "adicional1",
+        "escenario": "sano",
+        "rc": [
+          7,
+          35
+        ],
+        "parametros": [
+          400,
+          160,
+          20,
+          80,
+          350,
+          50
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 79,
+      "ciclos_evaluados": 74,
+      "error_vt_max_ml": 5.699999999999989,
+      "pico_real_max_cmh2o": 29.329,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [],
+      "eventos": [],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "precision": {
+        "ok": true,
+        "captura": "C:\\Users\\mateo\\Documents\\GitHub\\Biomed\\OBL2-Entrega\\resultados\\bateria0128_s4\\prueba02_adicional1\\captura_001\\banco_2026-11-28_215532_adicional1.jsonl",
+        "sha256_captura": "145e60383ebc853220f4f0c55acf14642da793e2aa823ac7f64979a5f118351d",
+        "firmware": "0.12.8-vol",
+        "escenario": "adicional1",
+        "paciente": {
+          "descripcion": "adicional1",
+          "sexo": "M",
+          "talla_cm": 175,
+          "r": 7,
+          "c": 35
+        },
+        "parametros": {
+          "tick": 0,
+          "vt_ml": 400,
+          "fr_x10": 160,
+          "ie_x10": 20,
+          "peep_x10": 80,
+          "plim_x10": 350,
+          "fio2_pct": 50
+        },
+        "duracion_s": 300.0,
+        "ciclos_completos": 79,
+        "ciclos_descartados": 5,
+        "ciclos_evaluados": 74,
+        "metricas": {
+          "vte": {
+            "ok": true,
+            "estados": {
+              "OK": 74
+            },
+            "error_abs_max": 6.899999999999977,
+            "ciclo_peor_error": 60,
+            "tolerancia_en_peor_error": 63.265
+          },
+          "pico": {
+            "ok": true,
+            "estados": {
+              "OK": 74
+            },
+            "error_abs_max": 0.18599999999999994,
+            "ciclo_peor_error": 79,
+            "tolerancia_en_peor_error": 3.1365600000000002
+          },
+          "meseta": {
+            "ok": true,
+            "estados": {
+              "OK": 74
+            },
+            "error_abs_max": 0.16900000000000048,
+            "ciclo_peor_error": 24,
+            "tolerancia_en_peor_error": 2.77876
+          }
+        },
+        "plazos_vencidos": 0,
+        "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T"
+      },
+      "captura_sha256": "145e60383ebc853220f4f0c55acf14642da793e2aa823ac7f64979a5f118351d",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "4ca680255a86dff16912ae8fad2ccf7bb1adff9f221fd041ea14407f92ae92ac",
+        "miembros": {
+          "banco_2026-11-28_215532_adicional1.jsonl": "145e60383ebc853220f4f0c55acf14642da793e2aa823ac7f64979a5f118351d",
+          "ciclos_2026-11-28_215532_adicional1.csv": "723fd6837e722c22ec46c30ac7aacf38edff80640a4ed17c24a519fa0b054e9c",
+          "informe_2026-11-28_215532_adicional1.txt": "375b7d5ae64e4b5b1ff6ae3883e808016fa9aac386390ddc461e30da52484456",
+          "muestras_2026-11-28_215532_adicional1.csv": "8c95a755b3e55d91fd322adb13d01f02af6727c5a2f498494fe76c78fe624ca1",
+          "precision.csv": "3695480525ed7e6758ffa8f285827fda312439197ca5f5f51411b9ebb6e85f21",
+          "precision.json": "e621ea2481837f757071404876300a25cef7aedc11ab681cdcdcb7ee41cfbec9",
+          "resultado.json": "98c3893f3706f82a7251a86a84fa5f3b336b06c8e461bf0e463e120605490525"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "adicional2",
+        "escenario": "sano",
+        "rc": [
+          18,
+          45
+        ],
+        "parametros": [
+          400,
+          120,
+          30,
+          50,
+          350,
+          80
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 59,
+      "ciclos_evaluados": 54,
+      "error_vt_max_ml": 9.699999999999989,
+      "pico_real_max_cmh2o": 32.799,
+      "error_fio2_final_max_pp": 0.20000000000000284,
+      "telemetria": 7500,
+      "alarmas": [],
+      "eventos": [],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "precision": {
+        "ok": true,
+        "captura": "C:\\Users\\mateo\\Documents\\GitHub\\Biomed\\OBL2-Entrega\\resultados\\bateria0128_s4\\prueba02_adicional2\\captura_001\\banco_2026-11-28_215542_adicional2.jsonl",
+        "sha256_captura": "b14ad1a0650b50f88ca5b9c107fb3dff2d379d6f7861682e10336992b420ce70",
+        "firmware": "0.12.8-vol",
+        "escenario": "adicional2",
+        "paciente": {
+          "descripcion": "adicional2",
+          "sexo": "M",
+          "talla_cm": 175,
+          "r": 18,
+          "c": 45
+        },
+        "parametros": {
+          "tick": 0,
+          "vt_ml": 400,
+          "fr_x10": 120,
+          "ie_x10": 30,
+          "peep_x10": 50,
+          "plim_x10": 350,
+          "fio2_pct": 80
+        },
+        "duracion_s": 300.0,
+        "ciclos_completos": 59,
+        "ciclos_descartados": 5,
+        "ciclos_evaluados": 54,
+        "metricas": {
+          "vte": {
+            "ok": true,
+            "estados": {
+              "OK": 54
+            },
+            "error_abs_max": 4.699999999999989,
+            "ciclo_peor_error": 47,
+            "tolerancia_en_peor_error": 63.144999999999996
+          },
+          "pico": {
+            "ok": true,
+            "estados": {
+              "OK": 54
+            },
+            "error_abs_max": 0.17099999999999937,
+            "ciclo_peor_error": 56,
+            "tolerancia_en_peor_error": 3.31084
+          },
+          "meseta": {
+            "ok": true,
+            "estados": {
+              "OK": 54
+            },
+            "error_abs_max": 0.25899999999999856,
+            "ciclo_peor_error": 56,
+            "tolerancia_en_peor_error": 2.58236
+          }
+        },
+        "plazos_vencidos": 0,
+        "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T"
+      },
+      "captura_sha256": "b14ad1a0650b50f88ca5b9c107fb3dff2d379d6f7861682e10336992b420ce70",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "87005786403f889b95539852051ed7a4ab379cf60aadf0e8955a2efd6ba971d3",
+        "miembros": {
+          "banco_2026-11-28_215542_adicional2.jsonl": "b14ad1a0650b50f88ca5b9c107fb3dff2d379d6f7861682e10336992b420ce70",
+          "ciclos_2026-11-28_215542_adicional2.csv": "e5d70c39b0f17be708ccce006cea97b3e3c514fb71062d979d4798a49e85f754",
+          "informe_2026-11-28_215542_adicional2.txt": "4e2ac06b0840a18d3926c628467c24e66d90deb6a63b6703a64e4533032fecaf",
+          "muestras_2026-11-28_215542_adicional2.csv": "47527b554b0bcd10805eccb3394a9c7eb709f007b2b5916955ec416a070174fd",
+          "precision.csv": "47da8c30e5d08f3d601c24f07ad9073773ac8401b3141172d67ed46d58edaa2d",
+          "precision.json": "7eba1b9d58b673ae67d62f4e8faa85c0c8c377505240e2d97b4ea3cec21d31f2",
+          "resultado.json": "f15087d1323db3edca4d65b66f740781be6a093ec8320e28240b98ecbfd5a58c"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "adicional3",
+        "escenario": "sano",
+        "rc": [
+          3,
+          80
+        ],
+        "parametros": [
+          400,
+          200,
+          20,
+          100,
+          350,
+          21
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 5.199999999999989,
+      "pico_real_max_cmh2o": 19.851,
+      "error_fio2_final_max_pp": 0.5,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 520,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 106,
+          "limite": 70
+        },
+        {
+          "tick": 1120,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 196,
+          "limite": 70
+        }
+      ],
+      "eventos": [],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [
+        "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+      ],
+      "precision": {
+        "ok": true,
+        "captura": "C:\\Users\\mateo\\Documents\\GitHub\\Biomed\\OBL2-Entrega\\resultados\\bateria0128_s4\\prueba02_adicional3\\captura_001\\banco_2026-11-28_215553_adicional3.jsonl",
+        "sha256_captura": "7ce038c3a3dd6b0ba7aa25fc9f729a4625354c48301fab79fc542d82370b1d27",
+        "firmware": "0.12.8-vol",
+        "escenario": "adicional3",
+        "paciente": {
+          "descripcion": "adicional3",
+          "sexo": "M",
+          "talla_cm": 175,
+          "r": 3,
+          "c": 80
+        },
+        "parametros": {
+          "tick": 0,
+          "vt_ml": 400,
+          "fr_x10": 200,
+          "ie_x10": 20,
+          "peep_x10": 100,
+          "plim_x10": 350,
+          "fio2_pct": 21
+        },
+        "duracion_s": 300.0,
+        "ciclos_completos": 99,
+        "ciclos_descartados": 5,
+        "ciclos_evaluados": 94,
+        "metricas": {
+          "vte": {
+            "ok": true,
+            "estados": {
+              "OK": 94
+            },
+            "error_abs_max": 10.699999999999989,
+            "ciclo_peor_error": 28,
+            "tolerancia_en_peor_error": 63.295
+          },
+          "pico": {
+            "ok": true,
+            "estados": {
+              "OK": 94
+            },
+            "error_abs_max": 0.23499999999999943,
+            "ciclo_peor_error": 54,
+            "tolerancia_en_peor_error": 2.7934
+          },
+          "meseta": {
+            "ok": true,
+            "estados": {
+              "OK": 94
+            },
+            "error_abs_max": 0.16000000000000014,
+            "ciclo_peor_error": 66,
+            "tolerancia_en_peor_error": 2.6136
+          }
+        },
+        "plazos_vencidos": 0,
+        "referencia_meseta": "paw antes de S al final de pausa; todas las muestras compatibles con T"
+      },
+      "captura_sha256": "7ce038c3a3dd6b0ba7aa25fc9f729a4625354c48301fab79fc542d82370b1d27",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "631e238058fe1df2f3668e1b383a8ff57bd590692b5d54aaf595ae00a8ba6f78",
+        "miembros": {
+          "banco_2026-11-28_215553_adicional3.jsonl": "7ce038c3a3dd6b0ba7aa25fc9f729a4625354c48301fab79fc542d82370b1d27",
+          "ciclos_2026-11-28_215553_adicional3.csv": "d3de0d9088d048efe0d934c047e99bcb921dd3f3bf70fb2f9ac6cdd1ff9316a0",
+          "informe_2026-11-28_215553_adicional3.txt": "40676b8f115fd650113d93c5f8e445fe85ce284b9a037ee22b05692309609673",
+          "muestras_2026-11-28_215553_adicional3.csv": "0b6680a085320857e249b35c48245bb8aa79c757376402cde2bf14fc37380405",
+          "precision.csv": "f00aae9a604a64633210e684f575cd2966a7b261fe04a197e1fa690f036389cc",
+          "precision.json": "75c228fa72664c7529ae12117d118e6b1803796708e69d81297e3c4853398ae3",
+          "resultado.json": "15de1f4df64158d0db35f71c201bf509c2442b862247cc9f87166d99eb063b64"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "limite_presion",
+        "escenario": "sdra",
+        "limitado": true,
+        "parametros": [
+          400,
+          200,
+          20,
+          150,
+          350,
+          100
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 170.8,
+      "pico_real_max_cmh2o": 34.543,
+      "error_fio2_final_max_pp": 0.4000000000000057,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 1123,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 345,
+          "limite": 350
+        }
+      ],
+      "eventos": [],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [
+        "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+      ],
+      "captura_sha256": "7fb8405a3e737f789ac76e58b44b5b058885a809b18795af5eb9f19667c4c577",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "a00d6c540218eae79a30af9760c30bee50f517254761cbd20e8742069c9b4ce4",
+        "miembros": {
+          "banco_2026-11-28_215604_limite_presion.jsonl": "7fb8405a3e737f789ac76e58b44b5b058885a809b18795af5eb9f19667c4c577",
+          "ciclos_2026-11-28_215604_limite_presion.csv": "315a56a90c62a8e22ff291335da6bbdf30a38df1505cd4cfbf4890e703f8a178",
+          "informe_2026-11-28_215604_limite_presion.txt": "0dc31f5d98b7a6c6b766d86ac140cfedb61c57835a3a4ae2c2fc54a395b5e61c",
+          "muestras_2026-11-28_215604_limite_presion.csv": "de4b24972b7f5f3e3289fbff57a97f38a681ccf113a3974dfac536d3ab2fad78",
+          "resultado.json": "a0e315ebd2d14b233ad3683365390843b5d6d7b50fcf17d4ddb409cf7694ca19"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sano_fuga",
+        "escenario": "sano",
+        "parametros": [
+          400,
+          200,
+          20,
+          150,
+          350,
+          100
+        ],
+        "eventos": [
+          "fuga:20@60",
+          "fin_evento@90"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 98,
+      "ciclos_evaluados": 93,
+      "error_vt_max_ml": 400.0,
+      "pico_real_max_cmh2o": 30.501,
+      "error_fio2_final_max_pp": 0.20000000000000284,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 158,
+          "limite": 120
+        },
+        {
+          "tick": 1123,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 299,
+          "limite": 120
+        },
+        {
+          "tick": 6523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 180,
+          "limite": 120
+        },
+        {
+          "tick": 10123,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 304,
+          "limite": 120
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "fuga:20@60",
+          "nombre": "fuga",
+          "inicio_s": 60.0,
+          "fin_s": 90.0,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6523,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 180,
+              "limite": 120
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 10123,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 304,
+              "limite": 120
+            }
+          ],
+          "demora_s": 5.23
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [
+        "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+      ],
+      "captura_sha256": "d5186112d2c24db3d27d7675ce4003db1657c7e3611d438140e9e34ad97e700d",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "9b535f5a260756604095dff5f26e8468bd34587ab97fb4a574bb242d120577f1",
+        "miembros": {
+          "banco_2026-11-28_215613_sano_fuga.jsonl": "d5186112d2c24db3d27d7675ce4003db1657c7e3611d438140e9e34ad97e700d",
+          "ciclos_2026-11-28_215613_sano_fuga.csv": "61ab66518c3839a0ef9781f0d38ffd6c9f5912db859afa8c180ac4facc237588",
+          "informe_2026-11-28_215613_sano_fuga.txt": "dbf388ee95870ca5b3fd2d2b2be531b4c359e9061568765df403fc5f749afd1a",
+          "muestras_2026-11-28_215613_sano_fuga.csv": "28ca3cd2ccb466ea3ec5382ac2773fcbb02eac5112bc6ff77ddf5081890f06f0",
+          "resultado.json": "ef67437dd48ff7cbef2ad137016ae9678cc964e2bccd518ecebce2381fa1c420"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sano_desconexion",
+        "escenario": "sano",
+        "parametros": [
+          400,
+          200,
+          20,
+          150,
+          350,
+          100
+        ],
+        "eventos": [
+          "desconexion@60.37",
+          "fin_evento@90.37"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 98,
+      "ciclos_evaluados": 93,
+      "error_vt_max_ml": 400.0,
+      "pico_real_max_cmh2o": 30.512,
+      "error_fio2_final_max_pp": 0.20000000000000284,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 158,
+          "limite": 120
+        },
+        {
+          "tick": 1123,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 299,
+          "limite": 120
+        },
+        {
+          "tick": 6237,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 0,
+          "limite": 120
+        },
+        {
+          "tick": 10423,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 304,
+          "limite": 120
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "desconexion@60.37",
+          "nombre": "desconexion",
+          "inicio_s": 60.370000000000005,
+          "fin_s": 90.37,
+          "limite_deteccion_s": 3,
+          "activaciones": [
+            {
+              "tick": 6237,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 120
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 10423,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 304,
+              "limite": 120
+            }
+          ],
+          "demora_s": 2.0
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [
+        "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+      ],
+      "captura_sha256": "dc712565dab81499bfc7aadcd3a62b67cbbea3be3865fad36fc1a7e3a3a3176f",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "d61c760f5e87a72f9e9409e2c0345c38e0cbe87af635850f7e812c5d29e3e522",
+        "miembros": {
+          "banco_2026-11-28_215623_sano_desconexion.jsonl": "dc712565dab81499bfc7aadcd3a62b67cbbea3be3865fad36fc1a7e3a3a3176f",
+          "ciclos_2026-11-28_215623_sano_desconexion.csv": "b6532f4d2196028e65b9d19e58d6f0fe38ff3b86e4ade9c7476883beee650b9f",
+          "informe_2026-11-28_215623_sano_desconexion.txt": "2d9680291e5da0304f94a8d7e59487cc9771acb24f2568bb2d40fb6a0c6d0b08",
+          "muestras_2026-11-28_215623_sano_desconexion.csv": "02641e074a47c8e706ed75c58769fdadaeb586970b49624d37264ea67cce5a83",
+          "resultado.json": "e9e3e37696eff6611cd774ea5d9b4a12f08e55a6302b07455626f007b8668fb0"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sano_aumento_r",
+        "escenario": "sano",
+        "parametros": [
+          400,
+          200,
+          20,
+          150,
+          350,
+          100
+        ],
+        "eventos": [
+          "aumento_r:5@60.74",
+          "fin_evento@90.74"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 88.30000000000001,
+      "pico_real_max_cmh2o": 34.087,
+      "error_fio2_final_max_pp": 0.20000000000000284,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 158,
+          "limite": 120
+        },
+        {
+          "tick": 1123,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 299,
+          "limite": 120
+        },
+        {
+          "tick": 6823,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 339,
+          "limite": 350
+        },
+        {
+          "tick": 9823,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 305,
+          "limite": 350
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "aumento_r:5@60.74",
+          "nombre": "aumento_r",
+          "inicio_s": 60.74,
+          "fin_s": 90.74,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6823,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 339,
+              "limite": 350
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9823,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 305,
+              "limite": 350
+            }
+          ],
+          "demora_s": 7.49
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [
+        "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+      ],
+      "captura_sha256": "2109dd6260fecc3a434552a324657d18839f3bb2c5df27ce843c7b09676fc914",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "0b7eff418501f31855ab881b74fe69c684a5f3a683335a7bd32bc6f39400826b",
+        "miembros": {
+          "banco_2026-11-28_215633_sano_aumento_r.jsonl": "2109dd6260fecc3a434552a324657d18839f3bb2c5df27ce843c7b09676fc914",
+          "ciclos_2026-11-28_215633_sano_aumento_r.csv": "edb1275c344bfbe5422f2e9939aea830a20a55842d6df9bce9c123e2236d0851",
+          "informe_2026-11-28_215633_sano_aumento_r.txt": "75dd9d72d8a1a134f756a246e972e219b98083d751e0f76c1755f8b15b8ac4f9",
+          "muestras_2026-11-28_215633_sano_aumento_r.csv": "badd08fb6a99e9e5ce3d655061fc2d588cd3430c6df4657d2de38e6ff90a1898",
+          "resultado.json": "f80dd8f0d90d34aa8c6926d73c7fa447ff95c5449313bec1c5ce29d70f6c7977"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sano_caida_o2",
+        "escenario": "sano",
+        "parametros": [
+          400,
+          200,
+          20,
+          150,
+          350,
+          100
+        ],
+        "eventos": [
+          "caida_o2:0@60",
+          "fin_evento@90"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 13.0,
+      "pico_real_max_cmh2o": 30.506,
+      "error_fio2_final_max_pp": 0.20000000000000284,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 158,
+          "limite": 120
+        },
+        {
+          "tick": 1123,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 299,
+          "limite": 120
+        },
+        {
+          "tick": 6003,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 9009,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "caida_o2:0@60",
+          "nombre": "caida_o2",
+          "inicio_s": 60.0,
+          "fin_s": 90.0,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6003,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9009,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "demora_s": 0.03
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [
+        "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+      ],
+      "captura_sha256": "246a8d4b43b0f0286b027b4144a2fc6836e8b6b4294a9494b5c54987f9328a7e",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "c334159905cc91aeeaa66ceba0598422ae84fd3f60076a6375e3fe7a0a5c3c7f",
+        "miembros": {
+          "banco_2026-11-28_215642_sano_caida_o2.jsonl": "246a8d4b43b0f0286b027b4144a2fc6836e8b6b4294a9494b5c54987f9328a7e",
+          "ciclos_2026-11-28_215642_sano_caida_o2.csv": "403bdb7a2b28c78f295a596a151cd19e258a14e198325f3b4be731d64efc1766",
+          "informe_2026-11-28_215642_sano_caida_o2.txt": "a3c8082a4c2e0ccb95860cfe450411871e303e24deca00f3153c8c31e133f0da",
+          "muestras_2026-11-28_215642_sano_caida_o2.csv": "c162dc1a7e0b39fdfc3758525195e350afb35efd681589e6a12fb02c690b6b4a",
+          "resultado.json": "1a8edfb1eb617a15942e2b82d811cc193d15429c87a9454e5faa029716c7a4a1"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sano_caida_aire",
+        "escenario": "sano",
+        "parametros": [
+          400,
+          200,
+          20,
+          150,
+          350,
+          100
+        ],
+        "eventos": [
+          "caida_aire:0@60.37",
+          "fin_evento@90.37"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 3.3999999999999773,
+      "pico_real_max_cmh2o": 30.444,
+      "error_fio2_final_max_pp": 0.20000000000000284,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 158,
+          "limite": 120
+        },
+        {
+          "tick": 1123,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 299,
+          "limite": 120
+        },
+        {
+          "tick": 9010,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 12229,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "caida_aire:0@60.37",
+          "nombre": "caida_aire",
+          "inicio_s": 60.370000000000005,
+          "fin_s": 90.37,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 9010,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 12229,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "demora_s": 29.73
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [
+        "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+      ],
+      "captura_sha256": "babad4db8b0418083a49787e69e222f211bac0fc8465fcf2c22caa81533b9503",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "1dedf530dd251a356054bd7f652c788bd002178645cf6986be1da268de0b6e7b",
+        "miembros": {
+          "banco_2026-11-28_215652_sano_caida_aire.jsonl": "babad4db8b0418083a49787e69e222f211bac0fc8465fcf2c22caa81533b9503",
+          "ciclos_2026-11-28_215652_sano_caida_aire.csv": "5485a8bbd18b9ce7746a8f6ee60aa813f02ab866160d253bce099b316fe62698",
+          "informe_2026-11-28_215652_sano_caida_aire.txt": "4a3e97355460fc703d1c9697c1540670aa759f33df5df46c8af10e8f568116a5",
+          "muestras_2026-11-28_215652_sano_caida_aire.csv": "610f0afb598377245711ce5b68fea9f936548800901702b7b30b94412379ccd5",
+          "resultado.json": "e7e16e4349ec53c9607eca8e85c3c3d3007fdd4a5c968941098d46f840728d4f"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sano_falla_alimentacion",
+        "escenario": "sano",
+        "parametros": [
+          400,
+          200,
+          20,
+          150,
+          350,
+          100
+        ],
+        "eventos": [
+          "falla_alimentacion@60.74",
+          "fin_evento@90.74"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 3.3999999999999773,
+      "pico_real_max_cmh2o": 30.251,
+      "error_fio2_final_max_pp": 0.20000000000000284,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 158,
+          "limite": 120
+        },
+        {
+          "tick": 1123,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 299,
+          "limite": 120
+        },
+        {
+          "tick": 6084,
+          "codigo": "ALIM_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 0,
+          "limite": 1
+        },
+        {
+          "tick": 9174,
+          "codigo": "ALIM_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": 1
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "falla_alimentacion@60.74",
+          "nombre": "falla_alimentacion",
+          "inicio_s": 60.74,
+          "fin_s": 90.74,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6084,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9174,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "demora_s": 0.1
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [
+        "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+      ],
+      "captura_sha256": "8bb23ebc502f164a8588754dcac9eafbcbe3f376a26e1ccb6e41bc21ac4a7adc",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "70951d222e6e0e6bfcc290363669d6e6cdbbc1fb883e32b90c4293b95e16d8fb",
+        "miembros": {
+          "banco_2026-11-28_215703_sano_falla_alimentacion.jsonl": "8bb23ebc502f164a8588754dcac9eafbcbe3f376a26e1ccb6e41bc21ac4a7adc",
+          "ciclos_2026-11-28_215703_sano_falla_alimentacion.csv": "17916f295d18a8c076d5d779f21247fd4ef994b50b523d93697ca1238db4f2b0",
+          "informe_2026-11-28_215703_sano_falla_alimentacion.txt": "8c911348a9b5b3ecdcc1a92e90cfc156f11a3f7b2bfb41f4ad2d9f006b757e96",
+          "muestras_2026-11-28_215703_sano_falla_alimentacion.csv": "be6d05b25581bbb40324596f7ab53ba5259f18c38a61ff3f30f745667713650b",
+          "resultado.json": "dcba751aacd96f326f27e9eb977782e5b267f097426d02c424ca086518449736"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sano_fuga_10",
+        "escenario": "sano",
+        "parametros": [
+          400,
+          200,
+          20,
+          150,
+          350,
+          100
+        ],
+        "eventos": [
+          "fuga:10@61.13",
+          "fin_evento@91.13"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 98,
+      "ciclos_evaluados": 93,
+      "error_vt_max_ml": 400.0,
+      "pico_real_max_cmh2o": 30.512,
+      "error_fio2_final_max_pp": 0.20000000000000284,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 158,
+          "limite": 120
+        },
+        {
+          "tick": 1123,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 299,
+          "limite": 120
+        },
+        {
+          "tick": 6341,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 50,
+          "limite": 120
+        },
+        {
+          "tick": 10123,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 303,
+          "limite": 120
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "fuga:10@61.13",
+          "nombre": "fuga",
+          "inicio_s": 61.13,
+          "fin_s": 91.13,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6341,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 50,
+              "limite": 120
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 10123,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 303,
+              "limite": 120
+            }
+          ],
+          "demora_s": 2.2800000000000002
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [
+        "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+      ],
+      "captura_sha256": "2f1b13b7921bff3a4c07325acd17c84b2f0544e23e8a3a63d7d0864d40e46867",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "313630de046280ed689c2e4f6fe2db56e2ce5af26f37720fea71c8bf48b6bdb3",
+        "miembros": {
+          "banco_2026-11-28_215714_sano_fuga_10.jsonl": "2f1b13b7921bff3a4c07325acd17c84b2f0544e23e8a3a63d7d0864d40e46867",
+          "ciclos_2026-11-28_215714_sano_fuga_10.csv": "7b538051eb52486cd751b1aa8a76a0c2b8adbe0be412ae2ca90b28a90b0fd0e0",
+          "informe_2026-11-28_215714_sano_fuga_10.txt": "82f278b4c7890ed523022da3d61cb0a834917a95ba806ff61065662fb50991c0",
+          "muestras_2026-11-28_215714_sano_fuga_10.csv": "30217874939a66c57f51b3a496f4daa59859ffbaf635dbe732acc3aa702e9d7e",
+          "resultado.json": "21548fed2bd0cd19859f11d2f99f94b81c0e76d0f0aefab1d34f869cd5f79597"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sano_aumento_r_10",
+        "escenario": "sano",
+        "parametros": [
+          400,
+          200,
+          20,
+          150,
+          350,
+          100
+        ],
+        "eventos": [
+          "aumento_r:10@61.13",
+          "fin_evento@91.13"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 240.4,
+      "pico_real_max_cmh2o": 34.15,
+      "error_fio2_final_max_pp": 0.20000000000000284,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 158,
+          "limite": 120
+        },
+        {
+          "tick": 1123,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 299,
+          "limite": 120
+        },
+        {
+          "tick": 6823,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 340,
+          "limite": 350
+        },
+        {
+          "tick": 9823,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 305,
+          "limite": 350
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "aumento_r:10@61.13",
+          "nombre": "aumento_r",
+          "inicio_s": 61.13,
+          "fin_s": 91.13,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6823,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 340,
+              "limite": 350
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9823,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 305,
+              "limite": 350
+            }
+          ],
+          "demora_s": 7.1000000000000005
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [
+        "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+      ],
+      "captura_sha256": "40f2f98e1e573564780d00df47a79df627631f045c0788eea9b7f5b8828c3ca8",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "253f3a5be44bb5433d4ca0a0780cc4be9ae74883d6b61c7cad2297b2eb92c713",
+        "miembros": {
+          "banco_2026-11-28_215725_sano_aumento_r_10.jsonl": "40f2f98e1e573564780d00df47a79df627631f045c0788eea9b7f5b8828c3ca8",
+          "ciclos_2026-11-28_215725_sano_aumento_r_10.csv": "6b5f4cec79c031f26ce2d58086d4fb5f5967325f7bceb646bc3cfc05cb4c346e",
+          "informe_2026-11-28_215725_sano_aumento_r_10.txt": "2725cfb8d3a2ba767e963c9c1c6e15c00e6dceb6845af980f51b881d0bc6c116",
+          "muestras_2026-11-28_215725_sano_aumento_r_10.csv": "98872502a8bbf99f2650b5f17edaf76176ad79bcd04871bffcda762d7e5836a4",
+          "resultado.json": "957b756a49e8804322c60ca499d807ff0f5dd22c089a4e35ee8fed53ce14ef5c"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sano_encadenados",
+        "escenario": "sano",
+        "parametros": [
+          400,
+          200,
+          20,
+          150,
+          350,
+          100
+        ],
+        "eventos": [
+          "aumento_r:5@60.21",
+          "caida_o2:0@65.53",
+          "fin_evento@95.53",
+          "fin_evento@100.21"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 99.89999999999998,
+      "pico_real_max_cmh2o": 34.187,
+      "error_fio2_final_max_pp": 0.29999999999999716,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 523,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 158,
+          "limite": 120
+        },
+        {
+          "tick": 1123,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 299,
+          "limite": 120
+        },
+        {
+          "tick": 6523,
+          "codigo": "VT_BAJO",
+          "prioridad": "M",
+          "estado": 1,
+          "valor": 306,
+          "limite": 320
+        },
+        {
+          "tick": 6556,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 6823,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 340,
+          "limite": 350
+        },
+        {
+          "tick": 9561,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 10423,
+          "codigo": "VT_BAJO",
+          "prioridad": "M",
+          "estado": 0,
+          "valor": 426,
+          "limite": 360
+        },
+        {
+          "tick": 10723,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 300,
+          "limite": 350
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "caida_o2:0@65.53",
+          "nombre": "caida_o2",
+          "inicio_s": 65.53,
+          "fin_s": 95.53,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6556,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9561,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "demora_s": 0.03
+        },
+        {
+          "evento": "aumento_r:5@60.21",
+          "nombre": "aumento_r",
+          "inicio_s": 60.21,
+          "fin_s": 100.21000000000001,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6823,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 340,
+              "limite": 350
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 10723,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 300,
+              "limite": 350
+            }
+          ],
+          "demora_s": 8.02
+        }
+      ],
+      "vt_bajo_por_resistencia": [
+        {
+          "activacion": 6523,
+          "evento": "aumento_r:5@60.21",
+          "ticks_bajos": [
+            6223,
+            6523
+          ],
+          "vte_bajos_ml": [
+            299,
+            306
+          ],
+          "cortes_efectivos": [
+            6523
+          ],
+          "evidencia_corte": "D",
+          "confirmacion_paw_alta": 6823,
+          "resolucion": 10423,
+          "ticks_buenos": [
+            10123,
+            10423
+          ],
+          "vte_buenos_ml": [
+            394,
+            426
+          ]
+        }
+      ],
+      "errores": [],
+      "advertencias": [
+        "Hay alarmas durante los primeros cinco ciclos; ver registro completo"
+      ],
+      "captura_sha256": "58f966def4d4e86ac755688434225dd732fc6a36801c8f45e87acfd75fcc60a8",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "5192c262d1048abe4b4ffe808937af261f25b16097ac31ed96dcbe13b6369226",
+        "miembros": {
+          "banco_2026-11-28_215737_sano_encadenados.jsonl": "58f966def4d4e86ac755688434225dd732fc6a36801c8f45e87acfd75fcc60a8",
+          "ciclos_2026-11-28_215737_sano_encadenados.csv": "04838d565b08eca1b6dafaa94efd659b5507e31d52f05cf439e1db19de6fa81b",
+          "informe_2026-11-28_215737_sano_encadenados.txt": "185f0369d3f09920f4ef0dcdc89686bfdc75a6aa3d13af8e34a6e0aa2be37f0c",
+          "muestras_2026-11-28_215737_sano_encadenados.csv": "444dd7f809783ff43737a724d314ed1fc4695873327e44b5cf4f4c9a1d1fbe5d",
+          "resultado.json": "fb1cbf8afa153e6c4a03f0c77029e525bf2120a17b626b79d5ac87b729902e67"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sdra_fuga",
+        "escenario": "sdra",
+        "parametros": [
+          300,
+          200,
+          20,
+          100,
+          350,
+          60
+        ],
+        "eventos": [
+          "fuga:20@60",
+          "fin_evento@90"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 90,
+      "ciclos_evaluados": 85,
+      "error_vt_max_ml": 300.0,
+      "pico_real_max_cmh2o": 33.155,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6822,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 164,
+          "limite": 70
+        },
+        {
+          "tick": 9522,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 306,
+          "limite": 70
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "fuga:20@60",
+          "nombre": "fuga",
+          "inicio_s": 60.0,
+          "fin_s": 90.0,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6822,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 164,
+              "limite": 70
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9522,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 306,
+              "limite": 70
+            }
+          ],
+          "demora_s": 8.22
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "16c93daf9c8c7a25a853d7934f58082ff70dd74465d5a9d32929f00ea288c9e1",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "4e514f787e0547b469f1f9c6992e7c9e707fe6f3feb78a81093ee2fe559b4480",
+        "miembros": {
+          "banco_2026-11-28_215747_sdra_fuga.jsonl": "16c93daf9c8c7a25a853d7934f58082ff70dd74465d5a9d32929f00ea288c9e1",
+          "ciclos_2026-11-28_215747_sdra_fuga.csv": "6ee2c9506cd4928b5ed1384b36f841f0582a3ebd5d1252d038ade6faa3a9552f",
+          "informe_2026-11-28_215747_sdra_fuga.txt": "9b7c8a5f98ec9675e6309971fa084ab2d8c2a57366c603cfb8a6ae6729ef2e09",
+          "muestras_2026-11-28_215747_sdra_fuga.csv": "9acc2bb399d3df147ad42bc18887b9d2cf9ed0bbf0963de9ea485cb68c4093ad",
+          "resultado.json": "5d0ca47299f4927f0215eb894e101a67e00747930cdd0abe3974bbdcad54678b"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sdra_desconexion",
+        "escenario": "sdra",
+        "parametros": [
+          300,
+          200,
+          20,
+          100,
+          350,
+          60
+        ],
+        "eventos": [
+          "desconexion@60.37",
+          "fin_evento@90.37"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 98,
+      "ciclos_evaluados": 93,
+      "error_vt_max_ml": 300.0,
+      "pico_real_max_cmh2o": 33.154,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6237,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 32,
+          "limite": 70
+        },
+        {
+          "tick": 10122,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 331,
+          "limite": 70
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "desconexion@60.37",
+          "nombre": "desconexion",
+          "inicio_s": 60.370000000000005,
+          "fin_s": 90.37,
+          "limite_deteccion_s": 3,
+          "activaciones": [
+            {
+              "tick": 6237,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 32,
+              "limite": 70
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 10122,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 331,
+              "limite": 70
+            }
+          ],
+          "demora_s": 2.0
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "8cea1fbd5bca2fc133f6e8df89f8d19e9dfc71f9d5c71a4050214b8b91785cc8",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "c83d3262ded1d6a8cbf87bb5b8a7b133ca71cb964f2054fdc280049dc23aa417",
+        "miembros": {
+          "banco_2026-11-28_215758_sdra_desconexion.jsonl": "8cea1fbd5bca2fc133f6e8df89f8d19e9dfc71f9d5c71a4050214b8b91785cc8",
+          "ciclos_2026-11-28_215758_sdra_desconexion.csv": "09d10499956b9d2641d945bbf55fd32b6de984ef70941dca1d63e39b025c5bb1",
+          "informe_2026-11-28_215758_sdra_desconexion.txt": "4b1a14a4aaac501bb2f0bb12cd9582ba4e3fa2622e56788f4fa372ce86367f55",
+          "muestras_2026-11-28_215758_sdra_desconexion.csv": "5488025416fe38fd9ee1fb2c3aea05c4053b249c0112183c9258e1818a6768a0",
+          "resultado.json": "6d74ab716b28263e3f63479c65b16a6a735983694d6131c1ba373127655ad224"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sdra_aumento_r",
+        "escenario": "sdra",
+        "parametros": [
+          300,
+          200,
+          20,
+          100,
+          350,
+          60
+        ],
+        "eventos": [
+          "aumento_r:5@60.74",
+          "fin_evento@90.74"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 97.6,
+      "pico_real_max_cmh2o": 34.107,
+      "error_fio2_final_max_pp": 0.20000000000000284,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6822,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 340,
+          "limite": 350
+        },
+        {
+          "tick": 9822,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 330,
+          "limite": 350
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "aumento_r:5@60.74",
+          "nombre": "aumento_r",
+          "inicio_s": 60.74,
+          "fin_s": 90.74,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6822,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 340,
+              "limite": 350
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9822,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 330,
+              "limite": 350
+            }
+          ],
+          "demora_s": 7.48
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "25d69f2492da93a7c40b4c8e28cdcc0b5bfff1907a2f55616eec219e57f3847f",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "7dbd6e52283e765c57367d25afc6ef7b0e98e0a5ce5dd8d70ace4dde1e6cc2e2",
+        "miembros": {
+          "banco_2026-11-28_215808_sdra_aumento_r.jsonl": "25d69f2492da93a7c40b4c8e28cdcc0b5bfff1907a2f55616eec219e57f3847f",
+          "ciclos_2026-11-28_215808_sdra_aumento_r.csv": "7f6af6b2958362a1c9e10dbb2370d9c0400cdce92c8619774d2c890128a61066",
+          "informe_2026-11-28_215808_sdra_aumento_r.txt": "78908cf9a246bbd185c1be7421f587205643bf972f461f9de0ddbb44334f080e",
+          "muestras_2026-11-28_215808_sdra_aumento_r.csv": "c7f5133a153a0aec091d576ad88bda7fc8fc237b50dbe86c654b4644e1bf53a4",
+          "resultado.json": "c1e2fceba99ceb7efe2f1fe0da418dc79817971bac92b3384c00b2472d779d3b"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sdra_caida_o2",
+        "escenario": "sdra",
+        "parametros": [
+          300,
+          200,
+          20,
+          100,
+          350,
+          60
+        ],
+        "eventos": [
+          "caida_o2:0@60",
+          "fin_evento@90"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 8.699999999999989,
+      "pico_real_max_cmh2o": 33.214,
+      "error_fio2_final_max_pp": 0.3999999999999986,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6006,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 9007,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "caida_o2:0@60",
+          "nombre": "caida_o2",
+          "inicio_s": 60.0,
+          "fin_s": 90.0,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6006,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9007,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "demora_s": 0.06
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "04e598ba8d206e8e8027a01312ace25241fa610bf808edfa35fd19814ba06cb9",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "8a727a0dffa30d9a96b16fb2f065654ee44d92404a1364caa1707599a311195f",
+        "miembros": {
+          "banco_2026-11-28_215818_sdra_caida_o2.jsonl": "04e598ba8d206e8e8027a01312ace25241fa610bf808edfa35fd19814ba06cb9",
+          "ciclos_2026-11-28_215818_sdra_caida_o2.csv": "7e3a1ac05aaaae5e36aec652b9f088c9de692e195c3f7ae5a273c49a1be21bf1",
+          "informe_2026-11-28_215818_sdra_caida_o2.txt": "bd891784cbbe0361ba243762e209f7397d36927590cc5871f7b714a6831562b0",
+          "muestras_2026-11-28_215818_sdra_caida_o2.csv": "ddb00d91bac65331f8c4fb520e771fd7746c026e4588cee79753904dc05ed09b",
+          "resultado.json": "74b3c7a333a086736c58ffac16e259d41b330a1f00acfc2afec8333ea70a7971"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sdra_caida_aire",
+        "escenario": "sdra",
+        "parametros": [
+          300,
+          200,
+          20,
+          100,
+          350,
+          60
+        ],
+        "eventos": [
+          "caida_aire:0@60.37",
+          "fin_evento@90.37"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 8.5,
+      "pico_real_max_cmh2o": 33.519,
+      "error_fio2_final_max_pp": 0.29999999999999716,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6231,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 9241,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "caida_aire:0@60.37",
+          "nombre": "caida_aire",
+          "inicio_s": 60.370000000000005,
+          "fin_s": 90.37,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6231,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9241,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "demora_s": 1.94
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "77d4f27cdc252426e7172dbeb2f02c5ed6f3ae1a94f7b0fc164b0272644e5f55",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "c3ff01cb65304eb80cf5affc59eef15b941b73c1d59aed91efa7f32e10f7b1aa",
+        "miembros": {
+          "banco_2026-11-28_215829_sdra_caida_aire.jsonl": "77d4f27cdc252426e7172dbeb2f02c5ed6f3ae1a94f7b0fc164b0272644e5f55",
+          "ciclos_2026-11-28_215829_sdra_caida_aire.csv": "4336e7ae56cbd5e696c5d77ea9249f945d61dd5e90dd618ee71dde4485e21432",
+          "informe_2026-11-28_215829_sdra_caida_aire.txt": "f8972692d1a26b112fe7b500e96d90579559787a21c2bc4a858cd9fef0bf5a51",
+          "muestras_2026-11-28_215829_sdra_caida_aire.csv": "6f653856a510a1a157d015c9a69b03437ffebee97290b783396eb455f43da1bc",
+          "resultado.json": "d1214d1b25bafc914d3820402f16e54d9d0c940244cce2444b3d1893af389372"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sdra_falla_alimentacion",
+        "escenario": "sdra",
+        "parametros": [
+          300,
+          200,
+          20,
+          100,
+          350,
+          60
+        ],
+        "eventos": [
+          "falla_alimentacion@60.74",
+          "fin_evento@90.74"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 8.300000000000011,
+      "pico_real_max_cmh2o": 33.572,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6084,
+          "codigo": "ALIM_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 0,
+          "limite": 1
+        },
+        {
+          "tick": 9174,
+          "codigo": "ALIM_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": 1
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "falla_alimentacion@60.74",
+          "nombre": "falla_alimentacion",
+          "inicio_s": 60.74,
+          "fin_s": 90.74,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6084,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9174,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "demora_s": 0.1
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "0b8d56b994b3b1f5e85438dbf7292b1a878e9ff9a518dcfc75e8de436b210483",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "747e77df11d12b9cb63feaec365fc1f5f1d0cdc4c238b91539b78b5b77986693",
+        "miembros": {
+          "banco_2026-11-28_215839_sdra_falla_alimentacion.jsonl": "0b8d56b994b3b1f5e85438dbf7292b1a878e9ff9a518dcfc75e8de436b210483",
+          "ciclos_2026-11-28_215839_sdra_falla_alimentacion.csv": "9be4fa4135113157548d33812a5a739b001041684cb980d163c05b044840c24e",
+          "informe_2026-11-28_215839_sdra_falla_alimentacion.txt": "6d7b290d7c175e80b0d52445141c38883d97fcbaf1681318e37ba2b65264c1f2",
+          "muestras_2026-11-28_215839_sdra_falla_alimentacion.csv": "7e17843e5aa3731691b871658dae5d1f2ce7a5e8a65fb2dc2010e1bea6dcadbe",
+          "resultado.json": "fa52a333871861d6d4e2c549b128f154c220414a84a14a1ba191787dfcfe9fb3"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sdra_fuga_10",
+        "escenario": "sdra",
+        "parametros": [
+          300,
+          200,
+          20,
+          100,
+          350,
+          60
+        ],
+        "eventos": [
+          "fuga:10@61.13",
+          "fin_evento@91.13"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 98,
+      "ciclos_evaluados": 93,
+      "error_vt_max_ml": 300.0,
+      "pico_real_max_cmh2o": 33.167,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6522,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 114,
+          "limite": 70
+        },
+        {
+          "tick": 10122,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 331,
+          "limite": 70
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "fuga:10@61.13",
+          "nombre": "fuga",
+          "inicio_s": 61.13,
+          "fin_s": 91.13,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6522,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 114,
+              "limite": 70
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 10122,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 331,
+              "limite": 70
+            }
+          ],
+          "demora_s": 4.09
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "7b42de4f827eeb5cb4037edfc0a89def7bd730b8e0048c6b6bbfc09b182cc08b",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "91ffb7a29715c33425764542ef5666f038ce308a81b0514d30e7cfefffb59216",
+        "miembros": {
+          "banco_2026-11-28_215850_sdra_fuga_10.jsonl": "7b42de4f827eeb5cb4037edfc0a89def7bd730b8e0048c6b6bbfc09b182cc08b",
+          "ciclos_2026-11-28_215850_sdra_fuga_10.csv": "2bd2b5490316463f7d96552a2aeae71c48b9dcc513027201be3126fbbeb2170a",
+          "informe_2026-11-28_215850_sdra_fuga_10.txt": "8840f559af21f9b8a595ce99729987ed7ecfa44e374a9076e7d56e67d117f90c",
+          "muestras_2026-11-28_215850_sdra_fuga_10.csv": "f3be58fe587807e35f2cfe4c1b050a7cbaa8bbf9096a8f770c09de730492c1c2",
+          "resultado.json": "20f5df89b1cce3f4975d13e53d521d68fb631f628e2ab7d436156115697f1ff0"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sdra_aumento_r_10",
+        "escenario": "sdra",
+        "parametros": [
+          300,
+          200,
+          20,
+          100,
+          350,
+          60
+        ],
+        "eventos": [
+          "aumento_r:10@61.13",
+          "fin_evento@91.13"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 190.5,
+      "pico_real_max_cmh2o": 34.261,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6822,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 340,
+          "limite": 350
+        },
+        {
+          "tick": 9822,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 331,
+          "limite": 350
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "aumento_r:10@61.13",
+          "nombre": "aumento_r",
+          "inicio_s": 61.13,
+          "fin_s": 91.13,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6822,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 340,
+              "limite": 350
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9822,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 331,
+              "limite": 350
+            }
+          ],
+          "demora_s": 7.09
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "9755ed6705251d83eae487f08323cbeca060961bffc6a820e11367b3780482b0",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "e914c60f58333ef293eecb745ed6f4faf78e0e063a80456ce40c1bfc0df002bc",
+        "miembros": {
+          "banco_2026-11-28_215900_sdra_aumento_r_10.jsonl": "9755ed6705251d83eae487f08323cbeca060961bffc6a820e11367b3780482b0",
+          "ciclos_2026-11-28_215900_sdra_aumento_r_10.csv": "25bf5a48660dd7ea8fe0f9af6386c420677c27115ce5c18b20e363278f8b96d9",
+          "informe_2026-11-28_215900_sdra_aumento_r_10.txt": "5a7fa4e0376a63bb4958738cabdd108850500503322237192faad9e1938489b7",
+          "muestras_2026-11-28_215900_sdra_aumento_r_10.csv": "5e9f9907787b90e5798d9b872f5e504c0360f309d543d1a9e776f1474f4ffbc9",
+          "resultado.json": "af27b74c352eed8d45b43855c5db5ab2d277171cf9e662b85d2da120c6c3457c"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "sdra_encadenados",
+        "escenario": "sdra",
+        "parametros": [
+          300,
+          200,
+          20,
+          100,
+          350,
+          60
+        ],
+        "eventos": [
+          "aumento_r:5@60.21",
+          "caida_o2:0@65.53",
+          "fin_evento@95.53",
+          "fin_evento@100.21"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 99,
+      "ciclos_evaluados": 94,
+      "error_vt_max_ml": 99.4,
+      "pico_real_max_cmh2o": 34.179,
+      "error_fio2_final_max_pp": 0.3999999999999986,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6563,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 6822,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 340,
+          "limite": 350
+        },
+        {
+          "tick": 9577,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 10722,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 326,
+          "limite": 350
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "caida_o2:0@65.53",
+          "nombre": "caida_o2",
+          "inicio_s": 65.53,
+          "fin_s": 95.53,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6563,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9577,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "demora_s": 0.1
+        },
+        {
+          "evento": "aumento_r:5@60.21",
+          "nombre": "aumento_r",
+          "inicio_s": 60.21,
+          "fin_s": 100.21000000000001,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6822,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 340,
+              "limite": 350
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 10722,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 326,
+              "limite": 350
+            }
+          ],
+          "demora_s": 8.01
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "af6c152d074f70cda46ad01c476367cbc0e018c728220404023af14c785da81f",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "55d728d5691233b9c5fdd4ed39589c5e66945636d26903a36e0de3daeb6913f6",
+        "miembros": {
+          "banco_2026-11-28_215911_sdra_encadenados.jsonl": "af6c152d074f70cda46ad01c476367cbc0e018c728220404023af14c785da81f",
+          "ciclos_2026-11-28_215911_sdra_encadenados.csv": "2fbcb3d802886054cdff78e13bfd07f07d08dadbe1efecda9a8860841d14698d",
+          "informe_2026-11-28_215911_sdra_encadenados.txt": "8f08ea140286ca3afaa6fdd582cc79fa59cfcd275bfcd9dbbe7877e4eb6bfb5e",
+          "muestras_2026-11-28_215911_sdra_encadenados.csv": "eb14c008303ce663d7123b42a6a943c329a2c72f8799ac3a217822adfd692053",
+          "resultado.json": "3d70fb830055177db88140e1da3f52cdd307c3086744ef3541519d97d3532740"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "epoc_fuga",
+        "escenario": "epoc",
+        "parametros": [
+          400,
+          120,
+          30,
+          50,
+          350,
+          40
+        ],
+        "eventos": [
+          "fuga:20@60",
+          "fin_evento@90"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 54,
+      "ciclos_evaluados": 49,
+      "error_vt_max_ml": 228.8,
+      "pico_real_max_cmh2o": 32.616,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 7721,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 181,
+          "limite": 20
+        },
+        {
+          "tick": 10221,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 323,
+          "limite": 20
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "fuga:20@60",
+          "nombre": "fuga",
+          "inicio_s": 60.0,
+          "fin_s": 90.0,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 7721,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 181,
+              "limite": 20
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 10221,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 323,
+              "limite": 20
+            }
+          ],
+          "demora_s": 17.21
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "98442ba10e301e842472ce5994a6d43f2152b34b2d7dcd02258c61549d92db4c",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "5508749d1a2e5c2f599ea9f48737408a770e5733d7a24c12d9fba61c5ffb4363",
+        "miembros": {
+          "banco_2026-11-28_215921_epoc_fuga.jsonl": "98442ba10e301e842472ce5994a6d43f2152b34b2d7dcd02258c61549d92db4c",
+          "ciclos_2026-11-28_215921_epoc_fuga.csv": "f68f83dafec721ecceebb7d1ee6a7b9d9d5f562fb8184c3a788acbf52f60af74",
+          "informe_2026-11-28_215921_epoc_fuga.txt": "7699db7964d26a1b71e49d57ff9ab74679ef96e398126b0d07629ed1d6afc143",
+          "muestras_2026-11-28_215921_epoc_fuga.csv": "b99726293def879e41a75a9dd8c4a3a44ab659f2cb8ff28a1bc7110911f78961",
+          "resultado.json": "f0ec22d7e773e90cf70097586e362a7dbd425ab584f4cd73fdab56d87ae177e4"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "epoc_desconexion",
+        "escenario": "epoc",
+        "parametros": [
+          400,
+          120,
+          30,
+          50,
+          350,
+          40
+        ],
+        "eventos": [
+          "desconexion@60.37",
+          "fin_evento@90.37"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 58,
+      "ciclos_evaluados": 53,
+      "error_vt_max_ml": 400.0,
+      "pico_real_max_cmh2o": 32.616,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6237,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 0,
+          "limite": 20
+        },
+        {
+          "tick": 10721,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 324,
+          "limite": 20
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "desconexion@60.37",
+          "nombre": "desconexion",
+          "inicio_s": 60.370000000000005,
+          "fin_s": 90.37,
+          "limite_deteccion_s": 3,
+          "activaciones": [
+            {
+              "tick": 6237,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 20
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 10721,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 324,
+              "limite": 20
+            }
+          ],
+          "demora_s": 2.0
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "9babace267145a78f157a718dd93bef15d98d3b3c261b373ae59fba370576185",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "c01e5b3a575f662cb71550217233f30591f9a36b152dadc6205243e91735f562",
+        "miembros": {
+          "banco_2026-11-28_215931_epoc_desconexion.jsonl": "9babace267145a78f157a718dd93bef15d98d3b3c261b373ae59fba370576185",
+          "ciclos_2026-11-28_215931_epoc_desconexion.csv": "13c51261c086c2878cdee05a1ae93f888538bce6af89961536fc152df09d8646",
+          "informe_2026-11-28_215931_epoc_desconexion.txt": "dd891fba878561e8a743a0f8e1f74332016ee821c22ca8f2b986504dc3695295",
+          "muestras_2026-11-28_215931_epoc_desconexion.csv": "c418a7115fe8c4bc64dae927060b712516fe8572a3ebfdc214e8daba3cbab0cb",
+          "resultado.json": "a69ef6f418d071569b103f6ebd9f515d66d81d3009682224084b9da40817f0f9"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "epoc_aumento_r",
+        "escenario": "epoc",
+        "parametros": [
+          400,
+          120,
+          30,
+          50,
+          350,
+          40
+        ],
+        "eventos": [
+          "aumento_r:5@60.74",
+          "fin_evento@90.74"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 59,
+      "ciclos_evaluados": 54,
+      "error_vt_max_ml": 227.1,
+      "pico_real_max_cmh2o": 34.008,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 7221,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 339,
+          "limite": 350
+        },
+        {
+          "tick": 10221,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 326,
+          "limite": 350
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "aumento_r:5@60.74",
+          "nombre": "aumento_r",
+          "inicio_s": 60.74,
+          "fin_s": 90.74,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 7221,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 339,
+              "limite": 350
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 10221,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 326,
+              "limite": 350
+            }
+          ],
+          "demora_s": 11.47
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "86bc55b0ca3f43d03287f19511786df72f7198f02a83cb9bdc5edfb2c04960cc",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "f0963621949d50f5553348251adb3b6521573ea8aec6f07095c7371814eb1646",
+        "miembros": {
+          "banco_2026-11-28_215941_epoc_aumento_r.jsonl": "86bc55b0ca3f43d03287f19511786df72f7198f02a83cb9bdc5edfb2c04960cc",
+          "ciclos_2026-11-28_215941_epoc_aumento_r.csv": "68fe34c0e8429c78e49ee8aaff032f1077a51694ebe47ce1c152f923f850d9ed",
+          "informe_2026-11-28_215941_epoc_aumento_r.txt": "cc8e868c36129b819fca4824dc2bc2ec99456d7d30348a44a45b0279c980dd9b",
+          "muestras_2026-11-28_215941_epoc_aumento_r.csv": "61886c4e6580fb3c02dadd88e438c347dffd2d25e79bb1356b16b291a246f74e",
+          "resultado.json": "e7e23c68cdb4951c4c395f9d6f2c1cc1271388359fcc201c9128c77967bf9645"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "epoc_caida_o2",
+        "escenario": "epoc",
+        "parametros": [
+          400,
+          120,
+          30,
+          50,
+          350,
+          40
+        ],
+        "eventos": [
+          "caida_o2:0@60",
+          "fin_evento@90"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 59,
+      "ciclos_evaluados": 54,
+      "error_vt_max_ml": 12.300000000000011,
+      "pico_real_max_cmh2o": 32.632,
+      "error_fio2_final_max_pp": 0.3999999999999986,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6247,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 9257,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "caida_o2:0@60",
+          "nombre": "caida_o2",
+          "inicio_s": 60.0,
+          "fin_s": 90.0,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6247,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9257,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "demora_s": 2.47
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "bb9eed9b89ea7862898050f04300f0c35ec32f2762ba39b2feca929aaf899d23",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "1edb7613bf0ba43649e7fb53b83aca1e9b1f1bd38cfd1acdc618e315e9858862",
+        "miembros": {
+          "banco_2026-11-28_215950_epoc_caida_o2.jsonl": "bb9eed9b89ea7862898050f04300f0c35ec32f2762ba39b2feca929aaf899d23",
+          "ciclos_2026-11-28_215950_epoc_caida_o2.csv": "f0472059782345ffc3370317f755cb60274bf0e4d80c740a4687bfa07fc6d06a",
+          "informe_2026-11-28_215950_epoc_caida_o2.txt": "b2175e3df413a12c0dcc0be71ff4c74b47b70bed6100e5679107b6269048cfaf",
+          "muestras_2026-11-28_215950_epoc_caida_o2.csv": "273edc2d5564d0da2091f51bb74ddfdb1212c0518f169741afeec9d402868d5a",
+          "resultado.json": "c0d27c4146f99683d78f3212db3bb8fa579bdcb0baa6f33763608158fed58207"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "epoc_caida_aire",
+        "escenario": "epoc",
+        "parametros": [
+          400,
+          120,
+          30,
+          50,
+          350,
+          40
+        ],
+        "eventos": [
+          "caida_aire:0@60.37",
+          "fin_evento@90.37"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 59,
+      "ciclos_evaluados": 54,
+      "error_vt_max_ml": 9.300000000000011,
+      "pico_real_max_cmh2o": 32.616,
+      "error_fio2_final_max_pp": 1.1000000000000014,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6230,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 1,
+          "limite": null
+        },
+        {
+          "tick": 9244,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": null
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "caida_aire:0@60.37",
+          "nombre": "caida_aire",
+          "inicio_s": 60.370000000000005,
+          "fin_s": 90.37,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6230,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9244,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": null
+            }
+          ],
+          "demora_s": 1.93
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "43067115406cdbe5ee3a417a8e8aeb98d16036696261fed326dd58787ea715e1",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "7443d8faae4c320a21bc91d144ce9fd2ba18849ea3d2261b4e01042c0d34a19a",
+        "miembros": {
+          "banco_2026-11-28_220000_epoc_caida_aire.jsonl": "43067115406cdbe5ee3a417a8e8aeb98d16036696261fed326dd58787ea715e1",
+          "ciclos_2026-11-28_220000_epoc_caida_aire.csv": "bd9fed6e1fad1acd63d7a6e1ded142b34a9b6252da6b94fbcc1f22e8e7a74a22",
+          "informe_2026-11-28_220000_epoc_caida_aire.txt": "bfa2a6bfccebf9d1ec99e6d8f280b28535afe1c6f31ff0df4c005146bf124514",
+          "muestras_2026-11-28_220000_epoc_caida_aire.csv": "1e0d144d311fe9fd4eb5e7018df8e04a8f48f1f33d886e56dc079e5c38df1f1c",
+          "resultado.json": "1c70549457001c5d7b8f2950d974c60d3ba3f80ac935bd98e67b82478e377572"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "epoc_falla_alimentacion",
+        "escenario": "epoc",
+        "parametros": [
+          400,
+          120,
+          30,
+          50,
+          350,
+          40
+        ],
+        "eventos": [
+          "falla_alimentacion@60.74",
+          "fin_evento@90.74"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 59,
+      "ciclos_evaluados": 54,
+      "error_vt_max_ml": 9.199999999999989,
+      "pico_real_max_cmh2o": 32.616,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6084,
+          "codigo": "ALIM_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 0,
+          "limite": 1
+        },
+        {
+          "tick": 9174,
+          "codigo": "ALIM_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 1,
+          "limite": 1
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "falla_alimentacion@60.74",
+          "nombre": "falla_alimentacion",
+          "inicio_s": 60.74,
+          "fin_s": 90.74,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6084,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 0,
+              "limite": 1
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 9174,
+              "codigo": "ALIM_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 1,
+              "limite": 1
+            }
+          ],
+          "demora_s": 0.1
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "cbc1bea44a67ab2779aa97c2e8c5b1f05294380a2d5c6a268ff96e54831e9a8c",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "10b14888ce063197f8d982828cd491e6ebefd1c0a8536837ef09ff27db851a12",
+        "miembros": {
+          "banco_2026-11-28_220009_epoc_falla_alimentacion.jsonl": "cbc1bea44a67ab2779aa97c2e8c5b1f05294380a2d5c6a268ff96e54831e9a8c",
+          "ciclos_2026-11-28_220009_epoc_falla_alimentacion.csv": "7c895dba465c76b7379b0c5d598dd9a2c0de4ea94e326e78be1d082f2c3dcea7",
+          "informe_2026-11-28_220009_epoc_falla_alimentacion.txt": "7fb229093834ecdebb6ebec861c721643323174d56045c17e092fbf27dd6d242",
+          "muestras_2026-11-28_220009_epoc_falla_alimentacion.csv": "48667bb86d3d99784bb2dad70de701a0930d4cbd474abddb44daeec215fb86fd",
+          "resultado.json": "fd858b0f2a2c51f0202db9c22f846f0429aa59fb9082e14bb3f3361240aaa7c7"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "epoc_fuga_10",
+        "escenario": "epoc",
+        "parametros": [
+          400,
+          120,
+          30,
+          50,
+          350,
+          40
+        ],
+        "eventos": [
+          "fuga:10@61.13",
+          "fin_evento@91.13"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 54,
+      "ciclos_evaluados": 49,
+      "error_vt_max_ml": 400.0,
+      "pico_real_max_cmh2o": 32.616,
+      "error_fio2_final_max_pp": 0.10000000000000142,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 7221,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 118,
+          "limite": 20
+        },
+        {
+          "tick": 10221,
+          "codigo": "PAW_BAJA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 323,
+          "limite": 20
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "fuga:10@61.13",
+          "nombre": "fuga",
+          "inicio_s": 61.13,
+          "fin_s": 91.13,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 7221,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 118,
+              "limite": 20
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 10221,
+              "codigo": "PAW_BAJA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 323,
+              "limite": 20
+            }
+          ],
+          "demora_s": 11.08
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "10da1235bc01cce20e645a9093e27396833dec88df01ec25d7d9d42fe20f0f7d",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "6bcb97b2c80e054dac83282050aeddb4a41d477c9a5e5f915586afd4040d08c3",
+        "miembros": {
+          "banco_2026-11-28_220019_epoc_fuga_10.jsonl": "10da1235bc01cce20e645a9093e27396833dec88df01ec25d7d9d42fe20f0f7d",
+          "ciclos_2026-11-28_220019_epoc_fuga_10.csv": "9123a187976b4873f8e47254d69fed6203bc805e2a22392f62a79944152553d2",
+          "informe_2026-11-28_220019_epoc_fuga_10.txt": "e26a5c1bc4e6aee441a03ad79f50f042b1b508c8e4e41a5a2027f7df9db55ef6",
+          "muestras_2026-11-28_220019_epoc_fuga_10.csv": "1e6aadb54bd1b04caa9e49d47fbd4d3fb8f6ed8a0fb4a736c53d8cb993613bbc",
+          "resultado.json": "1a470acb2f489512e4146661d10e32f9a46f8586dce5dac6316200f7d3df9aac"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "epoc_aumento_r_10",
+        "escenario": "epoc",
+        "parametros": [
+          400,
+          120,
+          30,
+          50,
+          350,
+          40
+        ],
+        "eventos": [
+          "aumento_r:10@61.13",
+          "fin_evento@91.13"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 59,
+      "ciclos_evaluados": 54,
+      "error_vt_max_ml": 310.4,
+      "pico_real_max_cmh2o": 33.982,
+      "error_fio2_final_max_pp": 0.20000000000000284,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 7221,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 338,
+          "limite": 350
+        },
+        {
+          "tick": 10221,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 325,
+          "limite": 350
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "aumento_r:10@61.13",
+          "nombre": "aumento_r",
+          "inicio_s": 61.13,
+          "fin_s": 91.13,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 7221,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 338,
+              "limite": 350
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 10221,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 325,
+              "limite": 350
+            }
+          ],
+          "demora_s": 11.08
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "cc21cf3f5a0ee792a8594cf330a738f11d6bb9eb60e727bdd9b965945ea9c478",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "b07b232019c444de9c8d564daf22bbd58a6c5fdf7a11241f641c46f302232515",
+        "miembros": {
+          "banco_2026-11-28_220029_epoc_aumento_r_10.jsonl": "cc21cf3f5a0ee792a8594cf330a738f11d6bb9eb60e727bdd9b965945ea9c478",
+          "ciclos_2026-11-28_220029_epoc_aumento_r_10.csv": "0c021678fe318838142e97e6f57c060dd80b5cd85b956a84a285edaa2116ed4c",
+          "informe_2026-11-28_220029_epoc_aumento_r_10.txt": "10aa81029cc0dbc4cb16d9bc17309799cf8aad9acb0c482277a9637e2bdc76d9",
+          "muestras_2026-11-28_220029_epoc_aumento_r_10.csv": "630688599073483266c98510a734a24320c6b5c4f97277090eeeb51fc8498bbf",
+          "resultado.json": "7632a44cd97112a3d3726679bf74f98d65e04ac128eea89586a7c049ebb3674c"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "caso": {
+        "id": "epoc_encadenados",
+        "escenario": "epoc",
+        "parametros": [
+          400,
+          120,
+          30,
+          50,
+          350,
+          40
+        ],
+        "eventos": [
+          "aumento_r:5@60.21",
+          "caida_o2:0@65.53",
+          "fin_evento@95.53",
+          "fin_evento@100.21"
+        ]
+      },
+      "duracion_s": 300.0,
+      "firmware_h": {
+        "proto": 1,
+        "grupo": "GRUPO-A-C-O",
+        "fw": "0.12.8-vol"
+      },
+      "comunicacion": {
+        "tramas_invalidas": 0,
+        "a_atrasadas": 0,
+        "reinicios": 0,
+        "plazos_vencidos": 0
+      },
+      "ciclos_completos": 59,
+      "ciclos_evaluados": 54,
+      "error_vt_max_ml": 226.7,
+      "pico_real_max_cmh2o": 34.134,
+      "error_fio2_final_max_pp": 0.7000000000000028,
+      "telemetria": 7500,
+      "alarmas": [
+        {
+          "tick": 6731,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 2,
+          "limite": null
+        },
+        {
+          "tick": 7221,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 1,
+          "valor": 341,
+          "limite": 350
+        },
+        {
+          "tick": 11221,
+          "codigo": "PAW_ALTA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 326,
+          "limite": 350
+        },
+        {
+          "tick": 12744,
+          "codigo": "GAS_FALLA",
+          "prioridad": "A",
+          "estado": 0,
+          "valor": 2,
+          "limite": null
+        }
+      ],
+      "eventos": [
+        {
+          "evento": "caida_o2:0@65.53",
+          "nombre": "caida_o2",
+          "inicio_s": 65.53,
+          "fin_s": 95.53,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 6731,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 12744,
+              "codigo": "GAS_FALLA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 2,
+              "limite": null
+            }
+          ],
+          "demora_s": 1.78
+        },
+        {
+          "evento": "aumento_r:5@60.21",
+          "nombre": "aumento_r",
+          "inicio_s": 60.21,
+          "fin_s": 100.21000000000001,
+          "limite_deteccion_s": 60,
+          "activaciones": [
+            {
+              "tick": 7221,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 1,
+              "valor": 341,
+              "limite": 350
+            }
+          ],
+          "recuperaciones": [
+            {
+              "tick": 11221,
+              "codigo": "PAW_ALTA",
+              "prioridad": "A",
+              "estado": 0,
+              "valor": 326,
+              "limite": 350
+            }
+          ],
+          "demora_s": 12.0
+        }
+      ],
+      "vt_bajo_por_resistencia": [],
+      "errores": [],
+      "advertencias": [],
+      "captura_sha256": "f27d108a89f80526663330b93389cc4722bfeeccc4de8516bc7983fc53d2b2ed",
+      "juego": "prueba02",
+      "evidencias": {
+        "archivo": "captura_001.zip",
+        "sha256": "b222ff0ef3c532eb1686d8e82992278d68ecfe321085bf191e4cc8465584dc6c",
+        "miembros": {
+          "banco_2026-11-28_220039_epoc_encadenados.jsonl": "f27d108a89f80526663330b93389cc4722bfeeccc4de8516bc7983fc53d2b2ed",
+          "ciclos_2026-11-28_220039_epoc_encadenados.csv": "b77c0d7f3edc7b73d3cf72d1d4e30e4be099b4d42ed997dc3be54abddfa9ca85",
+          "informe_2026-11-28_220039_epoc_encadenados.txt": "e8c04e265c43556e94b793af2bcf9ed107a7ee07c8d01f180ac1ef01412124b7",
+          "muestras_2026-11-28_220039_epoc_encadenados.csv": "81ae3854939912b57dfb8d267a7f6dc072cf852b85c641a3cd3e73a725e38c60",
+          "resultado.json": "14b3f5a025a254e3c3f0fcc91edead6d9392cc947ec4d7cfdcef96ff13b1fce2"
+        }
+      }
+    }
+  ],
+  "pendientes": [
+    "Integracion con la aplicacion real de procesamiento",
+    "Plazo oficial y pruebas electricas en Arduino Uno fisico",
+    "Equivalencia con el banco en tiempo real y variantes de evaluacion no publicadas",
+    "Repetir matriz completa con el otro juego y su O2 ADC calibrada"
+  ],
+  "validacion_temporal_oficial": false,
+  "tiempo_pc_s": 404.7,
+  "manifiesto_fuentes_sha256": "400d50d25a4c67e0fb56876d1e41edfff6784e9af60707d51baeb59e8744e28f"
+}

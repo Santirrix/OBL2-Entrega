@@ -1,0 +1,14 @@
+{"fecha": "2026-11-29T00:57:36.474", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "INICIO_SESION", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-29T00:57:36.670", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-29T00:57:37.482", "tick": null, "origen": "control", "tipo": "usuario", "codigo": "INICIO_VENTILACION", "estado": null, "detalle": {"motivo": "primer S del control ventilando (ventila desde que se cierra el interruptor)"}, "usuario": "operador"}
+{"fecha": "2026-11-29T00:57:37.681", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-29T00:57:39.976", "tick": 0, "origen": "control", "tipo": "tecnico", "codigo": "REINICIO", "estado": null, "detalle": "boot", "usuario": null}
+{"fecha": "2026-11-29T00:57:40.003", "tick": 0, "origen": "procesamiento", "tipo": "tecnico", "codigo": "DATOS_OK", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-29T00:57:44.130", "tick": 416, "origen": "control", "tipo": "alarma", "codigo": "PAW_BAJA", "estado": "activa", "detalle": {"prioridad": "A", "valor": 159, "limite": 120}, "usuario": null}
+{"fecha": "2026-11-29T00:57:50.131", "tick": 1016, "origen": "control", "tipo": "alarma", "codigo": "PAW_BAJA", "estado": "resuelta", "detalle": {"prioridad": "A", "valor": 294, "limite": 120}, "usuario": null}
+{"fecha": "2026-11-29T00:59:22.000", "tick": 10200, "origen": "control", "tipo": "alarma", "codigo": "PAW_BAJA", "estado": "activa", "detalle": {"prioridad": "A", "valor": 32, "limite": 120}, "usuario": null}
+{"fecha": "2026-11-29T01:00:02.130", "tick": 14216, "origen": "control", "tipo": "alarma", "codigo": "PAW_BAJA", "estado": "resuelta", "detalle": {"prioridad": "A", "valor": 303, "limite": 120}, "usuario": null}
+{"fecha": "2026-11-29T01:00:27.446", "tick": 16744, "origen": "procesamiento", "tipo": "usuario", "codigo": "CAMBIO_PARAMETRO", "estado": null, "detalle": {"plim_x10": [350, 400], "plim_confirmado": true}, "usuario": "operador"}
+{"fecha": "2026-11-29T01:01:12.039", "tick": 21204, "origen": "procesamiento", "tipo": "usuario", "codigo": "CAMBIO_PARAMETRO", "estado": null, "detalle": {"plim_x10": [400, 350]}, "usuario": "operador"}
+{"fecha": "2026-11-29T01:02:41.060", "tick": 29996, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-29T01:04:06.732", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "FIN_SESION", "estado": null, "detalle": null, "usuario": null}

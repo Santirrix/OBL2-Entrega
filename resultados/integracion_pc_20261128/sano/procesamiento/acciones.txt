@@ -1,0 +1,10 @@
+00:59:36 captura de la pantalla: pantalla_120s.png
+01:00:06 plim40_cancelado: se toca el boton Plim (vigente 35 cmH2O)
+01:00:07 plim40_cancelado: dialogo Plim en 40 cmH2O, se toca Enviar al control
+01:00:07 plim40_cancelado: confirmacion mostrada: 'Plím de 40 cmH2O requiere confirmación: supera 35 cmH2O. ¿Confirmás el cambio?'; respuesta No
+01:00:26 plim40_confirmado: se toca el boton Plim (vigente 35 cmH2O)
+01:00:27 plim40_confirmado: dialogo Plim en 40 cmH2O, se toca Enviar al control
+01:00:27 plim40_confirmado: confirmacion mostrada: 'Plím de 40 cmH2O requiere confirmación: supera 35 cmH2O. ¿Confirmás el cambio?'; respuesta Yes
+01:00:56 captura de la pantalla: pantalla_plim40.png
+01:01:11 plim35_vuelta: se toca el boton Plim (vigente 40 cmH2O)
+01:01:12 plim35_vuelta: dialogo Plim en 35 cmH2O, se toca Enviar al control

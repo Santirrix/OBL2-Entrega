@@ -1,0 +1,29 @@
+{
+  "escenario": "sano",
+  "eventos": [
+    "desconexion@100",
+    "fin_evento@130"
+  ],
+  "parametros": [
+    400,
+    200,
+    20,
+    150,
+    350,
+    100
+  ],
+  "juego": "prueba02",
+  "semilla": 3,
+  "duracion_s": 300,
+  "motivo_fin": "FIN",
+  "plazos_vencidos": 0,
+  "tramas_invalidas": 0,
+  "a_atrasadas": 0,
+  "reinicios": 0,
+  "bytes_uart3_a_app": 213891,
+  "bytes_uart3_de_app": 6701,
+  "comparar_logs_codigo": 0,
+  "banco": "banco_2026-11-29_005739_sano.jsonl",
+  "procesamiento": "log_procesamiento_2026-11-29_005736.jsonl",
+  "fecha": "2026-11-29 01:04:07"
+}

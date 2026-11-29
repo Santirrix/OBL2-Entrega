@@ -1,0 +1,8 @@
+APROBADO: bateria 0.12.8-vol; banco 22/22.
+Unidades 13/13; clinico 5/5; enlace 8/8; regresiones 14/14.
+Wokwi clinico: no incluido en esta ejecucion.
+Juegos: prueba02; semilla 4.
+300s por caso; tiempo PC 272.5s.
+Criterios incumplidos: 0.
+Perfil y constantes del repo conservados. Evidencias ZIP verificadas con CRC y SHA256.
+Alcance: pruebas de escritorio; no cierra la validacion temporal oficial ni la integracion real.

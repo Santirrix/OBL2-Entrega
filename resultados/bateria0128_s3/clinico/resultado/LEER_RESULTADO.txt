@@ -1,0 +1,2 @@
+APROBADO: 5/5 casos; 10ms, ADC/I2C, GPIO, D2, fallos y recuperacion.
+Plazo oficial y componentes reales: pendientes en placa.

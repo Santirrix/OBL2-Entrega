@@ -1,0 +1,29 @@
+{
+  "escenario": "epoc",
+  "eventos": [
+    "aumento_r:5@100",
+    "fin_evento@130"
+  ],
+  "parametros": [
+    400,
+    120,
+    30,
+    50,
+    350,
+    40
+  ],
+  "juego": "prueba02",
+  "semilla": 3,
+  "duracion_s": 300,
+  "motivo_fin": "FIN",
+  "plazos_vencidos": 0,
+  "tramas_invalidas": 0,
+  "a_atrasadas": 0,
+  "reinicios": 0,
+  "bytes_uart3_a_app": 209939,
+  "bytes_uart3_de_app": 6655,
+  "comparar_logs_codigo": 0,
+  "banco": "banco_2026-11-28_221127_epoc.jsonl",
+  "procesamiento": "log_procesamiento_2026-11-28_221124.jsonl",
+  "fecha": "2026-11-28 22:16:51"
+}

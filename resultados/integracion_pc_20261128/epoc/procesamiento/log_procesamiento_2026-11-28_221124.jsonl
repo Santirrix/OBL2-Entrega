@@ -1,0 +1,10 @@
+{"fecha": "2026-11-28T22:11:24.163", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "INICIO_SESION", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-28T22:11:24.529", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-28T22:11:25.371", "tick": null, "origen": "control", "tipo": "usuario", "codigo": "INICIO_VENTILACION", "estado": null, "detalle": {"motivo": "primer S del control ventilando (ventila desde que se cierra el interruptor)"}, "usuario": "operador"}
+{"fecha": "2026-11-28T22:11:25.543", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-28T22:11:27.866", "tick": 0, "origen": "control", "tipo": "tecnico", "codigo": "REINICIO", "estado": null, "detalle": "boot", "usuario": null}
+{"fecha": "2026-11-28T22:11:28.108", "tick": 20, "origen": "procesamiento", "tipo": "tecnico", "codigo": "DATOS_OK", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-28T22:13:19.005", "tick": 11114, "origen": "control", "tipo": "alarma", "codigo": "PAW_ALTA", "estado": "activa", "detalle": {"prioridad": "A", "valor": 339, "limite": 350}, "usuario": null}
+{"fecha": "2026-11-28T22:13:49.020", "tick": 14114, "origen": "control", "tipo": "alarma", "codigo": "PAW_ALTA", "estado": "resuelta", "detalle": {"prioridad": "A", "valor": 316, "limite": 350}, "usuario": null}
+{"fecha": "2026-11-28T22:16:29.051", "tick": 29996, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-28T22:16:49.606", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "FIN_SESION", "estado": null, "detalle": null, "usuario": null}

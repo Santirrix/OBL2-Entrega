@@ -1,0 +1,50 @@
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.12.8-vol
+Modo: prueba   Juego de sensores: prueba02   Fin: FIN
+Escenario: sdra – SDRA moderado, complacencia baja; mujer, 165 cm, peso ideal 57 kg
+Simulado: 300.0 s de 300 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 300 mL, f 20 rpm, I:E 1:2, PEEP 10 cmH2O, límite 35 cmH2O, FiO2 60 %
+
+VENTILACIÓN (se descartan los primeros 5 ciclos; detalle en ciclos_2026-11-28_220559_sdra.csv)
+  Antes de los eventos: 28 ciclos
+    Volumen corriente real: 300.4 mL (ajustado 300 mL), error medio 0.1 %, error máximo 2.7 %
+    Presión pico real: media 32.7 cmH2O, máxima 33.1 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 25.3 cmH2O
+    PEEP real: 9.9 cmH2O (ajustada 10), auto-PEEP media 0.1 cmH2O
+    FiO2 real: 58.8 % (ajustada 60 %)
+    Vte informado por el firmware vs. volumen real: error medio 1.5 %
+  desde fuga:20@100: 1 ciclos
+    Volumen corriente real: 305.1 mL (ajustado 300 mL), error medio 1.7 %, error máximo 1.7 %
+    Presión pico real: media 32.8 cmH2O, máxima 32.8 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 25.3 cmH2O
+    PEEP real: 10.0 cmH2O (ajustada 10), auto-PEEP media 0.0 cmH2O
+    FiO2 real: 60.7 % (ajustada 60 %)
+  desde fin_evento@130 (se revierte fuga): 55 ciclos
+    Volumen corriente real: 303.0 mL (ajustado 300 mL), error medio 1.0 %, error máximo 2.8 %
+    Presión pico real: media 32.8 cmH2O, máxima 33.6 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 25.4 cmH2O
+    PEEP real: 10.0 cmH2O (ajustada 10), auto-PEEP media 0.0 cmH2O
+    FiO2 real: 60.3 % (ajustada 60 %)
+    Vte informado por el firmware vs. volumen real: error medio 1.5 %
+
+OXÍGENO Y CONSUMO DE GASES
+  Tiempo hasta FiO2 estable (±3 % durante 30 s): 32 s
+  Consumo medio: aire 5.1 L/min, oxígeno 5.1 L/min
+
+ALARMAS
+  Respuesta a los eventos:
+    fuga:20@100: PAW_BAJA (prioridad A) a los 6.2 s del evento. [OK]
+      Al revertirse el evento, PAW_BAJA se resolvió a los 6.2 s.
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 0 de 30000 ticks = 0.0 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 0   Reinicios del firmware: 0
+  Telemetría (T): 25.0 por segundo (mínimo 24)   Resúmenes (R): 99   Alarmas (L): 2   Eventos técnicos (E): 1
+    t = 0.0 s  REINICIO  boot
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.
