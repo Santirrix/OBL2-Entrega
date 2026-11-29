@@ -14,7 +14,7 @@ El Cuadro~\ref{tab:senales} detalla las señales que lee el módulo de control, 
   \centering
   \small
   \renewcommand{\arraystretch}{1.2}
-  \begin{tabular}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{3.9cm}|}
     \hline
     \textbf{Señal} & \textbf{Sensor} & \textbf{Rango de uso} & \textbf{Resolución} & \textbf{Etapa del grupo} \\
     \hline
@@ -22,7 +22,7 @@ El Cuadro~\ref{tab:senales} detalla las señales que lee el módulo de control, 
     \hline
     Presión del reservorio & MPX5100DP & 0--0,865~bar; 41--837 cuentas & 1,1~mbar & Desacople y filtro RC de 16~Hz \\
     \hline
-    Flujo & Hamilton + SDP810-500Pa & $\pm$500~Pa, digital por I\textsuperscript{2}C & 1/60~Pa & Ninguna analógica \\
+    Flujo & Hamilton + SDP810-\allowbreak500Pa & $\pm$500~Pa, digital por I\textsuperscript{2}C & 1/60~Pa & Ninguna analógica \\
     \hline
     Oxígeno & Celda galvánica SGX-VOX & 8,5--70,1~mV; 111--915 cuentas & 0,12--0,19~\% de \Ot & Amplificador de ganancia 64,4 y filtro de 3,2~Hz \\
     \hline
@@ -139,7 +139,7 @@ En la Figura~\ref{fig:mpx_tran_paw}, con 1~k$\Omega$ el retardo total es de 0,55
 \subsection{Sensor de Flujo}
 \label{sec:sdp810}
 
-El SDP810-500Pa se comunica por I\textsuperscript{2}C a 5~V, con \en{pull-ups} externos de 4,7~k$\Omega$~\cite{sdp8xx}. Se configura en medición continua con promedio, así que, leído una vez por \en{tick}, promedia unas 20 muestras y actúa como su propio filtro \en{antialiasing}. Va en la placa y no en la pieza en Y, porque el I\textsuperscript{2}C está pensado para distancias de placa. La conversión no lineal a flujo se hace en el \en{firmware} y se calibra según la sección~\ref{sec:calibraciones}.
+El SDP810-\allowbreak500Pa se comunica por I\textsuperscript{2}C a 5~V, con \en{pull-ups} externos de 4,7~k$\Omega$~\cite{sdp8xx}. Se configura en medición continua con promedio, así que, leído una vez por \en{tick}, promedia unas 20 muestras y actúa como su propio filtro \en{antialiasing}. Va en la placa y no en la pieza en Y, porque el I\textsuperscript{2}C está pensado para distancias de placa. La conversión no lineal a flujo se hace en el \en{firmware} y se calibra según la sección~\ref{sec:calibraciones}.
 
 \subsection{Transferencias para el Firmware}
 \label{sec:transferencias}

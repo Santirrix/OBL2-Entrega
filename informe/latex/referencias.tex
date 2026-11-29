@@ -2,6 +2,7 @@
 % primera vez en el texto. Al agregar una cita nueva, insertar su \bibitem en
 % la posición que le corresponde según ese orden.
 \begin{thebibliography}{99}
+\phantomsection
 \addcontentsline{toc}{section}{\refname}
 
 \bibitem{consigna}
@@ -96,5 +97,18 @@ Raspberry Pi Ltd, ``Raspberry Pi 4 Model B: Product brief,'' RP-008344-DS-5, abr
 
 \bibitem{rpidisplay}
 Raspberry Pi Ltd, ``The official Raspberry Pi touch display is on sale today,'' Raspberry Pi News. [Online]. Available: \url{https://www.raspberrypi.com/news/the-eagerly-awaited-raspberry-pi-display/}. Accessed: nov. 29, 2026.
+
+
+\bibitem{firmware_calibracion}
+Equipo GRUPO-A-C-O, ``Calibración de flujo, mezclador y oxígeno con capa ADC,''
+procedimientos, coeficientes y registros de verificación del carril de firmware,
+nov. 2026. Archivos \path{calibracion/calibrar_fm_adc.py},
+\path{calibracion/recalibrar_o2_adc.py} y \path{calibracion/juegos/}.
+
+\bibitem{firmware_fisico27}
+Equipo GRUPO-A-C-O, ``Integración física: registros originales del 27 de noviembre
+y auditoría de la repetición de la tarde,'' firmware 0.12.7, nov. 2026.
+JSONL, CSV, comparadores e inventario SHA-256 en
+\path{documentacion/pruebas/integracion_fisica_20261127/auditoria_tarde/}.
 
 \end{thebibliography}

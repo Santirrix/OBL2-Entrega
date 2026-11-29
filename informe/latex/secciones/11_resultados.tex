@@ -18,13 +18,16 @@ Los resultados de esta sección salen del informe automático del banco y de su 
 
 \subsection{Condiciones de las Corridas}
 
-Las corridas finales usan la versión congelada 0.12.4-vol, en modo ingeniería, con el juego de sensores \cod{prueba02} y 300~s simulados por caso. La batería \cod{firmware/tests/bateria\_final.py} corre 34 casos: los tres pacientes publicados, tres pacientes adicionales, un caso limitado por presión y, para cada paciente publicado, cada uno de los eventos del banco y una secuencia de dos eventos encadenados. Los eventos se aplican en tiempos distintos de los de prueba (60,0; 60,21; 60,37; 60,74 y 61,13~s), y cada uno se revierte con \cod{fin\_evento} 30~s después. La batería completa se corrió con las semillas 3 y 4, en la PC, con el \en{sketch} compilado para escritorio y conectado al banco. Los 68 casos terminaron en FIN y sin criterios incumplidos. Con la versión 0.12.7 se repitió la batería y dio otra vez 34 de 34.
+Las corridas de escritorio de referencia usan la versión congelada 0.12.4-vol, en modo ingeniería, con el juego de sensores \cod{prueba02} y 300~s simulados por caso. La batería \cod{firmware/tests/bateria\_final.py} corre 34 casos: los tres pacientes publicados, tres pacientes adicionales, un caso limitado por presión y, para cada paciente publicado, cada uno de los eventos del banco y una secuencia de dos eventos encadenados. Los eventos se aplican en tiempos distintos de los de prueba (60,0; 60,21; 60,37; 60,74 y 61,13~s), y cada uno se revierte con \cod{fin\_evento} 30~s después. La batería completa se corrió con las semillas 3 y 4, en la PC, con el \en{sketch} compilado para escritorio y conectado al banco. Los 68 casos terminaron en FIN y sin criterios incumplidos. Con la versión 0.12.7 se repitió la batería y dio otra vez 34 de 34.
 
 Los pacientes adicionales tienen $R = 7$ y $C = 35$ (\cod{adicional1}), $R = 18$ y $C = 45$ (\cod{adicional2}) y $R = 3$ y $C = 80$ (\cod{adicional3}), con las unidades del Cuadro~\ref{tab:pacientes}. Sirven para mostrar que el control no está ajustado solo a los tres pacientes publicados.
 
 \subsection{Calibraciones en el Banco}
 
-Las calibraciones se describen en la sección~\ref{sec:calibraciones}. Con los dos juegos calibrados, las 18 emboladas de la jeringa quedaron dentro de 0,2~\% de 1\,000~mL, las mesetas de la celda dentro de 0,17 puntos, y los caudales de las líneas a menos de 0,4~\% de los de diseño. La matriz de control completa se corrió solo con \cod{prueba02}.
+Las calibraciones y sus criterios de aceptación se describen en la
+sección~\ref{sec:calibraciones}. Los dos juegos de sensores se validaron para
+flujo y mezclador; la validación ADC de la celda de oxígeno corresponde a
+\cod{prueba02}. La matriz de control completa se corrió con ese juego.
 
 \subsection{Resumen de los Casos sin Eventos}
 
@@ -168,57 +171,248 @@ El manual pide evaluar cómo afecta al volumen la resolución de un \en{tick}~\c
 
 \subsection{Comunicación con el Banco}
 
-En los 68 casos de escritorio no hubo plazos vencidos, tramas inválidas, tramas A atrasadas ni reinicios, y la telemetría fue de 25 tramas T por segundo (7\,500 en 300~s). Esas corridas, sin embargo, no prueban el plazo físico de 10~ms, porque el banco espera cada respuesta. Wokwi tampoco lo prueba: el banco se conecta al Uno simulado por RFC2217 (\cod{banco\_wokwi.py} con \cod{rfc2217://localhost:4000}), y las corridas en tiempo real del 18 de noviembre terminaron en SIN\_RESPUESTA, así que en Wokwi se usó el modo \cod{--rapido}, que comprueba la secuencia y el intercambio de tramas pero no los tiempos. En el Uno físico con el banco (Cuadro~\ref{tab:integracion_fisica}), los plazos vencidos fueron de 13 a 39 en 30\,000, es decir, como máximo el 0,13~\%, frente al 5~\% que admite el banco.
+En los 68 casos de escritorio no hubo plazos vencidos, tramas inválidas,
+tramas A atrasadas ni reinicios y se recibieron 25 tramas T por segundo.
+Estas corridas comprueban la lógica y la secuencia de mensajes, pero no el
+plazo físico de 10~ms. En el Uno físico, los tres ensayos seleccionados de
+300~s tuvieron 6, 25 y 1 plazos vencidos en 30\,000 muestras; el máximo fue
+0,083~\%, inferior al 5~\% del banco. Esa proporción no elimina la incidencia
+de presión y volumen de SDRA ni las pérdidas del enlace con procesamiento
+(Cuadro~\ref{tab:integracion_fisica}).
 
-\subsection{Integración con el Módulo de Procesamiento}
+\subsection{Integración Física con el Módulo de Procesamiento}
 \label{sec:resultados_integracion}
+Las capturas de esta jornada corresponden al firmware 0.12.7. Se analizaron 19 sesiones y se seleccionaron 12 para verificar control,
+comunicación, cambios de parámetros, alarmas y reinicio por watchdog.
+Los JSONL, CSV, metadatos y comandos de cada ensayo se conservan junto con
+sus hashes de integridad\cite{firmware_fisico27}.
 
-\textbf{Primera jornada física (26 de noviembre).} El 26 de noviembre se cargó la versión 0.12.4 en el Uno físico, conectado al banco por USB, con la semilla~3. Las corridas de 300~s del sano, el SDRA y el EPOC llegaron a FIN con telemetría de 25~Hz, sin reinicios y sin tramas inválidas recibidas por el banco, pero con problemas que dejaron la aceptación física abierta:
-\begin{itemize}
-  \item plazos vencidos de 168, 151 y 108 en 30\,000 (0,56, 0,50 y 0,36~\%), dentro del 5~\% del banco;
-  \item ciclos fuera de $\pm$10~mL: 19 de 94 en el sano, 6 de 94 en el SDRA y 2 de 54 en el EPOC;
-  \item tres muestras por encima de \Plim en el SDRA (hasta 35,68~\cmA) y tres en el EPOC (hasta 36,13~\cmA), con \Plim en 35. Todas coinciden con una trama A vencida y con V\_INSP abierta en el \en{tick} anterior;
-  \item GAS\_FALLA sin falla programada: 2 en el sano y 8 en el SDRA y en el EPOC, todas resueltas;
-  \item la PAW\_BAJA de arranque del sano, sin justificar todavía.
-\end{itemize}
-El reinicio por \en{watchdog} se aprobó solo en forma parcial, por USB. Estas observaciones guiaron la jornada siguiente.
+\paragraph{Montaje y correspondencia con el firmware.}
+Los originales identifican un Uno con FT232R en COM7 (USB del banco a 250000),
+CP2102 en COM12 (UART3 a 19200, D8/D9 y GND común) y buzzer en D7. La aplicación
+real de procesamiento corrió en la misma PC, sin API, con PySide6 y pyqtgraph;
+no fue una prueba sobre GPIO de Raspberry Pi. Se usaron juego \cod{prueba02},
+semilla 3 y tiempo real, sin \cod{--rapido}. Los perfiles fueron sano
+400/20/1:2/15/35/100; SDRA 300/20/1:2/10/35/60; EPOC 400/12/1:3/5/35/40
+(VT, frecuencia, I:E, PEEP, Plím y FiO2). Cada \nolinkurl{corrida.json}
+conserva comandos, horas, purga e hitos; \nolinkurl{_firmware/} registra variante,
+parámetros, bloqueo de ensayo, recursos y hash declarado de HEX.
+\paragraph{Control y comunicación en los tres pacientes de 300 s.}
+Las tres sesiones completan 30000 ticks, sin reinicios; el banco recibe 25 T/s
+en sano y EPOC, y 24,99 T/s en SDRA.
+El cruce JSONL--CSV confirma muestras, actuadores y contadores; se recalcularon
+los ciclos desde el JSONL. El cuadro aplica
+la banda interna de VT de $\pm 10$ mL después de los primeros cinco ciclos, igual
+que el informe docente; el pico se calcula sobre \emph{todas} las muestras.
+Los cinco ciclos iniciales siguen en los originales y en la auditoría, sin
+ocultarlos dentro de una aprobación del arranque.
 
-\textbf{Segunda jornada (27 de noviembre).} El 27 de noviembre se probó el Uno real conectado al banco por USB y a la aplicación de procesamiento por UART3, con un conversor USB-serie CP2102 en lugar de la Raspberry Pi y la aplicación corriendo en la misma PC (sección~\ref{sec:procesamiento}). El Cuadro~\ref{tab:integracion_fisica} resume las corridas de 300~s con la interfaz conectada, con el \en{firmware} 0.12.5. En las tres, \cod{comparar\_logs.py} no encontró alarmas faltantes ni discordantes entre el registro del banco y el de la aplicación, que es lo que verifica esa herramienta (sección~\ref{sec:procesamiento}).
-
-La entrega incluye un video de esta integración, en la carpeta \cod{Video} de la entrega. Muestra el Uno conectado a la PC, que hace de Raspberry Pi. Como el enlace con la Raspberry Pi es una UART, un conversor USB a UART (el CP2102) ocupa su lugar sin cambios en el \en{firmware}, y la aplicación de procesamiento corre en la PC con el mismo código que en la placa.
-
-\begin{table}[H]
-  \centering
-  \small
-  \renewcommand{\arraystretch}{1.2}
-  \begin{tabular}{|l|c|c|c|>{\raggedright\arraybackslash}p{5.2cm}|}
-    \hline
-    \textbf{Paciente} & \textbf{\shortstack{Plazos\\vencidos}} & \textbf{\shortstack{Ciclos fuera\\de $\pm$10~mL}} & \textbf{\shortstack{Pico\\{[}\cmA{]}}} & \textbf{Alarmas} \\
-    \hline
-    \cod{epoc} & 39 / 30\,000 & 1 / 54 & 32,5 & Ninguna \\
-    \hline
-    \cod{sano} & 25 / 30\,000 & 2 / 94 & 30,5 & PAW\_BAJA de arranque; GAS\_FALLA espuria a los 260~s \\
-    \hline
-    \cod{sdra} & 13 / 30\,000 & 1 / 94 & 34,0 & 3 GAS\_FALLA espurias \\
-    \hline
-  \end{tabular}
-  \caption{Corridas de 300~s con el Uno físico, el banco y la aplicación de procesamiento (\en{firmware} 0.12.5).}
-  \label{tab:integracion_fisica}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|r|r|r|r|r|}\hline
+Caso & VT mín.--máx. & Media VT & Fuera de banda & Pico total & A fuera de plazo\\\hline
+Sano & 399,3--403,1 & 400,5 & 0/94 & 30,518 & 6 (0,020\%) \\\hline
+SDRA & 264,7--308,2 & 301,9 & 1/94 & 35,552 & 25 (0,083\%) \\\hline
+EPOC & 392,3--408,8 & 407,5 & 0/54 & 32,747 & 1 (0,003\%) \\\hline
+\end{tabular}
+\caption{Repetición de la tarde del 27/11, firmware 0.12.7. VT en mL y pico
+en cmH\textsubscript{2}O; límite 35. En EPOC se selecciona \cod{pf04\_epoc300\_r3}.
+Las otras dos repeticiones se conservan como intentos con incidencias.}
+\label{tab:integracion_fisica}
 \end{table}
 
-La jornada encontró tres fallas, que se corrigieron en las versiones 0.12.6 y 0.12.7:
-\begin{itemize}
-  \item \textbf{GAS\_FALLA espuria.} Cuando se pierde la trama A del \en{tick} en que el control cierra V\_INSP y abre la reposición, el banco mantiene la A anterior. V\_INSP queda abierta un \en{tick} más y el reservorio baja mientras el control cree estar llenándolo. Esa única medición hundía el filtro de la línea. Ahora una medición cuenta para la falla solo si la cruda también está bajo el umbral. Con \cod{ensayo\_a\_perdidas.py}, que descarta tramas A a propósito, la 0.12.5 daba GAS\_FALLA en 1,2 a 1,5~s y la 0.12.6, ninguna; las caídas reales de \Ot y de aire se siguieron detectando en unos 1,2~s.
-  \item \textbf{Reinicio por \en{watchdog} fuera de plazo.} Con el \en{watchdog} en 1~s, el reinicio llegaba a los 2~s, cuando el banco ya había abortado. Con 500~ms llega a 1~s, y el banco registró \cod{E WATCHDOG} a los 2,1~s y siguió.
-  \item \textbf{Buzzer encendido al terminar el banco.} Se apaga al recibir la trama X.
-\end{itemize}
+Sano y EPOC cumplen esos criterios de volumen y presión en el alcance indicado.
+Los plazos vencidos de las tres sesiones quedan muy por debajo del 5\% del manual,
+pero eso no basta para aprobar SDRA. La FiO\textsubscript{2} alcanza 30 s continuos
+en banda de $\pm 3$ puntos, con comienzo de la primera ventana estable a 34,81 s
+(sano),31,92 s(SDRA) y 26,79 s(EPOC). En los últimos 30 s los rangos son
+99,45--99,94\%,59,91--60,24\% y 40,00--40,24\%, respectivamente.
+No se registra GAS\_FALLA en ninguna de las tres sesiones.
 
-Con la versión 0.12.7, la batería final completa (\cod{bateria\_final.py}) terminó sin criterios incumplidos: 34 de 34 casos del banco, 13 de 13 pruebas unitarias, 5 de 5 clínicas, 8 de 8 del enlace y 14 de 14 de regresión. El grupo de gases (\cod{--grupo gases}) tenía un caso incumplido, \cod{sano\_degradada\_aire}: con \FiO de 100~\% y el regulador de aire en 1,2~bar, la degradación no se detectaba.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.96\linewidth]{figuras/firmware/resultados_fisicos27.pdf}
+\caption{VT y presión pico por ciclo de la repetición 0.12.7, posteriores al
+quinto. Rojo: banda de volumen y límite de presión. Cada punto conserva el
+resultado de un ciclo; un promedio favorable no elimina la incidencia de SDRA.}
+\end{figure}
+
+\paragraph{Incidencia de SDRA: no conforme.}
+El máximo de presión es \textbf{35,552 cmH\textsubscript{2}O}, con Plím 35.
+Hay dos muestras sobre el límite: ticks 20252 y 20253, con 35,061 y 35,552.
+En ambas falta A dentro del plazo y el banco mantiene VINSP=1 de la orden
+anterior. El ciclo 68 entrega \textbf{264,7 mL} para 300 mL, error $-35,3$ mL,
+fuera de la banda del proyecto. La R del tick 20515 conserva pico 35,5 y deja
+meseta, VTi y VTe vacíos: se informa la invalidez en vez de reemplazarla por 0.
+El log también contiene cuatro E\,TRAMA\_INVALIDA, con cantidades 1,2,1,1:
+\emph{cinco rechazos de entrada} informados por el firmware. El contador de
+inválidas del banco es 0 porque mide la dirección opuesta. Los eventos cercanos
+a 20249--20254 y las A ausentes coinciden con el exceso; los logs no demuestran
+por sí solos si el origen exclusivo fue el cable, el puente USB, el driver o el
+MCU. Por ello no se atribuye una causa física definitiva ni se relaja Plím.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.9\linewidth]{figuras/firmware/incidencia_sdra27.pdf}
+\caption{Ventana del incidente SDRA, alineada por tick. Arriba: presión real
+del modelo y límite 35. Abajo: VINSP aplicada y A recibida a tiempo. Una A
+ausente conserva la orden anterior, por lo que puede afectar presión aunque
+el porcentaje total de atrasos sea pequeño.}
+\end{figure}
+
+\paragraph{Arranque y procedimiento USB.}
+En sano, PAW\_BAJA se activa a 416 y resuelve a 1016 (4,16 y 10,16 s del tick).
+La coincidencia con la referencia histórica no justifica por sí sola el episodio.
+El primer ciclo agregado por el banco informa 701,4 mL; no se incluye entre los 94
+ciclos evaluados y requiere interpretar el arranque y la segmentación, sin
+presentarlo como VT estable. En EPOC la captura elegida no tiene alarmas.
+Las repeticiones anteriores contienen basura/H acumuladas al abrir COM7 y un
+reinicio en el segundo intento. El registro del operador cambia la purga para
+abrir con DTR/RTS bajos y esperar silencio; la tercera sesión tiene 0 inválidas
+y 0 reinicios. Esto respalda el procedimiento de arranque para ese montaje,
+sin convertir las capturas anteriores en exitosas ni demostrar una corrección
+de firmware o una propiedad universal de otros drivers.
+
+\paragraph{Integración y pérdidas reales observadas.}
+Se volvieron a ejecutar los 12 comparadores originales: 11 salen con 0 y la
+matriz E con 1 por la transición perdida durante el cierre de la GUI. Además se
+compararon, sin tolerancia de tick, todos los campos T/R de los CSV y L/E de
+los JSONL con sus correspondientes recepciones del banco. Este cruce adicional
+es necesario porque \cod{comparar\_logs.py} no compara curvas completas ni
+todos los valores de L/E. Los campos vacíos se preservaron como ausentes.
+
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|r|r|r|r|}\hline
+Sesión & T banco/GUI & R banco/GUI & L banco/GUI & E banco/GUI\\\hline
+Sano & 7500/7498 & 99/99 & 2/2 & 1/1 \\\hline
+SDRA & 7497/7497 & 99/99 & 0/0 & 5/5 \\\hline
+EPOC & 7500/7500 & 59/59 & 0/0 & 1/1 \\\hline
+B & 1250/1249 & 8/8 & 0/0 & 1/1 \\\hline
+C & 1000/1000 & 6/6 & 0/0 & 1/1 \\\hline
+D & 1375/1375 & 10/10 & 4/4 & 1/1 \\\hline
+E & 2750/2481 & 21/19 & 4/3 & 1/1 \\\hline
+F & 1125/750 & 8/5 & 0/0 & 1/1 \\\hline
+\end{tabular}
+\caption{Cantidades comparadas por contenido y tick, no solamente por total.
+Las diferencias indicadas abajo no se borran por la salida 0 del comparador.
+En E se unen los dos logs originales sin duplicar el archivo de unión suministrado.}
+\label{tab:cruce_fisico}
+\end{table}
+
+En sano faltan las T 13152 y 23552; hay registros de ruido/CRC en procesamiento.
+En B falta T 2156 con CRC incorrecto. Las R/L/E de ambas sesiones coinciden por
+todos sus campos. SDRA, EPOC final, fuga, watchdog, poswatchdog, C y D tienen
+coincidencia exacta T/R/L/E. Esto acredita esos registros, no una ausencia de
+errores de transporte en toda la jornada.
+
+
+\paragraph{Matriz B: cambios y rechazos, objetivo funcional conforme.}
+C VT 405 (paso inválido) y C Plím 800 producen N con revisión 0 y sin aplicar el
+cambio. C VT 410 produce K, revisión 1 y una P nueva. Las respuestas conservan
+id y parámetros vigentes. Las C fueron inyectadas por un intermediario,
+no mediante pulsaciones del operador; no prueba la confirmación manual de
+Plím$>$35 ni los seis controles de pantalla. Conserva la T perdida ya indicada.
+\paragraph{Matriz C: repetición idempotente, conforme.}
+Una C VT 420 y dos reenvíos idénticos producen tres K con el mismo id,
+revisión 1 y una sola P nueva. La herramienta no descarta K: valida repetición
+deliberada sin reaplicar, no el flujo de reintento de la GUI tras una K perdida.
+\paragraph{Matriz D/PF-03: pérdida y recuperación, conforme.}
+Las dos interrupciones de B producen COM\_FALLA con estados 1,0,1,0.
+Las activaciones se reciben a 1,538 y 1,531 s del último B entregado; la recuperación
+a 1,052 y 1,014 s del primer B del ritmo normal restablecido (horas de una misma PC).
+B espaciados a 1 s no recuperan y una C durante COM produce N. La ventilación
+continúa, con órdenes inspiratorias en ambas ventanas,0 plazos vencidos y 0
+reinicios. Estos tiempos observados incluyen el transporte; no son medidas
+aisladas de ejecución del MCU.
+\paragraph{Matriz E: estado recuperado, historial incompleto.}
+Con fuga, VT\_BAJO activa a 3614. Al cerrar y reabrir la interfaz se recupera
+como \cod{ALARMA\_SIN\_HISTORIAL} a 5148, sin inventar el tick original.
+Desde la primera T de la nueva sesión son 124 ticks(1,24 s del modelo) y 1,670 s
+entre las fechas registradas por la PC: no se intercambian esos relojes.
+La L COM\_FALLA activa 4053 ocurrió con la GUI cerrada y falta en la unión de
+logs. Faltan 268 T del intervalo 3920--4988, dos R y, además, una T 6652 con CRC
+incorrecto después de reconectar. La recuperación del estado es conforme;
+la completitud histórica no lo es. VT\_BAJO resuelve a 9114.
+\paragraph{Matriz F: enlace vivo sin medidas, objetivo conforme.}
+El intermediario suprime T/R durante 15 s y deja pasar heartbeat. Se registra
+\cod{SIN\_MEDIDAS} a 1,472 s y \cod{DATOS\_OK} a 0,231 s del fin del bloqueo,
+sin COM\_FALLA. Las 375 T y tres R ausentes coinciden exactamente con las
+descartadas por la herramienta; no se presenta esa captura como curva completa.
+
+
+\paragraph{Fuga EPOC y watchdog.}
+En \cod{v0127\_epoc120\_fuga}, fuga a 40 s y fin a 80 s producen VT\_BAJO activa
+5114 y resuelta 9614:11,14 s desde la inyección y 16,14 s desde su fin.
+No aparece GAS\_FALLA; R/L/E y las curvas recibidas coinciden entre extremos.
+Los volúmenes alterados durante la falla son parte del estímulo, no evidencia
+de conformidad del VT normal.
+
+En \cod{pf06\_watchdog0127}, tras A 50 el bloqueo de ensayo deja sin A los
+ticks 51--206. Hay un reinicio y E\,WATCHDOG a 207; procesamiento registra la
+causa y el bit del estado del equipo, y la orden de buzzer queda activa de 207
+hasta el fin. El equipo registró haberlo oído en D7: se distingue esa
+observación de la orden digital demostrada por el log. Hay 158/3000 plazos
+vencidos (156 del hueco del bloqueo y dos en 437--438) y 23,7 T/s; por ello
+\textbf{pasa el objetivo funcional del watchdog, no la aceptación temporal de
+una corrida normal}. No se calcula su tiempo exacto de reset con el tick
+retenido por la GUI. La sesión posterior, con firmware normal recargado,
+completa 3000 ticks,1 plazo vencido,0 reinicios y 25 T/s.
+
+\paragraph{Registro y alcance del cierre.}
+Se agrega el índice de 36 eventos L/E de las 12 sesiones seleccionadas en
+\nolinkurl{documentacion/pruebas/integracion_fisica_20261127/auditoria_tarde/eventos_banco_27_seleccion.csv} y JSONL.
+Conserva sesión, fecha, tick de recepción, tick de contenido, código y campos;
+incluye 12 REINICIO de sesión, un WATCHDOG, las alarmas y los rechazos de entrada.
+La auditoría detallada incorpora también intentos anteriores, comparaciones,
+ventanas del incidente y hashes.
+
+\subsubsection{Registro de Eventos del Banco}
+El JSONL conserva inicio, fecha y hora de PC, presentación, parámetros, tramas,
+muestras con actuadores aplicados, eventos y cierre. Los CSV y el informe TXT
+se derivan de ese registro. FIN indica que terminó la corrida, no que todos los
+criterios de presión, volumen y comunicación se hayan cumplido.
+
+El índice de las 12 sesiones seleccionadas contiene 36 eventos L/E. Cada
+registro identifica sesión, tick de recepción y de contenido, fecha, código,
+prioridad, estado, valor, límite y texto. Los archivos completos se encuentran
+en \nolinkurl{documentacion/pruebas/integracion_fisica_20261127/auditoria_tarde/eventos_banco_27_seleccion.csv} y JSONL.
+El cuadro presenta un extracto de los ensayos del 27/11.
+
+\begin{samepage}
+El procesamiento añade fecha y hora y las acciones del operador. La comparación
+entre ambos registros se realiza por tipo, tick y contenido. Un snapshot
+permite recuperar el estado activo de una alarma, pero no la transición
+histórica perdida durante una desconexión.\par
+
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|r|l|l|r|r|}\hline
+Ensayo & Tick & Código & Estado & Valor & Límite\\\hline
+Sano & 416 & \cod{PAW\_BAJA} & 1 & 159 & 120 \\\hline
+Sano & 1016 & \cod{PAW\_BAJA} & 0 & 294 & 120 \\\hline
+SDRA & 20249 & \cod{TRAMA\_INVALIDA} & -- & -- & -- \\\hline
+EPOC / fuga & 5114 & \cod{VT\_BAJO} & 1 & 27 & 320 \\\hline
+EPOC / fuga & 9614 & \cod{VT\_BAJO} & 0 & 405 & 360 \\\hline
+Matriz D & 1153 & \cod{COM\_FALLA} & 1 & 1500 & 1500 \\\hline
+Matriz D & 1455 & \cod{COM\_FALLA} & 0 & 0 & 1500 \\\hline
+Matriz E & 4053 & \cod{COM\_FALLA} & 1 & 1501 & 1500 \\\hline
+Watchdog & 207 & \cod{WATCHDOG} & -- & -- & -- \\\hline
+\end{tabular}
+\caption{Extracto de eventos del banco del 27/11. Estado 1: activa; 0: resuelta;
+guion: no aplicable. Paw se expresa en décimas de cmH\textsubscript{2}O y COM
+en ms. La transición de la matriz E consta en el banco aunque la GUI estuviera
+cerrada; el tick se conserva sin reconstruir su instante en procesamiento.}
+\end{table}
+\end{samepage}
+
+La entrega incluye un video de la conexión del Uno con la aplicación de
+procesamiento en la PC, en la carpeta \cod{Video}. El CP2102 ocupa el lugar del
+puerto UART de la Raspberry Pi; la adaptación eléctrica definitiva se describe
+en la sección~\ref{sec:enlace_fisico}.
 
 \subsection{Versión 0.12.8}
 \label{sec:resultados_0128}
 
-La versión 0.12.8 corrige esa detección y agrega la alarma de batería baja (secciones~\ref{sec:firmware} y~\ref{sec:alarmas}). Se verificó el 28 de noviembre, en la PC, con estas corridas:
+La versión 0.12.8 detecta la degradación parcial del aire en el primer sondeo posterior y agrega la alarma de batería baja (secciones~\ref{sec:firmware} y~\ref{sec:alarmas}). Se verificó el 28 de noviembre, en la PC, con estas corridas:
 \begin{itemize}
   \item la batería final completa con las semillas 3 y 4: 34 de 34 casos en cada una, más 13 de 13 pruebas unitarias, 5 de 5 clínicas, 8 de 8 del enlace y 14 de 14 de regresión;
   \item el grupo de gases con las semillas 3 y 4: 22 de 22 en cada una. \cod{sano\_degradada\_aire} activó GAS\_FALLA a los 27,4 y 26,3~s del evento y la resolvió 13,1 y 14,1~s después del fin;
@@ -228,11 +422,17 @@ La versión 0.12.8 corrige esa detección y agrega la alarma de batería baja (s
 
 En los 68 casos de las dos semillas, los archivos de ciclos de 0.12.8 son idénticos byte por byte a los de 0.12.4, y las demoras de las alarmas coinciden: el cambio del sondeo solo actúa cuando una línea quedó 30~s sin usarse y la degradación aparece en ese sondeo. Por eso los Cuadros~\ref{tab:resultados_base} y~\ref{tab:eventos} valen para las dos versiones. Las curvas de esta sección son de las corridas de 0.12.8.
 
-También en esa jornada la velocidad de UART3 pasó de 38\,400 a 19\,200~baudios, porque la UART temporizada perdía latidos con el USB cargado (sección~\ref{sec:protocolo}). Con 19\,200 se probaron también la pérdida de latidos (COM\_FALLA a 1,5~s, recuperación 1,0~s después de volver los latidos), el rechazo de cambios inválidos, el reenvío de un cambio repetido y la recuperación de las alarmas activas al reabrir la interfaz.
-
 \subsection{Integración en PC del 28 y el 29 de Noviembre}
 
-Los registros de la jornada física del 27 de noviembre quedaron en una carpeta que no se versionó y no están ni en el repositorio ni en la PC de procesamiento. Por eso la integración se repitió el 28 y el 29 de noviembre en la PC, con el \en{firmware} 0.12.8 compilado para escritorio, el banco original en tiempo real y la aplicación de procesamiento conectada por un \en{socket} (sección~\ref{sec:procesamiento}). No es una prueba en hardware: no participan el Uno, el CP2102 ni la Raspberry Pi. Cada corrida guarda el registro del banco, el registro de la aplicación y la salida de \cod{comparar\_logs.py} en la carpeta \cod{Logs integracion} de la entrega (\cod{resultados/integracion\_pc\_20261128/} en el repositorio).
+Los registros físicos del 27/11 están conservados en el archivo original y
+en la auditoría de \path{documentacion/pruebas/integracion_fisica_20261127/auditoria_tarde/}.
+La integración de la versión 0.12.8 se repitió el 28 y el 29 de noviembre en la
+PC, con el firmware compilado para escritorio, el banco original en tiempo real
+y la aplicación conectada por un \en{socket}. Estas pruebas son adicionales
+a las físicas y no involucran al Uno, al CP2102 ni a la Raspberry Pi.
+Cada corrida conserva el registro del banco, el de la aplicación y la salida de
+\cod{comparar\_logs.py} en \cod{Logs integracion} de la entrega
+(\path{resultados/integracion_pc_20261128/} del repositorio).
 
 En la corrida del paciente sano, de 300~s, con una desconexión a los 100~s y su reversión a los 130~s, no hubo plazos vencidos, tramas inválidas ni reinicios. \cod{comparar\_logs.py} emparejó los 4 cambios de estado de alarma, con una demora media de 9~ms y máxima de 31~ms entre el banco y la aplicación, y los 2 cambios de parámetros con sus tramas P. El registro de la aplicación empieza con \cod{INICIO\_VENTILACION}. Esa corrida se hizo tres veces por fallas del guion de prueba, no del equipo: en la primera las capturas salieron sin texto, y en la segunda la aplicación se cerró 2~s antes que el banco, dejó de mandar latidos y el control activó COM\_FALLA en el último medio segundo. Las dos quedaron guardadas aparte.
 

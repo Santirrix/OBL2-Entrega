@@ -1,0 +1,34 @@
+INTEGRACIÓN DEL APORTE DE FIRMWARE — 29/11/2026
+
+Base: origin/main local b5054dce26ad2fb148cbaa4bb35ca32fc69740bc.
+Aporte: informe de firmware aprobado, revisión 2 del 29/11.
+
+Contenido integrado en los capítulos existentes:
+06 Arquitectura, sensores, control, protecciones, memoria y modo clínico.
+07 Alarmas, inhibiciones, buzzer y batería baja vigente en 0.12.8.
+08 Se conservó el contrato UART3 del equipo y se añadió el protocolo USB.
+10 Procedimientos de calibración ADC de flujo, oxígeno y mezclador.
+11 Ensayos físicos del 27/11 y registro de eventos, con originales auditados.
+12/13/15 y Anexo 5: coherencia del alcance, resultados y conclusiones.
+Anexo 6: reconocimiento del apoyo usado, dentro de la tabla existente.
+
+Se conservó íntegro el capítulo 09 de procesamiento, la portada y los capítulos
+01, 03, 05 y 14. No se duplicaron capítulos, bibliografía ni ecuaciones ya
+definidas. Los cambios menores de 02, 04 y anexos son ajustes de ancho y enlaces.
+Se mantuvieron la tipografía, el interlineado, los márgenes, las tablas con
+rejilla, las macros y la denominación Figura/Cuadro del documento del equipo.
+
+La versión vigente documentada es 0.12.8. Las pruebas físicas auditadas son de
+0.12.7; se mantienen su incidencia de SDRA y los huecos de telemetría. Las
+pruebas nuevas de escritorio no se presentan como repetición en placa.
+Las calibraciones ADC de O2 de lote01 no se atribuyen a las pruebas físicas.
+No se modificaron firmware, calibraciones, aplicación ni herramientas de ensayo.
+
+PDF: informe/latex/main.pdf.
+Fuentes portables: informe/informe_latex.zip; abrir informe_latex/main.tex.
+Evidencias: documentacion/pruebas/integracion_fisica_20261127/auditoria_tarde/.
+El ZIP original se conserva byte por byte y su SHA256 figura en LEEME.txt.
+
+Verificación: compilación del documento completo, revisión visual, referencias
+resueltas, etiquetas únicas y paquete portable recompilado por separado.
+El control documental no constituye una nueva ejecución de ensayos físicos.
