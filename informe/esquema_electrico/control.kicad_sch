@@ -3572,7 +3572,7 @@
 		)
 		(uuid "cbcc5691-1224-50fa-bec0-3c9806faafe8")
 	)
-	(text "D10: libre, reservado (timer1; AltSoftSerial lo inhabilita).\nD11: SW101; D13: retención (apagado suave).\nD12: +V_VALV presente (divisor 100k/22k, abajo)."
+	(text "D10: libre, reservado (timer1; la UART temporizada lo ocupa).\nD11: SW101; D13: retención (apagado suave).\nD12: +V_VALV presente (divisor 100k/22k, abajo)."
 		(exclude_from_sim no)
 		(at 235.204 171.45 0)
 		(effects

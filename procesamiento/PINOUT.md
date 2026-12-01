@@ -96,7 +96,7 @@ flowchart LR
 | A0 | ADC_O2 | Celda de O2 | Amplificador AD8628 junto a la celda, cable apantallado, filtro R305 470 Ω + R307 10 kΩ / C305 4,7 µF (τ = 49,2 ms) | Ganancia 63,76 (PDF). Esperable en aire: 117–170 cuentas, y SENSOR_FALLA fuera de 104–183 |
 | A1 | ADC_PAW | Paw, MPX5010DP | R308 1 kΩ / C309 100 nF | `cuentas = 1023 × paw_mv / 5000`. Ratiométrico: `analogReference(DEFAULT)` |
 | A2 | ADC_RES | Reservorio, MPX5100DP | R309 10 kΩ / C313 1 µF | `cuentas = 1023 × pres_mv / 5000` |
-| A3 | ADC_BAT | Tensión de batería | Divisor R2171 100 kΩ / R2172 33 kΩ, C205 100 nF | `V_bat = cuentas × 5 / 1023 × 4,03`. El firmware 0.12.7 no la usa (`adcBateria()` existe, pero nadie la llama): la batería no se vigila |
+| A3 | ADC_BAT | Tensión de batería | Divisor R2171 100 kΩ / R2172 33 kΩ, C205 100 nF | `V_bat = cuentas × 5 / 1023 × 4,03`. Desde el firmware 0.12.8, en modo clínico, se lee una vez por segundo: con 11,0 V o menos durante 5 s envía `E OTRO BAT_BAJA=1`, y con 11,5 V o más durante 5 s, `=0`. En modo ingeniería no se usa, porque el banco no simula la batería |
 
 ### I2C
 

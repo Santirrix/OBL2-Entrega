@@ -2918,7 +2918,7 @@
 		)
 		(uuid "428ea3c9-7f53-5989-88af-dde47ef95602")
 	)
-	(text "Puerto serie por software en D8 (RX) y D9 (TX) del Uno, con AltSoftSerial (pines fijos 8/9, timer1; D10 sin usar).\nSoftwareSerial no: bloquea las interrupciones durante cada byte y haría perder tramas del banco."
+	(text "Puerto serie por software en D8 (RX) y D9 (TX) del Uno, con una UART temporizada propia (timer1 y PCINT0; D10 sin usar).\nSoftwareSerial no: bloquea las interrupciones durante cada byte y haría perder tramas del banco."
 		(exclude_from_sim no)
 		(at 20 27 0)
 		(effects

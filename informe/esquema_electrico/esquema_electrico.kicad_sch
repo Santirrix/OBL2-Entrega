@@ -35,7 +35,7 @@
 		)
 		(uuid "8ebc80ce-2602-5350-bd54-b7ba80a13b7a")
 	)
-	(text "1. Timer0 (D5/D6) sigue con su configuración de fábrica: lo usa millis().\n   D5 y D6 se usan solo como salidas digitales.\n2. Timer1 (D9/D10) queda para AltSoftSerial; D10 no se usa.\n3. Timer2 (D3/D11): solo el PWM del piloto, a 31,37 kHz. Por eso\n   el buzzer del control es activo y no se usa tone().\n4. La velocidad del puerto serie con la RPi la define el protocolo\n   (fase 6); no depende de este esquema.\n5. Corriente de cada GPIO < 20 mA (cuentas en\n   fase8_esquema_electrico.md, sección 6).\n6. Estado seguro con el Uno en reset (pines en alta impedancia):\n   válvulas cerradas, piloto en 0 (espiración libre) y buzzer\n   de falla sonando.\n7. Valores sin hoja de datos a mano: marcados como supuesto en\n   fase8_esquema_electrico.md."
+	(text "1. Timer0 (D5/D6) sigue con su configuración de fábrica: lo usa millis().\n   D5 y D6 se usan solo como salidas digitales.\n2. Timer1 (D9/D10) queda para la UART temporizada; D10 no se usa.\n3. Timer2 (D3/D11): solo el PWM del piloto, a 31,37 kHz. Por eso\n   el buzzer del control es activo y no se usa tone().\n4. La velocidad del puerto serie con la RPi la define el protocolo\n   (fase 6); no depende de este esquema.\n5. Corriente de cada GPIO < 20 mA (cuentas en\n   fase8_esquema_electrico.md, sección 6).\n6. Estado seguro con el Uno en reset (pines en alta impedancia):\n   válvulas cerradas, piloto en 0 (espiración libre) y buzzer\n   de falla sonando.\n7. Valores sin hoja de datos a mano: marcados como supuesto en\n   fase8_esquema_electrico.md."
 		(exclude_from_sim no)
 		(at 270 155 0)
 		(effects
@@ -1004,7 +1004,7 @@
 				)
 				(uuid "68a8692e-cd57-563a-a217-c31e6311d99c")
 			)
-			(table_cell "PCINT0 / ICP1 (AltSoftSerial)"
+			(table_cell "PCINT0 (UART temporizada)"
 				(exclude_from_sim no)
 				(at 160 194.4 0)
 				(size 68 4.6)
@@ -1089,7 +1089,7 @@
 				)
 				(uuid "d139b3a1-79bb-5442-81fc-a077003c744f")
 			)
-			(table_cell "Timer1 OC1A (AltSoftSerial)"
+			(table_cell "Timer1 OC1A (UART temporizada)"
 				(exclude_from_sim no)
 				(at 160 199 0)
 				(size 68 4.6)
@@ -1174,7 +1174,7 @@
 				)
 				(uuid "c684b9c2-f56b-5348-a0c8-efbc6b83a3ee")
 			)
-			(table_cell "Timer1 OC1B (lo inhabilita AltSoftSerial)"
+			(table_cell "Timer1 OC1B (sin PWM: Timer1 ocupado)"
 				(exclude_from_sim no)
 				(at 160 203.6 0)
 				(size 68 4.6)
