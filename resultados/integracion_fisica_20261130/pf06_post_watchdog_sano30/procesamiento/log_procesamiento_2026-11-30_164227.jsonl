@@ -1,0 +1,11 @@
+{"fecha": "2026-11-30T16:42:27.487", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "INICIO_SESION", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:42:27.990", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:42:29.442", "tick": null, "origen": "control", "tipo": "usuario", "codigo": "INICIO_VENTILACION", "estado": null, "detalle": {"motivo": "primer S del control ventilando (ventila desde que se cierra el interruptor)"}, "usuario": "ensayo_fisico"}
+{"fecha": "2026-11-30T16:42:29.534", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:42:33.127", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:42:33.883", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:42:34.415", "tick": 0, "origen": "procesamiento", "tipo": "tecnico", "codigo": "DATOS_OK", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:42:34.440", "tick": 0, "origen": "control", "tipo": "tecnico", "codigo": "REINICIO", "estado": null, "detalle": "boot", "usuario": null}
+{"fecha": "2026-11-30T16:42:38.618", "tick": 416, "origen": "control", "tipo": "alarma", "codigo": "PAW_BAJA", "estado": "activa", "detalle": {"prioridad": "A", "valor": 159, "limite": 120}, "usuario": null}
+{"fecha": "2026-11-30T16:42:44.543", "tick": 1016, "origen": "control", "tipo": "alarma", "codigo": "PAW_BAJA", "estado": "resuelta", "detalle": {"prioridad": "A", "valor": 294, "limite": 120}, "usuario": null}
+{"fecha": "2026-11-30T16:43:05.403", "tick": 2996, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}

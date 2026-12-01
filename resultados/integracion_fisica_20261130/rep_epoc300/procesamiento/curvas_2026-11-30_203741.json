@@ -1,0 +1,46 @@
+{
+  "frecuencia_hz": 25,
+  "curvas": {
+    "archivo": "curvas_2026-11-30_203741.csv",
+    "columnas": [
+      "fecha",
+      "tick",
+      "t_s",
+      "paw_cmh2o",
+      "flujo_lmin",
+      "vol_ml",
+      "fase"
+    ]
+  },
+  "ciclos": {
+    "archivo": "ciclos_2026-11-30_203741.csv",
+    "columnas": [
+      "fecha",
+      "tick",
+      "ppico_cmh2o",
+      "pmeseta_cmh2o",
+      "peep_cmh2o",
+      "vti_ml",
+      "vte_ml",
+      "fr_rpm",
+      "fio2_pct"
+    ]
+  },
+  "unidades": {
+    "tick": "paso del control, 10 ms",
+    "t_s": "s desde el tick 0",
+    "paw_cmh2o": "cmH2O",
+    "flujo_lmin": "L/min, positivo hacia el paciente",
+    "vol_ml": "mL",
+    "fase": "I inspiración, P pausa, E espiración",
+    "ppico_cmh2o": "cmH2O",
+    "pmeseta_cmh2o": "cmH2O",
+    "peep_cmh2o": "cmH2O",
+    "vti_ml": "mL",
+    "vte_ml": "mL",
+    "fr_rpm": "respiraciones por minuto",
+    "fio2_pct": "%"
+  },
+  "fecha": "hora local ISO 8601 con milisegundos, al recibir la trama",
+  "vacio": "dato no disponible (nunca 0)"
+}

@@ -1,0 +1,10 @@
+PRUEBA DE INTEGRACIÓN – COMPARACIÓN DE LOGS
+============================================================
+Banco: D:\Biomed\OBL2-Biomed\OBL2-Entrega\salida\integracion_20261130_fw0129\rep_sdra300\banco\banco_2026-11-30_203008_sdra.jsonl
+Procesamiento: D:\Biomed\OBL2-Biomed\OBL2-Entrega\salida\integracion_20261130_fw0129\rep_sdra300\procesamiento\log_procesamiento_2026-11-30_203003.jsonl
+
+ALARMAS: 0 cambios de estado informados por el módulo de control
+  Registradas correctamente: 0
+
+CAMBIOS DE PARÁMETROS: 0 en procesamiento, 0 tramas P posteriores a la inicial en el banco
+

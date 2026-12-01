@@ -1,0 +1,9 @@
+{"fecha": "2026-11-30T20:37:41.001", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "INICIO_SESION", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T20:37:41.486", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T20:37:42.792", "tick": null, "origen": "control", "tipo": "usuario", "codigo": "INICIO_VENTILACION", "estado": null, "detalle": {"motivo": "primer S del control ventilando (ventila desde que se cierra el interruptor)"}, "usuario": "ensayo_fisico"}
+{"fecha": "2026-11-30T20:37:42.989", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T20:37:46.802", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T20:37:47.311", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T20:37:47.853", "tick": 0, "origen": "control", "tipo": "tecnico", "codigo": "REINICIO", "estado": null, "detalle": "boot", "usuario": null}
+{"fecha": "2026-11-30T20:37:48.112", "tick": 24, "origen": "procesamiento", "tipo": "tecnico", "codigo": "DATOS_OK", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T20:42:48.826", "tick": 29996, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}

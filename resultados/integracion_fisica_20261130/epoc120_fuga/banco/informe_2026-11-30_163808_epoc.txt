@@ -1,0 +1,51 @@
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.12.9-vol
+Modo: prueba   Juego de sensores: prueba02   Fin: FIN
+Escenario: epoc – EPOC exacerbado, resistencia alta; hombre, 170 cm, peso ideal 66 kg
+Simulado: 120.0 s de 120 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 400 mL, f 12 rpm, I:E 1:3, PEEP 5 cmH2O, límite 35 cmH2O, FiO2 40 %
+
+VENTILACIÓN (se descartan los primeros 5 ciclos; detalle en ciclos_2026-11-30_163808_epoc.csv)
+  Antes de los eventos: 3 ciclos
+    Volumen corriente real: 403.4 mL (ajustado 400 mL), error medio 0.8 %, error máximo 2.2 %
+    Presión pico real: media 32.4 cmH2O, máxima 32.5 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 12.7 cmH2O
+    PEEP real: 5.0 cmH2O (ajustada 5), auto-PEEP media 0.9 cmH2O
+    FiO2 real: 37.6 % (ajustada 40 %)
+    Vte informado por el firmware vs. volumen real: error medio -3.8 %
+  desde fuga@40: 8 ciclos
+    Volumen corriente real: 231.5 mL (ajustado 400 mL), error medio -42.1 %, error máximo -42.9 %
+    Presión pico real: media 29.2 cmH2O, máxima 29.9 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 8.5 cmH2O
+    PEEP real: 3.6 cmH2O (ajustada 5), auto-PEEP media 0.9 cmH2O
+    FiO2 real: 39.8 % (ajustada 40 %)
+    Vte informado por el firmware vs. volumen real: error medio -89.1 %
+  desde fin_evento@80 (se revierte fuga): 7 ciclos
+    Volumen corriente real: 403.5 mL (ajustado 400 mL), error medio 0.9 %, error máximo 2.2 %
+    Presión pico real: media 32.2 cmH2O, máxima 32.5 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 12.6 cmH2O
+    PEEP real: 5.4 cmH2O (ajustada 5), auto-PEEP media 0.6 cmH2O
+    FiO2 real: 40.7 % (ajustada 40 %)
+    Vte informado por el firmware vs. volumen real: error medio -1.6 %
+
+OXÍGENO Y CONSUMO DE GASES
+  Tiempo hasta FiO2 estable (±3 % durante 30 s): 27 s
+  Consumo medio: aire 4.1 L/min, oxígeno 1.4 L/min
+
+ALARMAS
+  Respuesta a los eventos:
+    fuga@40: VT_BAJO (prioridad M) a los 11.1 s del evento. [OK]
+      Al revertirse el evento, VT_BAJO se resolvió a los 16.1 s.
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 1 de 12000 ticks = 0.0 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 1   Reinicios del firmware: 0
+  Telemetría (T): 25.0 por segundo (mínimo 24)   Resúmenes (R): 23   Alarmas (L): 2   Eventos técnicos (E): 1
+    t = 0.0 s  REINICIO  boot
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.

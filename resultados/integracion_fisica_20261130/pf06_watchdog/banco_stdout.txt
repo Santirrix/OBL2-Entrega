@@ -1,0 +1,51 @@
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+Banco de pruebas – Opción A   (COM7 @ 250000)
+Escenario sano: Adulto sin patología pulmonar, sedado; talla 175 cm, sexo M, peso ideal 70.6 kg
+Esperando la presentación del módulo de control (trama H)...
+Grupo GRUPO-A-C-O, firmware 0.12.9-vol.
+Prueba en curso: 30 s de simulación.
+
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.12.9-vol
+Modo: prueba   Juego de sensores: prueba02   Fin: FIN
+Escenario: sano – Adulto sin patología pulmonar, sedado; hombre, 175 cm, peso ideal 70.6 kg
+Simulado: 30.0 s de 30 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 400 mL, f 20 rpm, I:E 1:2, PEEP 15 cmH2O, límite 35 cmH2O, FiO2 100 %
+  Cambios de parámetros durante la prueba: 1
+
+VENTILACIÓN (se descartan los primeros 5 ciclos; detalle en ciclos_2026-11-30_164105_sano.csv)
+  Toda la prueba: 3 ciclos
+    Volumen corriente real: 402.2 mL (ajustado 400 mL), error medio 0.5 %, error máximo 0.7 %
+    Presión pico real: media 30.1 cmH2O, máxima 30.2 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 23.4 cmH2O
+    PEEP real: 15.1 cmH2O (ajustada 15), auto-PEEP media 0.1 cmH2O
+    FiO2 real: 91.9 % (ajustada 100 %)
+    Vte informado por el firmware vs. volumen real: error medio 1.9 %
+
+OXÍGENO Y CONSUMO DE GASES
+  Tiempo hasta FiO2 estable (±3 % durante 30 s): no se estabilizó
+  Consumo medio: aire 0.0 L/min, oxígeno 10.0 L/min
+
+ALARMAS
+  Alarmas activadas sin un evento del escenario que las explique (revisar si corresponden):
+    t =     6.7 s  PAW_BAJA   prioridad A  valor 158  límite 120
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 156 de 3000 ticks = 5.2 % (EXCEDE EL LÍMITE de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 0   Reinicios del firmware: 1
+  Telemetría (T): 23.7 por segundo (mínimo 24)   Resúmenes (R): 8   Alarmas (L): 2   Eventos técnicos (E): 3
+  Activaciones del buzzer de falla del sistema: 1
+    t = 0.0 s  REINICIO  boot
+    t = 2.1 s  WATCHDOG  wdt
+    t = 2.1 s  TRAMA_INVALIDA  cantidad=1
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.
+
+Registro: D:\Biomed\OBL2-Biomed\OBL2-Entrega\salida\integracion_20261130_fw0129\pf06_watchdog\banco\banco_2026-11-30_164105_sano.jsonl
+Muestras: D:\Biomed\OBL2-Biomed\OBL2-Entrega\salida\integracion_20261130_fw0129\pf06_watchdog\banco\muestras_2026-11-30_164105_sano.csv
+Informe:  D:\Biomed\OBL2-Biomed\OBL2-Entrega\salida\integracion_20261130_fw0129\pf06_watchdog\banco\informe_2026-11-30_164105_sano.txt

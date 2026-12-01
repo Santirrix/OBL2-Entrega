@@ -1,0 +1,13 @@
+{"fecha": "2026-11-30T16:38:00.848", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "INICIO_SESION", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:38:01.110", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:38:02.665", "tick": null, "origen": "control", "tipo": "usuario", "codigo": "INICIO_VENTILACION", "estado": null, "detalle": {"motivo": "primer S del control ventilando (ventila desde que se cierra el interruptor)"}, "usuario": "ensayo_fisico"}
+{"fecha": "2026-11-30T16:38:02.906", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:38:05.743", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:38:06.761", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:38:09.340", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:38:10.111", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:38:10.430", "tick": 0, "origen": "control", "tipo": "tecnico", "codigo": "REINICIO", "estado": null, "detalle": "boot", "usuario": null}
+{"fecha": "2026-11-30T16:38:10.662", "tick": 20, "origen": "procesamiento", "tipo": "tecnico", "codigo": "DATOS_OK", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T16:39:01.631", "tick": 5114, "origen": "control", "tipo": "alarma", "codigo": "VT_BAJO", "estado": "activa", "detalle": {"prioridad": "M", "valor": 27, "limite": 320}, "usuario": null}
+{"fecha": "2026-11-30T16:39:46.670", "tick": 9614, "origen": "control", "tipo": "alarma", "codigo": "VT_BAJO", "estado": "resuelta", "detalle": {"prioridad": "M", "valor": 405, "limite": 360}, "usuario": null}
+{"fecha": "2026-11-30T16:40:11.468", "tick": 11996, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}

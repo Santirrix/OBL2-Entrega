@@ -1,0 +1,33 @@
+{
+  "variante": "sano_t_all",
+  "commit_repo": "b5054dce26ad2fb148cbaa4bb35ca32fc69740bc",
+  "fuentes_firmware_modificadas_en_repo": true,
+  "version": "0.12.9-vol+tiempos",
+  "fuente": "C:\\Users\\sacos\\AppData\\Local\\Temp\\claude\\327964983cdf7c6c\\a65bd60c-1820-4ebc-a8ef-80358ee7a62e\\scratchpad\\var\\t_all\\firmware_base",
+  "parametros_por_defecto": {
+    "vt_ml": 400,
+    "fr_x10": 200,
+    "ie_x10": 20,
+    "peep_x10": 150,
+    "plim_x10": 350,
+    "fio2_pct": 100
+  },
+  "ensayo_bloqueo_watchdog": false,
+  "placa": "arduino:avr:uno",
+  "flash_bytes": 31504,
+  "sram_bytes": 1312,
+  "hex_sha256": "50d4428a594db2ecd04c8514dead940c0bf736d4f2b0e2ceb31b733da65a1147",
+  "grabacion": [
+    {
+      "intento": 1,
+      "verificado": false,
+      "error": "avrdude.exe: stk500_getsync() attempt 1 of 10: not in sync: resp=0x02"
+    },
+    {
+      "intento": 2,
+      "verificado": true,
+      "error": null
+    }
+  ],
+  "cambios_sobre_repo": "solo los seis valores por defecto de configuracion.cpp"
+}

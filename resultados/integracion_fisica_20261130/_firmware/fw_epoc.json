@@ -1,0 +1,32 @@
+{
+  "variante": "epoc",
+  "commit_repo": "b5054dce26ad2fb148cbaa4bb35ca32fc69740bc",
+  "fuentes_firmware_modificadas_en_repo": true,
+  "version": "0.12.9-vol",
+  "parametros_por_defecto": {
+    "vt_ml": 400,
+    "fr_x10": 120,
+    "ie_x10": 30,
+    "peep_x10": 50,
+    "plim_x10": 350,
+    "fio2_pct": 40
+  },
+  "ensayo_bloqueo_watchdog": false,
+  "placa": "arduino:avr:uno",
+  "flash_bytes": 30782,
+  "sram_bytes": 1299,
+  "hex_sha256": "2d6732bde374b2f49f037b14a71d81cd9a061e9107c3f83f28d3f658df05db1f",
+  "grabacion": [
+    {
+      "intento": 1,
+      "verificado": false,
+      "error": "avrdude.exe: verification error, first mismatch at byte 0x132e"
+    },
+    {
+      "intento": 2,
+      "verificado": true,
+      "error": null
+    }
+  ],
+  "cambios_sobre_repo": "solo los seis valores por defecto de configuracion.cpp"
+}

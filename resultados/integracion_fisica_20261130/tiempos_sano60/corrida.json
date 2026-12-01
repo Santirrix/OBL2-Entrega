@@ -1,0 +1,81 @@
+{
+  "nombre": "tiempos_all_sano60",
+  "nota": "ENSAYO_TIEMPOS_MCU, 0.12.9 con los tres pragmas",
+  "inicio": "2026-11-30T19:59:11.554",
+  "comandos": [
+    {
+      "hora": "2026-11-30T19:59:11.554",
+      "cmd": [
+        "D:\\Biomed\\.venv_obl2\\Scripts\\python.exe",
+        "D:\\Biomed\\OBL2-Biomed\\OBL2-Entrega\\procesamiento\\interfaz.py",
+        "--puerto",
+        "COM12",
+        "--registros",
+        "D:\\Biomed\\OBL2-Biomed\\OBL2-Entrega\\salida\\integracion_20261130_fw0129\\tiempos_all_sano60\\procesamiento",
+        "--usuario",
+        "ensayo_fisico",
+        "--sin-api"
+      ]
+    },
+    {
+      "hora": "2026-11-30T19:59:17.767",
+      "cmd": [
+        "D:\\Biomed\\.venv_obl2\\Scripts\\python.exe",
+        "D:\\Biomed\\OBL2-Biomed\\OBL2-Entrega\\banco_pruebas_estudiantes\\banco_pruebas\\banco.py",
+        "--puerto",
+        "COM7",
+        "--equipo",
+        "D:\\Biomed\\OBL2-Biomed\\OBL2-Entrega\\equipo.json",
+        "--escenario",
+        "sano",
+        "--sensores",
+        "prueba02",
+        "--semilla",
+        "3",
+        "--duracion",
+        "60.0",
+        "--salida",
+        "D:\\Biomed\\OBL2-Biomed\\OBL2-Entrega\\salida\\integracion_20261130_fw0129\\tiempos_all_sano60\\banco"
+      ]
+    },
+    {
+      "hora": "2026-11-30T20:00:22.922",
+      "cmd": [
+        "D:\\Biomed\\.venv_obl2\\Scripts\\python.exe",
+        "D:\\Biomed\\OBL2-Biomed\\OBL2-Entrega\\banco_pruebas_estudiantes\\banco_pruebas\\comparar_logs.py",
+        "--banco",
+        "D:\\Biomed\\OBL2-Biomed\\OBL2-Entrega\\salida\\integracion_20261130_fw0129\\tiempos_all_sano60\\banco\\banco_2026-11-30_195918_sano.jsonl",
+        "--procesamiento",
+        "D:\\Biomed\\OBL2-Biomed\\OBL2-Entrega\\salida\\integracion_20261130_fw0129\\tiempos_all_sano60\\procesamiento\\log_procesamiento_2026-11-30_195913.jsonl"
+      ]
+    }
+  ],
+  "hitos": [
+    {
+      "hora": "2026-11-30T19:59:15.464",
+      "hito": "interfaz_recibiendo_S"
+    },
+    {
+      "hora": "2026-11-30T19:59:17.767",
+      "hito": "purga_COM7"
+    },
+    {
+      "hora": "2026-11-30T19:59:17.767",
+      "hito": "inicio_banco"
+    },
+    {
+      "hora": "2026-11-30T20:00:20.444",
+      "hito": "fin_banco"
+    }
+  ],
+  "purga_COM7_bytes": 0,
+  "codigo_banco": 0,
+  "comparar": [
+    {
+      "log": "log_procesamiento_2026-11-30_195913.jsonl",
+      "codigo": 0,
+      "archivo": "comparar.txt"
+    }
+  ],
+  "fin": "2026-11-30T20:00:22.922"
+}

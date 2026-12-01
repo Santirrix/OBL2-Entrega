@@ -1,0 +1,32 @@
+{
+  "variante": "sano",
+  "commit_repo": "b5054dce26ad2fb148cbaa4bb35ca32fc69740bc",
+  "fuentes_firmware_modificadas_en_repo": true,
+  "version": "0.12.9-vol",
+  "parametros_por_defecto": {
+    "vt_ml": 400,
+    "fr_x10": 200,
+    "ie_x10": 20,
+    "peep_x10": 150,
+    "plim_x10": 350,
+    "fio2_pct": 100
+  },
+  "ensayo_bloqueo_watchdog": false,
+  "placa": "arduino:avr:uno",
+  "flash_bytes": 30782,
+  "sram_bytes": 1299,
+  "hex_sha256": "787b1b4e28d39144dd82e7ddf62efe1de05b578168d5315be1e768830e61aa40",
+  "grabacion": [
+    {
+      "intento": 1,
+      "verificado": false,
+      "error": "avrdude.exe: stk500_getsync() attempt 1 of 10: not in sync: resp=0x02"
+    },
+    {
+      "intento": 2,
+      "verificado": true,
+      "error": null
+    }
+  ],
+  "cambios_sobre_repo": "solo los seis valores por defecto de configuracion.cpp"
+}

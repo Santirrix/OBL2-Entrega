@@ -1,0 +1,55 @@
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+Banco de pruebas – Opción A   (COM7 @ 250000)
+Escenario epoc: EPOC exacerbado, resistencia alta; talla 170 cm, sexo M, peso ideal 66 kg
+Esperando la presentación del módulo de control (trama H)...
+Grupo GRUPO-A-C-O, firmware 0.12.9-vol.
+Prueba en curso: 300 s de simulación.
+  t =    30 s   Paw =   5.3 cmH2O   V =    408 mL   reservorio =  80.8 kPa   FiO2 = 37.3 %
+  t =    60 s   Paw =   5.3 cmH2O   V =    416 mL   reservorio =  80.8 kPa   FiO2 = 39.9 %
+  t =    90 s   Paw =   5.3 cmH2O   V =    413 mL   reservorio =  81.1 kPa   FiO2 = 40.7 %
+  t =   120 s   Paw =   5.3 cmH2O   V =    416 mL   reservorio =  81.3 kPa   FiO2 = 40.6 %
+  t =   150 s   Paw =   5.3 cmH2O   V =    416 mL   reservorio =  80.3 kPa   FiO2 = 40.7 %
+  t =   180 s   Paw =   5.3 cmH2O   V =    415 mL   reservorio =  80.6 kPa   FiO2 = 40.4 %
+  t =   210 s   Paw =   5.3 cmH2O   V =    415 mL   reservorio =  80.9 kPa   FiO2 = 40.4 %
+  t =   240 s   Paw =   5.3 cmH2O   V =    416 mL   reservorio =  81.2 kPa   FiO2 = 39.9 %
+  t =   270 s   Paw =   5.3 cmH2O   V =    416 mL   reservorio =  80.4 kPa   FiO2 = 39.9 %
+
+INFORME DEL BANCO DE PRUEBAS – OPCIÓN A
+Fundamentos de Ingeniería Biomédica – Universidad ORT Uruguay – 2026
+============================================================
+Grupo: GRUPO-A-C-O   Firmware: 0.12.9-vol
+Modo: prueba   Juego de sensores: prueba02   Fin: FIN
+Escenario: epoc – EPOC exacerbado, resistencia alta; hombre, 170 cm, peso ideal 66 kg
+Simulado: 300.0 s de 300 s previstos
+
+PARÁMETROS INFORMADOS (trama P)
+  Vt 400 mL, f 12 rpm, I:E 1:3, PEEP 5 cmH2O, límite 35 cmH2O, FiO2 40 %
+
+VENTILACIÓN (se descartan los primeros 5 ciclos; detalle en ciclos_2026-11-30_203745_epoc.csv)
+  Toda la prueba: 54 ciclos
+    Volumen corriente real: 407.5 mL (ajustado 400 mL), error medio 1.9 %, error máximo 2.2 %
+    Presión pico real: media 32.4 cmH2O, máxima 32.5 cmH2O (límite 35)
+    Presión alveolar máxima (meseta): media 12.8 cmH2O
+    PEEP real: 5.4 cmH2O (ajustada 5), auto-PEEP media 0.6 cmH2O
+    FiO2 real: 40.1 % (ajustada 40 %)
+    Vte informado por el firmware vs. volumen real: error medio 0.4 %
+
+OXÍGENO Y CONSUMO DE GASES
+  Tiempo hasta FiO2 estable (±3 % durante 30 s): 27 s
+  Consumo medio: aire 4.0 L/min, oxígeno 1.3 L/min
+
+ALARMAS
+  El firmware no informó ninguna alarma (trama L).
+
+COMUNICACIÓN
+  Plazos vencidos (trama A fuera de término): 8 de 30000 ticks = 0.0 % (dentro del límite de 5 %)
+    En esos ticks el banco mantiene los actuadores del tick anterior.
+  Tramas inválidas: 0   Tramas A atrasadas: 8   Reinicios del firmware: 0
+  Telemetría (T): 25.0 por segundo (mínimo 24)   Resúmenes (R): 59   Alarmas (L): 0   Eventos técnicos (E): 1
+    t = 0.0 s  REINICIO  boot
+
+Este informe no asigna una nota: es la base del análisis del informe técnico del grupo.
+
+Registro: D:\Biomed\OBL2-Biomed\OBL2-Entrega\salida\integracion_20261130_fw0129\rep_epoc300\banco\banco_2026-11-30_203745_epoc.jsonl
+Muestras: D:\Biomed\OBL2-Biomed\OBL2-Entrega\salida\integracion_20261130_fw0129\rep_epoc300\banco\muestras_2026-11-30_203745_epoc.csv
+Informe:  D:\Biomed\OBL2-Biomed\OBL2-Entrega\salida\integracion_20261130_fw0129\rep_epoc300\banco\informe_2026-11-30_203745_epoc.txt

@@ -1,0 +1,12 @@
+PRUEBA DE INTEGRACIÓN – COMPARACIÓN DE LOGS
+============================================================
+Banco: D:\Biomed\OBL2-Biomed\OBL2-Entrega\salida\integracion_20261130_fw0129\tiempos_all_sano60\banco\banco_2026-11-30_195918_sano.jsonl
+Procesamiento: D:\Biomed\OBL2-Biomed\OBL2-Entrega\salida\integracion_20261130_fw0129\tiempos_all_sano60\procesamiento\log_procesamiento_2026-11-30_195913.jsonl
+
+ALARMAS: 2 cambios de estado informados por el módulo de control
+  Registradas correctamente: 2
+  Demora banco → procesamiento: media 98 ms, máxima 128 ms
+  (la demora solo es válida si el banco y el módulo de procesamiento tienen la hora sincronizada)
+
+CAMBIOS DE PARÁMETROS: 0 en procesamiento, 0 tramas P posteriores a la inicial en el banco
+

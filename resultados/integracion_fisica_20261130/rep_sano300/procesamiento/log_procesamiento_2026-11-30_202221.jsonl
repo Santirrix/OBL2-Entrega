@@ -1,0 +1,12 @@
+{"fecha": "2026-11-30T20:22:21.913", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "INICIO_SESION", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T20:22:22.549", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T20:22:23.982", "tick": null, "origen": "control", "tipo": "usuario", "codigo": "INICIO_VENTILACION", "estado": null, "detalle": {"motivo": "primer S del control ventilando (ventila desde que se cierra el interruptor)"}, "usuario": "ensayo_fisico"}
+{"fecha": "2026-11-30T20:22:24.061", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T20:22:27.621", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_DATOS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T20:22:28.408", "tick": null, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T20:22:28.934", "tick": 0, "origen": "control", "tipo": "tecnico", "codigo": "REINICIO", "estado": null, "detalle": "boot", "usuario": null}
+{"fecha": "2026-11-30T20:22:28.946", "tick": 8, "origen": "procesamiento", "tipo": "tecnico", "codigo": "DATOS_OK", "estado": null, "detalle": null, "usuario": null}
+{"fecha": "2026-11-30T20:22:33.098", "tick": 416, "origen": "control", "tipo": "alarma", "codigo": "PAW_BAJA", "estado": "activa", "detalle": {"prioridad": "A", "valor": 159, "limite": 120}, "usuario": null}
+{"fecha": "2026-11-30T20:22:39.080", "tick": 1016, "origen": "control", "tipo": "alarma", "codigo": "PAW_BAJA", "estado": "resuelta", "detalle": {"prioridad": "A", "valor": 294, "limite": 120}, "usuario": null}
+{"fecha": "2026-11-30T20:23:26.670", "tick": 5779, "origen": "control", "tipo": "tecnico", "codigo": "TRAMA_INVALIDA", "estado": null, "detalle": "cantidad=1", "usuario": null}
+{"fecha": "2026-11-30T20:27:30.034", "tick": 29996, "origen": "procesamiento", "tipo": "tecnico", "codigo": "SIN_MEDIDAS", "estado": null, "detalle": null, "usuario": null}

@@ -1,0 +1,8 @@
+corrida,fin,ticks,vencidos,invalidas,reinicios,t_hz,vt_fuera,pico,alarmas,eventos_e,comparar,nota
+epoc120_fuga,FIN,12000,1,0,0,25.0,8/18,32.5,VT_BAJO,,0,"EPOC 120 s fuga@40 fin@80, 0.12.9"
+pf06_post_watchdog_sano30,FIN,3000,0,0,0,25.0,0/4,30.2,PAW_BAJA,,0,firmware normal tras PF-06
+pf06_watchdog,FIN,3000,156,0,1,23.7,0/3,30.2,PAW_BAJA,WATCHDOG@2.1 TRAMA_INVALIDA@2.1,0,"PF-06 watchdog, 0.12.9 con ENSAYO_BLOQUEO_WATCHDOG"
+rep_epoc300,FIN,30000,8,0,0,25.0,0/54,32.5,ninguna,,0,0.12.9 repetida con la PC sin otra carga
+rep_sano300,FIN,30000,12,0,0,25.0,1/94,30.5,PAW_BAJA,TRAMA_INVALIDA@57.8,0,0.12.9 (tres opciones) repetida con la PC sin otra carga
+rep_sdra300,FIN,30000,10,0,0,25.0,0/94,33.1,ninguna,,0,0.12.9 (tres opciones) repetida con la PC sin otra carga
+tiempos_sano60,FIN,6000,20,0,0,25.0,1/14,30.5,PAW_BAJA,,0,"ENSAYO_TIEMPOS_MCU, 0.12.9 con los tres pragmas"
