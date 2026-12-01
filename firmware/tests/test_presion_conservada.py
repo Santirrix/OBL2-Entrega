@@ -13,6 +13,11 @@ def main():
     refs=json.loads(Path(__file__).with_name('referencia_protecciones0122.json').read_text())
     for nombre,h in refs['fuentes'].items():
         contenido=canonico((fw/'firmware_base'/nombre).read_text(encoding='utf-8-sig'))
+        # 0.12.9: primera linea con las opciones de tamano del compilador (optimizacion_tamano.h); no cambia la logica.
+        if nombre.endswith(('.cpp','.ino')):
+            inc='#include "optimizacion_tamano.h"\n'
+            if not contenido.startswith(inc):raise ValueError('Falta optimizacion_tamano.h: '+nombre)
+            contenido=contenido[len(inc):]
         if nombre=='control.cpp':
             cambios={
                 'lroundf(objetivo/volumenTick)':'ceilf(objetivo/volumenTick)',

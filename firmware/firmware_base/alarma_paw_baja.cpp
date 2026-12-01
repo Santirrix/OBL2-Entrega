@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "alarma_paw_baja.h"
 #include <math.h>
 void AlarmaPawBaja::reiniciar() { *this=AlarmaPawBaja{}; }

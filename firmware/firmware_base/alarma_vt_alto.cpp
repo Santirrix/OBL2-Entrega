@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "alarma_vt_alto.h"
 #include <math.h>
 void AlarmaVtAlto::reiniciarPersistencias() { altos=buenos=0; }

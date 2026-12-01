@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "calibracion_mezclador.h"
 #include <math.h>
 

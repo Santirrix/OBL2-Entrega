@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "enlace_procesamiento.h"
 #include <string.h>
 #include "configuracion.h"

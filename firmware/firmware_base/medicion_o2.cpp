@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include <math.h>
 #include "medicion_o2.h"
 #include "calibracion_sensores.h"

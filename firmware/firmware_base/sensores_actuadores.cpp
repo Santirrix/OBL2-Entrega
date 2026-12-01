@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "configuracion.h"
 #include "sensores_actuadores.h"
 #if MODO_INGENIERIA

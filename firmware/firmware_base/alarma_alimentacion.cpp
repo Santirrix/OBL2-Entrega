@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "alarma_alimentacion.h"
 #include "configuracion.h"
 

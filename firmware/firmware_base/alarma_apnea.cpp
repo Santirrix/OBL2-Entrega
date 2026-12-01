@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "alarma_apnea.h"
 #include <math.h>
 void AlarmaApnea::reiniciar() { *this=AlarmaApnea{}; }

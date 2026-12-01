@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include <math.h>
 #include <stdlib.h>
 #include "control.h"

@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "compensacion_peep.h"
 void CompensacionPeep::comenzar(bool inhibir) {
   habilitada=anterior=compensada=false;inhibicion=inhibir;

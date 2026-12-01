@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include <math.h>
 #include "alarma_paw_alta.h"
 

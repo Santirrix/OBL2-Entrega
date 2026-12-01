@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "protecciones_equipo.h"
 #include <math.h>
 ProteccionesEquipo protecciones;

@@ -25,9 +25,11 @@ Quedan pendientes la batería final, aceptación temporal en placa e integració
 
 ## Compilar
 
-Abrir firmware/firmware_base/firmware_base.ino en Arduino IDE. Usar
-Arduino Uno (OBL2 compacto). El perfil se instala con
-calibracion/instalar_perfil_avr.py indicando el sketchbook configurado en el IDE.
+Abrir firmware/firmware_base/firmware_base.ino en Arduino IDE y elegir la placa
+Arduino Uno estándar. Desde la 0.12.9, optimizacion_tamano.h (incluido en la primera
+línea de cada .cpp y del .ino) fija las opciones del compilador en el código: 30782 bytes
+en ingeniería y 29742 en clínico, sobre 32256. El perfil Arduino Uno (OBL2 compacto), que
+se instala con calibracion/instalar_perfil_avr.py, ya no hace falta, pero sigue sirviendo.
 Conserva ATmega328P a 16 MHz y el límite real de 32256 bytes.
 
 Para seleccionar clínico, desde la raíz del repositorio:

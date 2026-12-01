@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "uart_temporizada.h"
 #if defined(__AVR__)
 #if !defined(__AVR_ATmega328P__)

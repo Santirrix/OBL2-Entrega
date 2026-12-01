@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include <math.h>
 #include "medicion_flujo.h"
 #include "calibracion_flujo.h"

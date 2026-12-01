@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "supervision.h"
 
 #if defined(__AVR__)

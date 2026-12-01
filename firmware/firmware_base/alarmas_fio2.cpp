@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "alarmas_fio2.h"
 #include <math.h>
 static bool __attribute__((noinline)) transcurrio(uint32_t delta,long dt,uint16_t ms) {

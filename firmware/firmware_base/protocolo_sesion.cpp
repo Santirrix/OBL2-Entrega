@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 // Adaptado del ejemplo de protocolo del banco ORT 2026.
 
 #include <Arduino.h>

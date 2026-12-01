@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "alarma_peep_baja.h"
 #include <math.h>
 void AlarmaPeepBaja::reiniciarPersistencias() { bajas=buenas=0; }

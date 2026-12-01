@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "configuracion.h"
 #include "protocolo_sesion.h"
 #if !MODO_INGENIERIA

@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "configuracion.h"
 #if !MODO_INGENIERIA
 #include <Arduino.h>

@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "gestion_gases.h"
 #include "calibracion_sensores.h"
 #include <math.h>

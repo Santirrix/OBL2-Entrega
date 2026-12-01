@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "configuracion.h"
 
 // Valores por defecto del diseno (Cuadro de parametros del informe, RMVS001 Apendice B):

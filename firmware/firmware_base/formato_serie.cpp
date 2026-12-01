@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include "formato_serie.h"
 #include <stdarg.h>
 #include <stdint.h>

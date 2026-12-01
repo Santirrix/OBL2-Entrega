@@ -1,3 +1,4 @@
+#include "optimizacion_tamano.h"
 #include <Arduino.h>
 #include <string.h>
 #include "uart_temporizada.h"
