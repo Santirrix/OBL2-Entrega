@@ -14,12 +14,13 @@
 %   - coma decimal, espacio duro entre número y unidad (5~V);
 %   - términos en inglés con \en{...}; sin guiones largos como recurso de estilo.
 % =============================================================================
-\documentclass[12pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{tgheros}                 % TeX Gyre Heros: sin serifa, tipo Helvetica/Arial
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage[spanish,es-noshorthands]{babel}
+\unaccentedoperators                 % máx/mín: la fuente matemática superpone el acento; se usan max/min
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage[italic]{mathastext}   % letras y números de las fórmulas con la fuente del texto
@@ -51,7 +52,6 @@
 \widowpenalty=10000
 \clubpenalty=10000
 \displaywidowpenalty=10000
-\interlinepenalty=10000   % ningún párrafo se corta entre dos páginas
 \raggedbottom             % el espacio sobrante queda al pie, sin estirar el texto
 \emergencystretch=3em
 % Índice: más ancho para los números de subsección de dos dígitos (11.10, 11.12...)
@@ -73,12 +73,14 @@
 \pagestyle{fancy}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}}
 
-\onehalfspacing
-\setlength{\parskip}{12pt}
+\setstretch{1.15}
+\setlength{\parskip}{6pt}
 \setlength{\parindent}{0pt}
-\titlespacing*{\section}{0pt}{12pt}{12pt}
-\titlespacing*{\subsection}{0pt}{12pt}{12pt}
-\titlespacing*{\subsubsection}{0pt}{12pt}{12pt}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+\setcounter{tocdepth}{2}
+\newcommand{\sectionbreak}{\clearpage}   % cada sección empieza en una página nueva
 
 \graphicspath{{figuras/}{../../ltspice/graficas/}{../esquema_neumatico/}{../esquema_electrico/}}
 
@@ -105,10 +107,7 @@
 \setcounter{page}{2}
 
 \clearpage
-\tableofcontents
-\clearpage
-\listoffigures
-\listoftables
+{\setstretch{1.0}\tableofcontents}
 
 % --- Cuerpo ------------------------------------------------------------------
 % Responsable de cada archivo según el roadmap del grupo:
@@ -116,22 +115,21 @@
 %   06, 07 y 10: carril de firmware
 %   08 y 09: carril de procesamiento
 \clearpage \input{secciones/01_introduccion}
-\clearpage \input{secciones/02_requisitos_clinicos}
-\clearpage \input{secciones/03_diseno_neumatico}
-\clearpage \input{secciones/04_acondicionamiento}
-\clearpage \input{secciones/05_esquema_electrico}
-\clearpage \input{secciones/06_firmware}
-\clearpage \input{secciones/07_alarmas}
-\clearpage \input{secciones/08_protocolo}
-\clearpage \input{secciones/09_procesamiento}
-\clearpage \input{secciones/10_calibraciones}
-\clearpage \input{secciones/11_resultados}
-\clearpage \input{secciones/12_rmvs}
-\clearpage \input{secciones/13_alcance}
-\clearpage \input{secciones/14_ia_futura}
-\clearpage \input{secciones/15_conclusiones}
+\input{secciones/02_requisitos_clinicos}
+\input{secciones/03_diseno_neumatico}
+\input{secciones/04_acondicionamiento}
+\input{secciones/05_esquema_electrico}
+\input{secciones/06_firmware}
+\input{secciones/07_alarmas}
+\input{secciones/08_protocolo}
+\input{secciones/09_procesamiento}
+\input{secciones/10_calibraciones}
+\input{secciones/11_resultados}
+\input{secciones/12_rmvs}
+\input{secciones/13_alcance}
+\input{secciones/14_ia_futura}
+\input{secciones/15_conclusiones}
 
-\clearpage
 \input{referencias}
 
 % --- Anexos ------------------------------------------------------------------
@@ -140,6 +138,7 @@
 \clearpage \input{anexos/a3_limpieza_o2}
 \clearpage \input{anexos/a4_procedimientos_construccion}
 \clearpage \input{anexos/a5_matriz_rmvs}
-\clearpage \input{anexos/a6_uso_ia}
+\clearpage \input{anexos/a6_decisiones}
+\clearpage \input{anexos/a7_uso_ia}
 
 \end{document}

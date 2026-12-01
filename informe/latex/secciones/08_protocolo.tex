@@ -1,41 +1,31 @@
 % =============================================================================
-% CARRIL DE PROCESAMIENTO (fase 6 del roadmap).
-% Resume el contrato UART3 (protocolo-procesamiento-v3.txt, carril de firmware) y lo
-% que implementa la Raspberry Pi (procesamiento/uart3.py y procesamiento/enlace.py).
+% Contrato UART3 (protocolo-procesamiento-v3.txt, carril de firmware) y lo que
+% implementa la Raspberry Pi (procesamiento/uart3.py y procesamiento/enlace.py).
 % Requisitos: consigna p. 9-10 y manual del banco, secciones 4.6 y 9.1.
 % =============================================================================
 \section{Protocolo de Comunicación}
 \label{sec:protocolo}
 
-El control y el procesamiento se comunican por un enlace serie con un contrato propio, llamado UART3, que definió el carril de firmware y que la Raspberry Pi implementa tal cual. El contenido de la telemetría es el mismo que el control envía al banco~\cite{manualbanco}: las tramas de presión, flujo y volumen, de resumen por respiración, de alarma, de evento y de parámetros viajan sin cambios dentro del enlace. Lo que agrega UART3 es un transporte binario con detección de errores y los mensajes que el banco no define: el estado periódico del control, el latido de la Raspberry Pi, el pedido de cambio de parámetros con su confirmación y las confirmaciones del apagado suave.
+El control y el procesamiento se comunican por un enlace serie con un contrato propio, UART3. La telemetría es la misma que el control envía al banco~\cite{manualbanco}: las tramas de presión, flujo y volumen, de resumen, de alarma, de evento y de parámetros viajan sin cambios dentro del enlace. UART3 agrega un transporte binario con detección de errores y los mensajes que el banco no define: el estado periódico del control, el latido de la Raspberry Pi, el cambio de parámetros con su confirmación y las confirmaciones del apagado.
 
 \subsection{Capa Física y Velocidad}
 
-El enlace usa D8 (recepción) y D9 (transmisión) del Arduino Uno y GPIO14 y GPIO15 de la Raspberry Pi, a través del conversor de niveles de la sección~\ref{sec:enlace_fisico}. La UART por hardware del Uno queda para el banco, así que el firmware implementa una UART temporizada con el Timer1 y la interrupción de cambio de pin PCINT0. En la Raspberry Pi se usa la UART por hardware, disponible en \cod{/dev/serial0} una vez que se desactiva el Bluetooth.
+El enlace usa D8 (recepción) y D9 (transmisión) del Uno y GPIO14 y GPIO15 de la Raspberry Pi, a través del conversor de niveles de la sección~\ref{sec:enlace_fisico}. Como la UART por hardware del Uno queda para el banco, el \en{firmware} implementa una UART temporizada con el Timer1 y la interrupción PCINT0; en la Raspberry Pi se usa la UART por hardware (\cod{/dev/serial0}).
 
-El formato es 8N1 a 19\,200~baudios. La velocidad empezó en 38\,400~baudios, heredada de una etapa en la que el firmware usaba \cod{SoftwareSerial}. En el ensayo con el Uno físico del 27 de noviembre, a esa velocidad la UART temporizada perdía bytes recibidos cuando el USB del banco estaba cargado: con bits de 26~$\mu$s, la latencia de interrupción le impedía detectar a tiempo el bit de arranque. Se perdían latidos y aparecían fallas de comunicación intermitentes (cuatro en 180~s), aunque la aplicación los había enviado todos. A 19\,200~baudios, con bits de 52~$\mu$s, no hubo fallas de comunicación espurias en ninguna corrida.
-
-La carga del enlace se midió con la corrida de 300~s del caso sano de la fase~4. Del control a la Raspberry Pi viajan unos 662~B/s de tramas de datos (las de presión, flujo y volumen, de unos 26~bytes, son 25 por segundo) y 56~B/s de estado, en total unos 718~B/s. En el otro sentido viajan 22~B/s de latidos. A 19\,200~baudios caben 1\,920~B/s por sentido, así que el enlace queda ocupado en un 37~\% en promedio. La cota teórica que da el registro de la integración física, unos 800~B/s, equivale a un 42~\%.
+El formato es 8N1 a 19\,200~baudios. A 38\,400, con bits de 26~$\mu$s, el ensayo con el Uno físico mostró que la latencia de interrupción con el USB del banco cargado hacía perder bits de arranque, y con ellos latidos; con bits de 52~$\mu$s no hubo fallas de comunicación espurias. Del control a la Raspberry Pi viajan unos 718~B/s (25 tramas de presión, flujo y volumen por segundo, más resúmenes, alarmas y estado), y en el otro sentido 22~B/s de latidos: con 1\,920~B/s disponibles por sentido, el enlace queda ocupado en un 37~\%.
 
 \subsection{Formato de Trama}
 
-Toda trama empieza con la cabecera \cod{A6~03}, sigue con una letra que indica el tipo y termina con un CRC16 CCITT-FALSE (polinomio 1021, valor inicial FFFF, sin reflexión ni XOR final) de todos los bytes anteriores. Los enteros van en \en{little endian}. El receptor busca la cabecera, calcula el largo según el tipo y descarta todo lo que no forma una trama válida. Una trama dañada se pierde entera, pero la siguiente se recibe bien. Las tramas de datos (tipo D) llevan un byte de largo y, a continuación, el cuerpo de una trama del banco sin el signo inicial ni el \en{checksum}, de hasta 63~bytes. Por ejemplo, la medida de presión, flujo y volumen del paso 360 (5,2~\cmA, 31,0~L/min y 120~mL) se transmite así:
-
-\begin{center}
-\small
-\cod{A6 03 44 12} \quad \cod{T,360,52,310,120,I} \quad \cod{FD 0A}
-\end{center}
-
-donde \cod{44} es la letra D, \cod{12} es el largo del cuerpo (18~bytes) y \cod{FD~0A} es el CRC. El cuerpo conserva la convención del banco: las magnitudes son enteros escalados (\cod{52} representa 5,2~\cmA) y un campo vacío significa \emph{no disponible}, que es distinto de cero.
+Toda trama empieza con la cabecera \cod{A6~03}, sigue con una letra que indica el tipo y termina con un CRC16 CCITT-FALSE (polinomio 1021, valor inicial FFFF) de todos los bytes anteriores, con los enteros en \en{little endian}. El receptor busca la cabecera, calcula el largo según el tipo y descarta todo lo que no forma una trama válida: una trama dañada se pierde entera, pero la siguiente se recibe bien. Las tramas de datos (tipo D) llevan un byte de largo y el cuerpo de una trama del banco sin el signo inicial ni el \en{checksum}. Por ejemplo, la medida del paso 360 (5,2~\cmA, 31,0~L/min y 120~mL) se transmite como \cod{A6 03 44 12} \cod{T,360,52,310,120,I} \cod{FD 0A}, donde \cod{44} es la letra D, \cod{12} el largo (18~bytes) y \cod{FD~0A} el CRC. El cuerpo conserva la convención del banco: enteros escalados, y un campo vacío significa \emph{no disponible}.
 
 \subsection{Tipos de Mensaje}
 
-El Cuadro~\ref{tab:tramas_uart3} resume los tipos de trama. Las de estado (S, K y N) tienen 28~bytes: un identificador que crece con cada S, la revisión de los parámetros, la máscara de las once alarmas, los seis parámetros aplicados y ocho bits del estado del equipo (\en{watchdog}, válvula inspiratoria trabada, falta de 24~V en las válvulas, apagado solicitado, espera del fin de la ventilación, alimentación liberada, fallo temporal y pérdida de tramas).
+Las tramas de estado (S, K y N, Cuadro~\ref{tab:tramas_uart3}) tienen 28~bytes: un identificador que crece con cada S, la revisión de los parámetros, la máscara de las once alarmas, los seis parámetros aplicados y ocho bits del estado del equipo (\en{watchdog}, válvula trabada, falta de 24~V, apagado solicitado, espera del fin, alimentación liberada, fallo temporal y pérdida de tramas). Las tramas de datos llevan el \en{tick} del control, que la Raspberry Pi copia en su registro, así que cada alarma y cada cambio quedan con el mismo paso que registra el banco, como exige la prueba de integración~\cite{manualbanco}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \small
-  \renewcommand{\arraystretch}{1.2}
+  \renewcommand{\arraystretch}{1.15}
   \begin{tabular}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}p{7.2cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
     \hline
     \textbf{Sentido} & \textbf{Trama} & \textbf{Contenido} & \textbf{Frecuencia} \\
@@ -44,7 +34,7 @@ El Cuadro~\ref{tab:tramas_uart3} resume los tipos de trama. Las de estado (S, K 
     \hline
     Control a RPi & K / N & Cambio aceptado o rechazado, con los parámetros que quedaron aplicados & Una por cada C \\
     \hline
-    Control a RPi & D & Cuerpo de una trama T, R, L, E o P del banco (hasta 63~bytes) & T: 25 por segundo; R: una por respiración; L, E y P: al ocurrir \\
+    Control a RPi & D & Cuerpo de una trama T, R, L, E o P del banco (hasta 63~bytes) & T: 25 por segundo; el resto, al ocurrir \\
     \hline
     RPi a control & B & Latido: id y CRC del S que contesta (11~bytes) & Uno por cada S \\
     \hline
@@ -57,21 +47,10 @@ El Cuadro~\ref{tab:tramas_uart3} resume los tipos de trama. Las de estado (S, K 
   \label{tab:tramas_uart3}
 \end{table}
 
-Las tramas de datos llevan el paso de 10~ms del control (\en{tick}), que la Raspberry Pi copia en su registro. Así, cada alarma y cada cambio de parámetro quedan con el mismo paso que registra el banco, como exige la prueba de integración~\cite{manualbanco}.
-
 \subsection{Confirmación de Parámetros y Heartbeat}
 
-\textbf{Latido.} La Raspberry Pi contesta cada S con un B que repite el identificador y el CRC de ese S, de modo que un latido viejo o duplicado no cuenta. El latido sale del hilo que lee el enlace apenas llega el S, sin depender de la pantalla. Si el control pasa 1,5~s sin un latido válido, activa la alarma COM\_FALLA y su buzzer de falla, sigue ventilando con la última configuración válida y rechaza los cambios de parámetros. La alarma se resuelve con tres latidos válidos seguidos, separados por menos de 750~ms.
+\textbf{Latido.} La Raspberry Pi contesta cada S con un B que repite el identificador y el CRC de ese S, así que un latido viejo o duplicado no cuenta. Lo envía el hilo que lee el enlace, sin depender de la pantalla. Con 1,5~s sin un latido válido, el control activa COM\_FALLA y su buzzer, sigue ventilando con la última configuración válida y rechaza los cambios; la alarma se resuelve con tres latidos válidos seguidos, separados por menos de 750~ms.
 
-\textbf{Cambio de parámetros.} El operador elige un valor en la pantalla, que solo admite valores en rango y en paso (sección~\ref{sec:parametros}) y pide una confirmación adicional para un \Plim por encima de 35~\cmA. La Raspberry Pi arma entonces una C con los seis parámetros y la referencia de un S recién recibido (de menos de 450~ms), y la envía después del latido de ese S. El control aplica los seis valores juntos, entre dos muestras, y contesta con una K, o con una N si los rechaza, ambas con los parámetros que quedaron aplicados. Si la respuesta no llega, la Raspberry Pi reenvía la misma C con cada S: el control reconoce la repetición y contesta de nuevo sin volver a aplicarla. La secuencia queda así:
+\textbf{Cambio de parámetros.} Después de haber contestado tres S seguidos, la Raspberry Pi envía, detrás del latido del S siguiente, una C con los seis parámetros y la referencia de ese S. El control aplica los seis valores juntos y contesta K, o N si los rechaza, con los parámetros que quedaron aplicados; el siguiente S muestra la nueva revisión. Si la respuesta no llega, la Raspberry Pi reenvía la misma C con cada S, y el control reconoce la repetición sin volver a aplicarla. Si en 3~s no hubo respuesta, el resultado es \emph{desconocido}, no un rechazo, y la pantalla lo avisa. La pantalla muestra siempre los parámetros aplicados, nunca los pedidos, y el cambio se registra con la fecha y el paso del pedido recién cuando el control lo acepta, para coincidir con la trama P que verifica \cod{comparar\_logs.py}.
 
-\begin{enumerate}
-  \item La Raspberry Pi espera haber contestado tres S seguidos, porque el control rechaza una C si antes no recibió tres latidos válidos.
-  \item Con el S siguiente envía el B y, a continuación, la C.
-  \item El control contesta K (aceptado) o N (rechazado) con los parámetros aplicados, y el siguiente S muestra la nueva revisión.
-  \item Si en 3~s no hubo respuesta, el resultado es \emph{desconocido}, no un rechazo: la pantalla avisa y muestra los parámetros que informa el control. Si en ese plazo no llegó ningún S con tres latidos, el cambio no se envió.
-\end{enumerate}
-
-La pantalla muestra siempre los parámetros aplicados que informa el control, nunca los pedidos. El cambio se registra con la fecha y el paso del pedido, y recién cuando el control lo acepta. Así, el registro coincide con la trama P que el control envía al banco, como verifica \cod{comparar\_logs.py}.
-
-\textbf{Pérdida del enlace.} En el control, la pérdida dispara COM\_FALLA, como ya se describió. En la Raspberry Pi, si pasa más de 1~s sin tramas de presión, flujo y volumen, la pantalla deja de mostrar curvas y valores para que nadie lea datos viejos como si fueran actuales, y distingue si siguen llegando los S, en cuyo caso hay enlace pero no hay medidas, o si no llega nada. Al reconectarse, recupera de la máscara del S las alarmas que se activaron mientras no había enlace, porque su trama L se perdió. Esas alarmas se marcan \emph{sin historial}, ya que el S no informa cuándo empezaron.
+\textbf{Pérdida del enlace.} Si pasa más de 1~s sin medidas, la pantalla deja de mostrar curvas y valores para que nadie lea datos viejos, y distingue si siguen llegando los S. Al reconectarse, recupera de la máscara del S las alarmas activadas mientras no había enlace, marcadas \emph{sin historial} porque el S no dice cuándo empezaron.

@@ -1,64 +1,32 @@
 % =============================================================================
-% CARRIL DE FIRMWARE (fase 3 del roadmap).
-% Redactada a partir de documentacion/firmware/avances/calibracion-*.md,
-% cierre-fase3-2026-11-19.md, fase3-compensaciones-y-recalibracion.md y de
-% calibracion/juegos/{lote01,prueba02}/coeficientes.json.
-%
-% Requisitos de la letra [consigna p. 7]:
-%   - sensor de flujo: jeringa de 1 L, ajuste de cero, curva del sensor y
-%     verificación del volumen integrado, con criterio de aceptación definido;
-%   - celda de O2: procedimiento con criterio de aceptación definido;
-%   - caudal de cada línea del mezclador a partir de la velocidad de llenado del
-%     reservorio medida con su transductor; el control usa esos valores.
+% Calibraciones [consigna p. 7]: sensor de flujo con la jeringa de 1 L, celda de
+% O2 y caudal de cada línea del mezclador, cada una con su criterio de aceptación.
 % Las constantes valen solo para el nombre del juego de sensores [manual §6.4].
 % =============================================================================
 \section{Procedimientos de Calibración}
 \label{sec:calibraciones}
 
-Las constantes de los sensores valen solo para el juego con el que se obtuvieron~\cite{manualbanco}. Por eso la calibración es un procedimiento repetible, que se corre con el banco en tres adquisiciones (jeringa, celda de \Ot y mezclador). Después, el script \cod{calibracion/calibrar.py} lee los tres registros completos y genera el encabezado \cod{calibracion\_sensores.h} que se compila en el \en{firmware}, junto con un archivo \cod{coeficientes.json} que guarda las constantes, los resultados y la huella SHA-256 de cada registro de origen. El script comprueba que los tres registros sean del mismo juego y del mismo equipo, que terminen en FIN y que no falten \en{ticks}. Usa solo las señales crudas y las órdenes a los actuadores: no lee los parámetros internos del juego ni las columnas de valores reales.
-
-Se calibraron dos juegos, \cod{lote01} y \cod{prueba02}, para comprobar que el procedimiento no depende de uno en particular. Los criterios de aceptación (\(\pm\)3~\% por embolada y \(\pm\)3 puntos en las mesetas de \Ot) son provisionales, propuestos por el carril de \en{firmware} a partir del ejemplo del roadmap del curso. La recalibración completa de \cod{prueba02}, cronometrada el 19 de noviembre, llevó 12~min 30~s, por debajo de los 15~min fijados como objetivo.
+Las constantes de los sensores valen solo para el juego con el que se obtuvieron~\cite{manualbanco}, así que la calibración es un procedimiento repetible de tres adquisiciones con el banco (jeringa, celda de \Ot y mezclador). El script \cod{calibracion/calibrar.py} lee los tres registros y genera el encabezado \cod{calibracion\_sensores.h} que se compila en el \en{firmware}, junto con un \cod{coeficientes.json} con las constantes, los resultados y la huella SHA-256 de cada registro. Comprueba que los registros sean del mismo juego y del mismo equipo, que terminen en FIN y que no falten \en{ticks}, y usa solo las señales crudas y las órdenes a los actuadores, nunca los valores reales del banco. Se calibraron dos juegos, \cod{lote01} y \cod{prueba02}, para comprobar que el procedimiento no depende de uno en particular; una recalibración completa lleva unos 12~min. Los criterios de aceptación ($\pm$3~\% por embolada y $\pm$3 puntos de \Ot) los propuso el grupo a partir de la tolerancia del banco, no de una norma.
 
 \subsection{Sensor de Flujo}
 
-Con el banco en modo jeringa se hacen 18 emboladas de 1,000~L: tres en cada sentido a cada una de tres velocidades, de 3, 1,5 y 1~s. El procedimiento es:
-\begin{enumerate}
-  \item \textbf{Cero.} Se promedia la presión diferencial de los primeros 2~s, sin flujo. También se toman los ceros de los transductores de \Paw y del reservorio.
-  \item \textbf{Curva.} Se ajustan $a$ y $b$ de la ecuación~\ref{eq:curva_flujo} con aire, minimizando el error del volumen de 1~L integrado por trapecios en las dos primeras repeticiones de cada velocidad y sentido (12 emboladas).
-  \item \textbf{Verificación.} Se integra el volumen de las seis emboladas restantes con los coeficientes ya fijados, y después se repite la adquisición completa con otra semilla, sin volver a ajustar.
-\end{enumerate}
+Con el banco en modo jeringa se hacen 18 emboladas de 1,000~L, tres en cada sentido a 3, 1,5 y 1~s. El cero se toma promediando la presión diferencial de los primeros 2~s, sin flujo, junto con los ceros de \Paw y del reservorio. Los coeficientes $a$ y $b$ de la ecuación~\ref{eq:curva_flujo} se ajustan con las dos primeras repeticiones de cada velocidad y sentido (12 emboladas), minimizando el error del volumen integrado por trapecios, y se verifican con las seis restantes y con una adquisición completa con otra semilla, sin volver a ajustar. \textbf{Criterio:} cada embolada de verificación da 1\,000~mL $\pm$~3~\%.
 
-\textbf{Criterio de aceptación:} cada embolada de verificación tiene que dar 1\,000~mL $\pm$~3~\%.
-
-Con \cod{lote01} se obtuvo $a = 1{,}5210$~Pa/(L/min) y $b = 0{,}018686$~Pa/(L/min)\textsuperscript{2}, con un cero de $-0{,}253$~Pa y un ruido en reposo de 0,19~Pa. Las seis emboladas reservadas quedaron entre $-0{,}048$ y $+0{,}043$~\%. Con \cod{prueba02} se obtuvo $a = 1{,}4365$ y $b = 0{,}019761$. En la corrida de validación independiente, las 18 emboladas cumplieron el criterio en los dos juegos, con errores máximos de 0,1~\% (\cod{lote01}) y 0,2~\% (\cod{prueba02}). El margen es grande porque el banco no simula la deriva ni la histéresis del sensor~\cite{manualbanco}.
+Con \cod{lote01} se obtuvo $a = 1{,}5210$~Pa/(L/min) y $b = 0{,}018686$~Pa/(L/min)\textsuperscript{2}, y con \cod{prueba02}, $a = 1{,}4365$ y $b = 0{,}019761$. En la validación independiente las 18 emboladas cumplieron en los dos juegos, con errores máximos de 0,1 y 0,2~\%. El margen es grande porque el banco no simula la deriva ni la histéresis del sensor~\cite{manualbanco}.
 
 \subsection{Celda de Oxígeno}
 
-Con el banco en modo \cod{calibracion\_o2}, la celda ve aire, oxígeno puro y otra vez aire, en tres mesetas. Se promedian los últimos 20~s de cada meseta, cuando la celda ya respondió por completo ($t_{90}$ observado de unos 12~s). Las dos primeras mesetas (20,95 y 100~\%) dan la ganancia y el desplazamiento de una recta, y la tercera se reserva para verificar el regreso al aire. La conversión obtenida vale a la presión de referencia; en ventilación se compensa por \Paw (sección~\ref{sec:firmware}).
-
-\textbf{Criterio de aceptación:} las tres mesetas dentro de $\pm$3 puntos de la referencia. Además, en el equipo real se rechaza una celda que en aire dé menos de 104 o más de 183~cuentas, fuera del rango que corresponde a los 9 a 13~mV de su hoja de datos (sección~\ref{sec:transferencias}).
-
-Con \cod{lote01}, el regreso al aire dio 20,961~\%, con un error de $+$0,011 puntos. En la validación con otra semilla, el error máximo de las muestras de las tres mesetas fue de 0,17 puntos con \cod{lote01} y de 0,15 con \cod{prueba02}. Para el modo clínico se generó, además, una conversión desde las cuentas del ADC (\cod{calibracion\_o2\_adc.h}), con la ganancia de 63,76 del amplificador de la celda.
+Con el banco en modo \cod{calibracion\_o2}, la celda ve aire, oxígeno puro y otra vez aire. Se promedian los últimos 20~s de cada meseta, cuando la celda ya respondió por completo; las dos primeras (20,95 y 100~\%) dan la recta, y la tercera verifica el regreso al aire. En ventilación la lectura se compensa por \Paw (sección~\ref{sec:firmware}). \textbf{Criterio:} las tres mesetas dentro de $\pm$3 puntos; en el equipo real, además, se rechaza una celda que en aire dé menos de 104 o más de 183~cuentas (sección~\ref{sec:transferencias}). En la validación con otra semilla, el error máximo fue de 0,17 puntos con \cod{lote01} y de 0,15 con \cod{prueba02}. Para el modo clínico se generó también la conversión desde las cuentas del ADC (\cod{calibracion\_o2\_adc.h}), con la ganancia de 63,76 del amplificador.
 
 \subsection{Caudal de Cada Línea del Mezclador}
 
-El caudal de cada línea no se toma del cálculo del orificio, sino que se mide con el transductor del reservorio. El \en{firmware} de calibración toma el cero del reservorio con las válvulas cerradas, lo llena con aire hasta 0,4~bar y abre cada línea en pulsos de 5~\en{ticks}, tres veces por gas, con reposos entre pulsos. El script \cod{analizar\_mezclador.py} toma la subida de presión de cada pulso y calcula el caudal equivalente a presión atmosférica:
+El caudal de cada línea se mide con el transductor del reservorio, no se toma del cálculo del orificio. El \en{firmware} de calibración llena el reservorio con aire hasta 0,4~bar y abre cada línea en pulsos de 5~\en{ticks}, tres veces por gas, con reposos entre pulsos, y \cod{analizar\_mezclador.py} calcula el caudal equivalente a presión atmosférica a partir de la subida de cada pulso:
 \begin{equation}
   Q = \frac{V_{\mathrm{res}}\,\Delta P}{1{,}01325~\mathrm{bar}} \cdot \frac{60}{0{,}05~\mathrm{s}},
   \label{eq:caudal_linea}
 \end{equation}
-con $Q$ en L/min, $V_{\mathrm{res}} = 1$~L y $\Delta P$ en bar. La subida por \en{tick} que resulta es la referencia de la falla de gas (sección~\ref{sec:firmware}). El ensayo se corta si la presión llega a 0,8~bar o si falta un \en{tick}.
-
-\textbf{Criterio de aceptación:} los caudales medidos tienen que quedar cerca de los de diseño de la sección~\ref{sec:dimensionado} (75,0~L/min de aire y 71,4~L/min de \Ot). El criterio cuantitativo de la construcción ($\leq$~5~\% en 0,8~bar) está en el Anexo~4.
-
-Con \cod{lote01} se midieron 75,29~L/min de aire y 71,37~L/min de \Ot, y con \cod{prueba02}, 75,18 y 71,41~L/min: menos de un 0,4~\% de diferencia con el diseño. En el banco el reservorio es isotérmico~\cite{manualbanco}. En un equipo real el llenado es casi adiabático y el caudal calculado con la ecuación~\ref{eq:caudal_linea} se sobrestimaría, así que hay que medir el exponente politrópico y corregirlo, como se describe en el Anexo~4.
+con $Q$ en L/min, $V_{\mathrm{res}} = 1$~L y $\Delta P$ en bar. La subida por \en{tick} es la referencia de la falla de gas (sección~\ref{sec:firmware}). \textbf{Criterio:} los caudales cerca de los de diseño (75,0~L/min de aire y 71,4~L/min de \Ot, sección~\ref{sec:dimensionado}); el criterio de la construcción está en el Anexo~4. Se midieron 75,29 y 71,37~L/min con \cod{lote01}, y 75,18 y 71,41~L/min con \cod{prueba02}: menos de un 0,4~\% de diferencia. En el banco el reservorio es isotérmico~\cite{manualbanco}; en un equipo real el llenado es casi adiabático y hay que medir el exponente politrópico y corregir la ecuación (Anexo~4).
 
 \subsection{Línea Piloto}
 
-Solo hace falta con el equipo real: el banco convierte la orden del piloto en presión sin error~\cite{manualbanco}. El procedimiento previsto es medir la presión del regulador E/P con dos órdenes y ajustar las constantes de \cod{calibracion\_piloto.h} para que la orden 255 dé 75~\cmA y la 0, la presión mínima. Como el equipo no se construye, el archivo conserva los valores nominales 0 y 255.
-
-\subsection{Validación de las Constantes Vigentes de \cod{prueba02}}
-
-Las constantes de \cod{prueba02} se regeneraron el 19 de noviembre con los registros de ajuste de las 13:13 a las 13:24, y se validaron con una corrida nueva de jeringa y de celda, con la semilla~3 y sin volver a ajustar. Las 18 emboladas cumplieron el criterio de $\pm$3~\%, con un error máximo de volumen de 1~mL (0,1~\%) en las tramas T. Las mesetas de \Ot dieron medias de 20,947, 100,013 y 20,937~\%, con un error máximo de 0,10 puntos. Las dos corridas terminaron en FIN, sin plazos vencidos, tramas inválidas, tramas A atrasadas ni reinicios. El encabezado activo coincide byte por byte con el generado para \cod{prueba02}, y es el que usa la matriz de control del congelamiento (sección~\ref{sec:resultados}).
-
-Los criterios de aceptación, $\pm$3~\% por embolada y $\pm$3 puntos de \Ot, los propuso el carril de \en{firmware} a partir de la tolerancia del banco y no salen de una norma. Los dos juegos los cumplen con holgura: en el peor caso, 0,2~\% de volumen y 0,17 puntos de \Ot (sección~\ref{sec:resultados}).
+Solo hace falta con el equipo real, porque el banco convierte la orden del piloto en presión sin error~\cite{manualbanco}: se mide la presión del regulador E/P con dos órdenes y se ajustan las constantes de \cod{calibracion\_piloto.h} para que la orden 255 dé 75~\cmA. Como el equipo no se construye, el archivo conserva los valores nominales 0 y 255.

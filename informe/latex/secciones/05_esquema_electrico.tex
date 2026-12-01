@@ -10,7 +10,7 @@ El esquema se dibujó en KiCad~9, en una hoja raíz con los bloques y la asignac
 
 El Cuadro~\ref{tab:pines} da la asignación de pines del Arduino Uno. UART designa el puerto serie asíncrono (\en{Universal Asynchronous Receiver-Transmitter}), y PWM, la modulación por ancho de pulso (\en{Pulse Width Modulation}).
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \small
   \renewcommand{\arraystretch}{1.15}
@@ -43,7 +43,7 @@ El Cuadro~\ref{tab:pines} da la asignación de pines del Arduino Uno. UART desig
   \label{tab:pines}
 \end{table}
 
-La asignación del Cuadro~\ref{tab:pines} sigue de cómo se repartieron los temporizadores. El Timer0 queda para \cod{millis()}. El Timer2 se dedica al PWM del piloto, por lo que el \en{buzzer} es activo y no usa \cod{tone()}. El Timer1 lo usa la UART temporizada del \en{firmware}, que recibe por D8, donde detecta el bit de arranque con la interrupción de cambio de pin PCINT0, y transmite por D9. Se descartó \cod{SoftwareSerial} porque bloquea las interrupciones cerca de 1~ms por byte, y en ese tiempo llegan del banco hasta 25~bytes, mientras que la UART solo guarda dos. El diseño preveía la biblioteca \cod{AltSoftSerial}, que usa los mismos pines y el mismo temporizador, pero toma el bit de arranque por captura de entrada. La UART propia sigue el mismo principio y tampoco bloquea las interrupciones. En la integración física, a 38400~baudios perdía bytes del latido de la Raspberry Pi cuando el USB del banco estaba cargado, y a 19200~baudios, con 52~\textmu s por bit, no perdió ninguno en el resto de la jornada. Por eso el enlace quedó en 19200~baudios. Del control a la Raspberry Pi viajan en promedio unos 718~B/s, con una cota de unos 800~B/s, el 37 y el 42~\% de los 1920~B/s disponibles (sección~\ref{sec:protocolo}).
+La asignación del Cuadro~\ref{tab:pines} sigue de cómo se repartieron los temporizadores. El Timer0 queda para \cod{millis()}. El Timer2 se dedica al PWM del piloto, por lo que el \en{buzzer} es activo y no usa \cod{tone()}. El Timer1 lo usa la UART temporizada del \en{firmware}, que recibe por D8, donde detecta el bit de arranque con la interrupción de cambio de pin PCINT0, y transmite por D9. Se descartó \cod{SoftwareSerial} porque bloquea las interrupciones cerca de 1~ms por byte, y en ese tiempo llegan del banco hasta 25~bytes, mientras que la UART solo guarda dos; la UART propia no bloquea las interrupciones y trabaja a 19\,200~baudios (sección~\ref{sec:protocolo}).
 
 \subsection{Alimentación y Autonomía}
 \label{sec:alimentacion}

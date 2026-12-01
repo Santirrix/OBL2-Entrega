@@ -1,42 +1,44 @@
 % =============================================================================
-% CARRIL DE DISEÑO Y DOCUMENTACIÓN (fase 9), a partir del registro de todos.
+% CARRIL DE DISEÑO Y DOCUMENTACIÓN (fase 9).
 % La letra exige citar la fuente y la forma de uso de la IA cada vez que se
 % genera contenido, y verificarlo [consigna p. 1-2, 12].
-% Por herramienta: qué se usó, para qué (dimensionado, scripts, esquemas,
-% revisión, redacción del informe, firmware, app), cómo se verificó lo generado
-% (simulador del banco, LTspice, ERC/netlist, hojas de datos, lectura cruzada).
-% Fuente: Diseño/registro_decisiones_ia.md (entradas IA-xxx) más las entradas
-% de los carriles de firmware y procesamiento. Tono neutro e impersonal.
+% Resumen por propósito de los registros de uso de IA de los tres carriles
+% (en el carril de diseño, entradas IA-001 a IA-025). No transcribe el
+% registro ni nombra a quién pidió o aprobó cada uso. Tono neutro e impersonal.
 % =============================================================================
-\section*{Anexo 6: Uso de Herramientas de Inteligencia Artificial}
-\addcontentsline{toc}{section}{Anexo 6: Uso de Herramientas de Inteligencia Artificial}
+\section*{Anexo 7: Uso de Herramientas de Inteligencia Artificial}
+\addcontentsline{toc}{section}{Anexo 7: Uso de Herramientas de Inteligencia Artificial}
 \label{anexo:ia}
 
-La consigna permite usar herramientas de inteligencia artificial generativa siempre que se cite la herramienta y la forma de uso, y que el grupo verifique lo generado~\cite{consigna}. Cada carril llevó su propio registro. Este anexo resume qué se usó, para qué y cómo se verificó, en el Cuadro~\ref{tab:uso_ia}.
+La consigna permite usar herramientas de inteligencia artificial generativa siempre que se cite la herramienta y la forma de uso, y que el grupo verifique lo generado~\cite{consigna}. Cada carril llevó un registro de cada uso, con la fecha, la herramienta, el pedido, lo producido y cómo se verificó. Este anexo no transcribe esos registros: resume para qué se usó cada herramienta y cómo se controló lo que produjo.
 
-{\small
-\begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.6cm}|}
-  \caption{Uso de herramientas de inteligencia artificial por carril.}
-  \label{tab:uso_ia} \\
-  \hline
-  \textbf{Carril} & \textbf{Herramienta} & \textbf{Uso} & \textbf{Verificación} \\
-  \hline
-  \endfirsthead
-  \hline
-  \textbf{Carril} & \textbf{Herramienta} & \textbf{Uso} & \textbf{Verificación} \\
-  \hline
-  \endhead
-  Diseño y documentación & Claude (claude.ai) y Claude Code & Plan de trabajo del grupo por fases; lectura de la consigna, del manual del banco y de RMVS001; apoyo en el dimensionado y en los scripts de verificación con el simulador; búsqueda de componentes, hojas de datos y proveedores; revisiones de las fases 1 y 8 y revisión final, que solo proponen correcciones; redacción de documentos & Simulador del banco sin modificar (\cod{verificacion\_banco.py}), simulaciones de LTspice, chequeos del esquema y del \en{netlist}, contraste con las hojas de datos y con la norma, y decisión final del carril en cada propuesta. El registro (entradas IA-001 a IA-021) separa lo que verificó la herramienta de lo que verificó el grupo \\
-  \hline
-  \en{Firmware} & Codex (ChatGPT) & Estudio de los documentos y del código del banco; organización del \en{firmware} en módulos; código, pruebas de escritorio y verificadores; análisis de los registros del banco; guías y comandos de los ensayos, incluida la jornada física. La versión 0.12.8 (sondeo de la línea de gas y alarma de batería) se hizo con Claude Code &Ejecución de las pruebas por el carril, en Windows, en Wokwi y con el Uno físico; verificadores automáticos con huellas SHA-256 de fuentes y capturas; pruebas negativas para evitar aprobaciones sin evidencia; revisión del estado de Git antes de cada cierre. Las observaciones físicas (sonido, tensiones, curvas) no se atribuyen a la herramienta. La 0.12.8 se verificó con la batería final completa con dos semillas, el grupo de gases, el pytest del \en{firmware}, la guarda de fuentes protegidas y una prueba nueva de la batería en A3 \\
-  \hline
-  Procesamiento & Claude Code & Código de la aplicación de la Raspberry Pi (interfaz, enlace UART3, registro, sonido, API de análisis) y sus pruebas; análisis de la compatibilidad con el \en{firmware}; redacción de las secciones~\ref{sec:protocolo} y~\ref{sec:procesamiento} & 201 pruebas automáticas; contraste con la referencia del protocolo del carril de \en{firmware}; el \en{firmware} real compilado en la PC contra el enlace (436 tramas idénticas); corridas con el banco y \cod{comparar\_logs.py}; ensayo con el Uno físico \\
-  \hline
-  Informe & Claude Code & Redacción de las secciones~\ref{sec:firmware}, \ref{sec:alarmas} y~\ref{sec:calibraciones} a~\ref{sec:conclusiones} y de los Anexos~2 y~4 a~6, a partir de los documentos de los tres carriles, de las fuentes del \en{firmware} y de los registros del banco; conversión de las listas de materiales a tablas & Cada número se tomó de un archivo del repositorio (informes y ciclos del banco, coeficientes de calibración, fuentes del \en{firmware}); lo que no estaba en el repositorio se declaró como limitación en la sección~\ref{sec:alcance}. La revisión de cada sección le corresponde al integrante de su carril \\
-  \hline
-\end{longtable}
-}
+\subsection*{Herramientas}
 
-Las herramientas no ejecutaron ensayos físicos ni tomaron decisiones de diseño por su cuenta: propusieron, y cada integrante decidió y verificó. Ningún resultado del informe sale de una afirmación de la herramienta sin un archivo que lo respalde.
+\begin{itemize}
+  \item \textbf{Claude (claude.ai)}, de Anthropic, en conversación: planificación inicial del trabajo.
+  \item \textbf{Claude Code}, de Anthropic, con el modelo Claude Opus~5.5: carril de diseño y documentación, carril de procesamiento, redacción del informe, versiones 0.12.8 y 0.12.9 del \en{firmware} y revisión final de la entrega.
+  \item \textbf{Codex (ChatGPT)}, de OpenAI: carril de \en{firmware} hasta la versión 0.12.7.
+\end{itemize}
 
-El detalle de cada uso del carril de diseño está en las entradas IA-001 a IA-021 de \cod{Diseño/registro\_decisiones\_ia.md}. Ese registro quedó fuera del repositorio y de esta entrega, así que este anexo lo resume por carril y no transcribe las entradas.
+\subsection*{Para Qué se Usaron}
+
+\begin{itemize}
+  \item \textbf{Planificación.} Proponer el plan del proyecto en fases y en carriles paralelos, que el grupo ajustó y siguió.
+  \item \textbf{Lectura y organización de las fuentes.} Extraer de la consigna, del manual y del código del banco, de RMVS001 y del material del curso los requisitos que afectan a cada fase, citando la fuente de cada dato y marcando como derivados los cálculos propios. De ahí salió el esqueleto de la matriz del Anexo~5.
+  \item \textbf{Búsqueda de componentes.} Buscar componentes, hojas de datos y proveedores, comparar alternativas y armar la lista de materiales con enlaces (Anexo~2). En cada caso la elección final la hizo el grupo.
+  \item \textbf{Revisiones críticas.} Revisar las fases del diseño y la entrega completa contra la consigna, RMVS001 y el manual del banco, buscando errores y contradicciones. Las revisiones solo proponen hallazgos; las correcciones se aplicaron después, una vez que el grupo eligió entre las alternativas.
+  \item \textbf{\en{Firmware}.} Estudiar el banco, organizar el \en{firmware} en módulos, escribir el código, las pruebas de escritorio y los verificadores, analizar los registros del banco y preparar las guías de la jornada física.
+  \item \textbf{Procesamiento.} Escribir la aplicación de la Raspberry Pi (interfaz, enlace, registro, sonido y análisis) y sus pruebas, y analizar la compatibilidad del protocolo con el \en{firmware}.
+  \item \textbf{Informe.} Redactar las secciones a partir de los documentos de los tres carriles, de las fuentes del \en{firmware} y de los registros del banco, y pasar las listas de materiales y los registros a tablas.
+\end{itemize}
+
+\subsection*{Cómo se Verificó lo Generado}
+
+\begin{itemize}
+  \item \textbf{Diseño.} Simulador del banco sin modificar, simulaciones de LTspice, control de reglas eléctricas de KiCad y comparación del \en{netlist} con las conexiones previstas, contraste con las hojas de datos y con RMVS001. Cada propuesta quedó como decisión del Anexo~6 solo después de que el grupo la aceptó.
+  \item \textbf{\en{Firmware}.} Pruebas ejecutadas por el carril en Windows, en Wokwi y con el Uno físico; verificadores automáticos con huellas SHA-256 de las fuentes y de las capturas; pruebas negativas, para que una prueba no apruebe sin evidencia; batería completa del banco con dos semillas en cada versión. Las observaciones físicas (sonido, tensiones, curvas) las hizo el grupo, no la herramienta.
+  \item \textbf{Procesamiento.} Las 201 pruebas automáticas, el contraste con la referencia del protocolo del carril de \en{firmware}, el \en{firmware} real compilado en la PC contra el enlace, las corridas con el banco y \cod{comparar\_logs.py}, y el ensayo con el Uno físico.
+  \item \textbf{Informe.} Cada número se tomó de un archivo del repositorio (informes y ciclos del banco, coeficientes de calibración, fuentes del \en{firmware}), y lo que no estaba respaldado se declaró como limitación en la sección~\ref{sec:alcance}. Cada sección la revisó el integrante de su carril.
+\end{itemize}
+
+Las herramientas no ejecutaron ensayos físicos ni tomaron decisiones de diseño por su cuenta: propusieron, y el grupo decidió y verificó. Ningún resultado del informe sale de una afirmación de una herramienta sin un archivo que lo respalde.

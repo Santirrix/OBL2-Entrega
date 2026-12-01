@@ -9,7 +9,7 @@
 \addcontentsline{toc}{section}{Anexo 5: Matriz de Cumplimiento RMVS001}
 \label{anexo:matriz}
 
-La matriz compara el diseño con RMVS001 v4.0~\cite{rmvs}. El método y los estados se explican en la sección~\ref{sec:rmvs}. La columna \emph{Sim.} indica si el requisito se puede verificar con el banco (Sí, Parcial o No). ``Contr.~mín.'' indica que la evidencia es del controlador mínimo con el que el carril de diseño verificó la neumática, y no del \en{firmware}. ``Fw'' indica las corridas del \en{firmware} 0.12.8-vol de la sección~\ref{sec:resultados}, cuyos ciclos y demoras de alarma son idénticos a los de 0.12.4-vol.
+La matriz compara el diseño con RMVS001 v4.0~\cite{rmvs}. El método y los estados se explican en la sección~\ref{sec:rmvs}. La columna \emph{Sim.} indica si el requisito se puede verificar con el banco (Sí, Parcial o No). ``Contr.~mín.'' indica que la evidencia es del controlador mínimo con el que el carril de diseño verificó la neumática, y no del \en{firmware}. ``Fw'' indica las corridas del \en{firmware} 0.12.8-vol de la sección~\ref{sec:resultados}, cuyos ciclos y demoras de alarma son idénticos a los de 0.12.4-vol y a los de la versión vigente, 0.12.9-vol.
 
 \begin{landscape}
 \footnotesize
@@ -35,7 +35,7 @@ La matriz compara el diseño con RMVS001 v4.0~\cite{rmvs}. El método y los esta
   \hline
   Vent 2 & Paso a modo mandatorio si falla el espontáneo & Must & No & No hay modo espontáneo & No aplica \\
   \hline
-  Vent 3a & Meseta limitada a 35 por defecto; hasta 70 con decisión positiva & Must & Sí & \Plim por defecto en 35, aplicado al pico (más conservador). La interfaz pide una confirmación extra por encima de 35 (sección~\ref{sec:procesamiento}); falta probarla a mano & Cumple \\
+  Vent 3a & Meseta limitada a 35 por defecto; hasta 70 con decisión positiva & Must & Sí & \Plim por defecto en 35, aplicado al pico (más conservador). La interfaz pide una confirmación extra por encima de 35 (sección~\ref{sec:procesamiento}). Probada en la integración en PC del 29/11 con los diálogos reales: el rechazo no envía el cambio y la confirmación lo aplica (sección~\ref{sec:resultados_integracion}) & Cumple \\
   \hline
   Vent 3b & Pico $\leq$ meseta $+$ 2 & Should & Sí & Con flujo constante el pico supera a la meseta en $R \cdot Q$ (sección~\ref{sec:parametros}). Fw, sano: pico 30,5 y meseta 23,3 & No (justificado) \\
   \hline

@@ -14,20 +14,13 @@
 
 La consigna pide buscar la especificación, identificar los requisitos que se pueden verificar en simulación y entregar una matriz de cumplimiento justificada~\cite{consigna}. Se usó RMVS001 v4.0, del 10 de abril de 2020, la última versión publicada por la MHRA~\cite{rmvs}. Es una especificación para respiradores fabricados con urgencia durante la pandemia de COVID-19, pensados para estabilizar pacientes durante horas o pocos días.
 
-Cada requisito se clasificó según tres criterios:
-\begin{itemize}
-  \item \textbf{Nivel}, tal como lo da la especificación: \en{must} es el mínimo clínicamente aceptable, \en{should} es muy deseable y \en{could} es opcional. Un \en{should} o un \en{could} que no se cumple no es un incumplimiento, pero se justifica.
-  \item \textbf{Aplicabilidad.} Algunos requisitos no aplican al diseño (por ejemplo, los del modo espontáneo, que no tiene) o son propios del Reino Unido (enchufe de 240~V, sondas BS~5682) y se adaptan a Uruguay.
-  \item \textbf{Verificación en simulación.} Un requisito es verificable si el banco reproduce la magnitud o el evento que lo prueba.
-\end{itemize}
-
-Los estados son: \emph{Cumple}, con evidencia de las corridas del \en{firmware} en el banco o de la interfaz; \emph{Cumple por diseño}, cuando el diseño lo resuelve pero el banco no tiene el evento que lo prueba o el requisito no se puede simular; \emph{Parcial}; \emph{No}, con su justificación o mitigación; \emph{No aplica}; y \emph{No verificable}, para lo que exige un equipo construido. La evidencia es un resultado de la sección~\ref{sec:resultados}, una decisión de diseño o una sección del informe. Los resultados del controlador mínimo del carril de diseño solo se usan donde el \en{firmware} no tiene una corrida equivalente, y se marcan como tales.
+Cada requisito se clasificó por su nivel (\en{must} es el mínimo clínicamente aceptable, \en{should} es muy deseable y \en{could} es opcional; un \en{should} o un \en{could} no cumplido se justifica), por su aplicabilidad (algunos no aplican al diseño, como los del modo espontáneo, o son propios del Reino Unido y se adaptan a Uruguay) y por si el banco reproduce la magnitud o el evento que lo prueba. Los estados son: \emph{Cumple}, con evidencia de las corridas del \en{firmware} en el banco o de la interfaz; \emph{Cumple por diseño}, cuando el diseño lo resuelve pero el banco no tiene el evento que lo prueba o el requisito no se puede simular; \emph{Parcial}; \emph{No}, con su justificación o mitigación; \emph{No aplica}; y \emph{No verificable}, para lo que exige un equipo construido. La evidencia es un resultado de la sección~\ref{sec:resultados}, una decisión de diseño o una sección del informe. Los resultados del controlador mínimo del carril de diseño solo se usan donde el \en{firmware} no tiene una corrida equivalente, y se marcan como tales.
 
 \subsection{Resumen del Cumplimiento}
 
 El Cuadro~\ref{tab:resumen_rmvs} resume los 62 renglones de la matriz del Anexo~5. Varios renglones agrupan requisitos relacionados.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \small
   \renewcommand{\arraystretch}{1.2}
@@ -54,7 +47,7 @@ El Cuadro~\ref{tab:resumen_rmvs} resume los 62 renglones de la matriz del Anexo~
   \label{tab:resumen_rmvs}
 \end{table}
 
-Todos los requisitos de ventilación y de alarmas que el banco puede probar se cumplen con el \en{firmware} congelado. Los incumplimientos y parciales que quedan son estos:
+Todos los requisitos de ventilación y de alarmas que el banco puede probar se cumplen con el \en{firmware} vigente. Los incumplimientos y parciales que quedan son estos:
 \begin{itemize}
   \item \textbf{Gas~1d, consumo de \Ot (\en{must}).} Con los valores por defecto (\FiO de 100~\%, 400~mL y 20~rpm) el consumo medido fue de 8,8~L/min, por encima de 6~L/min. La propia especificación admite que ese límite se relaje si el suministro de oxígeno está asegurado. Se mitiga bajando la \FiO cuando la clínica lo permite: con ese volumen minuto, el consumo queda por debajo de 6~L/min con una \FiO de un 74~\% o menos.
   \item \textbf{Gas~1a, mangueras (\en{must}).} Se eligió manguera de soldadura ISO~3821 (D-055); la alternativa de uso médico ISO~5359 figura en la lista de materiales.

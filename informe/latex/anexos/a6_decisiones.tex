@@ -1,0 +1,179 @@
+% =============================================================================
+% Registro de decisiones de diseño (D-001 a D-069), resumido a partir de la
+% parte 1 del registro de decisiones y de uso de IA del grupo. Se transcribe
+% qué se decidió y su estado final; no se incluye quién la propuso ni quién la
+% aprobó. Los códigos D-xxx son los que cita el informe.
+% =============================================================================
+\section*{Anexo 6: Registro de Decisiones de Diseño}
+\addcontentsline{toc}{section}{Anexo 6: Registro de Decisiones de Diseño}
+\label{anexo:decisiones}
+
+El grupo llevó desde el comienzo un registro de decisiones. Cada entrada tiene la decisión, las alternativas consideradas, la justificación clínica o de ingeniería, la fuente, el impacto sobre el resto del diseño y su estado. Este anexo resume las 69 decisiones del carril de diseño, que incluyen los requisitos que ese carril le fijó al \en{firmware}, y explica los códigos D-xxx que se citan en el informe. La justificación de cada una está en la sección que la cita.
+
+Las entradas no se borraron: cuando una decisión cambió, se marcó como reemplazada y se agregó una nueva. Por eso algunas figuran como reemplazadas, total o parcialmente. Los umbrales marcados como supuestos en el registro se declaran en la sección~\ref{sec:alcance}.
+
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\raggedright\arraybackslash}p{2.8cm}|}
+  \caption{Decisiones de diseño y su estado final.}
+  \label{tab:decisiones} \\
+  \hline
+  \textbf{Código} & \textbf{Tema} & \textbf{Decisión} & \textbf{Estado} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Código} & \textbf{Tema} & \textbf{Decisión} & \textbf{Estado} \\
+  \hline
+  \endhead
+  \multicolumn{4}{|l|}{\textbf{Requisitos clínicos y parámetros (fase 1)}} \\
+  \hline
+  D-001 & Versión de RMVS001 & Usar RMVS001 v4.0, del 10/04/2020, la última publicada, para los rangos y la matriz de cumplimiento & Vigente \\
+  \hline
+  D-002 & Rango del \Vt & 200 a 600~mL en pasos de 10~mL; 400~mL por defecto & Reemplazada en el mínimo por D-024 \\
+  \hline
+  D-003 & Rango del \Plim & 15 a 70~\cmA en pasos de 1, aplicado a la presión pico; 35 por defecto; confirmación explícita por encima de 35 & Vigente \\
+  \hline
+  D-004 & Rangos de f e I:E & f de 10 a 30~rpm en pasos de 1; I:E de 1:1 a 1:3 en pasos de 0,5 & Reemplazada en la f mínima por D-007 \\
+  \hline
+  D-005 & Rangos de PEEP y \FiO & PEEP de 5 a 20~\cmA en pasos de 1; \FiO de 21 a 100~\% en pasos de 1 & Vigente \\
+  \hline
+  D-006 & Valores por defecto & \Vt 400~mL, f 20~rpm, I:E 1:2, PEEP 15~\cmA, \Plim 35~\cmA, \FiO 100~\%, los que RMVS001 pide rotular & Vigente \\
+  \hline
+  D-007 & Frecuencia mínima & f de 6 a 30~rpm, para dar tres constantes de tiempo de espiración a pacientes obstructivos & Vigente \\
+  \hline
+  D-009 & Estrategia protectora & Reglas A (meseta $<$ 30~\cmA), B (\Vt de 4 a 8~mL/kg de peso predicho), C (distensión $\leq$ 15~\cmA) y D ($T_e \geq 3\tau_{esp}$), con prioridad A $>$ B $>$ C $>$ D & Vigente \\
+  \hline
+  D-010 & Presión de distensión & Solo se muestra y se resalta por encima de 15~\cmA; no genera alarma ni cambia la ventilación & Vigente \\
+  \hline
+  D-011 & \Vt sugerido & La pantalla calcula el peso predicho con la talla y el sexo y sugiere 6~mL/kg, redondeado a 10~mL; el operador lo confirma y el Arduino recibe solo el \Vt & Vigente, implementada en el diálogo Paciente \\
+  \hline
+  D-013 & Pausa inspiratoria & Pausa objetivo de 150~ms, recortada a lo que deja el $T_i$; con menos de 50~ms, la trama R va sin meseta & Vigente, complementada por D-027 \\
+  \hline
+  D-024 & \Vt mínimo & \Vt de 100 a 600~mL: un pulmón de 10~mL/\cmA con PEEP 20 solo admite 100~mL bajo la regla A & Vigente \\
+  \hline
+  D-031 & Consumo de \Ot & Gas 1d se declara no cumplido con los valores por defecto; mitigación: bajar la \FiO cuando la clínica lo permita y mostrar el consumo estimado en la pantalla & Vigente \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{Diseño neumático y dimensionado (fase 1)}} \\
+  \hline
+  D-008 & Reservorio & Termo de acero inoxidable de 1 a 2~L con el tapón modificado para los conectores, el alivio y el transductor & Vigente; volumen en D-015 \\
+  \hline
+  D-012 & Volumen minuto de diseño & 22,3~L/min referidos a presión atmosférica, que cada línea del mezclador tiene que superar sola & Vigente \\
+  \hline
+  D-014 & Flujo inspiratorio & Flujo medio $\geq$ 80~L/min en la esquina extrema (600~mL, 30~rpm, 1:3) y pico $\leq$ 100~L/min en cualquier condición & Vigente \\
+  \hline
+  D-015 & Reservorio y alivio & 1,0~L nominal, banda de 0,6 a 0,8~bar y alivio a 0,85~bar & Reemplazada en la banda por D-022 y en el alivio por D-063 \\
+  \hline
+  D-016 & Oídos del mezclador & 1,70~mm en aire y \Ot, agrandando con mecha oídos de garrafa de 0,8~mm & Vigente \\
+  \hline
+  D-017 & Orificio inspiratorio & 2,75~mm, el menor que deja 50~ms de pausa en la esquina & Vigente \\
+  \hline
+  D-019 & Reguladores & Aire y \Ot a 2,5~bar, para flujo estrangulado hasta el tope del reservorio & Vigente \\
+  \hline
+  D-020 & Presión máxima del piloto & 75~\cmA: \Plim máximo más 5, con 0,29~\cmA por cuenta & Vigente \\
+  \hline
+  D-021 & Alivio del circuito & 78~\cmA & Reemplazada por D-064 \\
+  \hline
+  D-023 & Identificador del grupo & \cod{GRUPO-A-C-O} en \cod{equipo.json} y en la trama H & Vigente \\
+  \hline
+  D-030 & Prueba hidrostática & Termo a 1,5~bar & Reemplazada por D-066 \\
+  \hline
+  D-032 & Verificación de la fase 1 & Grilla genérica de 189 pacientes, con los obstructivos ventilados a 6~rpm; chequeos de verificación separados de los de construcción; peor caso de aire y \Ot en la prueba ocluida & Vigente \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{Requisitos al \en{firmware}}} \\
+  \hline
+  D-018 & Entrega pulsada & Con resistencia alta, bajar el flujo medio pulsando V\_INSP dentro de la inspiración & Reemplazada en parte por D-026 y D-027 \\
+  \hline
+  D-022 & Reposición del reservorio & Abrir la línea siempre que el reservorio esté por debajo de 0,8~bar, también durante la inspiración, alternando aire y \Ot según la \FiO & Vigente; la falla de gas pasa a D-028 \\
+  \hline
+  D-025 & Rampa del piloto y \cod{vte\_ml} & En la espiración, piloto en $\max(\mathrm{PEEP},\,P_{aw} - 7{,}5)$; \cod{vte\_ml} vacío si el sensor de flujo satura & Vigente \\
+  \hline
+  D-026 & Corte predictivo & V\_INSP no se abre si \Paw más la subida del último \en{tick} alcanza \Plim; nunca 25~\en{ticks} cerrada durante la entrega & Vigente \\
+  \hline
+  D-027 & Modo pulsado & Reparto en $T_i - 150$~ms, ganancia de corrección por 0,3 y corrección reiniciada al pasar del modo continuo al pulsado & Vigente \\
+  \hline
+  D-028 & Falla de gas & Velocidad de llenado comparada con la calibrada: línea degradada bajo 70~\%, bloqueada bajo 30~\%, normal desde 90~\%; sondeo de la línea inactiva; paso a la línea sana & Vigente \\
+  \hline
+  D-029 & PAW\_ALTA & Se activa cuando el corte por \Plim actúa en 2 respiraciones seguidas y se resuelve con 2 sin corte & Vigente \\
+  \hline
+  D-062 & Buzzer tras el \en{watchdog} & Detectar el reinicio por \en{watchdog} con una marca \cod{.noinit} antes de tocar D7 y dejar el buzzer sonando, con la trama \cod{E WATCHDOG} & Vigente \\
+  \hline
+  D-065 & V\_INSP trabada abierta & Si \Paw supera \Plim $+$ 2~\cmA durante 3~\en{ticks} con V\_INSP mandada a cerrar: piloto en 0, líneas cerradas, PAW\_ALTA, buzzer y \cod{E OTRO VINSP\_TRABADA} & Vigente \\
+  \hline
+  D-067 & Alarmas sin solaparse & PAW\_BAJA para la desconexión, PEEP\_BAJA y APNEA con condiciones propias, y supresión de las alarmas que son consecuencia de otra activa & Vigente \\
+  \hline
+  D-068 & Detector de desconexión & PAW\_BAJA si \Paw $<$ PEEP $-$ 3 durante 50~\en{ticks} con V\_INSP cerrada o si el pico queda debajo de PEEP $+$ 3; se resuelve con 2 respiraciones buenas & Vigente \\
+  \hline
+  D-069 & Compensación de PEEP & Pulsos de un \en{tick} de V\_INSP, nunca dos seguidos, cuando \Paw cae rápido por debajo de la PEEP; 3 respiraciones compensadas activan PAW\_BAJA & Vigente \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{Sensores y acondicionamiento (fase 8)}} \\
+  \hline
+  D-033 & Celda de \Ot & SGX-VOX, con la SGX-AOX como alternativa, y un cable de su conector a un plug de 3,5~mm & Vigente \\
+  \hline
+  D-034 & Compensaciones de la celda & Sin termómetro ni barómetro; el \en{firmware} compensa por \Paw, con una réplica digital del RC de la celda & Vigente \\
+  \hline
+  D-035 & Acondicionamiento de la celda & Amplificador junto a la celda de ganancia 64,4, cable apantallado y pasabajos de 3,2~Hz junto a A0; Arduino alimentado por Vin & Vigente \\
+  \hline
+  D-036 & Operacional de la celda & AD8628ARZ, con OPA333 y MCP6V01 como alternativas; TL081 descartado por su \en{offset} & Vigente \\
+  \hline
+  D-037 & Ganancia fija & Resistencias al 1~\% sin preset, calibración en dos puntos y SENSOR\_FALLA si la celda da menos de unos 8~mV o más de unos 14~mV en aire & Vigente \\
+  \hline
+  D-038 & Transductores MPX & Sin ganancia, alimentación ratiométrica y RC de 1,6~kHz (\Paw) y 16~Hz (reservorio); \Paw leída al final del \en{tick} & Vigente \\
+  \hline
+  D-039 & Sensor de flujo & SDP810 por I\textsuperscript{2}C a 5~V en medición continua con promedio, en la placa, con tubos a la pieza en Y & Vigente \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{Esquema eléctrico (fase 8)}} \\
+  \hline
+  D-040 & Alimentación & Bus de 13,8~V; solenoides de 24~V con un convertidor SD-25A-24, que también alimenta al regulador E/P & Vigente \\
+  \hline
+  D-041 & Etapas de las válvulas & IRLZ44N del lado bajo, 330~$\Omega$ de compuerta, 100~k$\Omega$ a masa y UF4007 de rueda libre & Vigente \\
+  \hline
+  D-042 & Fuente y batería & Mean Well PSC-100A-C con función UPS y batería VRLA de 12~V 9~Ah & Vigente \\
+  \hline
+  D-043 & Regulador del Arduino & L7809 delante de Vin & Vigente \\
+  \hline
+  D-044 & Línea piloto & Regulador E/P Marsh Bellofram MD3100 de 0 a 10~V; PWM del Timer2 a 31,37~kHz en D3, filtro de 2 polos y LM358B de ganancia 1,5 & Vigente \\
+  \hline
+  D-045 & Señales de estado & Red presente por el contacto AC OK en D2, batería en A3 y riel de 24~V en D12 & Vigente \\
+  \hline
+  D-046 & Masas & Masa en estrella y Raspberry Pi con convertidor aislado; única unión por el cable del enlace & Vigente \\
+  \hline
+  D-047 & Buzzer de falla & Módulo activo de 5~V con \en{pull-up} en la compuerta, que suena con el Uno en reinicio & Vigente \\
+  \hline
+  D-048 & Enlace con la Raspberry Pi & D8 y D9 con conversor de nivel de dos BSS138 y cable de 4 hilos & Vigente \\
+  \hline
+  D-049 & Alarma clínica & PWM por hardware de la Raspberry Pi en GPIO18, AO3400A y parlante de 8~$\Omega$ & Vigente \\
+  \hline
+  D-060 & Apagado suave & El interruptor pasa a ser una señal en D11; un IRF4905 corta el bus y el Arduino lo retiene por D13 hasta confirmar el fin de la ventilación & Vigente \\
+  \hline
+  D-061 & Puerto serie por software & AltSoftSerial en D8 y D9; SoftwareSerial descartado & Reemplazada en la implementación por una UART temporizada propia en los mismos pines (sección~\ref{sec:pines}) \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{Esquema neumático y materiales (fase 8)}} \\
+  \hline
+  D-050 & Alimentación del piloto & Válvula selectora: aire a 1,2~bar y \Ot a 0,6~bar, que entra solo si cae el aire & Vigente \\
+  \hline
+  D-051 & Ajuste de los reguladores & 2,5~bar medidos en la entrada del oído con la línea abierta; tramo de cobre de 3/8'' o PTFE de hasta 1~m & Vigente \\
+  \hline
+  D-052 & Ventana del alivio RV1 & Apertura entre 0,82 y 0,91~bar; Swagelok RL3 descartada & Vigente en la ventana; modelo en D-063 \\
+  \hline
+  D-053 & Orificio inspiratorio real & El diámetro de 2,75~mm es el equivalente de OR3 en serie con V\_INSP (VX214 de 5~mm); OR3 inicial de 2,85~mm, ajustado por medición & Vigente \\
+  \hline
+  D-054 & Orden de los filtros & Trampa de 5~$\mu$m y después coalescente de 0,3~$\mu$m & Vigente \\
+  \hline
+  D-055 & Materiales & Latón, cobre, inoxidable, PTFE y FKM aguas abajo de los antirretornos; reguladores ISO 2503; antirretornos ISO 5175-2; manguera ISO 3821, con ISO 5359 como alternativa & Vigente \\
+  \hline
+  D-056 & Limpieza para \Ot & Procedimiento propio PL-O2-01 basado en AIGA 012/19 (Anexo~3) & Vigente \\
+  \hline
+  D-057 & Caudal del alivio RV2 & Exigirle a RV2 al menos 60~L/min con 1~\cmA sobre la apertura & Reemplazada por D-064 \\
+  \hline
+  D-058 & Circuito del paciente & Circuito descartable de una rama con válvula espiratoria activa, sensor Hamilton 281637, HMEF y salida metálica de 22~mm & Vigente \\
+  \hline
+  D-059 & Válvulas del mezclador & SMC VX214 de 3~mm en serie con los oídos, con una pérdida de caudal de 0,1~\% como máximo & Vigente \\
+  \hline
+  D-063 & Alivio del reservorio & 0,865~bar $\pm$5~\% con una Generant VRV limpia para \Ot & Vigente \\
+  \hline
+  D-064 & Alivio del circuito & 76~\cmA $\pm$5~\% con una Circle Seal D500-2M, que abre entre 72,2 y 79,8~\cmA; se retira el requisito de caudal & Vigente \\
+  \hline
+  D-066 & Prueba hidrostática & Termo a 1,6~bar con agua y con el tapón definitivo & Vigente \\
+  \hline
+\end{longtable}
+}

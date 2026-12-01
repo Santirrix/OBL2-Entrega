@@ -1,38 +1,27 @@
 % =============================================================================
-% CARRIL DE DISEÑO Y DOCUMENTACIÓN (fase 9), apoyado en la app del carril de
-% procesamiento. Planificada.
-% La letra pide [consigna p. 11]:
-%   - registro estructurado de las curvas de presión, flujo y volumen con una
-%     frecuencia de muestreo definida (formato, unidades, frecuencia: la define
-%     la app de procesamiento);
-%   - un punto de conexión (API) para un módulo de análisis externo;
-%   - proponer funciones y justificar cómo las soporta la arquitectura:
-%     detección de asincronías, estimación continua de C y R, detección de
-%     auto-PEEP, sugerencia de ajustes de ventilación protectora;
-%   - regla de seguridad: solo sugieren, nunca comandan el control, y el
-%     operador confirma cualquier cambio (el control solo acepta parámetros por
-%     el flujo de confirmación de la GUI).
+% Previsión para IA [consigna p. 11]: registro estructurado de curvas, API para un
+% módulo de análisis externo, funciones propuestas y regla de seguridad.
 % =============================================================================
 \section{Previsión para Inteligencia Artificial}
 \label{sec:ia}
 
-La consigna pide dejar el diseño preparado para funciones de inteligencia artificial futuras, sin implementarlas: guardar las curvas en un formato estructurado, con una frecuencia de muestreo definida, y prever un punto de conexión para un módulo de análisis externo~\cite{consigna}. Las dos cosas están implementadas en el módulo de procesamiento (\cod{curvas.py} y \cod{api\_analisis.py}). Los modelos de análisis no lo están.
+La consigna pide dejar el diseño preparado para funciones de inteligencia artificial futuras, sin implementarlas: guardar las curvas en un formato estructurado, con una frecuencia de muestreo definida, y prever un punto de conexión para un módulo de análisis externo~\cite{consigna}. Las dos cosas están implementadas en el módulo de procesamiento (\cod{curvas.py} y \cod{api\_analisis.py}); los modelos de análisis no.
 
 \subsection{Registro Estructurado de las Curvas}
 
-Por cada sesión, la aplicación escribe tres archivos en la carpeta de registros, con la misma fecha que el registro de eventos (Cuadro~\ref{tab:curvas_ia}).
+Por cada sesión, la aplicación escribe tres archivos con la misma fecha que el registro de eventos (Cuadro~\ref{tab:curvas_ia}). El \en{tick} del control da el instante exacto de cada muestra aunque falte alguna, así que el análisis no depende del reloj de la Raspberry Pi; un dato no disponible queda vacío, nunca en cero, y en el apagado suave los archivos se cierran junto con el registro.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \small
-  \renewcommand{\arraystretch}{1.2}
+  \renewcommand{\arraystretch}{1.15}
   \begin{tabular}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{6.6cm}|>{\raggedright\arraybackslash}p{2.8cm}|}
     \hline
     \textbf{Archivo} & \textbf{Columnas} & \textbf{Frecuencia} \\
     \hline
     \cod{curvas\_<fecha>.csv} & fecha, tick, \cod{t\_s}, \cod{paw\_cmh2o}, \cod{flujo\_lmin}, \cod{vol\_ml}, fase & 25~Hz (una trama T cada 4~\en{ticks}) \\
     \hline
-    \cod{ciclos\_<fecha>.csv} & fecha, tick, \cod{ppico\_cmh2o}, \cod{pmeseta\_cmh2o}, \cod{peep\_cmh2o}, \cod{vti\_ml}, \cod{vte\_ml}, \cod{fr\_rpm}, \cod{fio2\_pct} & Una fila por respiración (trama R) \\
+    \cod{ciclos\_<fecha>.csv} & fecha, tick, \cod{ppico\_cmh2o}, \cod{pmeseta\_cmh2o}, \cod{peep\_cmh2o}, \cod{vti\_ml}, \cod{vte\_ml}, \cod{fr\_rpm}, \cod{fio2\_pct} & Una fila por respiración \\
     \hline
     \cod{curvas\_<fecha>.json} & Frecuencia, columnas y unidades de los dos CSV & --- \\
     \hline
@@ -41,55 +30,37 @@ Por cada sesión, la aplicación escribe tres archivos en la carpeta de registro
   \label{tab:curvas_ia}
 \end{table}
 
-El \en{tick} del control da el instante exacto de cada muestra aunque falte alguna, de modo que un análisis no depende del reloj de la Raspberry Pi. Un dato no disponible queda vacío, nunca en cero, igual que en las tramas. Cada fila se escribe en el momento, y en el apagado suave los archivos se cierran junto con el registro de eventos antes de pedir el corte de la alimentación.
-
 \subsection{Punto de Conexión para Análisis Externo}
 
-El punto de conexión es un servidor HTTP con mensajes JSON que escucha solo en \cod{127.0.0.1:8765}, de modo que no es accesible desde la red. Ofrece tres operaciones:
-\begin{itemize}
-  \item \cod{GET /v1/estado}: los parámetros aplicados, las alarmas vigentes, el último ciclo, el \en{tick}, la versión del \en{firmware} y la frecuencia de las curvas;
-  \item \cod{GET /v1/curvas?desde\_tick=N}: las muestras de los últimos 60~s desde el \en{tick} N, con las mismas columnas que el CSV;
-  \item \cod{POST /v1/sugerencias}: recibe una sugerencia con su origen, un texto y, opcionalmente, parámetros propuestos.
-\end{itemize}
-
-El módulo de análisis correría como otro proceso en la misma Raspberry Pi y leería la API o los CSV. La ventilación no depende de él: si el análisis falla o se cuelga, la pantalla y el control siguen igual, y se mantiene la separación entre control y procesamiento que pide la consigna.
+Es un servidor HTTP con mensajes JSON que escucha solo en \cod{127.0.0.1:8765}, sin acceso desde la red, con tres operaciones: \cod{GET /v1/estado} (parámetros aplicados, alarmas vigentes, último ciclo, \en{tick} y versión del \en{firmware}), \cod{GET /v1/curvas?desde\_tick=N} (las muestras de los últimos 60~s, con las columnas del CSV) y \cod{POST /v1/sugerencias} (una sugerencia con su origen, un texto y, opcionalmente, parámetros propuestos). El módulo de análisis correría como otro proceso en la misma Raspberry Pi: si falla o se cuelga, la pantalla y el control siguen igual.
 
 \subsection{Funciones Propuestas}
 
-El Cuadro~\ref{tab:funciones_ia} resume las funciones propuestas y los datos que ya registra el equipo para cada una.
+El Cuadro~\ref{tab:funciones_ia} resume las funciones propuestas y los datos que ya registra el equipo para cada una. Los resultados de la sección~\ref{sec:resultados} muestran dónde aportarían: en el SDRA, una sugerencia de \Vt calculada con la complacencia estimada habría propuesto 300~mL desde el principio, y en el EPOC la diferencia entre volúmenes detectaría la fuga en una o dos respiraciones, en lugar de 15 a 16~s.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \small
-  \renewcommand{\arraystretch}{1.2}
+  \renewcommand{\arraystretch}{1.15}
   \begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
     \hline
     \textbf{Función} & \textbf{Datos} & \textbf{Sugerencia} \\
     \hline
-    Estimación continua de $C$ y $R$ & Por ciclo: $C = V_{te}/(P_{\mathrm{meseta}} - \mathrm{PEEP})$ y $R = (P_{\mathrm{pico}} - P_{\mathrm{meseta}})/Q$ & Avisar la tendencia: $C$ que baja o $R$ que sube (broncoespasmo, secreciones) \\
+    Estimación continua de $C$ y $R$ & Por ciclo: $C = V_{te}/(P_{\mathrm{meseta}} - \mathrm{PEEP})$ y $R = (P_{\mathrm{pico}} - P_{\mathrm{meseta}})/Q$ & Avisar la tendencia: $C$ que baja o $R$ que sube \\
     \hline
-    Detección de auto-PEEP & Flujo espiratorio que no vuelve a cero antes de la siguiente inspiración & Bajar la frecuencia o alargar la espiración (I:E) \\
+    Detección de auto-PEEP & Flujo espiratorio que no vuelve a cero antes de la siguiente inspiración & Bajar la frecuencia o alargar la espiración \\
     \hline
-    Ventilación protectora & \Vt por kg de peso predicho, presión de distensión y meseta & Llevar el \Vt a 6~mL/kg, la distensión a 15~\cmA o menos y la meseta a menos de 30~\cmA (reglas A a C) \\
+    Ventilación protectora & \Vt por kg de peso predicho, distensión y meseta & Llevar el \Vt a 6~mL/kg, la distensión a 15~\cmA o menos y la meseta a menos de 30~\cmA \\
     \hline
-    Detección temprana de fugas & Diferencia entre el volumen inspirado y el espirado de cada ciclo & Revisar el circuito antes de que se active PAW\_BAJA \\
+    Detección temprana de fugas & Diferencia entre volumen inspirado y espirado de cada ciclo & Revisar el circuito antes de que se active PAW\_BAJA \\
     \hline
-    Asincronías & Formas de onda de presión y flujo & No aplica con el paciente sedado del banco; prevista para un paciente con esfuerzo \\
+    Asincronías & Formas de onda de presión y flujo & Prevista para un paciente con esfuerzo; no aplica al banco \\
     \hline
   \end{tabular}
   \caption{Funciones de análisis propuestas.}
   \label{tab:funciones_ia}
 \end{table}
 
-Los resultados de la sección~\ref{sec:resultados} muestran dónde aportarían. En el SDRA, una sugerencia de \Vt calculada con la complacencia estimada habría propuesto 300~mL desde el principio, en lugar del ajuste por defecto que quedó limitado por presión. En el EPOC, la fuga tardó 15 a 16~s en alarmarse, y la diferencia entre volúmenes la detectaría en una o dos respiraciones.
-
 \subsection{Regla de Seguridad}
 
-Las funciones de análisis solo sugieren: nunca comandan el control, y el operador confirma cualquier cambio. La arquitectura lo garantiza, porque la API no tiene ningún camino al enlace con el control:
-\begin{itemize}
-  \item una sugerencia válida se muestra en la pantalla durante 2~minutos y queda en el registro de eventos como \cod{SUGERENCIA\_ANALISIS};
-  \item si propone parámetros, se validan con el mismo rango y paso que la pantalla, pero no se aplican: el operador los cambia con los controles de siempre, que piden su confirmación, incluida la de \Plim por encima de 35~\cmA;
-  \item un mensaje inválido, demasiado grande o con parámetros fuera de rango se rechaza y no llega a la pantalla.
-\end{itemize}
-
-Esta etapa tiene dos límites. La API no tiene autenticación, lo que alcanza mientras escuche solo en la propia Raspberry Pi; si alguna vez se expone a la red, hay que agregar autenticación y cifrado. El otro límite es que las curvas se registran a 25~Hz, la frecuencia de la telemetría del control. Para analizar formas de onda finas, como las asincronías, haría falta más frecuencia, y eso cambia el presupuesto del enlace UART3 (sección~\ref{sec:protocolo}).
+Las funciones de análisis solo sugieren: nunca comandan el control, y el operador confirma cualquier cambio. La arquitectura lo garantiza, porque la API no tiene ningún camino al enlace con el control. Una sugerencia válida se muestra en la pantalla durante 2~minutos y queda en el registro como \cod{SUGERENCIA\_ANALISIS}; si propone parámetros, se validan con el rango y el paso de la pantalla, pero no se aplican: el operador los cambia con los controles de siempre, con sus confirmaciones. Un mensaje inválido o fuera de rango se rechaza. La API no tiene autenticación, lo que alcanza mientras escuche solo en la propia Raspberry Pi, y las curvas a 25~Hz no alcanzan para analizar formas de onda finas como las asincronías: hacerlo exigiría más frecuencia y cambiaría el presupuesto de UART3 (sección~\ref{sec:protocolo}).

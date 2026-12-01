@@ -1,37 +1,23 @@
 % =============================================================================
-% CARRIL DE FIRMWARE (fase 5 del roadmap).
-% Redactada a partir de las fuentes de firmware/firmware_base/ (alarma_*.cpp,
-% alarmas_fio2.cpp, gestion_gases.cpp, protocolo_sesion.cpp; versión 0.12.8)
-% y de las decisiones D-028, D-029, D-067, D-068 y D-069 del carril de diseño.
-%
-% El roadmap pide que la tabla de alarmas (condición, umbral, persistencia,
-% resolución, prioridad y respuesta) "va tal cual al informe".
-% Alarmas mínimas de la letra [consigna p. 5-6] y códigos del banco [manual §4.7]:
-%   PAW_ALTA, PAW_BAJA, PEEP_BAJA, APNEA, VT_ALTO, VT_BAJO, FIO2_ALTA, FIO2_BAJA,
-%   GAS_FALLA, ALIM_FALLA, COM_FALLA.
-% Patrones sonoros por prioridad: IEC 60601-1-8 (los emite el procesamiento);
-% buzzer del control reservado a fallas del sistema.
+% Alarmas (fuentes alarma_*.cpp, alarmas_fio2.cpp, gestion_gases.cpp,
+% protocolo_sesion.cpp; decisiones D-028, D-029, D-067, D-068 y D-069).
+% Alarmas mínimas de la letra [consigna p. 5-6] y códigos del banco [manual §4.7].
 % =============================================================================
 \section{Alarmas}
 \label{sec:alarmas}
 
-El control detecta las once alarmas que pide la consigna~\cite{consigna}, con los códigos del banco~\cite{manualbanco}. Cada activación y cada resolución se informan con una trama L, que lleva el \en{tick}, el código, la prioridad, el estado, el valor medido y el límite que se cruzó. La Raspberry Pi no deduce alarmas: muestra y hace sonar las que recibe (sección~\ref{sec:procesamiento}).
+El control detecta las once alarmas que pide la consigna~\cite{consigna}, con los códigos del banco~\cite{manualbanco}. Cada activación y cada resolución se informan con una trama L, con el \en{tick}, el código, la prioridad, el estado, el valor medido y el límite cruzado. La Raspberry Pi no deduce alarmas: muestra y hace sonar las que recibe (sección~\ref{sec:procesamiento}).
 
 \subsection{Criterio de Prioridades}
 
-Se usan las prioridades de IEC~60601-1-8~\cite{iec60601_1_8}: una alarma alta pide una respuesta inmediata del operador y una media, una respuesta pronta. Ninguna alarma de la lista es de prioridad baja, porque todas indican que la ventilación no es la ajustada o que el equipo perdió una función.
-
-\begin{itemize}
-  \item \textbf{Alta (A).} Se asigna a las condiciones que ponen en riesgo al paciente en segundos o minutos: la sobrepresión (PAW\_ALTA), la desconexión o una fuga grande (PAW\_BAJA), la falta de entrega de volumen (APNEA), el volumen excesivo, que lleva a volutrauma (VT\_ALTO), la hipoxemia por \FiO baja (FIO2\_BAJA) y las fallas que dejan al equipo sin una función: gas (GAS\_FALLA), red eléctrica (ALIM\_FALLA) y enlace con la pantalla (COM\_FALLA).
-  \item \textbf{Media (M).} Se asigna a las condiciones que deterioran la ventilación sin un riesgo inmediato: la PEEP baja, que favorece el colapso alveolar pero no impide ventilar (PEEP\_BAJA), el volumen corriente bajo (VT\_BAJO) y la \FiO alta (FIO2\_ALTA), cuya toxicidad se manifiesta en horas.
-\end{itemize}
+Se usan las prioridades de IEC~60601-1-8~\cite{iec60601_1_8}. \textbf{Alta} se asigna a lo que pone en riesgo al paciente en segundos o minutos: sobrepresión (PAW\_ALTA), desconexión o fuga grande (PAW\_BAJA), falta de volumen (APNEA), volumen excesivo (VT\_ALTO), hipoxemia (FIO2\_BAJA) y las fallas que dejan al equipo sin una función: gas, red eléctrica y enlace con la pantalla. \textbf{Media}, a lo que deteriora la ventilación sin un riesgo inmediato: PEEP\_BAJA, VT\_BAJO y FIO2\_ALTA, cuya toxicidad se manifiesta en horas. Ninguna es de prioridad baja, porque todas indican que la ventilación no es la ajustada o que el equipo perdió una función.
 
 \subsection{Condiciones de Activación y Resolución}
 
-El Cuadro~\ref{tab:alarmas} resume la condición, la persistencia y la resolución de cada alarma. Las alarmas que se evalúan por respiración usan la trama R de las respiraciones completas, y una respiración incompleta o con datos inválidos reinicia la cuenta. Cambiar el parámetro asociado reinicia su persistencia. Las de volumen corriente esperan, además, cinco respiraciones completas al inicio de la sesión, que es el tiempo que tarda en llenarse el reservorio y en asentarse la adaptación del volumen.
+Las alarmas que se evalúan por respiración usan la trama R de las respiraciones completas; una respiración incompleta reinicia la cuenta, igual que cambiar el parámetro asociado. Las de volumen corriente esperan además cinco respiraciones al inicio de la sesión, mientras se llena el reservorio y se asienta la adaptación del volumen (Cuadro~\ref{tab:alarmas}).
 
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\centering\arraybackslash}p{1.1cm}|}
-  \caption{Alarmas del control (\en{firmware} 0.12.8).}
+  \caption{Alarmas del control (\en{firmware} 0.12.9).}
   \label{tab:alarmas} \\
   \hline
   \textbf{Código} & \textbf{Activación} & \textbf{Resolución} & \textbf{Prior.} \\
@@ -65,29 +51,21 @@ El Cuadro~\ref{tab:alarmas} resume la condición, la persistencia y la resoluci�
   \hline
 \end{longtable}
 
-Los umbrales siguen las decisiones del carril de diseño y son supuestos del grupo, elegidos para separar las fallas reales del ruido de medición:
+Los umbrales son supuestos del grupo, elegidos para separar las fallas reales del ruido de medición:
 \begin{itemize}
-  \item \textbf{Persistencia de dos respiraciones.} Una sola respiración anómala puede deberse a un cambio de parámetros, a la cuantización de 10~ms o al arranque. Dos seguidas ya indican una condición sostenida, y a 30~rpm la demora no pasa de 4~s.
-  \item \textbf{Bandas de \Vt.} El $\pm$20~\% de activación deja un margen amplio sobre el error de medición del volumen espirado, que el banco tolera hasta $\pm$(4~mL $+$ 15~\%)~\cite{manualbanco}. La resolución en el $\pm$10~\% da una histéresis que evita que la alarma oscile.
-  \item \textbf{Bandas de \FiO.} El $\pm$5 puntos coincide con la tolerancia de RMVS001 para el oxígeno~\cite{rmvs}. Los 10~s de persistencia cubren el tiempo de respuesta de la celda ($t_{90} \approx 12$~s). Las alarmas de \FiO se arman recién cuando la medida estuvo 3~s dentro de $\pm$3 puntos de la ajustada, o a los 60~s del arranque o de un cambio de \FiO, para no alarmar durante la transición.
-  \item \textbf{Desconexión.} La regla de 50~\en{ticks} con la válvula cerrada detecta la desconexión en la espiración, y la del pico bajo, en la inspiración. El respaldo de 2~s, agregado en la versión 0.12.2, evita que los pulsos de compensación reinicien la cuenta: sin él, la detección podía demorar 5,8~s. RMVS001 pide que la desconexión se alarme en 3~s o menos~\cite{rmvs}.
-  \item \textbf{Falla de gas.} Los umbrales de 70, 30 y 90~\% del caudal calibrado separan una línea normal, una degradada y una bloqueada (D-028). Con la red de aire en 2,0~bar, la línea entrega un 85~\% y no se alarma, porque el volumen y la \FiO se mantienen.
+  \item \textbf{Dos respiraciones.} Una sola respiración anómala puede deberse a un cambio de parámetros, a la cuantización de 10~ms o al arranque; dos seguidas indican una condición sostenida, y a 30~rpm la demora no pasa de 4~s.
+  \item \textbf{Bandas de \Vt.} El $\pm$20~\% deja margen sobre el error del volumen espirado, que el banco tolera hasta $\pm$(4~mL $+$ 15~\%)~\cite{manualbanco}, y la resolución en el $\pm$10~\% da una histéresis que evita que la alarma oscile.
+  \item \textbf{Bandas de \FiO.} El $\pm$5 puntos es la tolerancia de RMVS001~\cite{rmvs}, y los 10~s cubren el tiempo de respuesta de la celda. Las alarmas se arman cuando la medida estuvo 3~s dentro de $\pm$3 puntos, o a los 60~s del arranque o de un cambio de \FiO, para no alarmar en la transición.
+  \item \textbf{Desconexión.} La regla de 50~\en{ticks} con la válvula cerrada la detecta en la espiración y la del pico bajo, en la inspiración. El respaldo de 2~s evita que los pulsos de compensación reinicien la cuenta; RMVS001 pide alarmar la desconexión en 3~s o menos~\cite{rmvs}.
+  \item \textbf{Falla de gas.} Los umbrales de 70, 30 y 90~\% separan una línea normal, una degradada y una bloqueada (D-028). Con el aire en 2,0~bar la línea entrega un 85~\% y no se alarma, porque el volumen y la \FiO se mantienen.
 \end{itemize}
 
 \subsection{Supresiones entre Alarmas}
 
-Una misma causa no debe disparar varias alarmas: RMVS001 pide ``suficientes alarmas, pero no demasiadas''~\cite{rmvs}, y el banco solo considera explicadas las alarmas que espera para cada evento, y lista las demás como activaciones sin causa~\cite{manualbanco}. Por eso el \en{firmware} aplica estas supresiones (D-067):
-\begin{itemize}
-  \item con PAW\_BAJA activa no se activan VT\_ALTO, VT\_BAJO ni PEEP\_BAJA: en una desconexión el volumen y la PEEP medidos son consecuencia de la pérdida de presión;
-  \item con PAW\_ALTA activa no se activa VT\_BAJO: el volumen bajo es consecuencia del corte por presión;
-  \item con GAS\_FALLA activa no se activan FIO2\_ALTA ni FIO2\_BAJA: el desvío de la \FiO es consecuencia de que el mezclador no puede cumplir.
-\end{itemize}
-Una supresión impide activar la alarma secundaria, pero no borra una que ya estaba activa: esa sigue su resolución normal. VT\_BAJO puede aparecer durante un aumento de resistencia si el corte por presión todavía no completó las dos respiraciones de PAW\_ALTA; se acepta como alarma secundaria correcta, con dos resúmenes bajos y corte corroborado.
+RMVS001 pide ``suficientes alarmas, pero no demasiadas''~\cite{rmvs}, y el banco lista como activaciones sin causa las alarmas que no espera para cada evento~\cite{manualbanco}. Por eso una misma causa no dispara varias alarmas (D-067): con PAW\_BAJA activa no se activan VT\_ALTO, VT\_BAJO ni PEEP\_BAJA, porque en una desconexión el volumen y la PEEP son consecuencia de la pérdida de presión; con PAW\_ALTA activa no se activa VT\_BAJO, consecuencia del corte, y con GAS\_FALLA activa no se activan las de \FiO, consecuencia de que el mezclador no puede cumplir. Una supresión impide activar la alarma secundaria, pero no borra una que ya estaba activa.
 
 \subsection{Alarmas del Sistema y Buzzer del Control}
 
-Las once alarmas clínicas suenan en el parlante de la Raspberry Pi, con los patrones de IEC~60601-1-8 (Cuadro~\ref{tab:sonido}), y se silencian desde la pantalla por 2~minutos. El buzzer del control, en D7, es independiente y suena en forma continua ante las fallas del propio equipo: reinicio por \en{watchdog}, V\_INSP trabada, falla del sensor de flujo, pérdida de tramas en la cola del enlace, plazo de 10~ms vencido en modo clínico y COM\_FALLA. Esas fallas se informan también con una trama E (\cod{WATCHDOG}, \cod{OTRO VINSP\_TRABADA}, \cod{OTRO UART\_TX\_SAT}, \cod{OTRO TICK\_10MS}) y con un bit del estado del equipo en la trama S.
+Las once alarmas clínicas suenan en el parlante de la Raspberry Pi y se silencian desde la pantalla por 2~minutos. El buzzer del control, en D7, es independiente y suena ante las fallas del propio equipo (sección~\ref{sec:firmware}); las que no tienen código de alarma se informan con una trama E y con un bit del estado del equipo en la trama S. No se silencia desde la pantalla: deja de sonar cuando desaparece la causa (en COM\_FALLA y en la pérdida de tramas, cuando el enlace se recupera; en ALIM\_FALLA, 1~s después de que vuelve la red; en la falta de 24~V, cuando vuelve el riel; en V\_INSP trabada, cuando \Paw baja de \Plim~$+$~2~\cmA, y en el apagado, con la confirmación del fin). El reinicio por \en{watchdog}, el plazo vencido en modo clínico y la falla de la celda lo dejan sonando hasta el reinicio del Uno.
 
-El buzzer del control no se silencia desde la pantalla. En COM\_FALLA deja de sonar cuando el enlace se recupera, y en las otras fallas, solo con el reinicio del Uno. La falta de los 24~V de las válvulas (D12) se informa con una trama E (\cod{OTRO V\_VALV}) y con el bit correspondiente de la trama S.
-
-La batería baja es una alarma técnica de prioridad media. La decide el control en modo clínico, con la tensión de A3: se activa con 11,0~V o menos durante 5~s y se resuelve con 11,5~V o más durante 5~s (sección~\ref{sec:firmware}). Viaja como trama \cod{E OTRO BAT\_BAJA=1} o \cod{=0}, y no como trama L, porque el código no está en la lista del banco ni en la máscara de la trama S. La Raspberry Pi la muestra, la hace sonar y la registra como alarma \cod{BAT\_BAJA}, con la última tensión recibida. Es media y no alta porque, a 11~V, la batería todavía está lejos de los 9,5~V del corte (sección~\ref{sec:electrico}) y el equipo sigue ventilando: el operador tiene tiempo de restablecer la red o de preparar otro medio de ventilación.
+La batería baja es una alarma técnica de prioridad media que decide el control en modo clínico: se activa con 11,0~V o menos durante 5~s y se resuelve con 11,5~V o más durante 5~s. Viaja como trama \cod{E OTRO BAT\_BAJA}, y no como trama L, porque el código no está en la lista del banco; la Raspberry Pi la muestra, la hace sonar y la registra. Es media porque a 11~V la batería todavía está lejos de los 9,5~V del corte (sección~\ref{sec:electrico}) y el equipo sigue ventilando.

@@ -1,125 +1,104 @@
 % =============================================================================
-% CARRIL DE FIRMWARE (fases 2 y 4 del roadmap).
-% Redactada a partir de documentacion/firmware/ (README, avances, notas) y de
-% las fuentes de firmware/firmware_base/ (versión 0.12.8).
-%
+% Firmware del módulo de control (fuentes de firmware/firmware_base/, versión 0.12.9).
 % Lo que exige la letra [consigna p. 8 y 10] y el manual del banco [§3.3, §4, §10.1]:
-%   - control en tiempo real del mezclador (llenado del reservorio y proporción
-%     de tiempos de la FiO2, lazo cerrado con la celda), válvulas on-off, línea
-%     piloto (PEEP), volumen por tiempo de apertura con corrección ciclo a ciclo
-%     con el sensor de flujo, límite de presión;
-%   - modo clínico y modo ingeniería seleccionables con un flag;
-%   - capa de sensores y actuadores separada del algoritmo de control, con
-%     variante simulada (banco) y real elegidas por el mismo flag;
-%   - lazo principal no bloqueante, tiempo en ticks en modo ingeniería, sin String;
-%   - watchdog y buzzer de falla (pitido continuo).
-%
-% Requisitos que vienen del diseño (secciones 3.7, 4.7 y 5): reposición bajo
-% 0,8 bar, entrega pulsada, corte predictivo, rampa del piloto, falla de gas por
-% velocidad de llenado, compensación de PEEP, réplica del RC de la celda sobre
-% Paw, transferencias del Cuadro de transferencias, D2 invertido, Timer2 a
-% 31,37 kHz, UART temporizada en D8/D9 (Timer1 y PCINT0, en lugar de
-% AltSoftSerial; D-061), buzzer después del watchdog, apagado suave
-% (D11/D13), V_INSP trabada abierta -> piloto en 0.
+% mezclador en lazo cerrado, válvulas on-off, piloto (PEEP), volumen por tiempo de
+% apertura con corrección ciclo a ciclo, límite de presión, modos clínico/ingeniería
+% con un flag, capa de sensores separada, lazo no bloqueante, watchdog y buzzer.
 % =============================================================================
 \section{Firmware del Módulo de Control}
 \label{sec:firmware}
 
-El \en{firmware} corre en el Arduino Uno (ATmega328P a 16~MHz~\cite{atmega}) y hace todo lo que tiene que ver con la ventilación: lee los sensores, decide en cada paso de 10~ms qué válvulas abrir, calcula las mediciones de cada respiración, detecta las alarmas y protege al equipo ante fallas. Se desarrolló en etapas, con una versión identificada en cada una (campo \cod{fw} de la trama H del banco), desde la base de comunicación (0.4) hasta la versión vigente, 0.12.8. La misma trama H lleva el identificador del grupo, \cod{GRUPO-A-C-O}, que coincide con el campo \cod{grupo} de \cod{equipo.json}. La versión 0.12.4 se congeló el 26 de noviembre como base de la integración con el módulo de procesamiento; las cuatro posteriores parten de ella. De la 0.12.5 a la 0.12.7 se corrigieron fallas encontradas en el ensayo con el Uno físico (sección~\ref{sec:resultados_integracion}), y la 0.12.8 corrige la detección de la degradación del aire y agrega la alarma de batería baja.
+El \en{firmware} corre en el Arduino Uno (ATmega328P a 16~MHz~\cite{atmega}) y hace todo lo que tiene que ver con la ventilación: lee los sensores, decide en cada paso de 10~ms qué válvulas abrir, calcula las mediciones de cada respiración, detecta las alarmas y protege al equipo ante fallas. La versión vigente es la 0.12.9; la trama H del banco la informa en el campo \cod{fw}, junto con el identificador del grupo, \cod{GRUPO-A-C-O}, el mismo de \cod{equipo.json}.
 
 \subsection{Arquitectura y Modos de Operación}
 
-El programa está dividido en módulos con una responsabilidad cada uno: la sesión con el banco (\cod{protocolo\_sesion}), la capa de sensores y actuadores (\cod{capa\_sensores}, \cod{sensores\_actuadores}), el control respiratorio (\cod{control}), la medición de flujo y de oxígeno (\cod{medicion\_flujo}, \cod{medicion\_o2}), el mezclador (\cod{gestion\_gases}), una clase por alarma, las protecciones del equipo (\cod{protecciones\_equipo}, \cod{supervision}) y el enlace con la Raspberry Pi (\cod{enlace\_procesamiento}, \cod{uart\_temporizada}). Ningún módulo usa \cod{String} ni memoria dinámica: los textos de las tramas se arman en un único búfer con un formateador propio, y los nombres de las alarmas quedan en la memoria de programa.
+El programa está dividido en módulos con una responsabilidad cada uno: la sesión con el banco (\cod{protocolo\_sesion}), la capa de sensores y actuadores (\cod{capa\_sensores}, \cod{sensores\_actuadores}), el control respiratorio (\cod{control}), la medición de flujo y de oxígeno (\cod{medicion\_flujo}, \cod{medicion\_o2}), el mezclador (\cod{gestion\_gases}), una clase por alarma, las protecciones del equipo (\cod{protecciones\_equipo}, \cod{supervision}) y el enlace con la Raspberry Pi (\cod{enlace\_procesamiento}, \cod{uart\_temporizada}). No se usa \cod{String} ni memoria dinámica: las tramas se arman en un único búfer con un formateador propio, y los textos constantes quedan en la memoria de programa.
 
-El lazo principal no bloquea. En cada vuelta atiende la recepción, avanza el control si hay una muestra nueva, encola las tramas de salida y alimenta el \en{watchdog}. El modo se elige al compilar con la constante \cod{MODO\_INGENIERIA}, nunca con una orden remota:
+El lazo principal no bloquea: en cada vuelta atiende la recepción, avanza el control si hay una muestra nueva, encola las tramas de salida y alimenta el \en{watchdog}. El modo se elige al compilar con la constante \cod{MODO\_INGENIERIA}, nunca con una orden remota:
 \begin{itemize}
-  \item \textbf{Ingeniería} (\cod{MODO\_INGENIERIA=1}): la base de tiempo es el \en{tick} que manda el banco en cada trama S. Por cada S el \en{firmware} contesta una A con los actuadores, a 250\,000~baudios por el USB~\cite{manualbanco}.
-  \item \textbf{Clínico} (\cod{MODO\_INGENIERIA=0}): un planificador propio genera el \en{tick} de 10~ms con \cod{micros()}, lee el ADC y el sensor de flujo por I\textsuperscript{2}C y escribe las salidas en los pines del esquema eléctrico (sección~\ref{sec:pines}). Si se pierde un intervalo entero, o la adquisición y el control cruzan el plazo del siguiente, el \en{firmware} no recupera el atraso con ráfagas: cierra las válvulas, pone el piloto en 0, hace sonar el buzzer y emite \cod{E OTRO TICK\_10MS}, y la falla queda enclavada hasta el reinicio.
+  \item \textbf{Ingeniería} (\cod{MODO\_INGENIERIA=1}, el valor del repositorio): la base de tiempo es el \en{tick} de cada trama S del banco, y por cada S el \en{firmware} contesta una A con los actuadores, a 250\,000~baudios por el USB~\cite{manualbanco}.
+  \item \textbf{Clínico} (\cod{MODO\_INGENIERIA=0}): un planificador propio genera el \en{tick} de 10~ms con \cod{micros()}, lee el ADC y el sensor de flujo por I\textsuperscript{2}C y escribe en los pines del esquema eléctrico (sección~\ref{sec:pines}). Si se pierde un plazo, no recupera el atraso con ráfagas: cierra las válvulas, pone el piloto en 0, hace sonar el buzzer y emite \cod{E OTRO TICK\_10MS}, enclavado hasta el reinicio. Usa los parámetros por defecto del diseño (400~mL, 20~rpm, I:E 1:2, PEEP 15~\cmA, \Plim 35~\cmA y \FiO 100~\%).
 \end{itemize}
-
-Los dos modos comparten el mismo núcleo: lo único que cambia es de dónde salen las lecturas y adónde van las órdenes. El repositorio guarda el modo ingeniería (\cod{MODO\_INGENIERIA} en 1 en \cod{configuracion.h}). El perfil clínico se habilita al compilar con esa constante en 0 y usa los parámetros por defecto del diseño (400~mL, 20~rpm, I:E 1:2, PEEP 15~\cmA, \Plim 35~\cmA y \FiO 100~\%). Los perfiles de banco los genera un script de preparación.
+Los dos modos comparten el mismo núcleo: solo cambia de dónde salen las lecturas y adónde van las órdenes.
 
 \subsection{Capa de Sensores y Actuadores}
 
-El control recibe siempre las mismas magnitudes físicas, en las unidades del banco, a través de una interfaz común. En modo ingeniería, la variante simulada toma las lecturas de la trama S y las pasa por las transferencias del Cuadro~\ref{tab:transferencias}, para que el control trabaje con las mismas cuentas que daría \cod{analogRead}. En modo clínico, la variante real lee el ADC con referencia de 5~V (celda de \Ot en A0, reservorio en A2, batería en A3 y cuatro conversiones de \Paw en A1 al final del \en{tick}, sección~\ref{sec:transferencias}) y el SDP810 por I\textsuperscript{2}C a 400~kHz, con verificación del CRC de cada lectura. Un error de I\textsuperscript{2}C invalida la medición y lleva las salidas al estado seguro; el sensor se reinicia cada 250~ms hasta volver a leer bien.
+El control recibe siempre las mismas magnitudes físicas a través de una interfaz común. En modo ingeniería, la variante simulada pasa las lecturas de la trama S por las transferencias del Cuadro~\ref{tab:transferencias}, para trabajar con las mismas cuentas que daría \cod{analogRead}. En modo clínico, la variante real lee el ADC con referencia de 5~V (celda en A0, reservorio en A2, batería en A3 y cuatro conversiones de \Paw en A1, sección~\ref{sec:transferencias}) y el SDP810 por I\textsuperscript{2}C a 400~kHz, con verificación del CRC. Un error de I\textsuperscript{2}C invalida la medición y lleva las salidas al estado seguro.
 
-Los ceros de presión se toman al arrancar, con el circuito y el reservorio despresurizados, y no se recalculan durante la ventilación. El flujo se obtiene invirtiendo la curva del sensor de presión diferencial, que no es lineal:
+Los ceros de presión se toman al arrancar, con el circuito y el reservorio despresurizados. El flujo se obtiene invirtiendo la curva del sensor de presión diferencial:
 \begin{equation}
   \Delta p = a\,Q + b\,\rho_{\mathrm{rel}}(\mathrm{O_2})\,Q\,|Q|,
   \label{eq:curva_flujo}
 \end{equation}
-donde $a$ y $b$ salen de la calibración con la jeringa (sección~\ref{sec:calibraciones}) y $\rho_{\mathrm{rel}}$ es la densidad de la mezcla respecto de la del aire, calculada con la \FiO medida. La corrección por densidad se aplica solo al término cuadrático, que es el que depende de la inercia del gas. La celda de \Ot mide presión parcial, así que su lectura se divide por $(1 + P_{\mathrm{aw}}/P_{\mathrm{atm}})$ (ecuación~\ref{eq:compensacion_o2}), con la \Paw pasada por una réplica del filtro RC de la celda para que las dos señales tengan el mismo retardo.
+donde $a$ y $b$ salen de la calibración con la jeringa (sección~\ref{sec:calibraciones}) y $\rho_{\mathrm{rel}}$ es la densidad de la mezcla respecto de la del aire, calculada con la \FiO medida y aplicada solo al término cuadrático, que depende de la inercia del gas. La lectura de la celda se divide por $(1 + P_{\mathrm{aw}}/P_{\mathrm{atm}})$ (ecuación~\ref{eq:compensacion_o2}), con la \Paw pasada por una réplica del filtro RC de la celda para que las dos señales tengan el mismo retardo.
 
 \subsection{Ciclo Respiratorio y Control del Volumen}
 
-Cada respiración tiene tres fases: entrega (I), pausa (P) y espiración (E). Sus duraciones salen de la frecuencia y de la relación I:E, redondeadas a \en{ticks}. Los seis parámetros se aplican juntos, entre dos muestras, y la respiración en curso se descarta como ciclo de medición.
+Cada respiración tiene tres fases, entrega (I), pausa (P) y espiración (E), con duraciones que salen de la frecuencia y de la relación I:E, redondeadas a \en{ticks}. Los seis parámetros se aplican juntos, entre dos muestras.
 
-El volumen se entrega por tiempo de apertura de la válvula inspiratoria. El \en{firmware} integra el flujo medido por trapecios y cierra V\_INSP cuando el volumen integrado, más una anticipación del 55~\% del volumen que entraría en el próximo \en{tick}, alcanza el objetivo. Ese objetivo se corrige ciclo a ciclo con el volumen inspirado medido de la respiración anterior:
+El volumen se entrega por tiempo de apertura de la válvula inspiratoria. El \en{firmware} integra el flujo medido por trapecios y cierra V\_INSP cuando el volumen integrado, más el 55~\% del que entraría en el próximo \en{tick}, alcanza el objetivo. El objetivo se corrige ciclo a ciclo con el volumen inspirado de la respiración anterior, con pasos limitados a 0,3~pulso al aumentar y 0,4 al reducir, y un acumulado de medio pulso como máximo. La adaptación espera a que la PEEP medida quede a menos de 2~\cmA de la ajustada, para no aprender del llenado inicial.
+
+El orificio inspiratorio deja pasar un flujo casi fijo, de 85 a 97~L/min: un \en{tick} abierto entrega de 14 a 16~mL, y 400~mL entrarían en unos 270~ms, mucho antes del final de un $T_i$ de 1~s. Con resistencia alta, además, la caída resistiva llevaría la presión al límite antes de completar el volumen. Por eso el volumen se entrega en pulsos repartidos a lo largo de la inspiración (D-018, D-027). El diseño preveía el modo pulsado solo para las resistencias altas (sección~\ref{sec:requisitos_control}); el \en{firmware} pasa a él en dos casos:
 \begin{itemize}
-  \item la corrección por respiración está limitada a 0,3~pulso al aumentar y 0,4 al reducir, y el acumulado, a medio pulso;
-  \item la adaptación no empieza hasta que la PEEP medida queda a menos de 2~\cmA de la ajustada, para no aprender del llenado inicial;
-  \item la extrapolación de la tendencia se usa solo en los primeros cinco ciclos completos.
+  \item al comenzar una respiración, si el volumen medio por \en{tick} que pide el reparto, $V_T / (T_i - 150~\mathrm{ms})$, es menor que el 90~\% del que entra en un \en{tick} abierto, es decir, si la entrega continua terminaría antes de tiempo;
+  \item al terminar una respiración en la que el corte por presión impidió abrir la válvula.
 \end{itemize}
+Con los pacientes publicados se cumple siempre el primer caso, también en el sano. El modo se mantiene hasta que cambian los parámetros, y al entrar en él la corrección acumulada vuelve a cero.
 
-Con resistencia alta, un orificio fijo daría un flujo excesivo y la caída resistiva llevaría la presión al límite antes de completar el volumen. En ese caso el \en{firmware} pasa al modo pulsado (D-018, D-027): reparte el volumen en $T_i - 150$~ms con pulsos de un \en{tick}, con una cuota de \en{ticks} abiertos por respiración redondeada al entero más cercano y la ganancia de corrección multiplicada por 0,3. La válvula nunca queda 25~\en{ticks} cerrada durante la entrega, porque el banco empieza a contar una respiración nueva después de 30 (sección~\ref{sec:requisitos_control}).
+En el modo pulsado, el objetivo se reparte en $T_i - 150$~ms siguiendo una rampa: en el \en{tick}~$k$ de los $N$ de ese tiempo, el volumen integrado debería ser $V_{\mathrm{obj}} \cdot (k+1)/N$, sin pasar de $V_{\mathrm{obj}}$. La válvula se abre cuando el volumen integrado, más medio \en{tick} del flujo actual, queda por debajo de la rampa en más de un cuarto del volumen de un \en{tick}, y sigue abierta mientras no la supere en tres cuartos; esa histéresis agrupa los \en{ticks} abiertos en pulsos. El volumen de un \en{tick} abierto se estima al final de cada respiración, como el volumen inspirado dividido por los \en{ticks} abiertos, y con él se fija una cuota de \en{ticks} abiertos por respiración. La entrega termina con lo primero que ocurra: el volumen integrado más la anticipación alcanza el objetivo, se completa la cuota o se acaba el $T_i$. La ganancia de la corrección ciclo a ciclo se multiplica por 0,3, para no entrar en un ciclo límite de un pulso de más y uno de menos.
 
-Al terminar la entrega, la válvula queda cerrada durante la pausa, y la presión al final de la pausa se informa como meseta. Al final de cada respiración se envía la trama R con el pico, la meseta, la PEEP, los volúmenes inspirado y espirado, la frecuencia y la \FiO. Si el sensor de flujo satura durante la espiración, el volumen espirado se envía vacío en lugar de un valor falso.
+El corte predictivo por presión se evalúa antes de cada apertura. La válvula nunca queda 25~\en{ticks} cerrada durante la entrega, porque el banco cuenta una respiración nueva después de 30: si la cerró la rampa, se fuerza un pulso; si la cerró el corte, la entrega termina. Con el Uno físico, cada inspiración tuvo una mediana de 10 a 13 pulsos y de 21 a 27 \en{ticks} abiertos; en el sano, cuatro de cada cinco pulsos fueron de 3~\en{ticks}, y en el SDRA, dos de cada tres fueron de uno, porque el corte veta la apertura siguiente.
+
+Durante la pausa la válvula queda cerrada y la presión al final se informa como meseta. Al final de cada respiración se envía la trama R con el pico, la meseta, la PEEP, los volúmenes inspirado y espirado, la frecuencia y la \FiO. Si el sensor de flujo satura en la espiración, el volumen espirado se envía vacío en lugar de un valor falso.
 
 \subsection{Control de la PEEP y Límite de Presión}
 
-La PEEP la fija la línea piloto, que cierra la válvula espiratoria con una presión de 0 a 75~\cmA ordenada por PWM en D3 (Timer2 a 31,37~kHz, ecuación~\ref{eq:pwm}). Durante la espiración, el piloto sigue una rampa, $P_{\mathrm{pil}} = \max(\mathrm{PEEP},\,P_{\mathrm{aw}} - 7{,}5~\mathrm{cmH_2O})$, que limita el flujo espiratorio a unos 90~L/min y evita saturar el SDP810 (D-025).
+La PEEP la fija la línea piloto, que cierra la válvula espiratoria con una presión de 0 a 75~\cmA ordenada por PWM en D3 (Timer2 a 31,37~kHz, ecuación~\ref{eq:pwm}). En la espiración, el piloto sigue la rampa $P_{\mathrm{pil}} = \max(\mathrm{PEEP},\,P_{\mathrm{aw}} - 7{,}5~\mathrm{cmH_2O})$, que limita el flujo espiratorio a unos 90~L/min y evita saturar el SDP810 (D-025).
 
-El límite de presión es predictivo (D-026): V\_INSP no se abre en un \en{tick} si la presión actual más la subida medida en el último \en{tick} abierto alcanzaría el \Plim, con un margen de 1~\cmA. En la primera respiración se usa la cota del equipo, 11,1~\cmA por \en{tick}. Así, la presión pico real quedó por debajo de \Plim en todas las corridas (sección~\ref{sec:resultados}). Cuando el corte actúa, la entrega termina con menos volumen y se informa con la alarma PAW\_ALTA.
+El límite de presión es predictivo (D-026): V\_INSP no se abre si la presión actual más la subida medida en el último \en{tick} abierto alcanzaría el \Plim, con un margen de 1~\cmA; en la primera respiración se usa la cota del equipo, 11,1~\cmA por \en{tick}. Así, el pico real quedó por debajo de \Plim en todas las corridas (sección~\ref{sec:resultados}). Cuando el corte actúa, la entrega termina con menos volumen y se informa con PAW\_ALTA.
 
-La compensación de PEEP (D-069) cubre la aspiración cerrada y las fugas pequeñas: en la pausa y en la espiración, si \Paw cae por debajo de PEEP~$-$~2~\cmA y bajando rápido, V\_INSP se abre de a un \en{tick}, nunca dos seguidos, mientras \Paw siga por debajo de PEEP~$-$~1. No se compensa después de una respiración que no sostuvo la presión, y tres respiraciones compensadas seguidas activan PAW\_BAJA.
+La compensación de PEEP (D-069) cubre la aspiración cerrada y las fugas pequeñas: en la pausa y en la espiración, si \Paw cae por debajo de PEEP~$-$~2~\cmA y bajando rápido, V\_INSP se abre de a un \en{tick}, nunca dos seguidos, mientras \Paw siga por debajo de PEEP~$-$~1. Tres respiraciones compensadas seguidas activan PAW\_BAJA.
 
-Si \Paw supera \Plim~$+$~2~\cmA durante 3~\en{ticks} con V\_INSP mandada a cerrar, el \en{firmware} supone que la válvula quedó trabada abierta (D-065): pone el piloto en 0 para que la válvula espiratoria descargue el circuito, cierra las dos líneas de gas, activa PAW\_ALTA y el buzzer, y emite \cod{E OTRO VINSP\_TRABADA}.
+Si \Paw supera \Plim~$+$~2~\cmA durante 3~\en{ticks} con V\_INSP mandada a cerrar, el \en{firmware} supone que la válvula quedó trabada abierta (D-065): pone el piloto en 0 para que la válvula espiratoria descargue el circuito, cierra las líneas de gas, activa PAW\_ALTA y el buzzer, y emite \cod{E OTRO VINSP\_TRABADA}.
 
 \subsection{Mezclador y Control de la \FiO}
 
-El reservorio se repone siempre que su presión esté por debajo de 0,8~bar, también durante la inspiración, y la línea se cierra en el \en{tick} en que la supera (D-022). Las dos líneas nunca se abren a la vez: el reparto entre aire y \Ot sigue la proporción de tiempos que corresponde a la \FiO ajustada, calculada con los caudales de cada línea obtenidos en la calibración (sección~\ref{sec:calibraciones}). Después, la proporción se corrige en lazo cerrado con la celda, ya compensada por \Paw. Como la celda es lenta ($t_{90} \approx 12$~s), la corrección es gradual.
+El reservorio se repone siempre que esté por debajo de 0,8~bar, también durante la inspiración, y la línea se cierra en el \en{tick} en que lo supera (D-022). Las dos líneas nunca se abren a la vez: el reparto sigue la proporción de tiempos que corresponde a la \FiO ajustada, calculada con los caudales de la calibración (sección~\ref{sec:calibraciones}), y se corrige en forma gradual en lazo cerrado con la celda, que es lenta ($t_{90} \approx 12$~s).
 
-La misma medición de la velocidad de llenado sirve para detectar la falla de gas (D-028). Con V\_INSP cerrada y una sola línea abierta, la subida del reservorio en ese \en{tick} se compara con la calibrada, y el cociente se filtra por línea:
-\begin{itemize}
-  \item por debajo de 0,70, la línea pasa a \emph{degradada} y se activa GAS\_FALLA, pero se sigue usando;
-  \item por debajo de 0,30, la línea pasa a \emph{bloqueada} y se ventila con la otra;
-  \item por encima de 0,90, vuelve a \emph{normal}. GAS\_FALLA se resuelve cuando las dos líneas están normales.
-\end{itemize}
-Cada cambio de estado exige dos mediciones seguidas. Desde la versión 0.12.6, la medición cruda del \en{tick} también tiene que estar bajo el umbral: así, una trama A que el banco recibió tarde no se confunde con una falla (sección~\ref{sec:resultados_integracion}). La línea que no se usó en 30~s se abre un \en{tick} para sondearla. Desde la versión 0.12.8, cada sondeo arranca el filtro con su propia medición. Antes arrancaba con la pendiente del sondeo anterior: con \FiO de 100~\% el aire se usa solo en sondeos, y con el regulador en 1,2~bar la medición cruda de 0,60 quedaba en 0,79 después del filtro, por encima del umbral, así que la degradación no se detectaba. Mientras GAS\_FALLA está activa, el mezclador vuelve al reparto calibrado y espera 30~s después de resolverse antes de volver a corregir con la celda.
+La velocidad de llenado también detecta la falla de gas (D-028). Con V\_INSP cerrada y una sola línea abierta, la subida del reservorio se compara con la calibrada y el cociente se filtra por línea: por debajo de 0,70 la línea pasa a \emph{degradada} y se activa GAS\_FALLA; por debajo de 0,30 pasa a \emph{bloqueada} y se ventila con la otra; por encima de 0,90 vuelve a \emph{normal}, y GAS\_FALLA se resuelve con las dos líneas normales. Cada cambio exige dos mediciones seguidas, con la medición cruda también bajo el umbral, para que una trama A recibida tarde por el banco no se confunda con una falla. La línea que no se usó en 30~s se abre un \en{tick} para sondearla, y cada sondeo arranca el filtro con su propia medición. Mientras GAS\_FALLA está activa, el mezclador vuelve al reparto calibrado.
 
 \subsection{Supervisión, \en{Watchdog} y Buzzer de Falla}
 
-El \en{watchdog} del ATmega328P está configurado a 500~ms desde la versión 0.12.6 (antes, 1~s en dos etapas). Si el lazo se cuelga, el Uno se reinicia en alrededor de 1~s. Al arrancar, el \en{firmware} reconoce que la causa fue el \en{watchdog} por una marca en una variable \cod{.noinit}, que sobrevive al reinicio. Entonces emite \cod{E WATCHDOG}, fija el bit correspondiente en la trama S y deja sonar el buzzer de D7 en forma continua.
+El \en{watchdog} está configurado a 500~ms: si el lazo se cuelga, el Uno se reinicia en alrededor de 1~s. Al arrancar, el \en{firmware} reconoce la causa por una marca en una variable \cod{.noinit}, emite \cod{E WATCHDOG}, fija el bit correspondiente en la trama S y deja sonar el buzzer de D7.
 
-En modo clínico, el \en{firmware} lee la batería en A3 una vez por segundo, con el divisor de 100/33~k$\Omega$ (fondo de escala de 20,15~V), y manda la tensión en una trama \cod{E OTRO VBAT\_MV}. Desde la versión 0.12.8 también decide la alarma técnica de batería baja: con cinco lecturas seguidas por debajo de 11,0~V emite \cod{E OTRO BAT\_BAJA=1}, y con cinco lecturas seguidas por encima de 11,5~V, \cod{BAT\_BAJA=0}. Entre la caída y el aviso pasan de 4 a 5~s. La histéresis y las cinco lecturas evitan que la alarma oscile cuando la tensión ronda el umbral. En modo ingeniería no hay batería, porque la trama S del banco no la incluye.
+En modo clínico, el \en{firmware} lee la batería en A3 una vez por segundo (divisor de 100/33~k$\Omega$, fondo de escala de 20,15~V) y manda la tensión en \cod{E OTRO VBAT\_MV}. Con cinco lecturas seguidas por debajo de 11,0~V emite \cod{E OTRO BAT\_BAJA=1}, y con cinco por encima de 11,5~V, \cod{BAT\_BAJA=0}; la histéresis evita que la alarma oscile. En modo ingeniería no hay batería, porque el banco no la simula.
 
-El buzzer del control está reservado a las fallas del sistema: \en{watchdog}, V\_INSP trabada, falla del sensor de flujo, plazo de 10~ms vencido en modo clínico, pérdida de tramas en la cola del enlace y COM\_FALLA. Las alarmas clínicas suenan en la Raspberry Pi (sección~\ref{sec:procesamiento}). Así, si la Raspberry Pi se cuelga, el control sigue ventilando y avisa con su propio buzzer.
+El buzzer está reservado a las fallas del equipo, no a las del paciente: reinicio por \en{watchdog}, V\_INSP trabada, falta de los 24~V de las válvulas, falla de un sensor o de la calibración, plazo vencido en modo clínico, pérdida de tramas del enlace, COM\_FALLA, falla de la red eléctrica (ALIM\_FALLA) y espera de la confirmación del fin de la ventilación durante el apagado. La falla de red se incluye porque es una falla de la alimentación del propio equipo, y la consigna reserva el buzzer para las fallas del sistema~\cite{consigna}. La falla de gas y las alarmas del paciente suenan solo en la Raspberry Pi (sección~\ref{sec:procesamiento}). Así, si la Raspberry Pi se cuelga, el control sigue ventilando y avisa con su propio buzzer.
 
-La pérdida del enlace se detecta en el control: si pasan 1,5~s sin un latido válido, se activa COM\_FALLA. La ventilación sigue con los últimos parámetros aplicados, y los cambios de parámetros se rechazan hasta que llegan tres latidos válidos y distintos (sección~\ref{sec:protocolo}). El apagado suave usa D11 para leer el interruptor y D13 para retener la alimentación (D-060, sección~\ref{sec:estado}). Si se abre el interruptor mientras se ventila, el control espera la confirmación del fin de la ventilación (trama F) y después la del apagado seguro (trama Q) antes de liberar la retención.
+Si pasan 1,5~s sin un latido válido de la Raspberry Pi se activa COM\_FALLA: la ventilación sigue con los últimos parámetros, y los cambios se rechazan hasta que llegan tres latidos válidos y distintos (sección~\ref{sec:protocolo}). El apagado suave usa D11 para leer el interruptor y D13 para retener la alimentación (D-060, sección~\ref{sec:estado}). Si se abre el interruptor mientras se ventila, el control sigue ventilando, hace sonar el buzzer y espera la confirmación del fin de la ventilación (trama F), sin plazo, porque cortar sin el operador dejaría al paciente sin ventilar. Después espera la trama Q, con la que la Raspberry Pi indica que cerró el registro, y libera la retención; si la Q no llega, la libera a los 30~s de abierto el interruptor.
 
 \subsection{Uso de Memoria y Tiempos de Ejecución}
+\label{sec:memoria_fw}
 
-El Cuadro~\ref{tab:memoria_fw} resume la memoria usada en las versiones medidas, con la placa \cod{obl2:avr:uno} (Uno compacto), cuyo límite de programa es de 32\,256~bytes. El margen de programa es chico, unos 340~bytes, y es la razón por la que varias funciones de diagnóstico se compilan solo en la versión de escritorio.
+Con la placa Arduino Uno estándar del IDE, el programa no entraba: ocupaba 32\,928~bytes en modo ingeniería y 32\,268 en el clínico, frente a un límite de 32\,256. La versión 0.12.9 declara en el propio código, con \cod{\#pragma GCC optimize} en el encabezado \cod{optimizacion\_tamano.h} incluido al principio de cada archivo, tres opciones de optimización: no copiar dentro de quien la llama una función que se usa una sola vez (\cod{no-inline-functions-called-once}), no aplicar la eliminación global de subexpresiones comunes (\cod{no-gcse}) y no partir en registros sueltos las variables de 32~bits (\cod{no-split-wide-types}). Cambian cómo el compilador traduce el programa, no lo que hace, y el IDE las respeta con cualquier placa. El Cuadro~\ref{tab:memoria_fw} resume la memoria (\cod{avr-gcc} 7.3, núcleo AVR 1.8.6).
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \small
   \renewcommand{\arraystretch}{1.2}
-  \begin{tabular}{|l|l|r|r|}
+  \begin{tabular}{|l|r|r|r|}
     \hline
-    \textbf{Versión} & \textbf{Perfil} & \textbf{Programa (bytes)} & \textbf{RAM global (bytes)} \\
+    \textbf{Perfil} & \textbf{Programa (bytes)} & \textbf{RAM global (bytes)} & \textbf{Pila, peor caso (bytes)} \\
     \hline
-    0.12.1-twi & Clínico & 31\,366 de 32\,256 & 1\,091 de 2\,048 \\
+    Ingeniería & 30\,782 (95~\%) & 1\,299 & 337 \\
     \hline
-    0.12.3-gas & Banco, SDRA & 32\,092 de 32\,256 & 1\,300 de 2\,048 \\
-    \hline
-    0.12.4-vol & Banco, SDRA & 31\,918 de 32\,256 & 1\,301 de 2\,048 \\
+    Clínico & 29\,742 (92~\%) & 1\,105 & 308 \\
     \hline
   \end{tabular}
-  \caption{Memoria usada por el \en{firmware}, según el compilador de Arduino IDE.}
+  \caption{Memoria usada por el \en{firmware} 0.12.9 en el Arduino Uno estándar, sobre 32\,256~bytes de programa y 2\,048 de RAM.}
   \label{tab:memoria_fw}
 \end{table}
 
-En la fase~2, con 300 muestras de la trama de diagnóstico, la RAM libre instantánea fue de 1\,421~bytes y la función de control tardó entre 0 y 12~$\mu$s por \en{tick}, sin contar la comunicación. Ese valor es de una versión temprana, sin el control de volumen. En el Uno físico conectado al banco, con la versión 0.12.5, los plazos vencidos fueron de 13 a 39 en 30\,000~\en{ticks}, es decir, de 0,04 a 0,13~\%, muy por debajo del 5~\% que admite el banco (sección~\ref{sec:resultados_integracion}).
+La pila se acotó con un análisis estático del binario, que suma el marco de cada función a lo largo del camino de llamadas más largo y agrega la interrupción más exigente. Los peores casos, de 337 y 308~bytes, quedan lejos de los 749 y 943~bytes libres después de las variables globales. Con la batería de regresión (juego \cod{prueba02}, semilla~3), la 0.12.9 aprobó los 34 casos del banco y las 40 pruebas de unidades, clínicas, de enlace y de regresión, y sus archivos de ciclos y de muestras son idénticos byte por byte a los de la 0.12.8.
 
-Para la versión 0.12.8 se compiló el \en{firmware} con el \cod{avr-gcc} 7.3 del núcleo AVR 1.8.6 de Arduino, antes y después de los cambios. El perfil clínico creció 116~bytes de programa y 10 de RAM, por la alarma de batería, y el de ingeniería no cambió. Los valores absolutos de esa compilación no se comparan con los del Cuadro~\ref{tab:memoria_fw}, que salen de la placa \cod{obl2:avr:uno}. El tiempo de ejecución por \en{tick} y la pila mínima en el Uno físico no se midieron (sección~\ref{sec:alcance}).
+El tiempo por \en{tick} se midió en el Uno físico con la medición del propio \en{firmware} (\cod{ENSAYO\_TIEMPOS\_MCU}), durante 60~s del paciente sano con la aplicación conectada. Desde que llega completa la trama S, el cálculo tardó como máximo 2,6~ms y la trama A salió como máximo a los 4,2~ms; el \en{tick} completo, hasta terminar de enviar las tramas T, R y L, tardó como máximo 9,3~ms. Con el banco, los plazos vencidos fueron como máximo el 0,04~\% (sección~\ref{sec:resultados_0129}).
